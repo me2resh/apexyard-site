@@ -249,8 +249,8 @@ assert "the hero secondary button is Star on GitHub, links to the repository, co
 assert "Install ApexYard stays the primary button" bash -c "sed -n '/class=\"hero__actions\"/,/<\\/div>/p' '$home' | grep -Fq 'class=\"btn btn--primary\" href=\"#install\">Install ApexYard</a>'"
 no_demo_in_hero_actions() { local t; t=$(sed -n '/class="hero__actions"/,/<\/div>/p' "$home"); [[ "$t" != *'Book a demo'* ]]; }
 assert "Book a demo is gone from the hero buttons" no_demo_in_hero_actions
-no_demo_anywhere() { ! git -C "$root" grep -q -i -E 'book a demo|book-a-demo' -- '*.html' '*.md.gen' '*.txt' '*.xml' ':!privacy.html'; }
-assert "no page, markdown alternate or llms file offers Book a demo (privacy.html excepted)" no_demo_anywhere
+no_demo_anywhere() { ! git -C "$root" grep -q -i -E 'book a demo|book-a-demo' -- '*.html' '*.md.gen' '*.txt' '*.xml'; }
+assert "no page, markdown alternate, llms file or privacy entry offers Book a demo" no_demo_anywhere
 assert "the home page loads gh-stars.js" grep -Fq '<script src="/gh-stars.js" defer></script>' "$home"
 topbar_keeps_toggles_without_demo() {
   local f
