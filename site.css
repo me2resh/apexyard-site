@@ -1677,6 +1677,7 @@ main#main.nf { padding: 3rem var(--gutter); }
 .hero-crew__lede { margin-top: 1.125rem; font-size: clamp(1rem, 1.25vw, 1.1875rem); line-height: 1.5; color: var(--ink-2); }
 .hero-crew__record { margin-top: .5rem; font-size: .9375rem; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
 .hero-crew__copy .hero__actions { margin-top: 1rem; }
+.hero-crew__more { margin-top: .75rem; font-size: .9375rem; line-height: 1.5; text-wrap: pretty; }
 .hero-crew__fine { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin-top: 1.25rem; }
 .hero-crew__fine .hero__hint, .hero-crew__fine .hero__works { margin: 0; font-size: .9375rem; color: var(--ink-2); }
 /* #216: the agent-compatibility line is one short sentence. It uses the full width on wide screens. */

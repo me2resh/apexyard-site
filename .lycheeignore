@@ -52,7 +52,7 @@
 # so skipping it is safe.
 ^https://github\.com/me2resh/[A-Za-z0-9._-]+/commit/[0-9a-f]{40}$
 
-# The unlinked agentic SDLC page (#218). The CDN serves /agentic-sdlc from
+# The agentic SDLC page (#218). The CDN serves /agentic-sdlc from
 # agentic-sdlc.html and /agentic-sdlc.md from agentic-sdlc.md.gen, so the
 # offline file check cannot resolve them. Its canonical production URL
 # returns 404 until the page reaches production. Remove the https line

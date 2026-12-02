@@ -27,6 +27,7 @@
 - [Docs](https://apexyard.ai/docs): install guide, daily loop, gates, hooks and rules
 - [Architecture](https://apexyard.ai/docs/quickstart/architecture): what runs locally, what is hosted, the data flow and the GitHub App permissions
 - [Skills](https://apexyard.ai/skills): the slash commands, grouped by outcome
+- [Agentic SDLC](https://apexyard.ai/agentic-sdlc): each phase of the software life cycle, before and after agents do the work (markdown: https://apexyard.ai/agentic-sdlc.md)
 
 ## For agents
 
