@@ -147,6 +147,11 @@ jobs:
             --exclude "install.html" \
             --exclude "install.source"
 
+      # #228: pages, stylesheets and scripts get Cache-Control: no-cache, so a
+      # browser never pairs a new page with an old stylesheet.
+      - name: Send pages, stylesheets and scripts with no-cache
+        run: .github/scripts/publish-no-cache.sh "$RUNNER_TEMP/site" "$BUCKET" docs.html
+
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: docs-site
@@ -174,9 +179,28 @@ jobs:
             --delete \
             --only-show-errors \
             --no-follow-symlinks
+          # #234: docs pages are checked on every visit (no-cache), so a page
+          # never points at hashed assets that a later build removed. The
+          # content-hashed _astro files change name on every build, so they
+          # can be cached for a year. Both run on every deploy, so unchanged
+          # files also get the header.
+          aws s3 cp "$out/docs" "s3://${BUCKET}/docs" \
+            --recursive \
+            --exclude "*" \
+            --include "*.html" \
+            --only-show-errors \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "no-cache"
+          if [ -d "$out/docs/_astro" ]; then
+            aws s3 cp "$out/docs/_astro" "s3://${BUCKET}/docs/_astro" \
+              --recursive \
+              --only-show-errors \
+              --cache-control "public, max-age=31536000, immutable"
+          fi
           aws s3 cp "$out/docs.html" "s3://${BUCKET}/docs.html" \
             --only-show-errors \
-            --content-type "text/html; charset=utf-8"
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "no-cache"
           echo "published $(find "$out/docs" -name '*.html' | wc -l | tr -d ' ') docs pages and docs.html"
 
       - name: Publish markdown alternates to staging

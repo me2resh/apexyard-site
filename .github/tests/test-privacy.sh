@@ -41,7 +41,7 @@ assert "privacy.html holds the registered-office placeholder" \
   file_has "$page" 'data-owner-fact="registered-office"'
 assert "privacy.html names ApexScript Ltd" file_has "$page" 'ApexScript Ltd'
 assert "privacy.html uses the obfuscated mail link" \
-  file_has "$page" 'class="mailto-cta" data-u="hello" data-d="apexyard.ai"'
+  file_has "$page" 'class="mailto-cta" data-u="hello" data-d="apexscript.com"'
 assert "privacy.html links the ICO" file_has "$page" 'https://ico.org.uk'
 assert "privacy.html states 12 months retention" file_has "$page" '12 months after our last contact'
 assert "privacy.html has the reopen button" file_has "$page" 'data-consent-reopen'
@@ -232,6 +232,39 @@ if grep -Fq 'api.github.com' "$root/gh-stars.js" 2>/dev/null; then
   assert "privacy.html lists GitHub as a recipient of the star-count request" github_recipient
 fi
 assert "privacy.html lists the ay-gh-stars session key" file_has "$page" '<code>ay-gh-stars</code>'
+
+# --- #221: the brief request entry ---
+brief_entry() { awk '/id="item-brief"/,/<\/article>/' "$page"; }
+brief_entry_complete() {
+  local e
+  e=$(brief_entry)
+  [[ "$e" == *'<h3 id="item-brief">Brief request</h3>'* ]] &&
+    [[ "$e" == *'your email address, the page, the time and whether you opened the brief'* ]] &&
+    [[ "$e" == *'We delete request-only data after 12 months.'* ]] &&
+    [[ "$e" == *'AWS stores the data in London.'* ]] &&
+    [[ "$e" == *'Information Commissioner'* ]] &&
+    [[ "$e" == *'<dt>Lawful basis</dt><dd>Our legitimate interests in sending the brief that you asked for and in one check that it arrived. For updates, your consent. You can withdraw it at any time.</dd>'* ]]
+}
+assert "privacy.html has the brief request entry, with its lawful basis" brief_entry_complete
+
+# --- #221: the call bookings entry, after "Book a demo" was removed (#230) ---
+calls_entry() { awk '/id="item-calls"/,/<\/article>/' "$page"; }
+calls_entry_reworded() {
+  local e
+  e=$(calls_entry)
+  [[ "$e" == *'<h3 id="item-calls">Call bookings</h3>'* ]] &&
+    [[ "$e" == *'&ldquo;Book an assessment&rdquo;'* ]] &&
+    [[ "$e" == *'&ldquo;Book a readiness call&rdquo;'* ]] &&
+    [[ "$e" == *'<dt>Why</dt><dd>To arrange the call, and to reply to you.</dd>'* ]] &&
+    [[ "$e" != *'demo'* && "$e" != *'Demo'* ]]
+}
+assert "privacy.html has the call bookings entry, with no demo" calls_entry_reworded
+assert "privacy.html has no item-demo anchor" file_lacks "$page" 'item-demo'
+assert "the call bookings article is labelled by its heading" file_has "$page" '<article class="legal__item" aria-labelledby="item-calls">'
+meta_names_brief() {
+  [ "$(grep -cF 'waitlist and brief requests' "$page")" -eq 3 ] && ! grep -Fq 'demo requests' "$page"
+}
+assert "the three meta descriptions name brief requests, not demo requests" meta_names_brief
 
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

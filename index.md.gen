@@ -102,16 +102,6 @@ Any repository your agent can work in. The rules do not depend on the language. 
 The software life cycle you know, with agents doing the steps and you making the calls that matter. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.
 <!-- /feature:build -->
 
-## Book a demo
-
-<!-- feature:gate -->Bring one of your repositories, and see what the Gate would have held. Book from <https://apexyard.ai/#book-a-demo>.<!-- /feature:gate -->
-
-<!-- feature-all:gate pricing -->Build is free and open source. Pay when a team needs the hosted Gate, shared Keel and evidence. See plans: <https://apexyard.ai/pricing>.
-<!-- /feature-all:gate pricing -->
-<!-- feature-off:gate pricing --><!-- feature:build -->Build is free and open source.<!-- /feature:build -->
-<!-- feature:pricing -->See plans: <https://apexyard.ai/pricing>.<!-- /feature:pricing -->
-<!-- /feature-off:gate pricing -->
-
 ## More
 
 <!-- feature:pricing -->- Pricing: <https://apexyard.ai/pricing><!-- /feature:pricing -->

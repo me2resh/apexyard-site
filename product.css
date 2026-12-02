@@ -344,9 +344,6 @@ code, pre { font-family: var(--mono); font-weight: 500; font-size: 0.88em; }
 @media (min-width: 900px) { .teaser { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; } }
 .teaser .btn { margin-top: 1.5rem; }
 .review__price { margin-top: 1rem; font: 800 1.3rem/1.3 var(--display); }
-.book__mail { margin-top: 1rem; color: var(--ink-2); }
-.book__plans { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--ink-2); max-width: 46ch; }
-.book__plans a { font-weight: 600; margin-left: 0.25rem; }
 
 /* works with */
 .works { padding: clamp(2.5rem, 5vw, 3.5rem) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -1338,3 +1335,38 @@ code, pre { font-family: var(--mono); font-weight: 500; font-size: 0.88em; }
 @media (min-width: 820px) { .review-what__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } }
 .report__sample { margin: 1rem 0 0.25rem; font-size: 15px; line-height: 1.5; color: var(--ink); }
 .report__sample a { font-weight: 600; }
+
+/* Brief request form (#221) */
+.brief[hidden] { display: none; }
+.brief__form[hidden], .brief__done[hidden], .brief__help[hidden], .brief__updates[hidden] { display: none; }
+.brief__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.brief .field { margin: 0 0 1rem; }
+.brief .field input[type="email"] { max-width: 100%; }
+.brief__done-title { font: 700 1.25rem/1.3 var(--display); margin: 0 0 .75rem; }
+.brief__done:focus { outline: none; }
+.brief__status { margin: .5rem 0 0; color: var(--ink-2); font-size: .9375rem; min-height: 1.4em; }
+.brief__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.brief__cover { margin: 0; width: 160px; }
+.brief__cover img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); background: var(--card); }
+.brief__cover figcaption { margin-top: .6rem; color: var(--ink-2); font-size: .875rem; }
+.brief__what-title { font: 700 1.15rem/1.3 var(--display); margin: 0 0 .75rem; }
+.brief__list { margin: 0; padding: 0; list-style: none; display: grid; gap: .85rem; }
+.brief__list li { display: flex; gap: .6rem; align-items: flex-start; color: var(--ink-2); max-width: 48ch; }
+.brief__list strong { color: var(--ink); font-weight: 700; }
+.brief__tick { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .2rem; fill: none; stroke: var(--brand-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.brief__card { min-width: 0; padding: 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-btn); box-shadow: var(--shadow-sm); }
+.brief__card .btn { margin-top: 0; }
+.brief__promise { margin: .75rem 0 0; color: var(--ink-2); font-size: .875rem; line-height: 1.45; }
+.brief__promise a { font-weight: 600; }
+/* Narrower widths: the cover and the list share a row, the form card wraps below. */
+@media (min-width: 640px) {
+  .brief__grid { grid-template-columns: 200px minmax(0, 1fr); gap: 2rem; }
+  .brief__cover { width: 200px; }
+  .brief__card { grid-column: 1 / -1; max-width: 32rem; }
+}
+/* Desktop: cover | list | form card. */
+@media (min-width: 1200px) {
+  .brief__grid { grid-template-columns: 236px minmax(0, 1fr) minmax(0, 22rem); gap: 2.5rem; align-items: start; }
+  .brief__cover { width: 236px; }
+  .brief__card { grid-column: auto; max-width: none; }
+}

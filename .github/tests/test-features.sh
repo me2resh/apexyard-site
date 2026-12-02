@@ -58,12 +58,18 @@ for page in root.glob('*.html'):
     if not found: continue
     original = list(section.finditer((source_root/page.name).read_text()))
     assert found[0][1] == original[0][1], (page.name, 'first side changed')
-    for i, m in enumerate(found):
-        if i == 0:
-            assert not m[3], (page.name, 'first section has a join')
-            continue
-        assert m[1] != found[i-1][1], (page.name, i, 'sides do not alternate')
-        assert m[3] == ('join join--rl' if m[1] == 'l' else 'join'), (page.name, i, 'join does not match sides')
+    # #221: a section that ships with the hidden attribute (the brief form
+    # while briefEndpoint is empty) is not on the page a visitor sees. The
+    # chain must hold with it shown (all sections) and with it left out.
+    hidden_attr = re.compile(r'\shidden(?=[\s>=/]|$)')
+    visible = [m for m in found if not hidden_attr.search(m[0].split('>', 1)[0])]
+    for label, chain in (('shown', found), ('hidden', visible)):
+        for i, m in enumerate(chain):
+            if i == 0:
+                assert not m[3], (page.name, label, 'first section has a join')
+                continue
+            assert m[1] != chain[i-1][1], (page.name, label, i, 'sides do not alternate')
+            assert m[3] == ('join join--rl' if m[1] == 'l' else 'join'), (page.name, label, i, 'join does not match sides')
 # Every non-hidden text asset in the deploy tree, including Markdown alternates.
 for page in root.rglob('*'):
     if not page.is_file() or any(p.startswith('.') for p in page.relative_to(root).parts): continue

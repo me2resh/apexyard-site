@@ -59,11 +59,11 @@ for name in sorted(set(files)):
         cls = re.search(r'class="([^"]*)"', attrs)
         subj = re.search(r'data-s="([^"]+)"', attrs)
         if not (cls and "mailto-cta" in cls.group(1).split()
-                and 'data-u="hello"' in attrs and 'data-d="apexyard.ai"' in attrs
+                and 'data-u="hello"' in attrs and 'data-d="apexscript.com"' in attrs
                 and subj and subj.group(1).strip()
                 and 'href="#"' in attrs):
             bad.append(f"{name}: {label}")
-if seen < 20:
+if seen < 5:
     print(f"    only {seen} booking buttons found")
     sys.exit(1)
 if bad:
@@ -75,8 +75,8 @@ assert "every booking button opens an email with a subject" booking_buttons_mail
 
 assert "the review buttons name the request in the subject" \
   bash -c "grep -Fq 'data-s=\"Book a short review\"' \"\$1\" && grep -Fq 'data-s=\"Book a full assessment\"' \"\$1\" && grep -Fq 'data-s=\"Book a readiness call\"' \"\$1\"" _ "$pricing"
-assert "the ApexDock onboarding page assembles its mail link" \
-  file_has "$root/apexdock/onboarding/index.html" "document.querySelectorAll('.mailto-cta')"
+assert "the ApexDock onboarding page holds no mail link and no mail script" \
+  file_lacks "$root/apexdock/onboarding/index.html" "mailto-cta"
 assert "product.js assembles the mail links" \
   file_has "$root/product.js" "document.querySelectorAll('.mailto-cta')"
 assert "privacy.html no longer names a booking service" \
