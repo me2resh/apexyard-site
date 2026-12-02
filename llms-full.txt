@@ -76,6 +76,50 @@ The hooks are Bash scripts. On macOS and Linux, Bash is there already. On Window
 
 The install guide is at https://apexyard.ai/docs.
 
+## Questions before your first merge
+
+The two every team asks come first.
+
+### What does it cost?
+
+Nothing. ApexYard is open source under the MIT licence. There is no ApexYard account, no card and no call. Every rule, hook and review agent is a plain file in your own repository.
+
+### What can it see, and what leaves my machine?
+
+It runs inside your coding agent, on your machine, and only in the repositories you bring in. It reaches GitHub or GitLab with your own login. It sends nothing to ApexYard while it runs. Your agent still talks to its own model provider, as it does today.
+
+### Which coding agents does it work with?
+
+Claude Code runs it natively. Codex, OpenCode and Pi use the same hooks through a small adapter, and Cursor loads them in the IDE. In each of these tools, the same rule stopped a real agent turn. omp uses the Pi adapter, and its tests used a local scripted model only. Every tool runs the same rule files, so there is no second copy to drift.
+
+### How do I start?
+
+Run the install command above. It uses the GitHub CLI (`gh`) to create your private ops repository on GitHub. Then open that repository in your coding agent and run `/setup`. `/setup` asks you to describe your team and your stack. It proposes defaults, such as the review style and the coverage target, and writes your settings only after you accept or change them. The projects you manage can use GitLab merge requests through `glab`, and another ticket tracker through its command line tool.
+
+### Can I use it with the repositories I already have?
+
+Yes. `/handover` brings in each repository you already have. It scores how ready the code is for agents on five points: type safety, module boundaries, framework conventions, test coverage and lint. It adds the project docs and registers the repository, so one place shows the state of all of them.
+
+### What stops an agent from skipping a step?
+
+Shell hooks run before the agent's commands and file edits. No ticket, no code change. No review and no named approval, no merge. A secret in a commit is stopped before it lands. The hooks catch honest mistakes. They do not replace your access controls.
+
+### Who decides what merges?
+
+You do. Rex reviews every pull request, and the merge stays closed until a person you name approves the exact commit that passed.
+
+### Can we change the rules?
+
+Yes. Every role, rule and template is a plain file in your ops repository, so you edit it like any other file. A miss found in review can become a new rule: `/codify-rule` drafts it and saves it only after you approve.
+
+### What kind of projects does it work on?
+
+Any repository your agent can work in. The rules do not depend on the language. `/handover` offers three starter setups: a TypeScript web app, a Python web service and a Go data pipeline. The hooks are Bash scripts, so they run wherever Bash runs.
+
+### What is the agentic SDLC?
+
+The software life cycle you know, with agents doing the steps and you making the calls that matter. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.
+
 <!-- feature:gate -->## How Build connects to Gate<!-- /feature:gate -->
 
 <!-- feature:build --><!-- feature:gate -->The ticket, the decision record and the review that your agents make in Build are what Gate checks on GitHub.<!-- /feature:gate --><!-- /feature:build -->
