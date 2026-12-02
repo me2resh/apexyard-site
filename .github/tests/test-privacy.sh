@@ -219,5 +219,19 @@ assert "privacy.html says the site sends nothing to Google before Accept" \
   file_has "$page" 'Before that, the site sends nothing to Google.'
 assert "privacy.html has no cookieless-signal text" file_lacks "$page" 'signal'
 
+# --- #216: a page that calls an outside service names it as a recipient ---
+recipients() { awk '/id="recipients"/,/<\/ul>/' "$page"; }
+github_recipient() {
+  local r
+  r=$(recipients)
+  [[ "$r" == *'<strong>GitHub</strong>'* ]] && [[ "$r" == *'IP address'* ]] &&
+    [[ "$r" == *'at most once an hour in each browser tab'* ]] && [[ "$r" == *'no cookie'* ]] &&
+    [[ "$r" == *'href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"'* ]]
+}
+if grep -Fq 'api.github.com' "$root/gh-stars.js" 2>/dev/null; then
+  assert "privacy.html lists GitHub as a recipient of the star-count request" github_recipient
+fi
+assert "privacy.html lists the ay-gh-stars session key" file_has "$page" '<code>ay-gh-stars</code>'
+
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

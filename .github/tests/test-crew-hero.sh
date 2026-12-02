@@ -43,7 +43,8 @@ assert "home headline" test "$(headline_text)" = 'Your agents build. The gate de
 assert "home headline is two sentence lines" test "$(grep -o 'class="hero-crew__line"' "$root/index.html" | wc -l | tr -d ' ')" = 2
 assert "hero image is preloaded as AVIF" grep -Eq '<link rel="preload" as="image" type="image/avif"[^>]*crew-base-1152\.avif' "$root/index.html"
 assert "gate card holds two examples of five rows, each with a merged footer" bash -c "[ \$(grep -c '<li class=\"gc-row' '$root/index.html') -eq 10 ] && grep -Fq 'fa4bf37' '$root/index.html' && grep -Fq '8d0df1b' '$root/index.html'"
-assert "Replay control is a button" grep -Fq '<button class="gc-replay" type="button" data-replay' "$root/index.html"
+no_replay_link() { ! grep -Eq 'gc-replay|data-replay|>Replay<' "$root/index.html" "$root/crew-hero.js" "$root/site.css"; }
+assert "the hero card has no Replay link (#216)" no_replay_link
 assert "reduced motion turns the story off" grep -Fq '.is-playing *, .is-playing *::before, .is-playing *::after { animation: none !important; }' "$root/site.css"
 
 hero_avif=$(wc -c < "$root/img/crew/crew-base-1152.avif")
@@ -189,7 +190,7 @@ controls_real() {
 }
 assert "every aria-controls value names a real panel" controls_real
 assert "the script opens evidence with aria-expanded and closes it on Escape" bash -c "grep -Fq 'aria-expanded' '$js' && grep -Fq \"'Escape'\" '$js' && grep -Fq 'btn.focus()' '$js'"
-assert "the script switches examples through data-run and replays the active one" bash -c "grep -Fq \"hero.setAttribute('data-run'\" '$js' && grep -Fq 'replays[r].addEventListener' '$js'"
+assert "the script switches examples through data-run and plays the selected one" bash -c "grep -Fq \"hero.setAttribute('data-run'\" '$js' && sed -n '/function show(name)/,/^  }/p' '$js' | grep -Fq 'play();'"
 assert "the row evidence has a visible focus ring" grep -Fq '.gc-more:focus-visible::after { outline: 3px solid var(--focus)' "$css"
 assert "evidence links stay above the row's click area" bash -c "sed -n '/^\.gc-fact {/p' '$css' | grep -Fq 'z-index: 2'"
 

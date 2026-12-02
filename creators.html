@@ -106,7 +106,7 @@
 <div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <div class="wrap">
       <h2 class="section__title" id="kit-title"><span class="stn" aria-hidden="true"></span>The creator kit</h2>
-      <p class="section__lede">A creator kit is the facts, links and files you need to make content. Use any part of it.</p>
+      <p class="section__lede">Facts, links and files for a video or post about ApexYard. Use any of it.</p>
 
       <div class="kit">
 
@@ -238,9 +238,19 @@
 <div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <div class="wrap">
       <h2 class="section__title" id="examples-title"><span class="stn" aria-hidden="true"></span>Examples</h2>
+      <!-- #216: a click-to-load video. creatorVideo in site-config.js turns it on. While it is empty, the figure stays hidden and no player loads. -->
+      <figure class="video-embed" data-video-embed hidden>
+        <button class="video-embed__play" type="button" data-video-play>
+          <img class="video-embed__thumb" data-video-thumb width="480" height="360" alt="" decoding="async">
+          <span class="video-embed__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <span class="vh">Play the video: </span>
+        </button>
+        <figcaption class="video-embed__title" data-video-title></figcaption>
+        <p class="video-embed__note">The player loads only after you select it.</p>
+      </figure>
       <div class="creators-empty">
-        <p class="creators-empty__title">No examples yet.</p>
-        <p>Videos and posts about ApexYard will appear here when they exist.</p>
+        <p class="creators-empty__title" data-video-empty>No examples yet.</p>
+        <p data-video-empty>Videos and posts about ApexYard will appear here when they exist.</p>
         <p>Made one? <a href="#" class="mailto-cta" data-u="hello" data-d="apexyard.ai">Write to us</a> with the link.</p>
       </div>
     </div>
@@ -263,7 +273,10 @@
       <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">GitHub</a>
       <a href="/privacy">Privacy</a>
     </nav>
-    <p>&copy; 2026 <a href="https://me2resh.com" target="_blank" rel="noopener">me2resh</a>. ApexScript Ltd.<span data-owner-fact="company-number" hidden> Company number: <span data-owner-value></span>.</span> The ApexYard framework is open source under the MIT licence.</p>
+    <div class="ftr__legal">
+      <p>Built from <a class="nw" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">me2resh/apexyard<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><a class="nw" href="/llms.txt">Page list for agents (llms.txt)</a></p>
+      <p>&copy; 2026 <a class="nw" href="https://me2resh.com" target="_blank" rel="noopener">me2resh<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">ApexScript Ltd</span><span data-owner-fact="company-number" hidden><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">Company number: <span data-owner-value></span></span></span><span class="ftr__sep" aria-hidden="true"> &middot; </span><a class="nw" href="/privacy">Privacy</a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">MIT licence</span></p>
+    </div>
   </div>
 </footer>
 

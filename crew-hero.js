@@ -1,8 +1,10 @@
-/* Crew hero: the gate card story (#144, #157, #160).
+/* Crew hero: the gate card story (#144, #157, #160, #216).
    The story is CSS only. All times come from the variables in site.css (--gc-*), so the card,
    small Hadi, large Hadi and the floor lights never drift apart.
-   This file starts the story once, when the card first scrolls into view, restarts it on Replay,
-   switches between the two examples, and opens a row's evidence. It never loops. */
+   This file starts the story when the card scrolls into view. It plays the story again when the
+   card has left the viewport completely and comes back, and when a tab is clicked. It switches
+   between the two examples and opens a row's evidence. It never loops on its own.
+   With reduced motion, the card shows the finished state and the story never plays. */
 (function () {
   var hero = document.getElementById('hero');
   if (!hero) return;
@@ -10,7 +12,6 @@
   if (!card) return;
   var runs = card.querySelectorAll('.gc-run');
   var tabs = card.querySelectorAll('.gc-tab');
-  var replays = card.querySelectorAll('[data-replay]');
 
   // The finale (#190, #204): Hadi enters last, from the right edge only, when the story's last
   // element ends. He parks at the bottom right next to the Founder. Each replay runs it again.
@@ -23,11 +24,24 @@
     });
   }
 
+  // due is true while the story waits to play from its first frame.
+  var due = true;
   function play() {
+    if (reduce) return;
+    due = false;
     hero.classList.remove('is-finale');
     hero.classList.remove('gc-hold');
     hero.classList.remove('is-playing');
     void hero.offsetWidth;
+    hero.classList.add('is-playing');
+  }
+
+  // Put the story back to its first frame and hold it there, out of sight.
+  function rewind() {
+    hero.classList.remove('is-finale');
+    hero.classList.remove('is-playing');
+    void hero.offsetWidth;
+    hero.classList.add('gc-hold');
     hero.classList.add('is-playing');
   }
 
@@ -84,25 +98,40 @@
     });
   }
 
-  if ('IntersectionObserver' in window) {
+  if (!reduce && 'IntersectionObserver' in window) {
     hero.classList.add('gc-hold');
-    var io = new IntersectionObserver(function (entries) {
+    // Start as soon as any part of the card is on screen, a little above the
+    // bottom edge. A ratio threshold never fires when the card is taller than
+    // the viewport (for example at 400% zoom), which would leave the ticks hidden.
+    var start = new IntersectionObserver(function (entries) {
       for (var n = 0; n < entries.length; n++) {
-        if (entries[n].isIntersecting) {
-          io.disconnect();
+        if (entries[n].isIntersecting && due) {
           play();
           return;
         }
       }
-    // Start as soon as any part of the card is on screen, a little above the
-    // bottom edge. A ratio threshold never fires when the card is taller than
-    // the viewport (for example at 400% zoom), which would leave the ticks hidden.
     }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
-    io.observe(card);
-  }
-
-  for (var r = 0; r < replays.length; r++) {
-    replays[r].hidden = false;
-    replays[r].addEventListener('click', play);
+    // The card has left the viewport completely: no part of it is on screen.
+    // Rewind the story, so it plays again from the start when the card comes back.
+    // Below 900 px the picture sits above the card and is part of the story (the floor
+    // lights and Hadi), so the story rewinds only when the picture is off screen too.
+    // Else a visitor at the top of the page would see the picture reset.
+    var art = hero.querySelector('.hero-crew__art');
+    var parts = art ? [card, art] : [card];
+    var seen = [true, true];
+    var leave = new IntersectionObserver(function (entries) {
+      for (var n = 0; n < entries.length; n++) {
+        var k = parts.indexOf(entries[n].target);
+        if (k >= 0) seen[k] = entries[n].isIntersecting || entries[n].intersectionRatio > 0;
+      }
+      var gone = true;
+      for (var m = 0; m < parts.length; m++) if (seen[m]) gone = false;
+      if (gone && !due) {
+        due = true;
+        rewind();
+      }
+    }, { threshold: 0 });
+    start.observe(card);
+    for (var q = 0; q < parts.length; q++) leave.observe(parts[q]);
   }
 }());

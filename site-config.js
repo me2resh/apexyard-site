@@ -14,8 +14,23 @@
                       An empty value means the endpoint is not live yet.
                       If a Content-Security-Policy is added later, its
                       connect-src must allow the origin of this URL when it
-                      is on another origin. */
+                      is on another origin.
+   topBarLink         #216. The target of the top-bar button on every page.
+                      An empty value keeps the booking link (the switch is off).
+                      Set it to the rollout page URL to point the button there.
+                      site-switches.js applies it. The label stays the same.
+   creatorVideo       #216. The video on the creator page, Examples section.
+                      id is the video id on the video host, title is its title.
+                      An empty id keeps the "No examples yet" text and loads no
+                      player. With an id, the page shows a title and a
+                      thumbnail, and loads the player from the privacy-enhanced
+                      (no-cookie) domain only after a click.
+                      Before you set an id, add the video host to "Who receives
+                      your data" in privacy.html. The thumbnail and the player
+                      send the visitor's IP address to the host. */
 window.APEXYARD_SITE = {
   signinOpen: false,
-  waitlistEndpoint: ''
+  waitlistEndpoint: '',
+  topBarLink: '',
+  creatorVideo: { id: '', title: '' }
 };

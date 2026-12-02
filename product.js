@@ -168,7 +168,8 @@
     if (!u || !d) return;
     a.setAttribute('href', 'mail' + 'to:' + encodeURIComponent(u) + '@' + encodeURIComponent(d) +
       '?subject=' + encodeURIComponent(a.getAttribute('data-s') || 'ApexYard Team'));
-    a.addEventListener('click', function () { track('mailto_click'); });
+    // site-switches.js removes mailto-cta when topBarLink points the link elsewhere.
+    a.addEventListener('click', function () { if (a.classList.contains('mailto-cta')) track('mailto_click'); });
   });
 
   // Cookie consent (same contract as the other pages, #399).
@@ -223,9 +224,9 @@
   }
 })();
 
-// Site flag and waitlist (#122). The two files load in order, config first.
+// Site flag and waitlist (#122), and the site switches (#216). The files load in order, config first.
 (function () {
-  ['/site-config.js', '/waitlist.js'].forEach(function (src) {
+  ['/site-config.js', '/waitlist.js', '/site-switches.js'].forEach(function (src) {
     var s = document.createElement('script');
     s.src = src;
     s.async = false;
