@@ -7,7 +7,10 @@
                  A video id: the Examples section shows a title and a thumbnail. The player
                  loads from the privacy-enhanced (no-cookie) domain only after a click.
                  If a Content-Security-Policy is added later, frame-src must allow
-                 www.youtube-nocookie.com and img-src must allow i.ytimg.com. */
+                 www.youtube-nocookie.com and img-src must allow i.ytimg.com.
+                 Before you set an id, add the video host to "Who receives your data"
+                 in privacy.html: the thumbnail and the player send the visitor's
+                 IP address to the host. */
 (function () {
   'use strict';
 
@@ -18,16 +21,25 @@
   function safeLink(href) {
     if (typeof href !== 'string') return '';
     href = href.trim();
+    // A backslash can turn a path into another host (/\host), so refuse it anywhere.
+    if (href.indexOf('\\') !== -1) return '';
     if (/^https:\/\/[^\s"'<>]+$/.test(href)) return href;
     if (/^\/[^\s"'<>/][^\s"'<>]*$/.test(href) || href === '/') return href;
     return '';
+  }
+
+  // Same contract as track() in product.js: send nothing until analytics is loaded.
+  function track(name) {
+    if (typeof window !== 'undefined' && window.ayAnalyticsLoaded === true && typeof window.gtag === 'function') window.gtag('event', name);
   }
 
   function applyTopBar(anchors, href) {
     var target = safeLink(href);
     if (!target) return false;
     Array.prototype.forEach.call(anchors, function (a) {
+      // product.js counts a click as mailto_click only while the link has mailto-cta.
       a.classList.remove('mailto-cta');
+      a.addEventListener('click', function () { track('topbar_link_click'); });
       a.removeAttribute('data-u');
       a.removeAttribute('data-d');
       a.removeAttribute('data-s');
@@ -69,6 +81,7 @@
       frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
       frame.setAttribute('allowfullscreen', '');
       frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
       play.parentNode.replaceChild(frame, play);
       frame.focus();
     });

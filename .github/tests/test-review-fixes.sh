@@ -52,7 +52,8 @@ function heroWorld(reduce) {
   runs[0].classList.add('is-active');
   const tabs = [el({ 'data-run': 'clean', 'aria-pressed': 'true' }), el({ 'data-run': 'blocked', 'aria-pressed': 'false' })];
   card.querySelectorAll = s => (s === '.gc-run' ? runs : s === '.gc-tab' ? tabs : []);
-  hero.querySelector = s => (s === '.gate-card' ? card : null);
+  const art = el({});
+  hero.querySelector = s => (s === '.gate-card' ? card : s === '.hero-crew__art' ? art : null);
   const observers = [];
   function IntersectionObserver(cb, opts) { this.cb = cb; this.opts = opts; this.targets = []; observers.push(this); }
   IntersectionObserver.prototype.observe = function (t) { this.targets.push(t); };
@@ -66,11 +67,13 @@ function heroWorld(reduce) {
   // start: the observer with a bottom margin; leave: the observer with no margin.
   const start = observers.find(o => o.opts.rootMargin);
   const leave = observers.find(o => !o.opts.rootMargin);
-  const view = inView => {
-    leave && leave.cb([{ isIntersecting: inView, intersectionRatio: inView ? 0.5 : 0 }]);
-    start && start.cb([{ isIntersecting: inView, intersectionRatio: inView ? 0.5 : 0 }]);
+  const e = (target, on) => ({ target, isIntersecting: on, intersectionRatio: on ? 0.5 : 0 });
+  const view = (inView, artInView) => {
+    if (artInView === undefined) artInView = inView;
+    leave && leave.cb([e(card, inView), e(art, artInView)]);
+    start && start.cb([e(card, inView)]);
   };
-  return { hero, tabs, runs, plays, start, leave, view, observers };
+  return { hero, tabs, runs, plays, start, leave, view, observers, card, art };
 }
 
 {
@@ -81,9 +84,14 @@ function heroWorld(reduce) {
   assert.strictEqual(w.plays.n, 1, 'plays once in view');
   assert(!w.hero.classList.has('gc-hold'), 'runs once in view');
   // A partial exit (ratio above 0) does not replay.
-  w.leave.cb([{ isIntersecting: true, intersectionRatio: 0.1 }]);
-  w.start.cb([{ isIntersecting: true, intersectionRatio: 0.1 }]);
+  w.leave.cb([{ target: w.card, isIntersecting: true, intersectionRatio: 0.1 }]);
+  w.start.cb([{ target: w.card, isIntersecting: true, intersectionRatio: 0.1 }]);
   assert.strictEqual(w.plays.n, 1, 'no replay while part of the card is on screen');
+  // Below 900 px: the card is off screen but the picture is still on screen. No rewind.
+  w.view(false, true);
+  assert(!w.hero.classList.has('gc-hold'), 'no rewind while the picture is on screen');
+  w.view(true);
+  assert.strictEqual(w.plays.n, 1, 'no replay when only the card left');
   // Fully out, then back.
   w.view(false);
   assert(w.hero.classList.has('gc-hold'), 'rewinds and holds while out of view');
@@ -163,13 +171,14 @@ function storage(throwing) {
   function anchor() {
     const a = { 'class': 'mailto-cta', href: 'mailto:x', 'data-u': 'u', 'data-d': 'd', 'data-s': 's' };
     const cls = new Set(['key', 'mailto-cta']);
-    return { a, cls, classList: { remove: c => cls.delete(c) }, setAttribute: (k, v) => { a[k] = v; }, removeAttribute: k => { delete a[k]; } };
+    const clicks = [];
+    return { a, cls, clicks, classList: { remove: c => cls.delete(c) }, setAttribute: (k, v) => { a[k] = v; }, removeAttribute: k => { delete a[k]; }, addEventListener: (t, f) => { if (t === 'click') clicks.push(f); } };
   }
   let x = anchor();
   assert.strictEqual(sw.applyTopBar([x], cfg.topBarLink), false, 'off keeps the booking link');
   assert.strictEqual(x.a.href, 'mailto:x');
   assert(x.cls.has('mailto-cta'));
-  for (const bad of ['javascript:alert(1)', 'http://example.org', '//example.org', ' ', 42, null]) {
+  for (const bad of ['javascript:alert(1)', 'http://example.org', '//example.org', '/\\example.org', '/\\\\example.org', '/a\\b', ' ', 42, null]) {
     x = anchor();
     assert.strictEqual(sw.applyTopBar([x], bad), false, String(bad));
   }
@@ -177,6 +186,11 @@ function storage(throwing) {
   assert.strictEqual(sw.applyTopBar([x], 'https://example.org/rollout'), true, 'on points the button to the URL');
   assert.strictEqual(x.a.href, 'https://example.org/rollout');
   assert(!x.cls.has('mailto-cta') && !('data-u' in x.a));
+  const events = [];
+  global.window = { ayAnalyticsLoaded: true, gtag: (kind, name) => events.push(name) };
+  x.clicks.forEach(f => f());
+  assert.deepStrictEqual(events, ['topbar_link_click'], 'the switched link has its own analytics event');
+  assert(/if \(a\.classList\.contains\('mailto-cta'\)\) track\('mailto_click'\)/.test(read('product.js')), 'product.js counts mail clicks only on mail links');
   console.log('PASS  Top-bar switch: off by default, one line, safe targets only');
 
   assert.strictEqual(sw.applyVideo({}, cfg.creatorVideo, {}), false, 'no video while the id is empty');
@@ -205,6 +219,7 @@ function storage(throwing) {
   assert.strictEqual(made.length, 1);
   assert.strictEqual(made[0].tag, 'iframe');
   assert(made[0].attrs.src.startsWith('https://www.youtube-nocookie.com/embed/'));
+  assert.strictEqual(made[0].attrs.sandbox, 'allow-scripts allow-same-origin allow-presentation', 'the player is sandboxed');
   assert.strictEqual(parent.replaced, made[0]);
   console.log('PASS  Video: hidden while empty, facade then player on click');
 })().catch(e => { console.error(e); process.exit(1); });
@@ -228,9 +243,9 @@ star_button() {
   line=$(hero_html | grep -F 'data-gh-stars')
   [[ "$line" == *'href="https://github.com/me2resh/apexyard"'* ]] &&
     [[ "$line" == *'<span>Star on GitHub</span>'* ]] &&
-    [[ "$line" == *'data-gh-stars-count hidden'* ]]
+    [[ "$line" == *'<span class="gh-star__count is-loading" data-gh-stars-count aria-hidden="true"></span>'* ]]
 }
-assert "the hero secondary button is Star on GitHub, links to the repository, count hidden until it loads" star_button
+assert "the hero secondary button is Star on GitHub, links to the repository, count place kept while it loads" star_button
 assert "Install ApexYard stays the primary button" bash -c "sed -n '/class=\"hero__actions\"/,/<\\/div>/p' '$home' | grep -Fq 'class=\"btn btn--primary\" href=\"#install\">Install ApexYard</a>'"
 no_demo_in_hero_actions() { local t; t=$(sed -n '/class="hero__actions"/,/<\/div>/p' "$home"); [[ "$t" != *'Book a demo'* ]]; }
 assert "Book a demo is gone from the hero buttons" no_demo_in_hero_actions
@@ -258,6 +273,10 @@ assert "the creator kit intro uses the owner's text" grep -Fq '<p class="section
 assert "paragraphs use text-wrap: pretty" grep -Eq '^p, li, dd, figcaption, blockquote \{ text-wrap: pretty; \}' "$css"
 assert "headings use text-wrap: balance" bash -c "grep -Fq 'h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }' '$css' && grep -Fq 'h4, h5, h6 { text-wrap: balance; }' '$css'"
 assert "the step detail is set in the body font" bash -c "grep -E '^\\.gc-fact \\{' '$css' | grep -Fq 'var(--text)'"
+assert "the step detail avoids one word alone on its last line" bash -c "grep -E '^\\.gc-fact \\{' '$css' | grep -Eq 'text-wrap: (pretty|balance)'"
+assert "the Fixed pill holds the word only; the full stop is outside it" grep -Fq '<span class="gc-fix__tag">Fixed</span><span><span class="vh">.</span> The agent' "$home"
+assert "the video button has a fixed dark background in both themes" bash -c "grep -F '.video-embed__play, .video-embed__frame {' '$root/product.css' | grep -Fq 'background: #0D1B2A'"
+assert "the docs 44 px rule matches the pagination links only, not the legal lines" bash -c "grep -Fq '.ay-footer .pagination-links a { display: inline-flex' '$root/docs-site/src/styles/docs.css' && ! grep -Eq '\\.ay-footer a[ ,{]' '$root/docs-site/src/styles/docs.css'"
 
 # ---- Video ----
 video_hidden() {

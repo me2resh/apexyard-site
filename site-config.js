@@ -24,7 +24,10 @@
                       An empty id keeps the "No examples yet" text and loads no
                       player. With an id, the page shows a title and a
                       thumbnail, and loads the player from the privacy-enhanced
-                      (no-cookie) domain only after a click. */
+                      (no-cookie) domain only after a click.
+                      Before you set an id, add the video host to "Who receives
+                      your data" in privacy.html. The thumbnail and the player
+                      send the visitor's IP address to the host. */
 window.APEXYARD_SITE = {
   signinOpen: false,
   waitlistEndpoint: '',

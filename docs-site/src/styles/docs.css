@@ -512,7 +512,8 @@ site-search button[data-open-modal]:hover {
 .ay-row__icon { color: var(--ay-blue); }
 .ay-brand__name { font-family: var(--ay-font-display); font-weight: 800; font-size: 1.1875rem; }
 @media (max-width: 50rem) {
-  .ay-row a, .ay-home__more a, .ay-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  /* #216: only the previous and next links. The legal lines keep their own line height. */
+  .ay-row a, .ay-home__more a, .ay-footer .pagination-links a { display: inline-flex; align-items: center; min-height: 44px; }
   .ay-index__head { flex-wrap: wrap; }
 }
 

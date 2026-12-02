@@ -168,7 +168,8 @@
     if (!u || !d) return;
     a.setAttribute('href', 'mail' + 'to:' + encodeURIComponent(u) + '@' + encodeURIComponent(d) +
       '?subject=' + encodeURIComponent(a.getAttribute('data-s') || 'ApexYard Team'));
-    a.addEventListener('click', function () { track('mailto_click'); });
+    // site-switches.js removes mailto-cta when topBarLink points the link elsewhere.
+    a.addEventListener('click', function () { if (a.classList.contains('mailto-cta')) track('mailto_click'); });
   });
 
   // Cookie consent (same contract as the other pages, #399).

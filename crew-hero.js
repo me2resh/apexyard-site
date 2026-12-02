@@ -113,15 +113,25 @@
     }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
     // The card has left the viewport completely: no part of it is on screen.
     // Rewind the story, so it plays again from the start when the card comes back.
+    // Below 900 px the picture sits above the card and is part of the story (the floor
+    // lights and Hadi), so the story rewinds only when the picture is off screen too.
+    // Else a visitor at the top of the page would see the picture reset.
+    var art = hero.querySelector('.hero-crew__art');
+    var parts = art ? [card, art] : [card];
+    var seen = [true, true];
     var leave = new IntersectionObserver(function (entries) {
       for (var n = 0; n < entries.length; n++) {
-        if (!entries[n].isIntersecting && entries[n].intersectionRatio === 0 && !due) {
-          due = true;
-          rewind();
-        }
+        var k = parts.indexOf(entries[n].target);
+        if (k >= 0) seen[k] = entries[n].isIntersecting || entries[n].intersectionRatio > 0;
+      }
+      var gone = true;
+      for (var m = 0; m < parts.length; m++) if (seen[m]) gone = false;
+      if (gone && !due) {
+        due = true;
+        rewind();
       }
     }, { threshold: 0 });
     start.observe(card);
-    leave.observe(card);
+    for (var q = 0; q < parts.length; q++) leave.observe(parts[q]);
   }
 }());

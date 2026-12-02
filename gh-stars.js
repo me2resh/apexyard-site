@@ -37,16 +37,32 @@
     try { window.sessionStorage.setItem(STAR_KEY, JSON.stringify({ n: n, t: now })); } catch (e) {}
   }
 
+  // A screen reader reads "Star on GitHub, 1.2k stars".
   function show(links, n) {
     Array.prototype.forEach.call(links, function (a) {
       var out = a.querySelector('[data-gh-stars-count]');
       if (!out) return;
-      out.textContent = format(n);
+      out.textContent = '';
+      var lead = document.createElement('span');
+      lead.className = 'vh';
+      lead.textContent = ', ';
       var hint = document.createElement('span');
       hint.className = 'vh';
       hint.textContent = n === 1 ? ' star' : ' stars';
+      out.appendChild(lead);
+      out.appendChild(document.createTextNode(format(n)));
       out.appendChild(hint);
+      out.removeAttribute('aria-hidden');
+      out.classList.remove('is-loading');
       out.hidden = false;
+    });
+  }
+
+  // No count: remove the kept place. The button keeps its label and link.
+  function hide(links) {
+    Array.prototype.forEach.call(links, function (a) {
+      var out = a.querySelector('[data-gh-stars-count]');
+      if (out) out.hidden = true;
     });
   }
 
@@ -86,7 +102,7 @@
     });
   }
 
-  var api = { format: format, load: load, show: show, STAR_API: STAR_API, STAR_KEY: STAR_KEY };
+  var api = { format: format, load: load, show: show, hide: hide, STAR_API: STAR_API, STAR_KEY: STAR_KEY };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 
   if (typeof document === 'undefined') return;
@@ -94,5 +110,6 @@
   if (!links.length) return;
   load(window.fetch ? window.fetch.bind(window) : null, Date.now()).then(function (n) {
     if (n !== null) show(links, n);
+    else hide(links);
   });
 }());
