@@ -103,8 +103,15 @@
 .sdlc-cmds { margin-top: .85rem; font: 400 .875rem/1.5 var(--mono); color: var(--brand-ink); overflow-wrap: anywhere; }
 
 .sdlc-shifts h2 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.05; max-width: 16em; }
-.sdlc-shifts__grid { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 1rem; }
+.sdlc-shifts__grid { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .sdlc-shift { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 1.4rem; display: flex; flex-direction: column; gap: .75rem; }
+/* #231: the title, BEFORE and NOW rows share their heights across the cards in a row,
+   so each NOW line starts at the same height. Each card spans three rows of the grid. */
+@supports (grid-template-rows: subgrid) {
+  .sdlc-shift { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: .75rem; align-content: start; }
+}
+@media (max-width: 1099px) { .sdlc-shifts__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .sdlc-shifts__grid { grid-template-columns: minmax(0, 1fr); } }
 .sdlc-shift h3 { font-size: 1.5rem; }
 .sdlc-shift p { font-size: .9375rem; line-height: 1.5; color: var(--ink-2); }
 .sdlc-shift__now { color: var(--ink) !important; }
@@ -391,7 +398,7 @@
       </div>
       <div class="sdlc-close__keys">
         <a class="btn btn--primary" href="/#install">Install ApexYard</a>
-        <a class="btn btn--quiet" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">Read the code on GitHub<span class="vh"> (opens in a new tab)</span></a>
+        <a class="btn btn--quiet gh-star" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener" data-gh-stars><svg class="gh-star__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.6l1.95 3.95 4.35.63-3.15 3.07.74 4.33L8 11.53l-3.89 2.05.74-4.33L1.7 6.18l4.35-.63z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Star on GitHub</span><span class="gh-star__count is-loading" data-gh-stars-count aria-hidden="true"></span><span class="vh"> (opens in a new tab)</span></a>
       </div>
     </div>
   </section>
@@ -602,7 +609,7 @@
  },
  {
   "name": "test",
-  "shift": "A person still signs, but only for the exact commit that passed.",
+  "shift": "A person still signs, but only for the exact commit that passes.",
   "before": [
    [
     "Who does it",
@@ -624,11 +631,11 @@
   "now": [
    [
     "Who does it",
-    "The agent runs the checks against what was agreed."
+    "The agent runs the checks against what is agreed."
    ],
    [
     "Who decides",
-    "You approve the exact commit that passed."
+    "You approve the exact commit that passes."
    ],
    [
     "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
@@ -784,5 +791,6 @@
 </script>
 <script src="/copy-for-ai.js" defer></script>
 <script src="/product.js" defer></script>
+<script src="/gh-stars.js" defer></script>
 </body>
 </html>

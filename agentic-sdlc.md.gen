@@ -100,7 +100,7 @@ Commands: /code-review · /security-review
 
 ### 5. Test
 
-A person still signs, but only for the exact commit that passed.
+A person still signs, but only for the exact commit that passes.
 
 - The SDLC you know (QA and CI): Test it against the requirements. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Green build.
 - The agentic SDLC: The checks run. You approve the exact commit. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Named approval. You decide.
@@ -114,8 +114,8 @@ A person still signs, but only for the exact commit that passed.
 
 **Now, with ApexYard**
 
-- Who does it: The agent runs the checks against what was agreed.
-- Who decides: You approve the exact commit that passed.
+- Who does it: The agent runs the checks against what is agreed.
+- Who decides: You approve the exact commit that passes.
 - <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: No merge on a failing check, and no merge without your approval of that exact commit.
 - What stays on record: The check results and your named approval.
 
@@ -194,4 +194,4 @@ Commands: /bug · /investigation · /codify-rule
 ApexYard runs this cycle in your own repository. Open source. MIT. Free to use.
 
 - [Install ApexYard](https://apexyard.ai/#install)
-- [Read the code on GitHub](https://github.com/me2resh/apexyard)
+- [Star on GitHub](https://github.com/me2resh/apexyard)

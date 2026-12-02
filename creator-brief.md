@@ -51,7 +51,7 @@ Example rule: "Every API endpoint checks who is calling." Your team adds it to i
 ## Who it is for
 
 <!-- feature:build -->- Founders and engineering leads who want agent speed and a real process (Build).<!-- /feature:build -->
-<!-- feature:gate -->- Engineering leads whose teams merge code that agents wrote (Gate).<!-- /feature:gate -->
+<!-- feature:gate -->- Engineering leads whose teams merge code that agents write (Gate).<!-- /feature:gate -->
 <!-- feature:readiness -->- CTOs and engineering leads who answer for what ships (Readiness).<!-- /feature:readiness -->
 
 ## Links

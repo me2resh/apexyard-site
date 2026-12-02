@@ -74,6 +74,22 @@ for pair in "page content:$body" "markdown alternate:$(cat "$md")"; do
   fi
 done
 
+# The closing section has the same Star on GitHub button as the home hero (#231),
+# next to Install ApexYard, and the page loads gh-stars.js for the live count.
+close=$(sed -n '/class="sdlc-close__keys"/,/<\/div>/p' "$page")
+star=$(printf '%s\n' "$close" | grep -F 'data-gh-stars>')
+if [[ "$star" == *'class="btn btn--quiet gh-star" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener" data-gh-stars>'* ]] \
+   && [[ "$star" == *'<span>Star on GitHub</span>'* ]] \
+   && [[ "$star" == *'<span class="gh-star__count is-loading" data-gh-stars-count aria-hidden="true"></span>'* ]] \
+   && [[ "$star" == *'<span class="vh"> (opens in a new tab)</span></a>'* ]] \
+   && printf '%s\n' "$close" | grep -Fq '<a class="btn btn--primary" href="/#install">Install ApexYard</a>' \
+   && grep -Fq '<script src="/gh-stars.js" defer></script>' "$page" \
+   && ! grep -Fq 'Read the code on GitHub' "$page" "$md"; then
+  pass "closing section has the Star on GitHub button and loads gh-stars.js"
+else
+  fail_msg "closing section lacks the data-gh-stars button, Install ApexYard or gh-stars.js"
+fi
+
 if grep -Fq 'Review' "$md" && [ "$(grep -c '^### [1-7]\. ' "$md")" = "7" ]; then
   pass "markdown alternate holds all seven phases"
 else
