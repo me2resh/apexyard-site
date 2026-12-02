@@ -73,6 +73,10 @@ jobs:
             --exclude "install.html" \
             --exclude "install.source"
 
+      # #228: pages, stylesheets and scripts get Cache-Control: no-cache.
+      - name: Send pages, stylesheets and scripts with no-cache (staging)
+        run: .github/scripts/publish-no-cache.sh "$RUNNER_TEMP/published" "$BUCKET_STAGING"
+
       - name: Publish markdown alternates to staging
         run: |
           shopt -s nullglob
@@ -155,6 +159,11 @@ jobs:
             --exclude "install.source" \
             --exclude "previews.html" \
             --exclude "staging-only.js"
+
+      # #228: pages, stylesheets and scripts get Cache-Control: no-cache. The
+      # staging-only files stay off production.
+      - name: Send pages, stylesheets and scripts with no-cache (production)
+        run: .github/scripts/publish-no-cache.sh "$RUNNER_TEMP/published" "$BUCKET_PROD" previews.html staging-only.js
 
       - name: Publish markdown alternates to production
         run: |
