@@ -41,7 +41,7 @@ assert "privacy.html holds the registered-office placeholder" \
   file_has "$page" 'data-owner-fact="registered-office"'
 assert "privacy.html names ApexScript Ltd" file_has "$page" 'ApexScript Ltd'
 assert "privacy.html uses the obfuscated mail link" \
-  file_has "$page" 'class="mailto-cta" data-u="hello" data-d="apexyard.ai"'
+  file_has "$page" 'class="mailto-cta" data-u="hello" data-d="apexscript.com"'
 assert "privacy.html links the ICO" file_has "$page" 'https://ico.org.uk'
 assert "privacy.html states 12 months retention" file_has "$page" '12 months after our last contact'
 assert "privacy.html has the reopen button" file_has "$page" 'data-consent-reopen'

@@ -59,7 +59,7 @@ for name in sorted(set(files)):
         cls = re.search(r'class="([^"]*)"', attrs)
         subj = re.search(r'data-s="([^"]+)"', attrs)
         if not (cls and "mailto-cta" in cls.group(1).split()
-                and 'data-u="hello"' in attrs and 'data-d="apexyard.ai"' in attrs
+                and 'data-u="hello"' in attrs and 'data-d="apexscript.com"' in attrs
                 and subj and subj.group(1).strip()
                 and 'href="#"' in attrs):
             bad.append(f"{name}: {label}")
