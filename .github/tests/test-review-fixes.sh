@@ -263,7 +263,7 @@ assert "product.js loads site-switches.js after the config" grep -Fq "['/site-co
 # ---- Blocked-merge story ----
 blocked_text() { sed -n '/class="gc-run gc-run--blocked"/,/<\/section>/p' "$home" | sed -e 's/<[^>]*>/ /g'; }
 fixed_line() { sed -n '/class="gc-fix"/p' "$home" | sed -e 's/<a .*//' -e 's/<[^>]*>//g' | sed -e 's/^ *//'; }
-assert "the Fixed line is the owner's text" test "$(fixed_line)" = 'Fixed. The agent can no longer see the key that unlocks your code. Hakim tested the fix three times before letting it through. '
+assert "the Fixed line is the owner's text" test "$(fixed_line)" = 'Fixed. The agent can no longer see the key that unlocks your code. Hakim tests the fix three times before letting it through. '
 assert "the Fixed line keeps the See the changes link" bash -c "grep -F 'class=\"gc-fix\"' '$home' | grep -Fq 'compare/c809c6e...22e1b67' && grep -F 'class=\"gc-fix\"' '$home' | grep -Fq 'See the changes'"
 no_jargon() { local t; t=$(blocked_text); ! printf '%s\n' "$t" | grep -Eiq '(token|wrapper|(^|[^a-z])gh([^a-z]|$)|(^|[^a-z])cli([^a-z]|$)|--[a-z])'; }
 assert "the blocked-merge story has no token, wrapper, CLI name or flag" no_jargon

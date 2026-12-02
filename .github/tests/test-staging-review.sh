@@ -240,7 +240,7 @@ assert "architecture text lists the four App permissions and the check date" arc
 
 # --- 9. Copy checks ---
 assert "gate.html holds agent does not review it" \
-  grep -Fq 'The agent that wrote a change does not review it.' "$root/gate.html"
+  grep -Fq 'The agent that writes a change does not review it.' "$root/gate.html"
 assert "gate.html says the gate needs the approval" \
   grep -Fq 'The gate needs that approval before the merge.' "$root/gate.html"
 

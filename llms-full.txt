@@ -90,7 +90,7 @@ It runs inside your coding agent, on your machine, and only in the repositories 
 
 ### Which coding agents does it work with?
 
-Claude Code runs it natively. Codex, OpenCode and Pi use the same hooks through a small adapter, and Cursor loads them in the IDE. In each of these tools, the same rule stopped a real agent turn. omp uses the Pi adapter, and its tests used a local scripted model only. Every tool runs the same rule files, so there is no second copy to drift.
+Claude Code runs the hooks natively. Codex, OpenCode and Pi run the same hooks through a small adapter, and Cursor loads them in the IDE. In each of these tools, the same rule stops an agent turn that breaks it. omp runs through the Pi adapter and is tested with a local scripted model only. Every tool reads the same rule files, so there is no second copy to drift.
 
 ### How do I start?
 
@@ -102,11 +102,11 @@ Yes. `/handover` brings in each repository you already have. It scores how ready
 
 ### What stops an agent from skipping a step?
 
-Shell hooks run before the agent's commands and file edits. No ticket, no code change. No review and no named approval, no merge. A secret in a commit is stopped before it lands. The hooks catch honest mistakes. They do not replace your access controls.
+Shell hooks run before the agent's commands and file edits. No ticket, no code change. No review and no named approval, no merge. The hooks stop a secret in a commit before it lands. The hooks catch honest mistakes. They do not replace your access controls.
 
 ### Who decides what merges?
 
-You do. Rex reviews every pull request, and the merge stays closed until a person you name approves the exact commit that passed.
+You do. Rex reviews every pull request, and the merge stays closed until a person you name approves the exact commit that passes.
 
 ### Can we change the rules?
 
@@ -147,7 +147,7 @@ The software life cycle you know, with agents doing the steps and you making the
 
 <!-- feature:gate -->Gate checks each pull request against your process. Each merge needs a passing check and the approval of a person your team names.<!-- /feature:gate -->
 
-<!-- feature:gate -->Gate is for engineering leads whose teams merge code that agents wrote.<!-- /feature:gate -->
+<!-- feature:gate -->Gate is for engineering leads whose teams merge code that agents write.<!-- /feature:gate -->
 
 <!-- feature:gate -->## What Gate does<!-- /feature:gate -->
 

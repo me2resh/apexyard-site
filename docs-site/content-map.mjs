@@ -562,7 +562,7 @@ const learn = [
               '| [Pi](/docs/roles-and-agents/pi) | An extension runs the hooks. | Run it headless with `-a`. |',
               '| [omp](/docs/roles-and-agents/omp) | The Pi extension, in a different folder. | Tested with a local scripted model only. No test used a hosted model. |',
               '',
-              'For OpenCode, Pi and Codex, the same rule stopped a real agent turn. The table below gives the dates. Cursor has a dated proof in the IDE only. omp has no proof with a hosted model.',
+              'For OpenCode, Pi and Codex, the same rule stops an agent turn that breaks it. The table below gives the date of each test. Cursor has a dated proof in the IDE only. omp has no proof with a hosted model.',
             ].join('\n'),
           },
           { source: 'docs/harnesses/README.md' },
@@ -576,7 +576,7 @@ const learn = [
       {
         slug: 'roles-and-agents/omp',
         title: 'omp',
-        description: 'Use ApexYard with omp (oh my pi). The tests used a local scripted model.',
+        description: 'Use ApexYard with omp (oh my pi). Its tests use a local scripted model only.',
         callouts: [
           {
             type: 'note',

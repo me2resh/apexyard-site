@@ -99,7 +99,7 @@ Fresh fork, new project handed to you, codebase you want to understand. These sk
 - `/feature-diagram` — Per-feature flowchart of routes / models / jobs / screens involved.
 - `/tech-vision` — Interactive author for the architecture vision template (target / gap / migration / anti-scope).
 - `/journey` — Self-contained HTML user-journey map (boxes/arrows with per-page modals) — preview between PRD and tech-design.
-- `/codify-rule` — Turn a human (or Copilot) review comment that caught a Rex-miss into a draft handbook entry.
+- `/codify-rule` — Turn a human (or Copilot) review comment that catches a Rex-miss into a draft handbook entry.
 
 ## Added in the v5.5 release line
 

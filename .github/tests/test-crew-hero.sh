@@ -42,7 +42,7 @@ headline_text() { grep -o '<h1 id="hero-title">.*</h1>' "$hero_tmp/all-on/index.
 assert "home headline" test "$(headline_text)" = 'Your agents build. The gate decides what ships.'
 assert "home headline is two sentence lines" test "$(grep -o 'class="hero-crew__line"' "$root/index.html" | wc -l | tr -d ' ')" = 2
 assert "hero image is preloaded as AVIF" grep -Eq '<link rel="preload" as="image" type="image/avif"[^>]*crew-base-1152\.avif' "$root/index.html"
-assert "gate card holds two examples of five rows, each with a merged footer" bash -c "[ \$(grep -c '<li class=\"gc-row' '$root/index.html') -eq 10 ] && grep -Fq 'fa4bf37' '$root/index.html' && grep -Fq '8d0df1b' '$root/index.html'"
+assert "gate card holds two examples of five rows, each with a merged footer" bash -c "[ \$(grep -c '<li class=\"gc-row' '$root/index.html') -eq 10 ] && grep -Fq 'c873b9c' '$root/index.html' && grep -Fq '8d0df1b' '$root/index.html'"
 no_replay_link() { ! grep -Eq 'gc-replay|data-replay|>Replay<' "$root/index.html" "$root/crew-hero.js" "$root/site.css"; }
 assert "the hero card has no Replay link (#216)" no_replay_link
 assert "reduced motion turns the story off" grep -Fq '.is-playing *, .is-playing *::before, .is-playing *::after { animation: none !important; }' "$root/site.css"
@@ -176,12 +176,14 @@ evidence_ok() {
   [ "$n" -eq 10 ] || { echo "    $n hidden panels"; return 1; }
   n=$(echo "$h" | grep -o '<dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/' | wc -l)
   [ "$n" -eq 10 ] || { echo "    $n evidence links"; return 1; }
-  n=$(echo "$h" | grep -c '<dt>Checked</dt>')
-  [ "$n" -eq 10 ] || { echo "    $n checked lines"; return 1; }
+  n=$(echo "$h" | grep -o '<dt>Check</dt>' | wc -l)
+  [ "$n" -eq 10 ] || { echo "    $n check lines"; return 1; }
+  n=$(echo "$h" | grep -o '<dt>Result</dt>' | wc -l)
+  [ "$n" -eq 10 ] || { echo "    $n result lines"; return 1; }
   n=$(echo "$h" | grep -c '<dt>By</dt>')
   [ "$n" -eq 10 ]
 }
-assert "each row has an evidence button and a hidden panel: what was checked, by whom, a link" evidence_ok
+assert "each row has an evidence button and a hidden panel: the check, the result, by whom, a link" evidence_ok
 controls_real() {
   local id
   while IFS= read -r id; do
@@ -204,15 +206,17 @@ assert "no price in the hero" no_price
 outside='Vercel|Linear|Stripe|Notion|Figma|Cursor Cloud|Midjourney'
 assert "no outside product names in hero or intros" bash -c "! sed -n '/id=\"hero\"/,/<\\/section>/p' '$root/index.html' | grep -Eiq '$outside'"
 
-# ---- #174: a complete passed example (me2resh/apexyard#934, ticket #914) and new-tab links ----
+# ---- #231: a complete passed example (me2resh/apexyard#2180, ticket #2177 with scenarios) and new-tab links ----
 clean_html() { sed -n '/class="gc-run gc-run--clean/,/class="gc-run gc-run--blocked"/p' "$home"; }
-assert "the passed example names pull request 934 and its ticket 914" bash -c "grep -Fq 'me2resh/apexyard#934' '$home' && grep -Fq 'issues/914\"' '$home' && grep -Fq 'feat(#914)' '$home'"
-old_run_gone() { ! grep -Eq 'apexyard#1925|issues/1919|pull/1925|pull/1923|fd1b505|apexyard#1584|issues/1576|pull/1578|c40c4c7' "$home"; }
-assert "the earlier passed examples (#1925, #1584) are gone" old_run_gone
+assert "the passed example names pull request 2180 and its ticket 2177" bash -c "grep -Fq 'me2resh/apexyard#2180' '$home' && grep -Fq 'issues/2177\"' '$home' && grep -Fq 'feat(#2177)' '$home'"
+plan_names_scenarios() { clean_html | grep -Fq '>#2177, 9 acceptance criteria, 6 scenarios<'; }
+assert "the passed example's plan step names the criteria and the scenarios" plan_names_scenarios
+old_run_gone() { ! grep -Eq 'apexyard#1925|issues/1919|pull/1925|pull/1923|fd1b505|apexyard#1584|issues/1576|pull/1578|c40c4c7|apexyard#934|issues/914|pull/934|pull/930|9a7f7f7|fa4bf37' "$home"; }
+assert "the earlier passed examples (#1925, #1584, #934) are gone" old_run_gone
 passed_records() {
   local h c
   h=$(clean_html)
-  for c in pull/934#pullrequestreview-4712910975 pull/934#pullrequestreview-4712906106 pull/934#pullrequestreview-4712973274 pull/930#pullrequestreview-4712404847 commit/fa4bf376474b5553f8c3711e40e6ae3f541ad1f5; do
+  for c in pull/2180#pullrequestreview-6126695214 pull/2180#pullrequestreview-6128492009 pull/2180#pullrequestreview-6125598392 pull/2180#pullrequestreview-6126366828 pull/2180#pullrequestreview-6127682187 pull/2180#pullrequestreview-6125506889 pull/2180#pullrequestreview-6127823817 commit/c873b9cb9975a2f5aaf33a813dd77307e896e4db; do
     echo "$h" | grep -Fq "$c" || { echo "    missing $c"; return 1; }
   done
 }
@@ -224,7 +228,7 @@ links_open_new_tab() {
     echo "$a" | grep -Fq 'target="_blank"' || { echo "    no target: $a"; bad=1; }
     echo "$a" | grep -Eq 'rel="[^"]*noopener' || { echo "    no noopener: $a"; bad=1; }
   done < <(card_html | grep -o '<a [^>]*>')
-  [ "$n" -eq 29 ] || { echo "    $n links, expected 29"; bad=1; }
+  [ "$n" -eq 32 ] || { echo "    $n links, expected 32"; bad=1; }
   return "$bad"
 }
 assert "every link in the gate card opens in a new tab with rel noopener" links_open_new_tab

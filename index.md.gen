@@ -24,7 +24,7 @@ Agent agnostic. Works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.
 1. **Keel**: Every API endpoint checks who is calling. A rule your team adds to its handbook, marked blocking.
 <!-- feature:build -->2. **Build**: Before an agent writes code, it loads your rules. It writes each new endpoint with an auth check.<!-- /feature:build -->
 <!-- feature:gate -->3. **Gate**: Rex, the review agent, checks each pull request against the rule. A blocking rule that fails stops the merge.<!-- /feature:gate -->
-<!-- feature:readiness -->4. **Readiness**: The readiness audit fails when a user-facing app has no authentication. On me2resh/ddd-sam-example, the top action was: add authentication to all patient appointment APIs.<!-- /feature:readiness -->
+<!-- feature:readiness -->4. **Readiness**: The readiness audit fails when a user-facing app has no authentication. On me2resh/ddd-sam-example, the report's top action is: add authentication to all patient appointment APIs.<!-- /feature:readiness -->
 5. **A miss becomes a rule**: When a person finds a miss in review, /codify-rule turns the comment into a draft rule. You approve it before it is saved.
 
 <!-- feature:buildpage -->- About Build: <https://apexyard.ai/build><!-- /feature:buildpage -->
@@ -71,7 +71,7 @@ It runs inside your coding agent, on your machine, and only in the repositories 
 
 ### Which coding agents does it work with?
 
-Claude Code runs it natively. Codex, OpenCode and Pi use the same hooks through a small adapter, and Cursor loads them in the IDE. In each of these tools, the same rule stopped a real agent turn. omp uses the Pi adapter, and its tests used a local scripted model only. Every tool runs the same rule files, so there is no second copy to drift.
+Claude Code runs the hooks natively. Codex, OpenCode and Pi run the same hooks through a small adapter, and Cursor loads them in the IDE. In each of these tools, the same rule stops an agent turn that breaks it. omp runs through the Pi adapter and is tested with a local scripted model only. Every tool reads the same rule files, so there is no second copy to drift.
 
 ### How do I start?
 
@@ -83,11 +83,11 @@ Yes. `/handover` brings in each repository you already have. It scores how ready
 
 ### What stops an agent from skipping a step?
 
-Shell hooks run before the agent's commands and file edits. No ticket, no code change. No review and no named approval, no merge. A secret in a commit is stopped before it lands. The hooks catch honest mistakes. They do not replace your access controls.
+Shell hooks run before the agent's commands and file edits. No ticket, no code change. No review and no named approval, no merge. The hooks stop a secret in a commit before it lands. The hooks catch honest mistakes. They do not replace your access controls.
 
 ### Who decides what merges?
 
-You do. Rex reviews every pull request, and the merge stays closed until a person you name approves the exact commit that passed.
+You do. Rex reviews every pull request, and the merge stays closed until a person you name approves the exact commit that passes.
 
 ### Can we change the rules?
 
