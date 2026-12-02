@@ -29,7 +29,7 @@ def norm(text):
 PROMPT = ("Read https://apexyard.ai/llms-full.txt. Then look at this repository and tell me "
           "which steps ApexYard would stop today, and why. Do not change any files.")
 TOPICS = ["AGENTS", "START", "YOUR REPOS", "HOOKS", "MERGE", "RULES", "PROJECTS", "THE IDEA"]
-PINNED = [("COST", "MIT licence"), ("YOUR CODE", "ApexYard never sees your code")]
+PINNED = [("COST", "MIT licence"), ("YOUR CODE", "Your code never goes to ApexYard")]
 
 # Placement: after the install section, inside <main>.
 m = re.search(r'<section\b[^>]*\bid="questions"[^>]*>.*?</section>', page, re.S)

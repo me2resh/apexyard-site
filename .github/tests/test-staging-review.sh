@@ -46,7 +46,7 @@ assert "no public file holds brew install jq" \
 no_strong_code_claims() {
   local f hits=""
   while IFS= read -r f; do
-    if grep -Eiq -- "cannot read your code|never reads your code|can't read your code|doesn't read your code|does not read your code|cannot open" "$f"; then
+    if grep -Eiq -- "cannot read your code|never reads your code|never sees your code|sees your code|can't read your code|doesn't read your code|does not read your code|cannot open" "$f"; then
       hits="$hits ${f#"$root"/}"
     fi
   done < <(public_files)
