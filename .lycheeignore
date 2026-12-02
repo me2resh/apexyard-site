@@ -6,6 +6,9 @@
 # older clean URLs the same way.
 ^file://.*/(build|gate|readiness)(#[a-z-]+)?$
 ^file://.*/pricing#(build|gate|readiness|assessments)$
+# The privacy page's brief entry, linked from the brief form (#221). The
+# clean URL /privacy is served from privacy.html; the anchor exists there.
+^file://.*/privacy#item-brief$
 # Pages of the /docs sub-build. build-docs.sh builds them from docs-site/
 # at deploy time, so they are not files in the repository root.
 ^file://.*/docs/quickstart/install$
