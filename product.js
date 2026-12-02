@@ -119,12 +119,33 @@
       navigator.clipboard.writeText(text).then(done, function () {});
     }
   }
+  // data-copy-status and data-copy-event are optional (#224). The install
+  // card uses the defaults.
   document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var el = document.getElementById(btn.getAttribute('data-copy-target'));
       if (!el) return;
-      track('quickstart_copy');
-      copy(el.textContent || '', btn, document.getElementById('tabs-status'));
+      track(btn.getAttribute('data-copy-event') || 'quickstart_copy');
+      copy(el.textContent || '', btn,
+        document.getElementById(btn.getAttribute('data-copy-status') || 'tabs-status'));
+    });
+  });
+
+  // Home questions (#224): disclosure buttons, one answer open at a time.
+  // The page ships every answer open, so without scripts all text shows.
+  document.querySelectorAll('[data-faq]').forEach(function (list) {
+    var btns = Array.prototype.slice.call(list.querySelectorAll('button[aria-controls]'));
+    function setOpen(btn, open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !open;
+    }
+    btns.forEach(function (btn) {
+      setOpen(btn, false);
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btns.forEach(function (other) { setOpen(other, other === btn && open); });
+      });
     });
   });
 

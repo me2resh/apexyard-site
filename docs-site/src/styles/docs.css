@@ -41,13 +41,35 @@ body {
   height: 100%;
 }
 
+/* The lockup holds two links (#226): the mark and name go to the site home,
+   the section label goes to the docs home. The look is unchanged. */
 .ay-brand {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   color: var(--ay-text);
-  text-decoration: none;
   flex-shrink: 0;
+}
+
+.ay-brand__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ay-text);
+  text-decoration: none;
+}
+
+.ay-brand__home:hover .ay-brand__name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+a.ay-brand__section {
+  text-decoration: none;
+}
+
+a.ay-brand__section:hover {
+  color: var(--ay-text);
 }
 
 .ay-mark {

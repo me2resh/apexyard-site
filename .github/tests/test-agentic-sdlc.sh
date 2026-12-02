@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 #
-# Guard for #218: the agentic SDLC page exists, works as a selector, stays
-# unlinked and noindex, and names nothing paid.
+# Guard for #218: the agentic SDLC page exists, works as a selector, is
+# linked from the site nav, footer and home page, is listed for search and
+# agents, and names nothing paid. The owner chose on 2 Dec 2026 to make the
+# page visible and indexable.
 
 set -uo pipefail
 
@@ -27,20 +29,37 @@ else
   fail_msg "expected 7 phase buttons with aria-pressed, found $buttons"
 fi
 
-if grep -Fq '<meta name="robots" content="noindex">' "$page"; then
-  pass "page has noindex"
+if grep -Fq 'name="robots"' "$page"; then
+  fail_msg "page still has a robots meta tag"
 else
-  fail_msg "page lacks noindex"
+  pass "page has no robots meta tag"
 fi
 
-# Nothing links to the page. The page and its own markdown alternate are exempt.
-linked=$(grep -l 'agentic-sdlc' "$root"/*.html "$root"/*.md.gen "$root"/*.txt "$root"/*.xml "$root"/*.md \
-  "$root"/site-*.js "$root"/staging-only.js 2>/dev/null | grep -v -e '/agentic-sdlc\.html$' -e '/agentic-sdlc\.md\.gen$' || true)
-if [ -z "$linked" ]; then
-  pass "no other page, sitemap or llms file mentions the page"
+# Every top-level page with the site nav links to the page in the nav and in the footer.
+for f in "$root"/*.html; do
+  grep -q 'id="site-nav"' "$f" || continue
+  name=$(basename "$f")
+  if grep -q '<nav class="nav" id="site-nav"[^>]*>.*<a href="/agentic-sdlc"' "$f" \
+     && grep -Eq '^[[:space:]]*<a href="/agentic-sdlc">Agentic SDLC</a>$' "$f"; then
+    pass "$name links to the page in the nav and the footer"
+  else
+    fail_msg "$name lacks the nav or footer link"
+  fi
+done
+
+if grep -Fq 'class="hero-crew__more"><a href="/agentic-sdlc">' "$root/index.html"; then
+  pass "home page hero links to the page"
 else
-  fail_msg "page is listed in: $linked"
+  fail_msg "home page hero lacks the link"
 fi
+
+for f in sitemap.xml llms.txt llms-full.txt; do
+  if grep -Fq 'https://apexyard.ai/agentic-sdlc' "$root/$f"; then
+    pass "$f lists the page"
+  else
+    fail_msg "$f does not list the page"
+  fi
+done
 
 # The shared site header and footer carry the feature-gated nav, so check the
 # page's own content: the part between <main> and </main>, and the markdown.
