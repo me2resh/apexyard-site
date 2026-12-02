@@ -1,8 +1,8 @@
 /* Site switches (#216). Reads window.APEXYARD_SITE from /site-config.js.
    product.js loads this file after site-config.js and waitlist.js.
 
-   topBarLink    Empty: the top-bar button keeps the booking link (switch off).
-                 A URL: the top-bar button on every page points there. The label stays.
+   topBarLink    Held for the brief form's rollout-help link. The header has no button
+                 now (#230), so applyTopBar is not called on page load.
    creatorVideo  Empty id: the creator page keeps its empty state and loads no player.
                  A video id: the Examples section shows a title and a thumbnail. The player
                  loads from the privacy-enhanced (no-cookie) domain only after a click.
@@ -96,6 +96,5 @@
   if (typeof document === 'undefined') return;
 
   var cfg = window.APEXYARD_SITE || {};
-  applyTopBar(document.querySelectorAll('.hdr__keys .mailto-cta'), cfg.topBarLink);
   applyVideo(document.querySelector('[data-video-embed]'), cfg.creatorVideo, document);
 }());
