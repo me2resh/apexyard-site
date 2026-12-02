@@ -245,6 +245,7 @@ Plan limits are not set yet. We publish them when the plans open. [Planned for 1
 - Docs: https://apexyard.ai/docs. The install guide, the daily loop, the gates, hooks and rules.
 - Architecture: https://apexyard.ai/docs/quickstart/architecture. What runs on your machine, what is hosted, the data flow and the GitHub App permissions.
 - Skills: https://apexyard.ai/skills. The slash commands, grouped by outcome.
+- Agentic SDLC: https://apexyard.ai/agentic-sdlc. Each phase of the software life cycle (plan, design, build, review, test, deploy, operate), before and after agents do the work. The full page as markdown: https://apexyard.ai/agentic-sdlc.md.
 
 ---
 
