@@ -83,9 +83,9 @@
 .sdlc-arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--rail); }
 .sdlc-ph.is-on .sdlc-arrow { color: var(--brand); }
 .sdlc-becomes { display: none; }
-.sdlc-faces { display: flex; align-items: center; gap: .5rem; min-height: 28px; }
-.sdlc-face { display: inline-flex; margin-right: -.4rem; }
-.sdlc-face img { width: 28px; height: 28px; border-radius: 50%; background: var(--av-bg); border: 2px solid var(--card); display: block; }
+.sdlc-faces { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; min-height: 28px; }
+.sdlc-face { display: inline-flex; flex: none; margin-right: -.4rem; }
+.sdlc-face img { width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background: var(--av-bg); border: 2px solid var(--card); display: block; }
 .sdlc-chip { margin-left: .5rem; padding: .05rem .5rem; border-radius: 999px; background: color-mix(in srgb, var(--wait) 14%, transparent); color: var(--wait-ink); font-size: .75rem; font-weight: 700; white-space: nowrap; }
 
 .sdlc-detail { background: var(--card); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
