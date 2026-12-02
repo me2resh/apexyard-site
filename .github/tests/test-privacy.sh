@@ -233,5 +233,18 @@ if grep -Fq 'api.github.com' "$root/gh-stars.js" 2>/dev/null; then
 fi
 assert "privacy.html lists the ay-gh-stars session key" file_has "$page" '<code>ay-gh-stars</code>'
 
+# --- #221: the brief request entry ---
+brief_entry() { awk '/id="item-brief"/,/<\/article>/' "$page"; }
+brief_entry_complete() {
+  local e
+  e=$(brief_entry)
+  [[ "$e" == *'<h3 id="item-brief">Brief request</h3>'* ]] &&
+    [[ "$e" == *'your email address, the page, the time and whether you opened the brief'* ]] &&
+    [[ "$e" == *'We delete request-only data after 12 months.'* ]] &&
+    [[ "$e" == *'AWS stores the data in London.'* ]] &&
+    [[ "$e" == *'Information Commissioner'* ]]
+}
+assert "privacy.html has the brief request entry" brief_entry_complete
+
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

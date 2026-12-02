@@ -386,6 +386,38 @@
     </div>
   </section>
 
+  <section class="section sec t-panel brief" id="make-the-case" aria-labelledby="brief-title" data-side="l" data-brief hidden>
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+    <div class="wrap teaser">
+      <div>
+        <h2 class="section__title" id="brief-title"><span class="stn" aria-hidden="true"></span>Make the case to your team</h2>
+        <p class="section__lede">Get the ApexYard brief by email. Read it, then share it.</p>
+      </div>
+      <div>
+        <form class="brief__form" id="brief-form" novalidate>
+          <div class="field" data-brief-field>
+            <label for="brief-email">Email address</label>
+            <input type="email" id="brief-email" name="email" autocomplete="email" required aria-describedby="brief-error">
+            <p class="field__err" id="brief-error" hidden></p>
+          </div>
+          <div class="brief__trap" aria-hidden="true">
+            <label for="brief-website">Leave this field empty</label>
+            <input type="text" id="brief-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="brief__updates" hidden>
+            <label><input type="checkbox" id="brief-updates" disabled> Send me updates</label>
+          </div>
+          <p><button type="submit" class="btn btn--primary" data-brief-submit>Send me the brief</button></p>
+        </form>
+        <div class="brief__done" id="brief-done" tabindex="-1" hidden>
+          <p class="brief__done-title">Check your inbox</p>
+          <p class="brief__help" data-brief-help hidden><a href="#" data-brief-help-link>Get help with a rollout</a></p>
+        </div>
+        <p class="brief__status" id="brief-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer ftr t-dark">

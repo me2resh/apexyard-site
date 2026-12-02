@@ -226,7 +226,10 @@
 
 // Site flag and waitlist (#122), and the site switches (#216). The files load in order, config first.
 (function () {
-  ['/site-config.js', '/waitlist.js', '/site-switches.js'].forEach(function (src) {
+  var files = ['/site-config.js', '/waitlist.js', '/site-switches.js'];
+  // The brief form (#221) loads only on a page that holds the section.
+  if (document.querySelector('[data-brief]')) files.push('/brief-form.js');
+  files.forEach(function (src) {
     var s = document.createElement('script');
     s.src = src;
     s.async = false;
