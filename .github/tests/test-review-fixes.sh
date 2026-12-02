@@ -274,7 +274,7 @@ assert "paragraphs use text-wrap: pretty" grep -Eq '^p, li, dd, figcaption, bloc
 assert "headings use text-wrap: balance" bash -c "grep -Fq 'h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }' '$css' && grep -Fq 'h4, h5, h6 { text-wrap: balance; }' '$css'"
 assert "the step detail is set in the body font" bash -c "grep -E '^\\.gc-fact \\{' '$css' | grep -Fq 'var(--text)'"
 assert "the step detail avoids one word alone on its last line" bash -c "grep -E '^\\.gc-fact \\{' '$css' | grep -Eq 'text-wrap: (pretty|balance)'"
-assert "the Fixed pill holds the word only; the full stop is outside it" grep -Fq '<span class="gc-fix__tag">Fixed</span><span><span class="vh">.</span> The agent' "$home"
+assert "the Fixed pill holds 'Fixed.' so copy and screen readers read the sentence whole" grep -Fq '<span class="gc-fix__tag">Fixed.</span><span> The agent' "$home"
 assert "the video button has a fixed dark background in both themes" bash -c "grep -F '.video-embed__play, .video-embed__frame {' '$root/product.css' | grep -Fq 'background: #0D1B2A'"
 assert "the docs 44 px rule matches the pagination links only, not the legal lines" bash -c "grep -Fq '.ay-footer .pagination-links a { display: inline-flex' '$root/docs-site/src/styles/docs.css' && ! grep -Eq '\\.ay-footer a[ ,{]' '$root/docs-site/src/styles/docs.css'"
 

@@ -225,7 +225,7 @@ github_recipient() {
   local r
   r=$(recipients)
   [[ "$r" == *'<strong>GitHub</strong>'* ]] && [[ "$r" == *'IP address'* ]] &&
-    [[ "$r" == *'once in each browser session'* ]] && [[ "$r" == *'no cookie'* ]] &&
+    [[ "$r" == *'at most once an hour in each browser tab'* ]] && [[ "$r" == *'no cookie'* ]] &&
     [[ "$r" == *'href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"'* ]]
 }
 if grep -Fq 'api.github.com' "$root/gh-stars.js" 2>/dev/null; then
