@@ -344,9 +344,6 @@ code, pre { font-family: var(--mono); font-weight: 500; font-size: 0.88em; }
 @media (min-width: 900px) { .teaser { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; } }
 .teaser .btn { margin-top: 1.5rem; }
 .review__price { margin-top: 1rem; font: 800 1.3rem/1.3 var(--display); }
-.book__mail { margin-top: 1rem; color: var(--ink-2); }
-.book__plans { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--ink-2); max-width: 46ch; }
-.book__plans a { font-weight: 600; margin-left: 0.25rem; }
 
 /* works with */
 .works { padding: clamp(2.5rem, 5vw, 3.5rem) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }

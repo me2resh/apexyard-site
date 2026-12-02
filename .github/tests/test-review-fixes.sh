@@ -249,15 +249,19 @@ assert "the hero secondary button is Star on GitHub, links to the repository, co
 assert "Install ApexYard stays the primary button" bash -c "sed -n '/class=\"hero__actions\"/,/<\\/div>/p' '$home' | grep -Fq 'class=\"btn btn--primary\" href=\"#install\">Install ApexYard</a>'"
 no_demo_in_hero_actions() { local t; t=$(sed -n '/class="hero__actions"/,/<\/div>/p' "$home"); [[ "$t" != *'Book a demo'* ]]; }
 assert "Book a demo is gone from the hero buttons" no_demo_in_hero_actions
+no_demo_anywhere() { ! git -C "$root" grep -q -i -E 'book a demo|book-a-demo' -- '*.html' '*.md.gen' '*.txt' '*.xml' ':!privacy.html'; }
+assert "no page, markdown alternate or llms file offers Book a demo (privacy.html excepted)" no_demo_anywhere
 assert "the home page loads gh-stars.js" grep -Fq '<script src="/gh-stars.js" defer></script>' "$home"
-topbar_unchanged() {
+topbar_keeps_toggles_without_demo() {
   local f
   for f in "$root"/*.html; do
     grep -q 'class="hdr__keys"' "$f" || continue
-    grep -Fq '<a class="key key--primary key--sm mailto-cta" href="#" data-u="hello" data-d="apexyard.ai" data-s="Book a demo">' "$f" || { echo "    $f"; return 1; }
+    local keys; keys=$(sed -n '/class="hdr__keys"/,/<\/header>/p' "$f")
+    [[ "$keys" != *'Book a demo'* && "$keys" != *'mailto-cta'* ]] || { echo "    demo link in $f"; return 1; }
+    [[ "$keys" == *'class="nav-toggle"'* && "$keys" == *'data-theme-toggle'* ]] || { echo "    toggle missing in $f"; return 1; }
   done
 }
-assert "the top-bar booking link is unchanged on every page" topbar_unchanged
+assert "no page header has a demo link, and each keeps the menu and theme toggles" topbar_keeps_toggles_without_demo
 assert "product.js loads site-switches.js after the config" grep -Fq "['/site-config.js', '/waitlist.js', '/site-switches.js']" "$root/product.js"
 
 # ---- Blocked-merge story ----
