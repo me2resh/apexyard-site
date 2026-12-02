@@ -209,7 +209,8 @@ assert "no outside product names in hero or intros" bash -c "! sed -n '/id=\"her
 # ---- #231: a complete passed example (me2resh/apexyard#2180, ticket #2177 with scenarios) and new-tab links ----
 clean_html() { sed -n '/class="gc-run gc-run--clean/,/class="gc-run gc-run--blocked"/p' "$home"; }
 assert "the passed example names pull request 2180 and its ticket 2177" bash -c "grep -Fq 'me2resh/apexyard#2180' '$home' && grep -Fq 'issues/2177\"' '$home' && grep -Fq 'feat(#2177)' '$home'"
-plan_names_scenarios() { clean_html | grep -Fq '>#2177, 9 acceptance criteria, 6 scenarios<'; }
+# Capture first: `grep -q` exits early, sed then gets SIGPIPE, and pipefail fails the check at random.
+plan_names_scenarios() { local c; c=$(clean_html); grep -Fq '>#2177, 9 acceptance criteria, 6 scenarios<' <<<"$c"; }
 assert "the passed example's plan step names the criteria and the scenarios" plan_names_scenarios
 old_run_gone() { ! grep -Eq 'apexyard#1925|issues/1919|pull/1925|pull/1923|fd1b505|apexyard#1584|issues/1576|pull/1578|c40c4c7|apexyard#934|issues/914|pull/934|pull/930|9a7f7f7|fa4bf37' "$home"; }
 assert "the earlier passed examples (#1925, #1584, #934) are gone" old_run_gone
