@@ -387,6 +387,182 @@
     </div>
   </section>
 
+  <!-- begin: home questions (#224). One block: the section, its FAQPage data and nothing else. -->
+  <section data-feature="build" class="section sec t-deep faq-sec" id="questions" aria-labelledby="faq-title" data-side="l">
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+    <div class="wrap faq">
+      <div class="faq__head">
+        <h2 class="section__title oss__title" id="faq-title"><span class="stn" aria-hidden="true"></span><picture class="oss__avatar"><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="32px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="32px" width="32" height="32" alt="" aria-hidden="true" loading="lazy" decoding="async"></picture>Questions before your first merge</h2>
+        <p class="section__lede">The two every team asks come first.</p>
+      </div>
+      <div class="faq__pinned">
+        <article class="faq__card">
+          <div class="faq__meta"><span class="faq__who"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-founder-48.avif 48w, /img/crew/av-founder-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-founder-48.webp 48w, /img/crew/av-founder-96.webp 96w" sizes="28px"><img src="/img/crew/av-founder-96.png" srcset="/img/crew/av-founder-48.png 48w, /img/crew/av-founder-96.png 96w" sizes="28px" width="28" height="28" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag">COST</span></span><span class="faq__pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>MIT licence</span></div>
+          <h3 class="faq__qtext">What does it cost?</h3>
+          <p class="faq__atext">Nothing. ApexYard is open source under the MIT licence. There is no ApexYard account, no card and no call. Every rule, hook and review agent is a plain file in your own repository.</p>
+        </article>
+        <article class="faq__card">
+          <div class="faq__meta"><span class="faq__who"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hakim-48.avif 48w, /img/crew/av-hakim-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-hakim-48.webp 48w, /img/crew/av-hakim-96.webp 96w" sizes="28px"><img src="/img/crew/av-hakim-96.png" srcset="/img/crew/av-hakim-48.png 48w, /img/crew/av-hakim-96.png 96w" sizes="28px" width="28" height="28" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag">YOUR CODE</span></span><span class="faq__pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No ApexYard server</span></div>
+          <h3 class="faq__qtext">What can it see, and what leaves my machine?</h3>
+          <p class="faq__atext">It runs inside your coding agent, on your machine, and only in the repositories you bring in. It reaches GitHub or GitLab with your own login. It sends nothing to ApexYard while it runs. Your agent still talks to its own model provider, as it does today.</p>
+          <p class="faq__more"><a href="/docs/quickstart/architecture">See where each part lives<span aria-hidden="true"> &rarr;</span></a></p>
+        </article>
+      </div>
+      <div class="faq__list" data-faq>
+        <div class="faq__item">
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="32px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">AGENTS</span><span class="faq__qtext">Which coding agents does it work with?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="faq__a" id="faq-a-1">
+            <p class="faq__atext">Claude Code runs it natively. Codex, OpenCode and Pi use the same hooks through a small adapter, and Cursor loads them in the IDE. In each of these tools, the same rule stopped a real agent turn. omp uses the Pi adapter, and its tests used a local scripted model only. Every tool runs the same rule files, so there is no second copy to drift.</p>
+            <p class="faq__more"><a href="/docs/roles-and-agents/agent-tools">Setup for each tool<span aria-hidden="true"> &rarr;</span></a></p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-2" aria-expanded="true" aria-controls="faq-a-2"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-mariam-48.avif 48w, /img/crew/av-mariam-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-mariam-48.webp 48w, /img/crew/av-mariam-96.webp 96w" sizes="32px"><img src="/img/crew/av-mariam-96.png" srcset="/img/crew/av-mariam-48.png 48w, /img/crew/av-mariam-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">START</span><span class="faq__qtext">How do I start?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="faq__a" id="faq-a-2">
+            <p class="faq__atext">Run the install command above. It uses the GitHub CLI (<code>gh</code>) to create your private ops repository on GitHub. Then open that repository in your coding agent and run <code>/setup</code>. <code>/setup</code> asks you to describe your team and your stack. It proposes defaults, such as the review style and the coverage target, and writes your settings only after you accept or change them. The projects you manage can use GitLab merge requests through <code>glab</code>, and another ticket tracker through its command line tool.</p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-3" aria-expanded="true" aria-controls="faq-a-3"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-mariam-48.avif 48w, /img/crew/av-mariam-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-mariam-48.webp 48w, /img/crew/av-mariam-96.webp 96w" sizes="32px"><img src="/img/crew/av-mariam-96.png" srcset="/img/crew/av-mariam-48.png 48w, /img/crew/av-mariam-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">YOUR REPOS</span><span class="faq__qtext">Can I use it with the repositories I already have?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="faq__a" id="faq-a-3">
+            <p class="faq__atext">Yes. <code>/handover</code> brings in each repository you already have. It scores how ready the code is for agents on five points: type safety, module boundaries, framework conventions, test coverage and lint. It adds the project docs and registers the repository, so one place shows the state of all of them.</p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-4" aria-expanded="true" aria-controls="faq-a-4"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hakim-48.avif 48w, /img/crew/av-hakim-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hakim-48.webp 48w, /img/crew/av-hakim-96.webp 96w" sizes="32px"><img src="/img/crew/av-hakim-96.png" srcset="/img/crew/av-hakim-48.png 48w, /img/crew/av-hakim-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">HOOKS</span><span class="faq__qtext">What stops an agent from skipping a step?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="faq__a" id="faq-a-4">
+            <p class="faq__atext">Shell hooks run before the agent's commands and file edits. No ticket, no code change. No review and no named approval, no merge. A secret in a commit is stopped before it lands. The hooks catch honest mistakes. They do not replace your access controls.</p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-5" aria-expanded="true" aria-controls="faq-a-5"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-founder-48.avif 48w, /img/crew/av-founder-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-founder-48.webp 48w, /img/crew/av-founder-96.webp 96w" sizes="32px"><img src="/img/crew/av-founder-96.png" srcset="/img/crew/av-founder-48.png 48w, /img/crew/av-founder-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">MERGE</span><span class="faq__qtext">Who decides what merges?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="faq__a" id="faq-a-5">
+            <p class="faq__atext">You do. Rex reviews every pull request, and the merge stays closed until a person you name approves the exact commit that passed.</p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-6" aria-expanded="true" aria-controls="faq-a-6"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-rex-48.avif 48w, /img/crew/av-rex-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-rex-48.webp 48w, /img/crew/av-rex-96.webp 96w" sizes="32px"><img src="/img/crew/av-rex-96.png" srcset="/img/crew/av-rex-48.png 48w, /img/crew/av-rex-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">RULES</span><span class="faq__qtext">Can we change the rules?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="faq__a" id="faq-a-6">
+            <p class="faq__atext">Yes. Every role, rule and template is a plain file in your ops repository, so you edit it like any other file. A miss found in review can become a new rule: <code>/codify-rule</code> drafts it and saves it only after you approve.</p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-7" aria-expanded="true" aria-controls="faq-a-7"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-tariq-48.avif 48w, /img/crew/av-tariq-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-tariq-48.webp 48w, /img/crew/av-tariq-96.webp 96w" sizes="32px"><img src="/img/crew/av-tariq-96.png" srcset="/img/crew/av-tariq-48.png 48w, /img/crew/av-tariq-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">PROJECTS</span><span class="faq__qtext">What kind of projects does it work on?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="faq__a" id="faq-a-7">
+            <p class="faq__atext">Any repository your agent can work in. The rules do not depend on the language. <code>/handover</code> offers three starter setups: a TypeScript web app, a Python web service and a Go data pipeline. The hooks are Bash scripts, so they run wherever Bash runs.</p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-8" aria-expanded="true" aria-controls="faq-a-8"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="32px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">THE IDEA</span><span class="faq__qtext">What is the agentic SDLC?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="faq__a" id="faq-a-8">
+            <p class="faq__atext">The software life cycle you know, with agents doing the steps and you making the calls that matter. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.</p>
+            <p class="faq__more"><a href="/agentic-sdlc">See each step, before and after agents<span aria-hidden="true"> &rarr;</span></a></p>
+          </div>
+        </div>
+      </div>
+      <div class="faq__ask t-dark">
+        <div class="faq__ask-text">
+          <h3>Still not sure? Ask your own agent.</h3>
+          <p>Paste this into Claude Code, Codex or Cursor, inside the repository you want to check. Your agent reads the text of this site and looks at your code. Your code stays with your agent.</p>
+        </div>
+        <div class="cmd">
+          <pre tabindex="0"><code id="faq-prompt">Read https://apexyard.ai/llms-full.txt. Then look at this repository and tell me which steps ApexYard would stop today, and why. Do not change any files.</code></pre>
+          <div class="faq__ask-row"><button type="button" class="tabs__copy" data-copy-target="faq-prompt" data-copy-status="faq-copy-status" data-copy-event="faq_prompt_copy" aria-label="Copy the prompt for your agent">Copy prompt</button><span class="faq__note">The prompt asks your agent to change no files.</span></div>
+          <p class="tabs__status faq__status" id="faq-copy-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing. ApexYard is open source under the MIT licence. There is no ApexYard account, no card and no call. Every rule, hook and review agent is a plain file in your own repository."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can it see, and what leaves my machine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It runs inside your coding agent, on your machine, and only in the repositories you bring in. It reaches GitHub or GitLab with your own login. It sends nothing to ApexYard while it runs. Your agent still talks to its own model provider, as it does today."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which coding agents does it work with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Code runs it natively. Codex, OpenCode and Pi use the same hooks through a small adapter, and Cursor loads them in the IDE. In each of these tools, the same rule stopped a real agent turn. omp uses the Pi adapter, and its tests used a local scripted model only. Every tool runs the same rule files, so there is no second copy to drift."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run the install command above. It uses the GitHub CLI (gh) to create your private ops repository on GitHub. Then open that repository in your coding agent and run /setup. /setup asks you to describe your team and your stack. It proposes defaults, such as the review style and the coverage target, and writes your settings only after you accept or change them. The projects you manage can use GitLab merge requests through glab, and another ticket tracker through its command line tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it with the repositories I already have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. /handover brings in each repository you already have. It scores how ready the code is for agents on five points: type safety, module boundaries, framework conventions, test coverage and lint. It adds the project docs and registers the repository, so one place shows the state of all of them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What stops an agent from skipping a step?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Shell hooks run before the agent's commands and file edits. No ticket, no code change. No review and no named approval, no merge. A secret in a commit is stopped before it lands. The hooks catch honest mistakes. They do not replace your access controls."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who decides what merges?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You do. Rex reviews every pull request, and the merge stays closed until a person you name approves the exact commit that passed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we change the rules?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every role, rule and template is a plain file in your ops repository, so you edit it like any other file. A miss found in review can become a new rule: /codify-rule drafts it and saves it only after you approve."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What kind of projects does it work on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any repository your agent can work in. The rules do not depend on the language. /handover offers three starter setups: a TypeScript web app, a Python web service and a Go data pipeline. The hooks are Bash scripts, so they run wherever Bash runs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the agentic SDLC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The software life cycle you know, with agents doing the steps and you making the calls that matter. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval."
+      }
+    }
+  ]
+}
+    </script>
+  </section>
+  <!-- end: home questions (#224) -->
+
 </main>
 
 <footer class="site-footer ftr t-dark">

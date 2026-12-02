@@ -10,6 +10,7 @@
 # at deploy time, so they are not files in the repository root.
 ^file://.*/docs/quickstart/install$
 ^file://.*/docs/readiness/report-template$
+^file://.*/docs/roles-and-agents/agent-tools$
 # Their canonical production URLs return 404 until the pages reach
 # production. Remove this line after the switch-on deploy.
 ^https://apexyard\.ai/(build|gate|readiness)$
