@@ -248,14 +248,21 @@
 // Site flag and waitlist (#122), and the site switches (#216). The files load in order, config first.
 (function () {
   var files = ['/site-config.js', '/waitlist.js', '/site-switches.js'];
-  // The brief form (#221) loads only on a page that holds the section.
-  if (document.querySelector('[data-brief]')) files.push('/brief-form.js');
-  files.forEach(function (src) {
+  function add(src) {
     var s = document.createElement('script');
     s.src = src;
     s.async = false;
     document.head.appendChild(s);
+    return s;
+  }
+  var config = add(files[0]);
+  // The brief form and its header key (#221) load on every page, but only when
+  // site-config.js sets briefEndpoint. An empty value downloads nothing more.
+  config.addEventListener('load', function () {
+    var c = window.APEXYARD_SITE || {};
+    if (typeof c.briefEndpoint === 'string' && c.briefEndpoint.trim()) add('/brief-form.js');
   });
+  files.slice(1).forEach(add);
 })();
 
 // staging.apexyard.ai is SITE_DOMAIN in .github/workflows/deploy-staging-v2.yml; production excludes staging-only.js (AgDR-0011).

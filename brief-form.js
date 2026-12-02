@@ -1,6 +1,10 @@
 /* Brief request form (#221). Reads window.APEXYARD_SITE from /site-config.js.
-   product.js loads this file after site-config.js, only on a page that holds [data-brief].
-   An empty briefEndpoint keeps the section hidden and sends no request.
+   product.js loads this file after site-config.js, on every page, and only when
+   briefEndpoint is set. An empty briefEndpoint keeps the section hidden, adds no
+   header key and sends no request.
+   A valid https briefEndpoint adds the "Get the brief" key to every page header
+   and shows the home page section. site.js measures the track again on the
+   ay:sections event.
    The body holds three keys: email, page and website (the honeypot).
    No email address goes to analytics. */
 (function () {
@@ -36,6 +40,27 @@
   // The rollout-help link shows only when topBarLink holds a safe URL.
   function helpLink(cfg) {
     return safeLink(cfg && cfg.topBarLink);
+  }
+
+  var KEY_HTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>' +
+    '<span>Get the brief</span>';
+
+  // The header key: left of the menu and theme buttons, on every page header.
+  function addHeaderKey(doc, cfg) {
+    if (!endpointOf(cfg)) return 0;
+    var n = 0;
+    Array.prototype.forEach.call(doc.querySelectorAll('.hdr__keys'), function (box) {
+      if (box.querySelector('[data-brief-key]')) return;
+      var a = doc.createElement('a');
+      a.className = 'key key--primary key--sm';
+      a.setAttribute('href', '/#make-the-case');
+      a.setAttribute('data-brief-key', '');
+      a.innerHTML = KEY_HTML;
+      box.insertBefore(a, box.firstChild);
+      n += 1;
+    });
+    return n;
   }
 
   function init(doc, win, cfg, fetchFn) {
@@ -122,11 +147,17 @@
     });
 
     section.hidden = false;
+    // The rail and the moving marker skip a hidden section. Measure them again.
+    if (typeof win.CustomEvent === 'function' && typeof doc.dispatchEvent === 'function') {
+      doc.dispatchEvent(new win.CustomEvent('ay:sections'));
+    }
     return true;
   }
 
-  var api = { endpointOf: endpointOf, buildBody: buildBody, helpLink: helpLink, init: init };
+  var api = { endpointOf: endpointOf, buildBody: buildBody, helpLink: helpLink, addHeaderKey: addHeaderKey, init: init };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
-  init(document, window, window.APEXYARD_SITE || {}, function (u, o) { return window.fetch(u, o); });
+  var cfg = window.APEXYARD_SITE || {};
+  addHeaderKey(document, cfg);
+  init(document, window, cfg, function (u, o) { return window.fetch(u, o); });
 }());
