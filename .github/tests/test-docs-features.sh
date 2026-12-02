@@ -88,7 +88,7 @@ if not paid:
 for page in dist.rglob('*.html'):
     body = page.read_text()
     if 'ay-footer' in body:
-        assert body.count('class="ay-footer"') == 1 and body.count('ApexScript Ltd.') == 1 and body.count('<footer class=') == 1, (page.name, 'one footer')
+        assert body.count('class="ay-footer"') == 1 and body.count('ApexScript Ltd') == 1 and body.count('ay-footer__legal') == 1 and body.count('<footer class=') == 1, (page.name, 'one footer')
 # The sidebar group labels and the group counts.
 labels = {'cockpit': 'Cockpit (Preview)', 'gate': 'The hosted gate', 'readiness': 'Readiness'}
 for feature, label in labels.items():

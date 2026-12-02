@@ -1093,6 +1093,18 @@ code, pre { font-family: var(--mono); font-weight: 500; font-size: 0.88em; }
 .creators-empty { margin-top: 2rem; max-width: 46rem; padding: 1.75rem 1.5rem; border: 1px dashed var(--line-2); border-radius: var(--r-card); display: grid; gap: 0.6rem; color: var(--ink-2); }
 .creators-empty__title { font: 700 1.2rem/1.3 var(--display); color: var(--ink); }
 .creators-empty a { font-weight: 600; }
+/* #216: click-to-load video. Hidden until creatorVideo in site-config.js has an id. */
+.video-embed { margin-top: 2rem; max-width: 46rem; }
+.video-embed[hidden] { display: none; }
+.video-embed__play, .video-embed__frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; background: var(--ink); }
+.video-embed__play { padding: 0; cursor: pointer; }
+.video-embed__play:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.video-embed__thumb { width: 100%; height: 100%; object-fit: cover; }
+.video-embed__icon { position: absolute; left: 50%; top: 50%; width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: #FFFFFF; box-shadow: var(--shadow); }
+.video-embed__icon svg { width: 1.75rem; height: 1.75rem; }
+.video-embed__play:hover .video-embed__icon { background: var(--brand-hover); }
+.video-embed__title { margin-top: .75rem; font: 700 1.125rem/1.3 var(--display); color: var(--ink); text-wrap: balance; }
+.video-embed__note { margin-top: .25rem; font-size: .875rem; color: var(--ink-2); }
 
 /* ---------- readiness: a real report in the hero (#102) ----------
    A real audit of a public sample app, in the score-card look of the mocks.

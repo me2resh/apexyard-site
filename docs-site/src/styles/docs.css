@@ -520,3 +520,13 @@ site-search button[data-open-modal]:hover {
 
 /* Search field border: 3:1 or more against the field and the page (WCAG 1.4.11). */
 #starlight__search { --pagefind-ui-border: var(--ay-rule-strong); }
+
+/* Footer legal lines (#216): two short muted lines with " · " separators.
+   No link text breaks across lines. Links keep one colour, also after a visit.
+   The site footer (.ftr__legal in site.css) uses the same structure. */
+.ay-footer__legal { margin-top: 1.5rem; padding-top: .9rem; border-top: 1px solid var(--ay-rule); font-size: .8125rem; line-height: 1.6; color: var(--ay-text-muted); }
+.ay-footer__legal p { margin: 0; max-width: none; text-wrap: pretty; }
+.ay-footer__legal p + p { margin-top: .125rem; }
+.ay-footer__legal a, .ay-footer__legal a:visited { color: var(--ay-link); text-decoration: underline; text-underline-offset: .2em; }
+.ay-footer__legal a:hover { color: var(--ay-text); }
+.ay-nw { white-space: nowrap; }

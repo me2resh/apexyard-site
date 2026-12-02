@@ -167,6 +167,9 @@ code, .mono { font-family: var(--mono); font-weight: 500; font-size: .86em; font
 .mono { font-weight: 500; }
 
 h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+/* #216: headings balance their lines. Paragraphs avoid one word alone on the last line. */
+h4, h5, h6 { text-wrap: balance; }
+p, li, dd, figcaption, blockquote { text-wrap: pretty; }
 
 .vh {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
@@ -653,7 +656,14 @@ main { position: relative; }
 .ftr__nav { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; font: 600 .9375rem/1 var(--text); justify-content: flex-end; }
 .ftr__nav a { color: inherit; text-decoration: none; padding: .5rem 0; }
 .ftr__nav a:hover { text-decoration: underline; }
-.ftr__legal { grid-column: 1 / -1; color: var(--sub); font-size: .9375rem; border-top: 1px solid var(--line); padding-top: .9rem; max-width: none; }
+.ftr__legal { grid-column: 1 / -1; color: var(--sub); font-size: .8125rem; line-height: 1.6; border-top: 1px solid var(--line); padding-top: .9rem; max-width: none; }
+/* #216: two short muted lines with " · " separators, the same as the docs footer (.ay-footer__legal).
+   No link text breaks across lines. Links keep one colour, also after a visit. */
+.ftr__legal p { margin: 0; max-width: none; }
+.ftr__legal p + p { margin-top: .125rem; }
+.ftr.site-footer .ftr__legal a, .ftr.site-footer .ftr__legal a:visited { color: var(--brand-ink); text-decoration: underline; text-underline-offset: .2em; }
+.ftr.site-footer .ftr__legal a:hover { color: var(--ink); }
+.nw { white-space: nowrap; }
 
 /* Consent: compact card at the bottom right; full-width bar under 480px (#180) */
 .consent {
@@ -1651,7 +1661,8 @@ main#main.nf { padding: 3rem var(--gutter); }
 .hero.hero--crew { display: block; min-height: 0; overflow-x: clip; padding-block: clamp(1.75rem, 4vw, 3rem) clamp(2rem, 4vw, 3.5rem); }
 .hero-crew {
   display: grid; align-items: start;
-  grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  /* #216: the card column is a little wider, so each step detail fits on one or two lines. */
+  grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
   grid-template-areas: "copy copy" "gate art";
   grid-template-rows: auto auto;
   column-gap: clamp(1.5rem, 3vw, 2.5rem); row-gap: 1.5rem;
@@ -1668,6 +1679,16 @@ main#main.nf { padding: 3rem var(--gutter); }
 .hero-crew__copy .hero__actions { margin-top: 1rem; }
 .hero-crew__fine { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin-top: 1.25rem; }
 .hero-crew__fine .hero__hint, .hero-crew__fine .hero__works { margin: 0; font-size: .9375rem; color: var(--ink-2); }
+/* #216: the agent-compatibility line is one short sentence. It uses the full width on wide screens. */
+.hero-crew__fine .hero__works { max-width: none; }
+/* #216: Star on GitHub. The count shows only when it loads (gh-stars.js). */
+.gh-star { display: inline-flex; align-items: center; gap: .5rem; }
+.gh-star__ico { width: 16px; height: 16px; flex: none; }
+.gh-star__count {
+  font: 500 .8125rem/1 var(--mono); font-variant-numeric: tabular-nums;
+  padding: .2rem .45rem; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2);
+}
+.gh-star__count[hidden] { display: none; }
 .hero-crew__tag {
   display: inline-block; margin-right: .5em; padding: .1em .5em;
   font: 500 .6875rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2);
@@ -1702,7 +1723,7 @@ main#main.nf { padding: 3rem var(--gutter); }
 .gc-row { position: relative; }
 .gc-row + .gc-row { border-top: 1px solid var(--gc-line); }
 .gc-main {
-  display: grid; grid-template-columns: 44px 6em minmax(0, 1fr) auto; align-items: center; column-gap: .875rem;
+  display: grid; grid-template-columns: 44px 5.5em minmax(0, 1fr) auto; align-items: center; column-gap: .625rem;
   padding: .5625rem 2.125rem .5625rem var(--gc-pad); position: relative;
 }
 .gc-av { position: relative; width: 44px; height: 44px; }
@@ -1712,7 +1733,8 @@ main#main.nf { padding: 3rem var(--gutter); }
 .gc-step b { display: block; font: 600 .9375rem/1.2 var(--text); }
 .gc-step span { font-size: .8125rem; color: var(--gc-ink-2); }
 .gc-step .vh { font-size: 1px; }
-.gc-fact { position: relative; z-index: 2; font: 500 .8125rem/1.3 var(--mono); color: var(--gc-ink); }
+/* #216: the step detail is set in the body font, so it fits on one or two lines. Commit ids stay in mono. */
+.gc-fact { position: relative; z-index: 2; font: 500 .8125rem/1.3 var(--text); color: var(--gc-ink); text-wrap: wrap; }
 .gc-fact code { font-size: 1em; }
 .gc-state {
   display: inline-flex; align-items: center; gap: .375rem; white-space: nowrap;
@@ -1729,11 +1751,6 @@ main#main.nf { padding: 3rem var(--gutter); }
 }
 .gc-merged { display: inline-flex; align-items: center; gap: .5rem; font: 600 .875rem/1.2 var(--text); }
 .gc-merged svg { width: 18px; height: 18px; flex: none; color: var(--brand); }
-.gc-replay {
-  font: 600 .875rem/1 var(--text); color: var(--gc-ink-2); background: none; border: 0; cursor: pointer;
-  text-decoration: underline; text-underline-offset: .25em; min-height: 44px; padding: 0 .5rem;
-}
-.gc-replay:hover { color: var(--gc-ink); }
 
 /* Two examples (#160): a merge that passed and a merge that was blocked. Only the active one shows. */
 .gc-run:not(.is-active) { display: none; }
@@ -1784,7 +1801,7 @@ html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
    The final text is the base state, so reduced motion and a missing script show the whole story at once. */
 .gc-swap { display: grid; align-items: center; position: relative; z-index: 2; }
 .gc-swap > *, .gc-swap .gc-fact, .gc-swap .gc-state, .gc-swap .gc-bad, .gc-swap .gc-ok { grid-area: 1 / 1; }
-.gc-swap .gc-bad { opacity: 0; pointer-events: none; font: 500 .8125rem/1.3 var(--mono); color: var(--gc-ink); }
+.gc-swap .gc-bad { opacity: 0; pointer-events: none; font: 500 .8125rem/1.3 var(--text); color: var(--gc-ink); }
 .gc-swap--state { justify-self: end; }
 .gc-swap--state .gc-bad { font: inherit; }
 
@@ -1936,7 +1953,6 @@ html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
 @media (prefers-reduced-motion: reduce) {
   .is-playing *, .is-playing *::before, .is-playing *::after { animation: none !important; }
   .has-finale .hero-crew__hadi, .has-finale .hero-crew__floor i.idle { opacity: 1 !important; transform: none !important; }
-  .gc-replay { display: none; }
   .gc-chev { transition: none; }
 }
 /* In the blocked run, the Design row has no check, so its floor light stays off. */
