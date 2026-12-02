@@ -546,6 +546,54 @@
   </section>
   <!-- end: home questions (#224) -->
 
+  <!-- #221: the brief comes last, so hiding it never breaks the alternating rail. -->
+  <section class="section sec t-panel brief" id="make-the-case" aria-labelledby="brief-title" data-side="l" data-brief hidden>
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="section__title" id="brief-title"><span class="stn" aria-hidden="true"></span>Make the case to your team</h2>
+      <p class="section__lede">Get the ApexYard brief by email. Read it, then share it.</p>
+      <div class="brief__grid">
+        <figure class="brief__cover">
+          <picture><source type="image/avif" srcset="/img/brief/brief-cover-236.avif 236w, /img/brief/brief-cover-472.avif 472w" sizes="(max-width: 639px) 160px, 236px"><source type="image/webp" srcset="/img/brief/brief-cover-236.webp 236w, /img/brief/brief-cover-472.webp 472w" sizes="(max-width: 639px) 160px, 236px"><img src="/img/brief/brief-cover-236.png" srcset="/img/brief/brief-cover-236.png 236w, /img/brief/brief-cover-472.png 472w" sizes="(max-width: 639px) 160px, 236px" width="236" height="334" alt="Page 1 of the ApexYard brief: AI can build quickly. Shipping safely needs a system." loading="lazy" decoding="async"></picture>
+          <figcaption>PDF &middot; 3 pages &middot; December 2026</figcaption>
+        </figure>
+        <div class="brief__what">
+          <h3 class="brief__what-title" id="brief-what">What is in it</h3>
+          <ul class="brief__list" aria-labelledby="brief-what">
+          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>How a change ships.</strong> Five steps, and the check that stops each one.</span></li>
+          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Questions leaders ask.</strong> Speed, rules an agent ignores, privacy, and how it fits the tools you have.</span></li>
+          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>What your team gets.</strong> Diagrams, reports, decision records and plans, all files in Git.</span></li>
+          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>What adoption takes.</strong> The install, /setup and /handover, the agents it works with, and what it costs.</span></li>
+          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Help rolling it out.</strong> What ApexScript offers teams that want a review or a guided rollout.</span></li>
+          </ul>
+        </div>
+        <div class="brief__card">
+          <form class="brief__form" id="brief-form" novalidate>
+            <div class="field" data-brief-field>
+              <label for="brief-email">Email address</label>
+              <input type="email" id="brief-email" name="email" autocomplete="email" required aria-describedby="brief-error">
+              <p class="field__err" id="brief-error" hidden></p>
+            </div>
+            <div class="brief__trap" aria-hidden="true">
+              <label for="brief-website">Leave this field empty</label>
+              <input type="text" id="brief-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="brief__updates" hidden>
+              <label><input type="checkbox" id="brief-updates" disabled> Send me updates</label>
+            </div>
+            <p><button type="submit" class="btn btn--primary" data-brief-submit>Send me the brief</button></p>
+            <p class="brief__promise">You get one email with the link. It works for 12 months. There is an unsubscribe link in it, and nothing else is sent. <a href="/privacy#item-brief">Privacy</a></p>
+          </form>
+          <div class="brief__done" id="brief-done" tabindex="-1" hidden>
+            <p class="brief__done-title">Check your inbox</p>
+            <p class="brief__help" data-brief-help hidden><a href="#" data-brief-help-link>Get help with a rollout</a></p>
+          </div>
+          <p class="brief__status" id="brief-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer ftr t-dark">

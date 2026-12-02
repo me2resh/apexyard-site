@@ -187,7 +187,10 @@
         push(rx, mainY + 24);
       }
     }
-    secs.forEach(function (s, idx) {
+    /* #221: a section that is hidden (the hidden attribute or display:none)
+       has no box. It measures as 0x0 at the page origin, so leave it out. */
+    var shown = secs.filter(function (s) { return s.getClientRects().length > 0; });
+    shown.forEach(function (s, idx) {
       var rail = $(':scope > .rail', s);
       var rr = rail.getBoundingClientRect();
       var x = rr.left + rr.width / 2 + window.scrollX;
@@ -222,7 +225,7 @@
       var kr = term.getBoundingClientRect();
       push(kr.right + window.scrollX + 18, last[1]);
     }
-    bands = secs.map(function (s) {
+    bands = shown.map(function (s) {
       var r = s.getBoundingClientRect();
       return { top: r.top + window.scrollY, bottom: r.bottom + window.scrollY, dark: s.classList.contains('t-dark') };
     });
@@ -453,6 +456,8 @@
     window.addEventListener('scroll', retarget, { passive: true });
     window.addEventListener('resize', layoutTrack);
     window.addEventListener('load', layoutTrack);
+    /* #221: brief-form.js sends this event after it shows the brief section. */
+    document.addEventListener('ay:sections', layoutTrack);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutTrack);
     /* #178: content can change height after load (late images, live text).
        Measure the track again when it does, so the lit line stays on the rail. */
