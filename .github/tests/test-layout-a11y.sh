@@ -80,10 +80,14 @@ hero_six() {
     for n in 'Claude Code' Codex Cursor OpenCode Pi omp; do grep -Fq "$n</li>" <<<"$r" || return 1; done
 }
 assert "the hero row names all six tools" hero_six
+# Owner, 3 Dec 2026: the ask card row uses the hero row style, a mark (where
+# one exists) and then the visible name.
 ask_three() {
-  grep -Fq '<p class="harness harness--ask" aria-hidden="true"><span class="harness__mark harness__mark--claudecode"></span><span class="harness__name">Codex</span><span class="harness__mark harness__mark--cursor"></span></p>' "$root/index.html"
+  grep -Fq '<ul class="harness harness--ask" aria-hidden="true"><li><span class="harness__mark harness__mark--claudecode"></span>Claude Code</li><li>Codex</li><li><span class="harness__mark harness__mark--cursor"></span>Cursor</li></ul>' "$root/index.html"
 }
-assert "the ask card shows Claude Code, Codex and Cursor" ask_three
+assert "the ask card shows Claude Code, Codex and Cursor, each with its name" ask_three
+no_name_only_class() { ! grep -Fq 'harness__name' "$root/index.html" "$root/site.css"; }
+assert "no mark row uses a separate name style" no_name_only_class
 assert "marks are painted in the text colour" has "$root/site.css" 'background-color: var(--ink); -webkit-mask: var(--mark)'
 assert "README credits the marks" has "$root/README.md" 'simple-icons 16.39.0 (CC0-1.0)'
 no_cdn() { ! grep -Eq 'cdn\.jsdelivr|unpkg\.com|cdn\.simpleicons' "$root/index.html" "$root/site.css"; }
