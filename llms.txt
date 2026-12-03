@@ -25,6 +25,8 @@
 <!-- feature:build --><!-- feature:cockpit -->- [Cockpit](https://apexyard.ai/cockpit): a preview of the desktop app for Build, what works today, the known limits and how to get it<!-- /feature:cockpit --><!-- /feature:build -->
 <!-- feature:pricing -->- [Pricing](https://apexyard.ai/pricing): the plans for each product<!-- /feature:pricing -->
 - [Docs](https://apexyard.ai/docs): install guide, daily loop, gates, hooks and rules
+- [Governance for AI coding agents](https://apexyard.ai/docs/quickstart/governance-for-ai-coding-agents): for engineering leaders, what ApexYard enforces, where the audit trail lives and what a person approves (markdown: https://apexyard.ai/docs/quickstart/governance-for-ai-coding-agents.md)
+- [Claude Code hooks: what ApexYard adds](https://apexyard.ai/docs/roles-and-agents/claude-code-hooks): for developers, the hook events ApexYard uses and what each check blocks (markdown: https://apexyard.ai/docs/roles-and-agents/claude-code-hooks.md)
 - [Architecture](https://apexyard.ai/docs/quickstart/architecture): what runs locally, what is hosted, the data flow and the GitHub App permissions
 - [Skills](https://apexyard.ai/skills): the slash commands, grouped by outcome
 - [Agentic SDLC](https://apexyard.ai/agentic-sdlc): each phase of the software life cycle, before and after agents do the work (markdown: https://apexyard.ai/agentic-sdlc.md)

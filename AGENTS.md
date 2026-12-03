@@ -59,6 +59,20 @@ APEXYARD_REPO=/path/to/apexyard REF=v5.10.0 .github/scripts/verify-counts.sh
 - Shell scripts are the linted code. Run `shellcheck` before changing `.github/scripts/` or `og/render.sh`.
 - Do not add `nextjs-ci.yml` unless the site is rewritten in Next.js.
 
+## Sandbox and network
+
+- The shell tests need no network and no secrets. They stub `aws` and `curl` and write only to temporary folders.
+- The tests need `bash`, `python3`, `git`, `jq` and `node`. `shellcheck` runs the lint.
+- The docs sub-build needs Node 22.23.4 or later and the npm registry for `npm ci`. It reads the pinned framework tag from GitHub. Set `APEXYARD_REPO=/path/to/apexyard` to read a local clone instead.
+- The docs build writes only ignored paths in `docs-site/` (`dist/`, `src/generated/`, `src/content/docs/` and the generated `public/` folders).
+- `verify-counts.sh --releases` calls the GitHub API through `gh`. The OG render (`og/render.sh`) installs Playwright from npm.
+- Do not run the deploy workflows on your machine. They use AWS OIDC roles that trust GitHub Actions only. No task in this repository needs AWS credentials.
+
+## MCP
+
+- This repository has no MCP server and needs none. An agent works here with files, a shell and git.
+- The site has no MCP endpoint. Agents read the site through `llms.txt`, `llms-full.txt`, `skill.md`, `agent-permissions.json` and the Markdown alternates (`/index.md`, `/agentic-sdlc.md`, `/skills.md` and each docs page at `<path>.md`).
+
 ## Gotchas
 
 - One host: S3 and CloudFront serve both staging and production. There is no Netlify deploy. Clean URLs, response headers and the distributions live in the infrastructure repository, not here.

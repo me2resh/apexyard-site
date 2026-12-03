@@ -4,8 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You vs. the LLM — an ApexYard game</title>
-<meta name="description" content="Think you understand how AI actually works? Prove it. A fast, fun game across tokens, embeddings, RAG, prompt injection, and the agent loop — score it and challenge your friends. An ApexYard game.">
+<meta name="description" content="Think you understand how AI works? Eleven quick rounds on tokens, embeddings, RAG, prompt injection and the agent loop. Score it, then challenge your friends.">
 <link rel="canonical" href="https://apexyard.ai/game">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ApexYard", "item": "https://apexyard.ai/" },
+    { "@type": "ListItem", "position": 2, "name": "You vs. the LLM", "item": "https://apexyard.ai/game" }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -14,15 +25,17 @@
 <meta property="og:site_name" content="ApexYard">
 <meta property="og:url" content="https://apexyard.ai/game">
 <meta property="og:title" content="You vs. the LLM — an ApexYard game">
-<meta property="og:description" content="Think you understand how AI actually works? Prove it. 11 quick rounds — tokens, embeddings, RAG, prompt injection, the agent loop, loop engineering — score it and challenge your friends.">
+<meta property="og:description" content="Think you understand how AI works? Eleven quick rounds on tokens, embeddings, RAG, prompt injection and the agent loop. Score it, then challenge your friends.">
 <meta property="og:image" content="https://apexyard.ai/og/game.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@me2resh">
 <meta name="twitter:creator" content="@me2resh">
 <meta name="twitter:title" content="You vs. the LLM — an ApexYard game">
-<meta name="twitter:description" content="Think you understand how AI actually works? Prove it — 11 quick rounds, then challenge your friends to beat your score.">
+<meta name="twitter:description" content="Think you understand how AI works? Eleven quick rounds on tokens, embeddings, RAG, prompt injection and the agent loop. Score it, then challenge your friends.">
 <meta name="twitter:image" content="https://apexyard.ai/og/game.png">
 
 <style>
@@ -938,7 +951,7 @@
     <div class="progress" id="progress"></div>
     <div class="score-pill">SCORE <b id="scoreNum">0</b></div>
   </header>
-  <main id="stage"></main>
+  <main id="stage"><div class="intro-card"><h1>You <em>vs.</em><br>the LLM</h1><p>Think you understand how AI works? Eleven quick rounds, from tokens to loop engineering. Score it, then challenge your friends.</p></div></main>
   <footer>
     <span id="footnote">Click "Start" to begin.</span>
     <div class="footer-btns">
