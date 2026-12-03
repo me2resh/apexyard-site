@@ -274,6 +274,34 @@ meta_names_brief() {
 }
 assert "the three meta descriptions name brief requests, not demo requests" meta_names_brief
 
+# --- #236 step 12 (instaloc-infra#295): server logs, for every visitor ---
+logs_entry() { awk '/id="item-logs"/,/<\/article>/' "$page"; }
+logs_entry_complete() {
+  local e
+  e=$(logs_entry)
+  [[ "$e" == *'<h3 id="item-logs">Server logs</h3>'* ]] &&
+    [[ "$e" == *'your IP address, the user agent of your browser, the page address with its query string, the referring page and the time'* ]] &&
+    [[ "$e" == *'Ireland (eu-west-1)'* ]] &&
+    [[ "$e" == *'<dt>Why</dt><dd>To keep the site secure and working, and to investigate errors or abuse.</dd>'* ]] &&
+    [[ "$e" == *'<dt>Lawful basis</dt><dd>Our legitimate interests'* ]] &&
+    [[ "$e" == *'<dt>How long</dt><dd>90 days. AWS then deletes each log automatically.</dd>'* ]]
+}
+assert "privacy.html has the server logs entry" logs_entry_complete
+logs_not_flagged() {
+  grep -Fq '<article class="legal__item" aria-labelledby="item-logs">' "$page" &&
+    ! logs_entry | grep -Eq 'data-feature|data-brief-item|hidden|feature(-off|-all)?:'
+}
+assert "the server logs entry shows for every visitor (no flag)" logs_not_flagged
+logs_in_production() {
+  local out rc=0
+  out=$(mktemp -d "${TMPDIR:-/tmp}/logs-entry.XXXXXX")
+  "$root/.github/scripts/apply-features.sh" "$root" "$out/site" build >/dev/null || rc=1
+  [ "$rc" -eq 0 ] && grep -Fq 'id="item-logs"' "$out/site/privacy.html" || rc=1
+  rm -rf "$out"
+  return "$rc"
+}
+assert "the production build keeps the server logs entry" logs_in_production
+
 # --- #236 (C3): analytics retention and the Google Analytics cookies ---
 analytics_entry() { awk '/id="item-analytics"/,/<\/article>/' "$page"; }
 analytics_how_long() { analytics_entry | grep -Fq '<dt>How long</dt><dd>Google Analytics keeps the visit data for 14 months at most'; }
