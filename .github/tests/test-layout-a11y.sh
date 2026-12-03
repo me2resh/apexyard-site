@@ -83,7 +83,7 @@ assert "the hero row names all six tools" hero_six
 # Owner, 3 Dec 2026: the ask card row uses the hero row style, a mark (where
 # one exists) and then the visible name.
 ask_three() {
-  grep -Fq '<ul class="harness harness--ask" aria-hidden="true"><li><span class="harness__mark harness__mark--claudecode"></span>Claude Code</li><li>Codex</li><li><span class="harness__mark harness__mark--cursor"></span>Cursor</li></ul>' "$root/index.html"
+  grep -Fq '<ul class="harness harness--ask" aria-hidden="true"><li><span class="harness__mark harness__mark--claudecode"></span>Claude Code</li><li><img class="harness__logo harness__logo--light" src="/img/harness/openai-blossom-black.svg" alt=""><img class="harness__logo harness__logo--dark" src="/img/harness/openai-blossom-white.svg" alt="">Codex</li><li><span class="harness__mark harness__mark--cursor"></span>Cursor</li></ul>' "$root/index.html"
 }
 assert "the ask card shows Claude Code, Codex and Cursor, each with its name" ask_three
 no_name_only_class() { ! grep -Fq 'harness__name' "$root/index.html" "$root/site.css"; }
@@ -92,6 +92,30 @@ assert "marks are painted in the text colour" has "$root/site.css" 'background-c
 assert "README credits the marks" has "$root/README.md" 'simple-icons 16.39.0 (CC0-1.0)'
 no_cdn() { ! grep -Eq 'cdn\.jsdelivr|unpkg\.com|cdn\.simpleicons' "$root/index.html" "$root/site.css"; }
 assert "no CDN loads the marks" no_cdn
+
+
+# #242: the official OpenAI Blossom, unmodified, switched by theme.
+blossom_hash() {
+  [ "$(shasum -a 256 "$root/img/harness/openai-blossom-black.svg" | cut -d' ' -f1)" = 75c1e9fffa5e8c437bec1d67197a73992bca45d166c6ff23215185dea8fae92a ] &&
+  [ "$(shasum -a 256 "$root/img/harness/openai-blossom-white.svg" | cut -d' ' -f1)" = 01d158767c4eec0e47bd617e67759c33da0accd1438be1a8d29dfdb99ce87285 ]
+}
+assert "the Blossom files match the official SHA-256" blossom_hash
+blossom_rows() { [ "$(grep -Fo 'src="/img/harness/openai-blossom-black.svg" alt=""' "$root/index.html" | wc -l)" -eq 2 ] && [ "$(grep -Fo 'src="/img/harness/openai-blossom-white.svg" alt=""' "$root/index.html" | wc -l)" -eq 2 ]; }
+assert "the hero row and the ask card each use both Blossom files" blossom_rows
+blossom_no_recolour() {
+  python3 -I "$root/.github/tests/check-blossom-css.py" "$root/site.css"
+}
+assert "no CSS applies mask, filter or fill to the Blossom" blossom_no_recolour
+blossom_switch() {
+  has "$root/site.css" ':root[data-theme="dark"] .harness__logo--light { display: none; }' &&
+  has "$root/site.css" ':root:not([data-theme="light"]) .harness__logo--light { display: none; }' &&
+  has "$root/site.css" '.harness__logo--dark { display: none; }'
+}
+assert "the light and dark switch follows data-theme and the system setting" blossom_switch
+blossom_three_inline_block() { [ "$(grep -Fc 'harness__logo--dark { display: inline-block; }' "$root/site.css")" -eq 3 ]; }
+assert "three theme rules show the white file" blossom_three_inline_block
+assert "the dark ask card always shows the white Blossom" has "$root/site.css" ':root:root .harness--ask .harness__logo--dark { display: inline-block; }'
+assert "README carries the OpenAI trademark credit" has "$root/README.md" "The OpenAI Blossom is a trademark of OpenAI, used as provided in OpenAI's logo pack."
 
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

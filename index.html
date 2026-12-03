@@ -275,10 +275,10 @@
     <div class="wrap hero-crew__fine">
       <p class="hero__hint" data-feature="pricing"><!--{{PLAN_HINT}}--><!--/{{PLAN_HINT}}--></p>
       <p class="hero__works">Agent agnostic. Works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.</p>
-      <!-- #236: the marks come from simple-icons (see README). The sentence above names each tool, so the row is hidden from assistive technology. Codex and omp have no mark there, so the row shows their names only. -->
+      <!-- #236: the marks come from simple-icons (see README). The sentence above names each tool, so the row is hidden from assistive technology. Codex shows the official OpenAI Blossom as an unmodified image (#242). omp has no mark, so the row shows its name only. -->
       <ul class="harness" aria-hidden="true">
         <li><span class="harness__mark harness__mark--claudecode"></span>Claude Code</li>
-        <li>Codex</li>
+        <li><img class="harness__logo harness__logo--light" src="/img/harness/openai-blossom-black.svg" alt=""><img class="harness__logo harness__logo--dark" src="/img/harness/openai-blossom-white.svg" alt="">Codex</li>
         <li><span class="harness__mark harness__mark--cursor"></span>Cursor</li>
         <li><span class="harness__mark harness__mark--opencode"></span>OpenCode</li>
         <li><span class="harness__mark harness__mark--pi"></span>Pi</li>
@@ -489,7 +489,7 @@
       <div class="faq__ask t-dark">
         <div class="faq__ask-text">
           <h3>Still not sure? Ask your own agent.</h3>
-          <ul class="harness harness--ask" aria-hidden="true"><li><span class="harness__mark harness__mark--claudecode"></span>Claude Code</li><li>Codex</li><li><span class="harness__mark harness__mark--cursor"></span>Cursor</li></ul>
+          <ul class="harness harness--ask" aria-hidden="true"><li><span class="harness__mark harness__mark--claudecode"></span>Claude Code</li><li><img class="harness__logo harness__logo--light" src="/img/harness/openai-blossom-black.svg" alt=""><img class="harness__logo harness__logo--dark" src="/img/harness/openai-blossom-white.svg" alt="">Codex</li><li><span class="harness__mark harness__mark--cursor"></span>Cursor</li></ul>
           <p>Paste this into Claude Code, Codex or Cursor, inside the repository you want to check. Your agent reads the text of this site and looks at your code. Your code stays with your agent.</p>
         </div>
         <div class="cmd">
