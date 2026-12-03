@@ -1698,6 +1698,19 @@ main#main.nf { padding: 3rem var(--gutter); }
 .harness__mark--cursor { --mark: url(/img/harness/cursor.svg); }
 .harness__mark--opencode { --mark: url(/img/harness/opencode.svg); }
 .harness__mark--pi { --mark: url(/img/harness/pi.svg); }
+/* #242: the official OpenAI Blossom files, unmodified. No mask, filter or fill
+   applies to them. The theme picks one file by display only. */
+.harness__logo { flex: none; width: 18px; height: 18px; object-fit: contain; }
+.harness__logo--dark { display: none; }
+:root[data-theme="dark"] .harness__logo--light { display: none; }
+:root[data-theme="dark"] .harness__logo--dark { display: inline-block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .harness__logo--light { display: none; }
+  :root:not([data-theme="light"]) .harness__logo--dark { display: inline-block; }
+}
+/* The ask card is a dark surface in both themes, so it always shows the white file. */
+:root:root .harness--ask .harness__logo--light { display: none; }
+:root:root .harness--ask .harness__logo--dark { display: inline-block; }
 .faq__ask-text .harness--ask { margin-top: .75rem; }
 /* #216: Star on GitHub. The count shows only when it loads (gh-stars.js). */
 .gh-star { display: inline-flex; align-items: center; gap: .5rem; }

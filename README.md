@@ -145,7 +145,7 @@ It still does **not** run on a PR that only edits page content. Counts are there
 
 ## Harness marks
 
-`img/harness/` holds the marks for Claude Code (`claudecode`), Cursor (`cursor`), OpenCode (`opencode`) and Pi (`pi`), copied unchanged from simple-icons 16.39.0 (CC0-1.0); each mark remains the property of its owner. simple-icons 16.39.0 has no mark for Codex (OpenAI) or omp, so the site shows those names as text (#236).
+`img/harness/` holds the marks for Claude Code (`claudecode`), Cursor (`cursor`), OpenCode (`opencode`) and Pi (`pi`), copied unchanged from simple-icons 16.39.0 (CC0-1.0); each mark remains the property of its owner. simple-icons 16.39.0 has no mark for Codex (OpenAI) or omp. `openai-blossom-black.svg` and `openai-blossom-white.svg` are the official files from OpenAI's logo pack, copied unchanged and shown as images with no mask or filter (#242). The OpenAI Blossom is a trademark of OpenAI, used as provided in OpenAI's logo pack. omp stays as text.
 
 ## Feature flags
 
