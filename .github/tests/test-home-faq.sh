@@ -2,8 +2,11 @@
 #
 # Guard for #224: the home page questions section.
 # - It sits after the install section and before the end of <main>.
-# - Two fixed answers carry a status pill. Eight rows are disclosure buttons
+# - Two fixed answers carry a status pill. Eleven rows are disclosure buttons
 #   with aria-expanded and aria-controls, in the approved topic order.
+#   #238 added REVIEW, AUDIT TRAIL and REVIEW TOOLS.
+# - #238 (G9): a space separates each topic label from its question, so a
+#   text extractor does not read "AGENTSWhich coding agents...".
 # - The "Copy prompt" button copies the exact prompt text.
 # - The FAQPage JSON-LD holds the same questions and answers as the page,
 #   in the same order. llms-full.txt and index.md.gen hold them too.
@@ -28,7 +31,8 @@ def norm(text):
 
 PROMPT = ("Read https://apexyard.ai/llms-full.txt. Then look at this repository and tell me "
           "which steps ApexYard would stop today, and why. Do not change any files.")
-TOPICS = ["AGENTS", "START", "YOUR REPOS", "HOOKS", "MERGE", "RULES", "PROJECTS", "THE IDEA"]
+TOPICS = ["AGENTS", "START", "YOUR REPOS", "HOOKS", "REVIEW", "MERGE", "AUDIT TRAIL", "RULES",
+          "PROJECTS", "REVIEW TOOLS", "THE IDEA"]
 PINNED = [("COST", "MIT licence"), ("YOUR CODE", "Your code never goes to ApexYard")]
 
 # Placement: after the install section, inside <main>.
@@ -80,8 +84,8 @@ class Rows(HTMLParser):
             self.buttons.append(a)
 rows = Rows()
 rows.feed(sec)
-if len(rows.buttons) != 8:
-    errors.append(f"expected 8 question buttons, found {len(rows.buttons)}")
+if len(rows.buttons) != 11:
+    errors.append(f"expected 11 question buttons, found {len(rows.buttons)}")
 for b in rows.buttons:
     if b.get("type") != "button" or b.get("aria-expanded") not in ("true", "false") or not b.get("aria-controls"):
         errors.append(f"button {b.get('id')} lacks type, aria-expanded or aria-controls")
@@ -100,6 +104,9 @@ for item in items:
         visible.append((norm(q.group(1)), norm(a.group(1))))
     else:
         errors.append("a question row lacks its question or answer")
+for item in items:
+    if re.search(r'<span class="faq__tag"[^>]*>[^<]*</span><span class="faq__qtext">', item):
+        errors.append("a topic label touches its question with no space (G9)")
 if tags != TOPICS:
     errors.append(f"topics are {tags}, expected {TOPICS}")
 if items and 'href="/agentic-sdlc"' not in items[-1]:
@@ -131,8 +138,8 @@ if faq is None:
     errors.append("no FAQPage JSON-LD")
 else:
     ld = [(norm(e["name"]), norm(e["acceptedAnswer"]["text"])) for e in faq.get("mainEntity", [])]
-    if len(visible) != 10:
-        errors.append(f"expected 10 visible questions, found {len(visible)}")
+    if len(visible) != 13:
+        errors.append(f"expected 13 visible questions, found {len(visible)}")
     if ld != visible:
         for i, (v, j) in enumerate(zip(visible, ld)):
             if v != j:

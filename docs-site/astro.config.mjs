@@ -71,6 +71,11 @@ export default defineConfig({
       head: [
         { tag: 'script', attrs: { src: '/copy-for-ai.js', defer: true } },
         { tag: 'meta', attrs: { name: 'theme-color', content: '#0D1B2A' } },
+        // #238: Starlight writes og:title and twitter:card but no image. Use the site card.
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://apexyard.ai/og/index.png' } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://apexyard.ai/og/index.png' } },
       ],
       expressiveCode: {
         themes: ['github-dark-default', 'github-light-default'],

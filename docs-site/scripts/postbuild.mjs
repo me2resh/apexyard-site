@@ -25,11 +25,20 @@ const fonts = fs
   .filter((f) => /^(archivo-latin-wdth-normal|ibm-plex-sans-latin-400-normal)\..*\.woff2$/.test(f));
 const preload = fonts.map((f) => `<link rel="preload" href="/docs/_astro/${f}" as="font" type="font/woff2" crossorigin>`).join('');
 
+// #238 (G10): each page with a Markdown copy at the same path names that copy
+// in its head, so an agent finds the low-token version from the HTML page.
+function alternate(file) {
+  const md = file.replace(/\.html$/, '.md');
+  if (!fs.existsSync(md)) return '';
+  const href = '/docs/' + path.relative(DIST, md).split(path.sep).join('/');
+  return `<link rel="alternate" type="text/markdown" href="${href}">`;
+}
+
 let n = 0;
 for (const file of htmlFiles(DIST)) {
   const before = fs.readFileSync(file, 'utf8');
   const after = before
-    .replace('<meta charset="utf-8"/>', `<meta charset="utf-8"/>${preload}`)
+    .replace('<meta charset="utf-8"/>', `<meta charset="utf-8"/>${preload}${alternate(file)}`)
     .replace(/((?:href|content)=")((?:https:\/\/apexyard\.ai)?\/docs\/[^"#?]*?)(?:\/index)?\.html(?=["#?])/g, '$1$2')
     .replace(/((?:href|content)=")(https:\/\/apexyard\.ai)?\/docs\/index(?=["#?])/g, '$1$2/docs');
   if (after !== before) {

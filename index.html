@@ -7,10 +7,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ApexYard: your agents write the code, your process decides what merges</title>
+<title>ApexYard: open-source guardrails for AI coding agents</title>
 <meta name="author" content="me2resh">
-<meta name="description" content="ApexYard gives your agents a team's process, then checks every pull request against it.">
+<meta name="description" content="Open-source framework for teams that build with Claude Code, Codex and Cursor. Every change needs a ticket, a review and a named approval before it merges.">
 <link rel="canonical" href="https://apexyard.ai/">
+<link rel="alternate" type="text/markdown" href="/index.md">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -20,15 +21,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ApexYard">
 <meta property="og:url" content="https://apexyard.ai/">
-<meta property="og:title" content="ApexYard: your agents write the code, your process decides what merges">
-<meta property="og:description" content="ApexYard gives your agents a team's process, then checks every pull request against it.">
+<meta property="og:title" content="ApexYard: open-source guardrails for AI coding agents">
+<meta property="og:description" content="Open-source framework for teams that build with Claude Code, Codex and Cursor. Every change needs a ticket, a review and a named approval before it merges.">
 <meta property="og:image" content="https://apexyard.ai/og/index.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://apexyard.ai/">
-<meta name="twitter:title" content="ApexYard: your agents write the code, your process decides what merges">
-<meta name="twitter:description" content="ApexYard gives your agents a team's process, then checks every pull request against it.">
+<meta name="twitter:title" content="ApexYard: open-source guardrails for AI coding agents">
+<meta name="twitter:description" content="Open-source framework for teams that build with Claude Code, Codex and Cursor. Every change needs a ticket, a review and a named approval before it merges.">
 <meta name="twitter:image" content="https://apexyard.ai/og/index.png">
 <script type="application/ld+json">
 {
@@ -38,8 +39,10 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Web, macOS, Linux",
   "url": "https://apexyard.ai/",
-  "description": "ApexYard gives coding agents a team's process, then checks every pull request against it.",
+  "description": "Open-source framework for teams that build with Claude Code, Codex and Cursor. Every change needs a ticket, a review and a named approval before it merges.",
   "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://github.com/me2resh/apexyard" },
   "publisher": { "@type": "Organization", "name": "ApexYard", "url": "https://apexyard.ai/", "logo": "https://apexyard.ai/favicon.svg" }
 }
 </script>
@@ -415,50 +418,68 @@
       </div>
       <div class="faq__list" data-faq>
         <div class="faq__item">
-          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="32px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">AGENTS</span><span class="faq__qtext">Which coding agents does it work with?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="32px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">AGENTS</span> <span class="faq__qtext">Which coding agents does it work with?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="faq__a" id="faq-a-1">
             <p class="faq__atext">Claude Code runs the hooks natively. Codex, OpenCode and Pi run the same hooks through a small adapter, and Cursor loads them in the IDE. In each of these tools, the same rule stops an agent turn that breaks it. omp runs through the Pi adapter and is tested with a local scripted model only. Every tool reads the same rule files, so there is no second copy to drift.</p>
             <p class="faq__more"><a href="/docs/roles-and-agents/agent-tools">Setup for each tool<span aria-hidden="true"> &rarr;</span></a></p>
           </div>
         </div>
         <div class="faq__item">
-          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-2" aria-expanded="true" aria-controls="faq-a-2"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-mariam-48.avif 48w, /img/crew/av-mariam-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-mariam-48.webp 48w, /img/crew/av-mariam-96.webp 96w" sizes="32px"><img src="/img/crew/av-mariam-96.png" srcset="/img/crew/av-mariam-48.png 48w, /img/crew/av-mariam-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">START</span><span class="faq__qtext">How do I start?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-2" aria-expanded="true" aria-controls="faq-a-2"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-mariam-48.avif 48w, /img/crew/av-mariam-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-mariam-48.webp 48w, /img/crew/av-mariam-96.webp 96w" sizes="32px"><img src="/img/crew/av-mariam-96.png" srcset="/img/crew/av-mariam-48.png 48w, /img/crew/av-mariam-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">START</span> <span class="faq__qtext">How do I start?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="faq__a" id="faq-a-2">
             <p class="faq__atext">Run the install command above. It uses the GitHub CLI (<code>gh</code>) to create your private ops repository on GitHub. Then open that repository in your coding agent and run <code>/setup</code>. <code>/setup</code> asks you to describe your team and your stack. It proposes defaults, such as the review style and the coverage target, and writes your settings only after you accept or change them. The projects you manage can use GitLab merge requests through <code>glab</code>, and another ticket tracker through its command line tool.</p>
           </div>
         </div>
         <div class="faq__item">
-          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-3" aria-expanded="true" aria-controls="faq-a-3"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-mariam-48.avif 48w, /img/crew/av-mariam-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-mariam-48.webp 48w, /img/crew/av-mariam-96.webp 96w" sizes="32px"><img src="/img/crew/av-mariam-96.png" srcset="/img/crew/av-mariam-48.png 48w, /img/crew/av-mariam-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">YOUR REPOS</span><span class="faq__qtext">Can I use it with the repositories I already have?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-3" aria-expanded="true" aria-controls="faq-a-3"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-mariam-48.avif 48w, /img/crew/av-mariam-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-mariam-48.webp 48w, /img/crew/av-mariam-96.webp 96w" sizes="32px"><img src="/img/crew/av-mariam-96.png" srcset="/img/crew/av-mariam-48.png 48w, /img/crew/av-mariam-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">YOUR REPOS</span> <span class="faq__qtext">Can I use it with the repositories I already have?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="faq__a" id="faq-a-3">
             <p class="faq__atext">Yes. <code>/handover</code> brings in each repository you already have. It scores how ready the code is for agents on five points: type safety, module boundaries, framework conventions, test coverage and lint. It adds the project docs and registers the repository, so one place shows the state of all of them.</p>
           </div>
         </div>
         <div class="faq__item">
-          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-4" aria-expanded="true" aria-controls="faq-a-4"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hakim-48.avif 48w, /img/crew/av-hakim-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hakim-48.webp 48w, /img/crew/av-hakim-96.webp 96w" sizes="32px"><img src="/img/crew/av-hakim-96.png" srcset="/img/crew/av-hakim-48.png 48w, /img/crew/av-hakim-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">HOOKS</span><span class="faq__qtext">What stops an agent from skipping a step?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-4" aria-expanded="true" aria-controls="faq-a-4"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hakim-48.avif 48w, /img/crew/av-hakim-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hakim-48.webp 48w, /img/crew/av-hakim-96.webp 96w" sizes="32px"><img src="/img/crew/av-hakim-96.png" srcset="/img/crew/av-hakim-48.png 48w, /img/crew/av-hakim-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">HOOKS</span> <span class="faq__qtext">What stops an agent from skipping a step?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="faq__a" id="faq-a-4">
             <p class="faq__atext">Shell hooks run before the agent's commands and file edits. No ticket, no code change. No review and no named approval, no merge. The hooks stop a secret in a commit before it lands. The hooks catch honest mistakes. They do not replace your access controls.</p>
           </div>
         </div>
         <div class="faq__item">
-          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-5" aria-expanded="true" aria-controls="faq-a-5"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-founder-48.avif 48w, /img/crew/av-founder-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-founder-48.webp 48w, /img/crew/av-founder-96.webp 96w" sizes="32px"><img src="/img/crew/av-founder-96.png" srcset="/img/crew/av-founder-48.png 48w, /img/crew/av-founder-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">MERGE</span><span class="faq__qtext">Who decides what merges?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-review" aria-expanded="true" aria-controls="faq-a-review"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-rex-48.avif 48w, /img/crew/av-rex-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-rex-48.webp 48w, /img/crew/av-rex-96.webp 96w" sizes="32px"><img src="/img/crew/av-rex-96.png" srcset="/img/crew/av-rex-48.png 48w, /img/crew/av-rex-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">REVIEW</span> <span class="faq__qtext">How do I stop an AI agent merging code without review?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="faq__a" id="faq-a-review">
+            <p class="faq__atext">With ApexYard, a hook checks each merge command before it runs. It blocks the merge until Rex, the review agent, approves the pull request and a person you name approves the same commit. A new commit after either approval needs both again. The hook also blocks a merge while CI is red or still running. Keep branch protection on in GitHub or GitLab for people and other tools.</p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-5" aria-expanded="true" aria-controls="faq-a-5"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-founder-48.avif 48w, /img/crew/av-founder-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-founder-48.webp 48w, /img/crew/av-founder-96.webp 96w" sizes="32px"><img src="/img/crew/av-founder-96.png" srcset="/img/crew/av-founder-48.png 48w, /img/crew/av-founder-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">MERGE</span> <span class="faq__qtext">Who decides what merges?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="faq__a" id="faq-a-5">
             <p class="faq__atext">You do. Rex reviews every pull request, and the merge stays closed until a person you name approves the exact commit that passes.</p>
           </div>
         </div>
         <div class="faq__item">
-          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-6" aria-expanded="true" aria-controls="faq-a-6"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-rex-48.avif 48w, /img/crew/av-rex-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-rex-48.webp 48w, /img/crew/av-rex-96.webp 96w" sizes="32px"><img src="/img/crew/av-rex-96.png" srcset="/img/crew/av-rex-48.png 48w, /img/crew/av-rex-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">RULES</span><span class="faq__qtext">Can we change the rules?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-audit" aria-expanded="true" aria-controls="faq-a-audit"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-tariq-48.avif 48w, /img/crew/av-tariq-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-tariq-48.webp 48w, /img/crew/av-tariq-96.webp 96w" sizes="32px"><img src="/img/crew/av-tariq-96.png" srcset="/img/crew/av-tariq-48.png 48w, /img/crew/av-tariq-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">AUDIT TRAIL</span> <span class="faq__qtext">Does it keep an audit trail?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="faq__a" id="faq-a-audit">
+            <p class="faq__atext">Yes, in the places your team already keeps. Each branch name and pull request title names its ticket. Rex posts each review on the pull request and names the commit it reviewed. Agents record each material technical choice as a decision record in <code>docs/agdr/</code>. Most audit skills save a dated record of each run.</p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-6" aria-expanded="true" aria-controls="faq-a-6"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-rex-48.avif 48w, /img/crew/av-rex-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-rex-48.webp 48w, /img/crew/av-rex-96.webp 96w" sizes="32px"><img src="/img/crew/av-rex-96.png" srcset="/img/crew/av-rex-48.png 48w, /img/crew/av-rex-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">RULES</span> <span class="faq__qtext">Can we change the rules?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="faq__a" id="faq-a-6">
             <p class="faq__atext">Yes. Every role, rule and template is a plain file in your ops repository, so you edit it like any other file. A miss found in review can become a new rule: <code>/codify-rule</code> drafts it and saves it only after you approve.</p>
           </div>
         </div>
         <div class="faq__item">
-          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-7" aria-expanded="true" aria-controls="faq-a-7"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-tariq-48.avif 48w, /img/crew/av-tariq-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-tariq-48.webp 48w, /img/crew/av-tariq-96.webp 96w" sizes="32px"><img src="/img/crew/av-tariq-96.png" srcset="/img/crew/av-tariq-48.png 48w, /img/crew/av-tariq-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">PROJECTS</span><span class="faq__qtext">What kind of projects does it work on?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-7" aria-expanded="true" aria-controls="faq-a-7"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-tariq-48.avif 48w, /img/crew/av-tariq-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-tariq-48.webp 48w, /img/crew/av-tariq-96.webp 96w" sizes="32px"><img src="/img/crew/av-tariq-96.png" srcset="/img/crew/av-tariq-48.png 48w, /img/crew/av-tariq-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">PROJECTS</span> <span class="faq__qtext">What kind of projects does it work on?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="faq__a" id="faq-a-7">
             <p class="faq__atext">Any repository your agent can work in. The rules do not depend on the language. <code>/handover</code> offers three starter setups: a TypeScript web app, a Python web service and a Go data pipeline. The hooks are Bash scripts, so they run wherever Bash runs.</p>
           </div>
         </div>
         <div class="faq__item">
-          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-8" aria-expanded="true" aria-controls="faq-a-8"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="32px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">THE IDEA</span><span class="faq__qtext">What is the agentic SDLC?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-tools" aria-expanded="true" aria-controls="faq-a-tools"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-founder-48.avif 48w, /img/crew/av-founder-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-founder-48.webp 48w, /img/crew/av-founder-96.webp 96w" sizes="32px"><img src="/img/crew/av-founder-96.png" srcset="/img/crew/av-founder-48.png 48w, /img/crew/av-founder-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">REVIEW TOOLS</span> <span class="faq__qtext">How is this different from an AI code review tool?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="faq__a" id="faq-a-tools">
+            <p class="faq__atext">A review tool reads a pull request after the code exists. ApexYard starts before the code. Your agents work from your rules, and a hook blocks a code change that has no ticket. Rex then reviews each pull request against your handbooks. A person you name approves the exact commit before it merges. The tickets, the decision records and the reviews stay in your own repositories and pull requests.</p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-8" aria-expanded="true" aria-controls="faq-a-8"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="32px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">THE IDEA</span> <span class="faq__qtext">What is the agentic SDLC?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="faq__a" id="faq-a-8">
             <p class="faq__atext">The software life cycle you know, with agents doing the steps and you making the calls that matter. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.</p>
             <p class="faq__more"><a href="/agentic-sdlc">See each step, before and after agents<span aria-hidden="true"> &rarr;</span></a></p>
@@ -533,10 +554,26 @@
     },
     {
       "@type": "Question",
+      "name": "How do I stop an AI agent merging code without review?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With ApexYard, a hook checks each merge command before it runs. It blocks the merge until Rex, the review agent, approves the pull request and a person you name approves the same commit. A new commit after either approval needs both again. The hook also blocks a merge while CI is red or still running. Keep branch protection on in GitHub or GitLab for people and other tools."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Who decides what merges?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "You do. Rex reviews every pull request, and the merge stays closed until a person you name approves the exact commit that passes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it keep an audit trail?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in the places your team already keeps. Each branch name and pull request title names its ticket. Rex posts each review on the pull request and names the commit it reviewed. Agents record each material technical choice as a decision record in docs/agdr/. Most audit skills save a dated record of each run."
       }
     },
     {
@@ -553,6 +590,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Any repository your agent can work in. The rules do not depend on the language. /handover offers three starter setups: a TypeScript web app, a Python web service and a Go data pipeline. The hooks are Bash scripts, so they run wherever Bash runs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from an AI code review tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A review tool reads a pull request after the code exists. ApexYard starts before the code. Your agents work from your rules, and a hook blocks a code change that has no ticket. Rex then reviews each pull request against your handbooks. A person you name approves the exact commit before it merges. The tickets, the decision records and the reviews stay in your own repositories and pull requests."
       }
     },
     {

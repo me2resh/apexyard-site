@@ -85,9 +85,17 @@ Yes. `/handover` brings in each repository you already have. It scores how ready
 
 Shell hooks run before the agent's commands and file edits. No ticket, no code change. No review and no named approval, no merge. The hooks stop a secret in a commit before it lands. The hooks catch honest mistakes. They do not replace your access controls.
 
+### How do I stop an AI agent merging code without review?
+
+With ApexYard, a hook checks each merge command before it runs. It blocks the merge until Rex, the review agent, approves the pull request and a person you name approves the same commit. A new commit after either approval needs both again. The hook also blocks a merge while CI is red or still running. Keep branch protection on in GitHub or GitLab for people and other tools.
+
 ### Who decides what merges?
 
 You do. Rex reviews every pull request, and the merge stays closed until a person you name approves the exact commit that passes.
+
+### Does it keep an audit trail?
+
+Yes, in the places your team already keeps. Each branch name and pull request title names its ticket. Rex posts each review on the pull request and names the commit it reviewed. Agents record each material technical choice as a decision record in `docs/agdr/`. Most audit skills save a dated record of each run.
 
 ### Can we change the rules?
 
@@ -96,6 +104,10 @@ Yes. Every role, rule and template is a plain file in your ops repository, so yo
 ### What kind of projects does it work on?
 
 Any repository your agent can work in. The rules do not depend on the language. `/handover` offers three starter setups: a TypeScript web app, a Python web service and a Go data pipeline. The hooks are Bash scripts, so they run wherever Bash runs.
+
+### How is this different from an AI code review tool?
+
+A review tool reads a pull request after the code exists. ApexYard starts before the code. Your agents work from your rules, and a hook blocks a code change that has no ticket. Rex then reviews each pull request against your handbooks. A person you name approves the exact commit before it merges. The tickets, the decision records and the reviews stay in your own repositories and pull requests.
 
 ### What is the agentic SDLC?
 
