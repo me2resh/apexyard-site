@@ -908,7 +908,7 @@ const learn = [
       {
         slug: 'security/hooks-fail-closed',
         title: 'Hooks fail closed',
-        description: 'A gate that cannot decide blocks the action.',
+        description: 'Which ApexYard checks fail closed, what happens when one crashes or times out, and the Claude Code version that these checks need.',
         parts: [{ source: 'docs/hooks-fail-closed.md', sections: ['Terms', 'What fails closed', 'Minimum Claude Code version for `onFailure`', 'Review agent detection needs `agent_type`', 'Plugin marketplace validation'] }],
       },
       {
