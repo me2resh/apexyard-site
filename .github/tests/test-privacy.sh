@@ -274,7 +274,7 @@ meta_names_brief() {
 }
 assert "the three meta descriptions name brief requests, not demo requests" meta_names_brief
 
-# --- #236 step 12 (instaloc-infra#295): server logs, for every visitor ---
+# --- #236 step 12: server logs (CloudFront access logs), for every visitor ---
 logs_entry() { awk '/id="item-logs"/,/<\/article>/' "$page"; }
 logs_entry_complete() {
   local e
