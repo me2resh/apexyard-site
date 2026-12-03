@@ -13,7 +13,7 @@ Does it keep an audit trail?	Each branch name and pull request title names its t
 Does it keep an audit trail?	Each branch name and pull request title names its ticket.	.claude/hooks/validate-pr-create.sh	PR title matches format: type(TICKET): description
 Does it keep an audit trail?	Rex posts each review on the pull request and names the commit it reviewed.	.claude/agents/code-reviewer.md	MUST include the commit SHA in the body
 Does it keep an audit trail?	Agents record each material technical choice as a decision record in docs/agdr/.	.claude/rules/agdr-decisions.md	{project}/docs/agdr/AgDR-NNNN-{slug}.md
-Does it keep an audit trail?	Each audit writes a dated file in your ops repository.	.claude/hooks/_lib-audit-history.sh	local md_path="$dim_dir/$ts_safe.md"
+Does it keep an audit trail?	Most audit skills save a dated record of each run.	.claude/hooks/_lib-audit-history.sh	local md_path="$dim_dir/$ts_safe.md"
 How is this different from an AI code review tool?	Your agents work from your rules	CLAUDE.md	Load a named file under `.claude/rules/` when the work matches that rule.
 How is this different from an AI code review tool?	a hook blocks a code change that has no ticket.	.claude/hooks/require-active-ticket.sh	Blocks Edit/Write/MultiEdit on code paths when no active ticket is set
 How is this different from an AI code review tool?	Rex then reviews each pull request against your handbooks.	.claude/agents/code-reviewer.md	**Adopter handbooks** at `handbooks/**/*.md`

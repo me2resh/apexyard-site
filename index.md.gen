@@ -95,7 +95,7 @@ You do. Rex reviews every pull request, and the merge stays closed until a perso
 
 ### Does it keep an audit trail?
 
-Yes, in the places your team already keeps. Each branch name and pull request title names its ticket. Rex posts each review on the pull request and names the commit it reviewed. Agents record each material technical choice as a decision record in `docs/agdr/`. Each audit writes a dated file in your ops repository.
+Yes, in the places your team already keeps. Each branch name and pull request title names its ticket. Rex posts each review on the pull request and names the commit it reviewed. Agents record each material technical choice as a decision record in `docs/agdr/`. Most audit skills save a dated record of each run.
 
 ### Can we change the rules?
 
