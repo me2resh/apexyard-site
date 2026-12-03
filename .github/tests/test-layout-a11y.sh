@@ -103,8 +103,7 @@ assert "the Blossom files match the official SHA-256" blossom_hash
 blossom_rows() { [ "$(grep -Fo 'src="/img/harness/openai-blossom-black.svg" alt=""' "$root/index.html" | wc -l)" -eq 2 ] && [ "$(grep -Fo 'src="/img/harness/openai-blossom-white.svg" alt=""' "$root/index.html" | wc -l)" -eq 2 ]; }
 assert "the hero row and the ask card each use both Blossom files" blossom_rows
 blossom_no_recolour() {
-  ! grep -Eq 'harness__logo[^{]*\{[^}]*(mask|filter|fill)' "$root/site.css" &&
-  ! grep -Fq 'openai-blossom' "$root/site.css"
+  python3 -I "$root/.github/tests/check-blossom-css.py" "$root/site.css"
 }
 assert "no CSS applies mask, filter or fill to the Blossom" blossom_no_recolour
 blossom_switch() {
@@ -113,6 +112,8 @@ blossom_switch() {
   has "$root/site.css" '.harness__logo--dark { display: none; }'
 }
 assert "the light and dark switch follows data-theme and the system setting" blossom_switch
+blossom_three_inline_block() { [ "$(grep -Fc 'harness__logo--dark { display: inline-block; }' "$root/site.css")" -eq 3 ]; }
+assert "three theme rules show the white file" blossom_three_inline_block
 assert "the dark ask card always shows the white Blossom" has "$root/site.css" ':root:root .harness--ask .harness__logo--dark { display: inline-block; }'
 assert "README carries the OpenAI trademark credit" has "$root/README.md" "The OpenAI Blossom is a trademark of OpenAI, used as provided in OpenAI's logo pack."
 
