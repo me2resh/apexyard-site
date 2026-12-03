@@ -67,6 +67,18 @@
 <body>
 
 <a href="#main" class="skip">Skip to content</a>
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
 
 <header class="hdr">
   <div class="hdr__bar">
@@ -101,7 +113,7 @@
       </dl>
 
       <h2 id="what-we-collect">What we collect and why</h2>
-      <p>We collect data in five ways. Each part below tells you what we collect, why, the lawful basis under UK GDPR, and how long we keep it.</p>
+      <p>We collect data in the ways below. Each part tells you what we collect, why, the lawful basis under UK GDPR, and how long we keep it.</p>
 
       <article class="legal__item" aria-labelledby="item-analytics">
         <h3 id="item-analytics">Analytics, only after you accept</h3>
@@ -109,6 +121,17 @@
           <div><dt>What</dt><dd>We use Google Analytics 4 to count visits and the pages that people view. The Google tag and Google Analytics load only after you press Accept in the cookie banner. Before that, the site sends nothing to Google.</dd></div>
           <div><dt>Why</dt><dd>To learn which pages people use, so that we can make the site better.</dd></div>
           <div><dt>Lawful basis</dt><dd>Your consent. You can withdraw it at any time.</dd></div>
+          <div><dt>How long</dt><dd>Google Analytics keeps the visit data for 14 months at most, then deletes it. Its cookies last up to 2 years. The Cookies part below names them.</dd></div>
+        </dl>
+      </article>
+
+      <article class="legal__item" aria-labelledby="item-logs">
+        <h3 id="item-logs">Server logs</h3>
+        <dl class="legal__rows">
+          <div><dt>What</dt><dd>Our content delivery network (Amazon CloudFront) keeps a log of each request to apexyard.ai: your IP address, the user agent of your browser, the page address with its query string, the referring page and the time. The log holds no cookies. AWS stores the logs in Ireland (eu-west-1).</dd></div>
+          <div><dt>Why</dt><dd>To keep the site secure and working, and to investigate errors or abuse.</dd></div>
+          <div><dt>Lawful basis</dt><dd>Our legitimate interests in a secure site that works.</dd></div>
+          <div><dt>How long</dt><dd>90 days. AWS then deletes each log automatically.</dd></div>
         </dl>
       </article>
 
@@ -132,11 +155,14 @@
         </dl>
       </article>
 
-      <article class="legal__item" aria-labelledby="item-brief">
+      <!-- #236: hidden until briefEndpoint is set, like the form. brief-form.js shows it. -->
+      <article class="legal__item" aria-labelledby="item-brief" data-brief-item hidden>
         <h3 id="item-brief">Brief request</h3>
         <dl class="legal__rows">
-          <div><dt>What</dt><dd>When you ask for the ApexYard brief, we store your email address, the page, the time and whether you opened the brief. We use this to send the brief and, at most once, to ask if it arrived. We send updates only if you confirm them. We delete request-only data after 12 months. We keep a coded copy of your address to respect an opt-out. AWS stores the data in London. Write to our privacy contact for access, correction or erasure. You can complain to the Information Commissioner&rsquo;s Office.</dd></div>
-          <div><dt>Lawful basis</dt><dd>Our legitimate interests in sending the brief that you asked for and in one check that it arrived. For updates, your consent. You can withdraw it at any time.</dd></div>
+          <div><dt>What</dt><dd>When you ask for the ApexYard brief, we store your email address, the page, the time and whether you opened the brief. We send you one email with the link. If you do not open the brief, we may send one reminder about it. We send a reminder only after a person at ApexScript Ltd approves it. A reminder holds no offers. Every email has an unsubscribe link. To limit requests, our brief service, ApexMuster, keeps a one-way hash of your IP address for up to 2 hours. AWS stores the data in London. Write to our privacy contact for access, correction or erasure. You can complain to the Information Commissioner&rsquo;s Office.</dd></div>
+          <div><dt>Why</dt><dd>To send the brief that you asked for, and at most one reminder if you do not open it.</dd></div>
+          <div><dt>Lawful basis</dt><dd>Our legitimate interests in sending the brief that you asked for and at most one reminder about it.</dd></div>
+          <div><dt>How long</dt><dd>We delete request-only data after 12 months. We keep a coded copy of your address to respect an opt-out. We delete the hash of your IP address after 2 hours at most.</dd></div>
         </dl>
       </article>
 
@@ -151,7 +177,11 @@
       </article>
 
       <h2 id="cookies">Cookies</h2>
-      <p>The site itself sets no cookies. Google Analytics sets cookies only after you press Accept.</p>
+      <p>The site itself sets no cookies. Google Analytics sets cookies only after you press Accept. It sets two cookies on apexyard.ai:</p>
+      <ul class="legal__list">
+        <li><code>_ga</code> tells one browser from another. It lasts 2 years after your last visit.</li>
+        <li><code>_ga_G3EMR3CB02</code> keeps the state of your visit. It lasts 2 years after your last visit.</li>
+      </ul>
       <p>You can change your choice at any time. The button below shows the cookie banner again and turns analytics storage off until you choose. To remove cookies that Google Analytics set before, clear the cookies for this site in your browser.</p>
       <p class="legal__action"><button type="button" class="btn btn--quiet" data-consent-reopen hidden>Change your cookie choice</button></p>
 
@@ -182,7 +212,7 @@
       <h2 id="complaints">Complaints</h2>
       <p>Please contact us first. We want to fix the problem. You also have the right to complain to the Information Commissioner&rsquo;s Office (ICO), the UK data protection regulator, at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
 
-      <p class="legal__updated">Last updated: 10 November 2026.</p>
+      <p class="legal__updated">Last updated: 3 December 2026.</p>
     </div>
   </section>
 
@@ -210,19 +240,6 @@
     </div>
   </div>
 </footer>
-
-<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
-  <div class="consent__inner">
-    <p class="consent__msg">
-      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
-      <a href="/privacy">Privacy</a>.
-    </p>
-    <div class="consent__actions">
-      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
-      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
-    </div>
-  </div>
-</div>
 
 <script src="/product.js" defer></script>
 </body>

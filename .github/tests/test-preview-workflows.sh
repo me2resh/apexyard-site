@@ -42,6 +42,11 @@ assert "deploy invalidates with the shared script"  has "$deploy" '^\s*run: \.gi
 assert "deploy never touches the prod bucket"       bash -c "! grep -q 'apexyard-site-prod' '$deploy'"
 assert "deploy validates PR number as digits"       has "$deploy" '\^\[0-9\]\+\$'
 assert "deploy does not use pull request head"      bash -c "! grep -q 'pull_request.head' '$deploy'"
+# #236 (TM-T3): a fork pull request never reaches the AWS role.
+fork_guard() {
+  awk '/^    if: >-/,/^    runs-on:/' "$deploy" | grep -Fq "github.event.workflow_run.head_repository.full_name == 'me2resh/apexyard-site'"
+}
+assert "deploy runs only for a same-repo head"      fork_guard
 
 # No job that assumes the shared role may declare environment:. The one
 # exception is the #102 staging overlay job: it declares the `staging`

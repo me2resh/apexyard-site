@@ -13,14 +13,14 @@
 
 ApexYard lets founders ship AI-built software like a real engineering team —
 without adding a full engineering team. One `<new-private-repo>` repository governs a portfolio of repos under one
-organisation. Three load-bearing outcomes:
+organisation. <!-- feature:readiness -->Three<!-- /feature:readiness --><!-- feature-off:readiness -->Two<!-- /feature-off:readiness --> load-bearing outcomes:
 
-1. **Automatic code review.** Every change gets reviewed by a
-   senior-engineering-level AI reviewer before it ships.
-<!-- feature:readiness -->2. **Launch-readiness checks.** Production-readiness audits across security,<!-- /feature:readiness -->
-   accessibility, compliance, analytics, SEO, performance, monitoring, docs.
-3. **One inbox across all products.** PRs, issues, comments, blockers
-   surfaced from every registered project in one prompt.
+- **Automatic code review.** Every change gets reviewed by a
+  senior-engineering-level AI reviewer before it ships.<!-- feature:readiness -->
+- **Launch-readiness checks.** Production-readiness audits across security,
+  accessibility, compliance, analytics, SEO, performance, monitoring, docs.<!-- /feature:readiness -->
+- **One inbox across all products.** PRs, issues, comments, blockers
+  surfaced from every registered project in one prompt.
 
 Persistent decision-log across every managed project; strict merge gates
 (code-reviewer agent + per-PR CEO approval); evidence-grounded review records;
@@ -49,8 +49,8 @@ The release line also adds `/approve-architecture`, `/challenge`, `/design-revie
 `/release-sync`, `/report-apexyard-bug`, `/request-apexyard-feature`,
 `/tutorial`, and `/walking-skeleton`.
 
-66 shell hooks enforce SDLC rules mechanically — ticket-first, migration
-<!-- feature:gate -->gate, two-marker merge gate, red-CI block, secrets scanning, branch / PR<!-- /feature:gate -->
+66 shell hooks enforce SDLC rules mechanically — ticket-first, <!-- feature:gate -->migration
+gate, two-marker merge gate, red-CI block, <!-- /feature:gate -->secrets scanning, branch / PR
 title validation, decision-record-required-for-architecture, upstream-drift
 banner, leak protection. 20 role definitions activate on triggers (label,
 diff path, prompt). Plain markdown + shell; open source; no SaaS; no vendor lock-in.
@@ -92,16 +92,16 @@ diff path, prompt). Plain markdown + shell; open source; no SaaS; no vendor lock
 - **`/handover <repo>`** — adopt an external project into the portfolio.
   Generates a handover-assessment, scores harnessability across 5
   codebase dimensions, optionally clones into `workspace/<name>/`.
-<!-- feature:readiness -->- **`/launch-check`** — production-readiness audit. 9-dimension go/no-go<!-- /feature:readiness -->
+<!-- feature:readiness -->- **`/launch-check`** — production-readiness audit. 9-dimension go/no-go
   sweep at milestone boundaries; each dimension fans out to a dedicated
   audit skill.
-- **`/decide`** — make a technical decision and record it permanently.
+<!-- /feature:readiness -->- **`/decide`** — make a technical decision and record it permanently.
   The portfolio-wide search via `/agdr` recalls "have we decided this
   before?".
 - **`/feature`, `/bug`, `/task`** — file structured tickets via 3-question
   micro-interviews; output conforms to the schema by construction.
-- **`/code-review <pr>`** — invoke Rex (code-reviewer agent) on a PR.
-<!-- feature:gate -->  Writes a SHA-bound approval marker; required by the merge gate.<!-- /feature:gate -->
+- **`/code-review <pr>`** — invoke Rex (code-reviewer agent) on a PR.<!-- feature:gate -->
+  Writes a SHA-bound approval marker; required by the merge gate.<!-- /feature:gate -->
 
 ## Constraints
 
@@ -109,8 +109,8 @@ diff path, prompt). Plain markdown + shell; open source; no SaaS; no vendor lock
   treat the fork itself as their `<new-private-repo>` repository. No `.apexyard/` symlinks,
   no nested installs. Upgrades flow via `git fetch upstream` + the
   `/update` skill.
-- **Claude Code is the canonical hook runtime** — framework adapters extend the
-<!-- feature:gate -->  gate checks to Codex, OpenCode, Pi, omp and Cursor. The rules, templates, and<!-- /feature:gate -->
+- **Claude Code is the canonical hook runtime.** <!-- feature:gate -->Framework adapters extend the
+  gate checks to Codex, OpenCode, Pi, omp and Cursor. <!-- /feature:gate -->The rules, templates, and
   roles remain framework-agnostic; harness-specific limitations are documented
   in the harness guides.
 - **Open source** — plain markdown + shell. No SaaS, no vendor lock-in, no
@@ -130,13 +130,10 @@ diff path, prompt). Plain markdown + shell; open source; no SaaS; no vendor lock
 - **`/llms.txt`** — markdown index of the apexyard marketing site per
   the llmstxt.org convention (for AI agents that fetch a structured
   index before crawling HTML)
-- **`/llms-full.txt`** — full content of all four site pages
+- **`/llms-full.txt`** — full content of the main site pages
   concatenated for one-shot LLM consumption
 - **`AGENTS.md`** at repo root — entry-point doc for visiting AI coding
   agents (Cursor, Claude Code, Aider, Cline)
-
-## Community
-
 
 ## Repository
 

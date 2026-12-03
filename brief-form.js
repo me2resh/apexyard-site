@@ -3,7 +3,9 @@
    briefEndpoint is set. An empty briefEndpoint keeps the section hidden, adds no
    header key and sends no request.
    A valid https briefEndpoint adds the "Get the brief" key to every page header
-   and shows the home page section. site.js measures the track again on the
+   and shows the home page section. It also shows each [data-brief-item]
+   element, for example the brief entry on the privacy page (#236).
+   An empty briefEndpoint leaves those elements hidden. site.js measures the track again on the
    ay:sections event.
    The body holds three keys: email, page and website (the honeypot).
    No email address goes to analytics. */
@@ -58,6 +60,17 @@
       a.setAttribute('data-brief-key', '');
       a.innerHTML = KEY_HTML;
       box.insertBefore(a, box.firstChild);
+      n += 1;
+    });
+    return n;
+  }
+
+  // #236: text about the brief (the privacy entry) shows only with the form.
+  function showItems(doc, cfg) {
+    if (!endpointOf(cfg)) return 0;
+    var n = 0;
+    Array.prototype.forEach.call(doc.querySelectorAll('[data-brief-item]'), function (el) {
+      el.hidden = false;
       n += 1;
     });
     return n;
@@ -154,10 +167,11 @@
     return true;
   }
 
-  var api = { endpointOf: endpointOf, buildBody: buildBody, helpLink: helpLink, addHeaderKey: addHeaderKey, init: init };
+  var api = { endpointOf: endpointOf, buildBody: buildBody, helpLink: helpLink, addHeaderKey: addHeaderKey, showItems: showItems, init: init };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;
   var cfg = window.APEXYARD_SITE || {};
   addHeaderKey(document, cfg);
+  showItems(document, cfg);
   init(document, window, cfg, function (u, o) { return window.fetch(u, o); });
 }());

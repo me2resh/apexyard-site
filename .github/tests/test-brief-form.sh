@@ -96,11 +96,20 @@ assert "the list has the five items in order, each with a hidden check icon and 
 promise_under_button() {
   local f
   f=$(awk '/<form class="brief__form"/,/<\/form>/' "$page")
-  [[ "$f" == *'data-brief-submit>Send me the brief</button></p>'*'<p class="brief__promise">You get one email with the link. It works for 12 months. There is an unsubscribe link in it, and nothing else is sent. <a href="/privacy#item-brief">Privacy</a></p>'* ]] &&
+  [[ "$f" == *'data-brief-submit>Send me the brief</button></p>'*'<p class="brief__promise">You get one email with the link. It works for 12 months. If you do not open it, we may send one reminder. Every email has an unsubscribe link. <a href="/privacy#item-brief">Privacy</a></p>'* ]] &&
     [[ "${f#*data-brief-submit>Send me the brief</button></p>}" == *'brief__promise'* ]]
 }
 assert "the promise line sits under the button and links to the privacy brief entry" promise_under_button
 assert "privacy.html has the item-brief anchor" file_has "$root/privacy.html" '<h3 id="item-brief">'
+# #236: the privacy entry hides with the form. Only brief-form.js shows it.
+assert "the privacy brief entry is hidden in the HTML" \
+  file_has "$root/privacy.html" '<article class="legal__item" aria-labelledby="item-brief" data-brief-item hidden>'
+only_form_links_entry() {
+  local hits
+  hits=$(git -C "$root" grep -l -F 'item-brief' -- '*.html' '*.md.gen' '*.txt' '*.xml' 'docs-site/src/**' | grep -vx -e index.html -e privacy.html)
+  [ -z "$hits" ] || { echo "    linked from: $hits"; return 1; }
+}
+assert "only the hidden form links the brief entry" only_form_links_entry
 
 # --- The track (#221, review 6158008244): a hidden section stays off the rail ---
 assert "site.js measures only sections that have a box" \
@@ -143,6 +152,13 @@ assert.strictEqual(api.endpointOf({ briefEndpoint: '' }), '');
 assert.strictEqual(api.endpointOf({ briefEndpoint: 'http://x.test/a' }), '');
 assert.strictEqual(api.endpointOf({ briefEndpoint: 'https://go.apexyard.ai/brief' }), 'https://go.apexyard.ai/brief');
 assert.deepStrictEqual(Object.keys(JSON.parse(api.buildBody('a@b.co', '/', ''))), ['email', 'page', 'website']);
+// #236: the privacy entry shows only for a valid https endpoint.
+for (const [cfg, want] of [[{ briefEndpoint: '' }, 0], [{ briefEndpoint: 'http://x.test/a' }, 0], [{}, 0], [{ briefEndpoint: 'https://go.apexyard.ai/brief' }, 1]]) {
+  const item = { hidden: true };
+  const d = { querySelectorAll: sel => (sel === '[data-brief-item]' ? [item] : []) };
+  assert.strictEqual(api.showItems(d, cfg), want);
+  assert.strictEqual(item.hidden, want === 0);
+}
 assert.strictEqual(api.helpLink({ topBarLink: '' }), '');
 assert.strictEqual(api.helpLink({}), '');
 assert.strictEqual(api.helpLink({ topBarLink: 'javascript:alert(1)' }), '');

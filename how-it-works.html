@@ -9,6 +9,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A day with ApexYard</title>
+<!-- #236 (S3): no page links this walkthrough and the sitemap leaves it out. -->
+<meta name="robots" content="noindex">
 <meta name="author" content="me2resh">
 <meta name="copyright" content="&copy; 2026 ApexYard &#183; MIT">
 <meta name="description" content="A walkthrough of one realistic day using ApexYard, for an engineering lead. Open your inbox in the morning, ship by evening.">
@@ -626,6 +628,82 @@ main { background: var(--paper); }
 <body>
 
 <a href="#main" class="skip">Skip to content</a>
+<!-- begin: consent  -  keep in sync across all site/*.html pages (#399) -->
+<!-- ============================================================
+     COOKIE CONSENT BANNER
+     Hidden if a prior choice is stored. On Accept, loads the
+     Google tag (window.ayLoadAnalytics in the gtag block, #154).
+     ============================================================ -->
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'ay-consent';
+  var el = document.getElementById('consent');
+  if (!el) return;
+  var stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  // #236 (WCAG 2.4.11): while the banner shows, the page keeps a focused
+  // element above it. Space for the banner plus 16px. The body padding lets
+  // the last links at the foot of the page scroll above the banner too.
+  function pad() {
+    document.documentElement.style.scrollPaddingBottom = el.hidden ? '' : (el.offsetHeight + 16) + 'px';
+    document.body.style.paddingBottom = el.hidden ? '' : el.offsetHeight + 'px';
+    // A page that scrolls inside its own box (game.html) reads --consent-h.
+    document.documentElement.style.setProperty('--consent-h', el.hidden ? '0px' : el.offsetHeight + 'px');
+  }
+  if (stored !== 'granted' && stored !== 'denied') {
+    el.hidden = false;
+  }
+  pad();
+  window.addEventListener('resize', pad);
+  window.addEventListener('load', pad);
+  function record(choice) {
+    if (el.hidden) return;
+    try { localStorage.setItem(KEY, choice); } catch (e) {}
+    // ga-disable stops a loaded tag from sending anything after Decline (#154).
+    if (choice === 'granted') {
+      window['ga-disable-G-G3EMR3CB02'] = false;
+      if (window.ayAnalyticsLoaded) {
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+      } else if (typeof window.ayLoadAnalytics === 'function') {
+        window.ayLoadAnalytics();
+      }
+    } else if (choice === 'denied') {
+      window['ga-disable-G-G3EMR3CB02'] = true;
+      if (window.ayAnalyticsLoaded) {
+        gtag('consent', 'update', { 'analytics_storage': 'denied' });
+      }
+    }
+    el.hidden = true;
+    pad();
+  }
+  el.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-consent]');
+    if (!btn) return;
+    record(btn.getAttribute('data-consent'));
+  });
+  // Escape dismisses the banner as "denied" - keyboard users without
+  // a mouse shouldn't be stuck with a fixed-bottom banner they cannot
+  // dismiss. "Denied" is the non-consenting default per Consent Mode v2.
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !el.hidden) {
+      record('denied');
+    }
+  });
+})();
+</script>
+<!-- end: consent -->
 
 <header class="hdr">
   <div class="hdr__bar">
@@ -864,69 +942,6 @@ main { background: var(--paper); }
     </div>
   </div>
 </footer>
-<!-- begin: consent  -  keep in sync across all site/*.html pages (#399) -->
-<!-- ============================================================
-     COOKIE CONSENT BANNER
-     Hidden if a prior choice is stored. On Accept, loads the
-     Google tag (window.ayLoadAnalytics in the gtag block, #154).
-     ============================================================ -->
-<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
-  <div class="consent__inner">
-    <p class="consent__msg">
-      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
-      <a href="/privacy">Privacy</a>.
-    </p>
-    <div class="consent__actions">
-      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
-      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
-    </div>
-  </div>
-</div>
-<script>
-(function () {
-  var KEY = 'ay-consent';
-  var el = document.getElementById('consent');
-  if (!el) return;
-  var stored = null;
-  try { stored = localStorage.getItem(KEY); } catch (e) {}
-  if (stored !== 'granted' && stored !== 'denied') {
-    el.hidden = false;
-  }
-  function record(choice) {
-    if (el.hidden) return;
-    try { localStorage.setItem(KEY, choice); } catch (e) {}
-    // ga-disable stops a loaded tag from sending anything after Decline (#154).
-    if (choice === 'granted') {
-      window['ga-disable-G-G3EMR3CB02'] = false;
-      if (window.ayAnalyticsLoaded) {
-        gtag('consent', 'update', { 'analytics_storage': 'granted' });
-      } else if (typeof window.ayLoadAnalytics === 'function') {
-        window.ayLoadAnalytics();
-      }
-    } else if (choice === 'denied') {
-      window['ga-disable-G-G3EMR3CB02'] = true;
-      if (window.ayAnalyticsLoaded) {
-        gtag('consent', 'update', { 'analytics_storage': 'denied' });
-      }
-    }
-    el.hidden = true;
-  }
-  el.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-consent]');
-    if (!btn) return;
-    record(btn.getAttribute('data-consent'));
-  });
-  // Escape dismisses the banner as "denied" - keyboard users without
-  // a mouse shouldn't be stuck with a fixed-bottom banner they cannot
-  // dismiss. "Denied" is the non-consenting default per Consent Mode v2.
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !el.hidden) {
-      record('denied');
-    }
-  });
-})();
-</script>
-<!-- end: consent -->
 
 <script src="/copy-for-ai.js" defer></script>
 <script src="/nav-toggle.js" defer></script>

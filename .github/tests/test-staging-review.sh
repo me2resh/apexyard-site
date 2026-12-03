@@ -154,9 +154,22 @@ no_sample() {
 }
 assert "index.html holds no sample metrics" no_sample "$root/index.html"
 assert "index.md.gen holds no sample metrics" no_sample "$root/index.md.gen"
-# #204: the customer story slots are public and empty, each marked Preview. No quote is invented.
+# #204: the customer story slots are empty, each marked Preview. No quote is invented.
 slots_preview() { [ "$(grep -c 'class="quote-slot"' "$root/index.html")" -ge 3 ] && ! grep -Fq 'blockquote' "$root/index.html"; }
 assert "index.html holds several empty customer story slots marked Preview" slots_preview
+# #236: the slots sit behind the upcoming flag, so the production build has none.
+slots_flagged() { grep -Fq '<div data-feature="upcoming" class="quotes"' "$root/index.html"; }
+assert "the story slots sit behind the upcoming flag" slots_flagged
+slots_off_in_production() {
+  local out
+  out=$(mktemp -d "${TMPDIR:-/tmp}/slots.XXXXXX")
+  "$root/.github/scripts/apply-features.sh" "$root" "$out/site" build >/dev/null || { rm -rf "$out"; return 1; }
+  ! grep -Eq 'quote-slot|A slot for a customer story' "$out/site/index.html"
+  local rc=$?
+  rm -rf "$out"
+  return $rc
+}
+assert "the production build shows no story slot" slots_off_in_production
 
 # --- 6. Review page ---
 assert "previews.html exists" test -f "$root/previews.html"
@@ -188,15 +201,36 @@ prod_job() {
     on
   ' "$prod"
 }
-prod_excludes() {
-  local needle="$1"
-  prod_job | grep -vE '^\s*#' | grep -Fq -- "$needle"
+
+# #236: production uploads the public-tree.sh folder. Run the exact
+# public-tree.sh step of deploy-production on a production-flag build, and
+# check that the folder holds neither staging-only file. The job text is read
+# into a variable first: a `grep -q` at the end of a pipe exits early, and
+# under pipefail the broken pipe upstream fails the check on Linux.
+# shellcheck disable=SC2016 # the patterns match literal $ names in the workflow
+prod_tree_lacks() { # <file>...
+  local job line tmp rc=0 f
+  job=$(prod_job | grep -vE '^\s*#')
+  line=$(grep -E 'run: \.github/scripts/public-tree\.sh "\$RUNNER_TEMP/featured" "\$RUNNER_TEMP/published"' <<<"$job")
+  [ "$(grep -c . <<<"$line")" -eq 1 ] || { echo "    deploy-production has no single public-tree.sh step"; return 1; }
+  grep -Fq 'aws s3 sync "$RUNNER_TEMP/published" "s3://${BUCKET_PROD}"' <<<"$job" || { echo "    deploy-production does not sync the public tree"; return 1; }
+  tmp=$(mktemp -d "${TMPDIR:-/tmp}/prod-tree.XXXXXX")
+  "$root/.github/scripts/apply-features.sh" "$root" "$tmp/featured" build >/dev/null || rc=1
+  if [ "$rc" -eq 0 ]; then
+    (cd "$root" && export RUNNER_TEMP="$tmp" && eval "${line#*run: }") >/dev/null || rc=1
+  fi
+  [ -f "$tmp/published/index.html" ] || rc=1
+  for f in "$@"; do
+    if [ -e "$tmp/published/$f" ]; then echo "    production tree holds $f"; rc=1; fi
+  done
+  rm -rf "$tmp"
+  return "$rc"
 }
 
-assert "deploy-production sync excludes previews.html" \
-  prod_excludes '--exclude "previews.html"'
-assert "deploy-production sync excludes staging-only.js" \
-  prod_excludes '--exclude "staging-only.js"'
+assert "the production public tree holds no previews.html" \
+  prod_tree_lacks previews.html
+assert "the production public tree holds no staging-only.js" \
+  prod_tree_lacks staging-only.js
 
 assert "staging deploy has no exclude for previews.html" \
   file_lacks "$staging" '--exclude "previews.html"'

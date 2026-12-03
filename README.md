@@ -13,7 +13,9 @@ Hand-authored HTML pages (`index.html`, `architecture.html`, `skills.html`, `how
 GitHub Actions sync the repo root to S3 and then clear the CloudFront cache. There is no root build step. The `docs-site/` sub-build makes the `/docs` pages.
 
 - **Staging** (`staging.apexyard.ai`, basic auth): a push to `staging` runs `deploy-staging-v2.yml`.
-- **Production** (`apexyard.ai`): a push to `main` runs `deploy-aws.yml`. The production job waits for approval on the GitHub `production` environment. It does not upload the staging-only files (`previews.html`, `staging-only.js`).
+- **Production** (`apexyard.ai`): a push to `main` runs `deploy-aws.yml`. The production job waits for approval on the GitHub `production` environment. It does not upload the staging-only files (`previews.html`, `staging-only.js`). It publishes the `/docs` sub-build and fails when `/docs` does not return 200.
+
+Each deploy copies only the public files into its upload folder with `.github/scripts/public-tree.sh` (an allowlist). Repo tooling such as `.claude/`, `.githooks/`, `CLAUDE.md` and the raw `*.md.gen` files stays off the site. `AGENTS.md` is public. `.github/tests/test-public-tree.sh` checks the list.
 
 Each deploy uploads every `.md.gen` file at its clean `.md` key with the `text/markdown` type. A CloudFront Function serves extensionless paths such as `/game` from the matching `.html` file. The CloudFront distributions, the function and any response headers live in the infrastructure repository, not here.
 
@@ -140,6 +142,10 @@ Before #171, the block showed a rolling 90-day pull request count and a count of
 `.github/workflows/shell-tests.yml` shellchecks the shell scripts and runs every `.github/tests/test-*.sh` — currently the CloudFront invalidation guard (#48), the count verifier (#69), and the derive library plus its README-sync assertion (#72). It also triggers on `README.md` and `og/render.sh`, because both are now bound to `derive-counts.sh`: a README edit that desyncs the definition block, or a `render.sh` edit that breaks the source, has to fail somewhere.
 
 It still does **not** run on a PR that only edits page content. Counts are therefore verified by running `verify-counts.sh` yourself, not by CI; wiring that to run per-PR needs a decision about cloning the framework repo in CI and pinning the ref.
+
+## Harness marks
+
+`img/harness/` holds the marks for Claude Code (`claudecode`), Cursor (`cursor`), OpenCode (`opencode`) and Pi (`pi`), copied unchanged from simple-icons 16.39.0 (CC0-1.0); each mark remains the property of its owner. simple-icons 16.39.0 has no mark for Codex (OpenAI) or omp, so the site shows those names as text (#236).
 
 ## Feature flags
 

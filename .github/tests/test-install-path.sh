@@ -6,7 +6,8 @@
 #   - the file in the repo matches the SHA-256 in install.source;
 #   - the staging workflow copies to install.html with type and cache;
 #   - every bucket-writing sync excludes install, install.html and
-#     install.source (docs sync in deploy-staging-v2.yml is exempt);
+#     install.source (the docs syncs in deploy-staging-v2.yml and
+#     deploy-aws.yml are exempt);
 #   - the production workflow does not publish install or install.html.
 
 set -uo pipefail
@@ -115,7 +116,7 @@ assert "staging has no s3 cp to key /install" \
 
 # Every bucket-writing sync excludes the three keys. Docs sync is exempt.
 assert_syncs_exclude_install "$staging" "staging-v2" "\\\$out/docs"
-assert_syncs_exclude_install "$prod" "deploy-aws"
+assert_syncs_exclude_install "$prod" "deploy-aws" "\\\$out/docs"
 assert_syncs_exclude_install "$staging_manual" "deploy-aws-staging"
 assert_syncs_exclude_install "$preview" "preview-deploy"
 

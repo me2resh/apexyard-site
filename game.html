@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You vs. the LLM — an ApexYard game</title>
 <meta name="description" content="Think you understand how AI actually works? Prove it. A fast, fun game across tokens, embeddings, RAG, prompt injection, and the agent loop — score it and challenge your friends. An ApexYard game.">
 <link rel="canonical" href="https://apexyard.ai/game">
@@ -65,7 +65,8 @@
     line-height:1.5;-webkit-font-smoothing:antialiased;
     overflow:hidden;
   }
-  #app{display:flex;flex-direction:column;height:100vh;height:100dvh;}
+  /* #236: while the cookie banner shows, the app ends above it (--consent-h). */
+  #app{display:flex;flex-direction:column;height:100vh;height:calc(100dvh - var(--consent-h, 0px));}
   /* ============ HEADER ============ */
   header{
     padding:16px 24px;border-bottom:1px solid var(--line);
@@ -916,6 +917,18 @@
 <!-- end: gtag -->
 </head>
 <body>
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
 <div id="app">
   <header>
     <a class="logo" href="/" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:9px;">
@@ -2842,18 +2855,6 @@ renderIntro();
      Hidden if a prior choice is stored. On Accept, loads the
      Google tag (window.ayLoadAnalytics in the gtag block, #154).
      ============================================================ -->
-<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
-  <div class="consent__inner">
-    <p class="consent__msg">
-      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
-      <a href="/privacy">Privacy</a>.
-    </p>
-    <div class="consent__actions">
-      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
-      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
-    </div>
-  </div>
-</div>
 <script>
 (function () {
   var KEY = 'ay-consent';
@@ -2861,9 +2862,21 @@ renderIntro();
   if (!el) return;
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) {}
+  // #236 (WCAG 2.4.11): while the banner shows, the page keeps a focused
+  // element above it. Space for the banner plus 16px. The body padding lets
+  // the last links at the foot of the page scroll above the banner too.
+  function pad() {
+    document.documentElement.style.scrollPaddingBottom = el.hidden ? '' : (el.offsetHeight + 16) + 'px';
+    document.body.style.paddingBottom = el.hidden ? '' : el.offsetHeight + 'px';
+    // A page that scrolls inside its own box (game.html) reads --consent-h.
+    document.documentElement.style.setProperty('--consent-h', el.hidden ? '0px' : el.offsetHeight + 'px');
+  }
   if (stored !== 'granted' && stored !== 'denied') {
     el.hidden = false;
   }
+  pad();
+  window.addEventListener('resize', pad);
+  window.addEventListener('load', pad);
   function record(choice) {
     if (el.hidden) return;
     try { localStorage.setItem(KEY, choice); } catch (e) {}
@@ -2882,6 +2895,7 @@ renderIntro();
       }
     }
     el.hidden = true;
+    pad();
   }
   el.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-consent]');

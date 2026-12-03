@@ -116,10 +116,12 @@ try:
     if src==out or src in out.parents: fail('out-dir must be outside src-dir')
     if out.exists(): fail('out-dir already exists; use a fresh directory')
     shutil.copytree(src,out,ignore=shutil.ignore_patterns('.git','node_modules'),symlinks=True)
-    # Source and tooling are not public site assets.
+    # Source and tooling are not public site assets. AGENTS.md stays: it is
+    # the entry point for visiting coding agents, and production serves it
+    # (#236). public-tree.sh then keeps only the public files.
     for directory in ('docs-site', 'handbooks', 'og/templates'):
         shutil.rmtree(out/directory, ignore_errors=True)
-    for filename in ('README.md', 'AGENTS.md', 'og/README.md'):
+    for filename in ('README.md', 'og/README.md'):
         (out/filename).unlink(missing_ok=True)
     # Never follow source symlinks into files outside the deploy tree.
     for p in list(out.rglob('*')):

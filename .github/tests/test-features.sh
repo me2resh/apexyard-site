@@ -148,7 +148,8 @@ python3 -I - "$root/.github/workflows/deploy-aws.yml" <<'PYCODE'
 from pathlib import Path
 import sys
 text=Path(sys.argv[1]).read_text()
-assert text.count('SITE_FEATURES: ${{ vars.SITE_FEATURES_PRODUCTION }}') == 2
+# #236: staging site, production site, production docs build, production docs filter.
+assert text.count('SITE_FEATURES: ${{ vars.SITE_FEATURES_PRODUCTION }}') == 4
 assert 'SITE_FEATURES: ${{ vars.SITE_FEATURES }}' not in text
 print('PASS main staging and production read the live feature list')
 PYCODE

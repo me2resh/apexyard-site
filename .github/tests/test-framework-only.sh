@@ -39,7 +39,9 @@ check('roles, skills, agents and hooks stay', all(re.search(r'\b' + n + r'\b', t
 check('stars and forks badges share one row', len(re.findall(r'<div class="proof__repo">(?:(?!</div>).)*stars(?:(?!</div>).)*forks', home, re.S)) == 1)
 css = (src / 'product.css').read_text()
 check('the badge row has a gap', re.search(r'\.proof__repo \{[^}]*gap:', css) is not None)
-check('three empty customer slots marked Preview', home.count('class="quote-slot"') >= 3 and home.count('mock__tag">Preview') >= 3 and 'blockquote' not in home)
+# #236: the empty slots stay off production (free flag) and return with `upcoming`.
+check('no customer story slot with the free flag', 'quote-slot' not in home and 'A slot for a customer story' not in text)
+check('three empty customer slots marked Preview with every flag', home_all.count('class="quote-slot"') >= 3 and home_all.count('mock__tag">Preview') >= 3 and 'blockquote' not in home_all)
 check('the slots are public, not staging-only', 'data-staging-only' not in home)
 # Hero
 check('the free-checks hint is hidden (free)', 'class="hero__hint"' not in home)

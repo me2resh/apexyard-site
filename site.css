@@ -335,6 +335,10 @@ main { position: relative; }
 
 /* Home: first viewport */
 .hero { display: flex; flex-direction: column; min-height: calc(100svh - var(--hdr)); background: var(--panel-deep); --focus: var(--named); }
+/* #236 (A2): in the dark theme the --named ring is under 3:1 on the gate card.
+   The lighter tone measures 5.7:1 or more on the dark card and page tones. */
+:root[data-theme="dark"] .hero { --focus: var(--named-lit); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero { --focus: var(--named-lit); } }
 .hero__top {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23.5rem);
   gap: 1.5rem 3rem; align-items: end;
@@ -1685,6 +1689,16 @@ main#main.nf { padding: 3rem var(--gutter); }
 .hero-crew__fine .hero__hint, .hero-crew__fine .hero__works { margin: 0; font-size: .9375rem; color: var(--ink-2); }
 /* #216: the agent-compatibility line is one short sentence. It uses the full width on wide screens. */
 .hero-crew__fine .hero__works { max-width: none; }
+/* #236: harness marks from simple-icons, local SVG files. A mask paints each
+   mark in the text colour, so it follows the theme. */
+.harness { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin: 0; padding: 0; list-style: none; font-size: .875rem; color: var(--ink-2); }
+.harness li { display: inline-flex; align-items: center; gap: .4rem; }
+.harness__mark { flex: none; display: inline-block; width: 18px; height: 18px; background-color: var(--ink); -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat; }
+.harness__mark--claudecode { --mark: url(/img/harness/claudecode.svg); }
+.harness__mark--cursor { --mark: url(/img/harness/cursor.svg); }
+.harness__mark--opencode { --mark: url(/img/harness/opencode.svg); }
+.harness__mark--pi { --mark: url(/img/harness/pi.svg); }
+.faq__ask-text .harness--ask { margin-top: .75rem; }
 /* #216: Star on GitHub. The count shows only when it loads (gh-stars.js). */
 .gh-star { display: inline-flex; align-items: center; gap: .5rem; }
 .gh-star__ico { width: 16px; height: 16px; flex: none; }
@@ -2283,6 +2297,17 @@ html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
 .faq__card h3 { font-size: clamp(1.25rem, 1.8vw, 1.4375rem); line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
 .faq__card .faq__atext, .faq__a .faq__atext { color: var(--ink-2); line-height: 1.6; max-width: 70ch; }
 .faq__card .faq__more { margin-top: auto; }
+/* #236: on two columns the meta row, the question, the answer and the link
+   share their row heights across the two cards, so each answer starts at the
+   same height when one question wraps. One column keeps the flex stack, so a
+   card has no empty row at its foot. */
+@media (min-width: 900px) {
+  @supports (grid-template-rows: subgrid) {
+    .faq__pinned { column-gap: 1rem; row-gap: 0; }
+    .faq__card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: .75rem; align-content: start; }
+    .faq__card .faq__more { margin-top: 0; align-self: end; }
+  }
+}
 .faq__more a {
   display: inline-flex; align-items: center; gap: .3em; min-height: 44px;
   color: var(--brand-ink); font-weight: 600; text-decoration: none;
