@@ -200,7 +200,17 @@
   if (banner) {
     var stored = null;
     try { stored = localStorage.getItem(KEY); } catch (e) {}
+    // #236 (WCAG 2.4.11): while the banner shows, the page keeps a focused
+    // element above it. Space for the banner plus 16px. The body padding lets
+    // the last links at the foot of the page scroll above the banner too.
+    var pad = function () {
+      document.documentElement.style.scrollPaddingBottom = banner.hidden ? '' : (banner.offsetHeight + 16) + 'px';
+      document.body.style.paddingBottom = banner.hidden ? '' : banner.offsetHeight + 'px';
+    };
     if (stored !== 'granted' && stored !== 'denied') banner.hidden = false;
+    pad();
+    window.addEventListener('resize', pad);
+    window.addEventListener('load', pad);
     var record = function (choice) {
       if (banner.hidden) return;
       try { localStorage.setItem(KEY, choice); } catch (e) {}
@@ -218,6 +228,7 @@
         if (analyticsOn()) window.gtag('consent', 'update', { analytics_storage: 'denied' });
       }
       banner.hidden = true;
+      pad();
     };
     banner.addEventListener('click', function (e) {
       var b = e.target.closest('[data-consent]');
@@ -238,6 +249,7 @@
           window.gtag('consent', 'update', { analytics_storage: 'denied' });
         }
         banner.hidden = false;
+        pad();
         var first = banner.querySelector('[data-consent]');
         if (first) first.focus();
       });

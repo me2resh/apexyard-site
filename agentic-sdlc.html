@@ -15,6 +15,41 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="text/markdown" href="/agentic-sdlc.md">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ApexYard">
+<meta property="og:url" content="https://apexyard.ai/agentic-sdlc">
+<meta property="og:title" content="The agentic SDLC: same life cycle, different hands | ApexYard">
+<meta property="og:description" content="The phases of software do not change when agents write the code. See each phase of the SDLC you know next to its agentic version.">
+<meta property="og:image" content="https://apexyard.ai/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://apexyard.ai/agentic-sdlc">
+<meta name="twitter:title" content="The agentic SDLC: same life cycle, different hands | ApexYard">
+<meta name="twitter:description" content="The phases of software do not change when agents write the code. See each phase of the SDLC you know next to its agentic version.">
+<meta name="twitter:image" content="https://apexyard.ai/og/index.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "url": "https://apexyard.ai/agentic-sdlc",
+  "name": "The agentic SDLC: same life cycle, different hands",
+  "headline": "The agentic SDLC",
+  "description": "The phases of software do not change when agents write the code. See each phase of the SDLC you know next to its agentic version.",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "copyrightYear": "2026",
+  "copyrightHolder": { "@type": "Person", "name": "me2resh", "url": "https://me2resh.com" },
+  "author": { "@type": "Person", "name": "me2resh", "url": "https://me2resh.com" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ApexYard",
+    "url": "https://apexyard.ai/",
+    "logo": "https://apexyard.ai/favicon.svg"
+  },
+  "license": "https://opensource.org/licenses/MIT"
+}
+</script>
 <meta name="theme-color" content="#EEF1F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1B2E" media="(prefers-color-scheme: dark)">
 <script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -64,7 +99,7 @@
 .sdlc-pick:hover { border-color: var(--brand-ink); }
 .sdlc-num { font: 500 .8125rem/1 var(--mono); color: var(--ink-3); }
 .sdlc-pick[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
-.sdlc-pick[aria-pressed="true"] .sdlc-num { color: var(--on-brand); opacity: .85; }
+.sdlc-pick[aria-pressed="true"] .sdlc-num { color: var(--on-brand); }
 
 .sdlc-old, .sdlc-new {
   background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .75rem;
@@ -178,6 +213,18 @@
 <body>
 
 <a href="#main" class="skip">Skip to content</a>
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
 
 <header class="hdr">
   <div class="hdr__bar">
@@ -427,19 +474,6 @@
     </div>
   </div>
 </footer>
-
-<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
-  <div class="consent__inner">
-    <p class="consent__msg">
-      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
-      <a href="/privacy">Privacy</a>.
-    </p>
-    <div class="consent__actions">
-      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
-      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
-    </div>
-  </div>
-</div>
 
 <script type="application/json" id="sdlc-data">
 [

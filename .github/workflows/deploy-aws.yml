@@ -32,6 +32,40 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # #236. Build the /docs sub-build for production, as deploy-staging-v2.yml
+  # does for staging. This job runs npm, so it gets no AWS access and reads no
+  # secret. It passes only the built docs files on, as the `docs-site`
+  # artifact. approve-production waits for it, so the approval comes after
+  # the docs build passes.
+  docs:
+    name: build /docs
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+      - name: Build and check the docs
+        # SITE_FEATURES leaves the sidebar group, pages, search entries and
+        # links of a feature that is off out of the build (#202).
+        env:
+          SITE_FEATURES: ${{ vars.SITE_FEATURES_PRODUCTION }}
+        run: .github/scripts/build-docs.sh "$RUNNER_TEMP/docs-out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: docs-site
+          path: ${{ runner.temp }}/docs-out
+          retention-days: 1
+          if-no-files-found: error
+
   deploy-staging:
     name: deploy staging
     runs-on: ubuntu-latest
@@ -45,7 +79,11 @@ jobs:
       - name: Apply feature flags
         env:
           SITE_FEATURES: ${{ vars.SITE_FEATURES_PRODUCTION }}
-        run: .github/scripts/apply-features.sh . "$RUNNER_TEMP/published" "$SITE_FEATURES"
+        run: .github/scripts/apply-features.sh . "$RUNNER_TEMP/featured" "$SITE_FEATURES"
+
+      # #236: copy only the public files. Repo tooling and *.md.gen stay off.
+      - name: Keep only the public site files
+        run: .github/scripts/public-tree.sh "$RUNNER_TEMP/featured" "$RUNNER_TEMP/published"
 
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
@@ -61,6 +99,7 @@ jobs:
             --exclude ".github/*" \
             --exclude "og/node_modules/*" \
             --exclude "docs/*" \
+            --exclude "docs.html" \
             --exclude "og/templates/*" \
             --exclude "og/render*" \
             --exclude "og/package*.json" \
@@ -77,11 +116,13 @@ jobs:
       - name: Send pages, stylesheets and scripts with no-cache (staging)
         run: .github/scripts/publish-no-cache.sh "$RUNNER_TEMP/published" "$BUCKET_STAGING"
 
-      - name: Publish markdown alternates to staging
+      # #236: public-tree.sh writes each *.md.gen at its clean .md name. Send
+      # every top-level markdown file again with the markdown type.
+      - name: Publish markdown files to staging
         run: |
           shopt -s nullglob
-          for f in "$RUNNER_TEMP"/published/*.md.gen; do
-            key="$(basename "${f%.gen}")"
+          for f in "$RUNNER_TEMP"/published/*.md; do
+            key="$(basename "$f")"
             echo "publish $f -> s3://${BUCKET_STAGING}/${key}"
             aws s3 cp "$f" "s3://${BUCKET_STAGING}/${key}" \
               --content-type "text/markdown; charset=utf-8"
@@ -104,7 +145,7 @@ jobs:
 
   approve-production:
     name: approve production
-    needs: deploy-staging
+    needs: [deploy-staging, docs]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Approval gate only. This job must not assume the AWS role.
@@ -129,7 +170,25 @@ jobs:
       - name: Apply feature flags
         env:
           SITE_FEATURES: ${{ vars.SITE_FEATURES_PRODUCTION }}
-        run: .github/scripts/apply-features.sh . "$RUNNER_TEMP/published" "$SITE_FEATURES"
+        run: .github/scripts/apply-features.sh . "$RUNNER_TEMP/featured" "$SITE_FEATURES"
+
+      # #236: copy only the public files. Repo tooling and *.md.gen stay off.
+      # The staging-only files and the install script do not go to production.
+      - name: Keep only the public site files
+        run: .github/scripts/public-tree.sh "$RUNNER_TEMP/featured" "$RUNNER_TEMP/published" previews.html staging-only.js install
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: docs-site
+          path: ${{ runner.temp }}/docs-out
+
+      - name: Apply docs feature flags
+        env:
+          SITE_FEATURES: ${{ vars.SITE_FEATURES_PRODUCTION }}
+        run: |
+          .github/scripts/apply-features.sh "$RUNNER_TEMP/docs-out" "$RUNNER_TEMP/docs-featured" "$SITE_FEATURES"
+          rm -rf "$RUNNER_TEMP/docs-out"
+          mv "$RUNNER_TEMP/docs-featured" "$RUNNER_TEMP/docs-out"
 
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
@@ -146,6 +205,7 @@ jobs:
             --exclude ".github/*" \
             --exclude "og/node_modules/*" \
             --exclude "docs/*" \
+            --exclude "docs.html" \
             --exclude "og/templates/*" \
             --exclude "og/render*" \
             --exclude "og/package*.json" \
@@ -165,17 +225,75 @@ jobs:
       - name: Send pages, stylesheets and scripts with no-cache (production)
         run: .github/scripts/publish-no-cache.sh "$RUNNER_TEMP/published" "$BUCKET_PROD" previews.html staging-only.js
 
-      - name: Publish markdown alternates to production
+      # #236: public-tree.sh writes each *.md.gen at its clean .md name. Send
+      # every top-level markdown file again with the markdown type.
+      - name: Publish markdown files to production
         run: |
           shopt -s nullglob
-          for f in "$RUNNER_TEMP"/published/*.md.gen; do
-            key="$(basename "${f%.gen}")"
+          for f in "$RUNNER_TEMP"/published/*.md; do
+            key="$(basename "$f")"
             echo "publish $f -> s3://${BUCKET_PROD}/${key}"
             aws s3 cp "$f" "s3://${BUCKET_PROD}/${key}" \
               --content-type "text/markdown; charset=utf-8"
           done
 
+      - name: Publish the docs sub-build to production
+        # #236, copied from deploy-staging-v2.yml. build-docs.sh writes
+        # docs.html (the /docs home) and docs/ (every other docs file). The
+        # site sync above excludes both paths, so its --delete does not
+        # remove them.
+        run: |
+          out="$RUNNER_TEMP/docs-out"
+          test -f "$out/docs.html"
+          test -f "$out/docs/pagefind/pagefind.js"
+          aws s3 sync "$out/docs" "s3://${BUCKET_PROD}/docs" \
+            --delete \
+            --only-show-errors \
+            --no-follow-symlinks
+          # #234: docs pages are checked on every visit (no-cache), so a page
+          # never points at hashed assets that a later build removed. The
+          # content-hashed _astro files change name on every build, so they
+          # can be cached for a year.
+          aws s3 cp "$out/docs" "s3://${BUCKET_PROD}/docs" \
+            --recursive \
+            --exclude "*" \
+            --include "*.html" \
+            --only-show-errors \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "no-cache"
+          if [ -d "$out/docs/_astro" ]; then
+            aws s3 cp "$out/docs/_astro" "s3://${BUCKET_PROD}/docs/_astro" \
+              --recursive \
+              --only-show-errors \
+              --cache-control "public, max-age=31536000, immutable"
+          fi
+          aws s3 cp "$out/docs.html" "s3://${BUCKET_PROD}/docs.html" \
+            --only-show-errors \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "no-cache"
+          echo "published $(find "$out/docs" -name '*.html' | wc -l | tr -d ' ') docs pages and docs.html"
+
       - name: Invalidate production CloudFront
         env:
           STACK_HINT: the apexyard-site stack
         run: .github/scripts/invalidate-cloudfront.sh
+
+      # #236: fail the job when production does not serve the docs. The
+      # invalidation can take a few minutes, so the check tries again.
+      - name: Check that production serves /docs
+        run: |
+          for path in /docs /docs/quickstart/start-here; do
+            url="https://${SITE_DOMAIN}${path}"
+            code=""
+            for attempt in 1 2 3 4 5 6 7 8 9 10; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url") || code="000"
+              [ "$code" = "200" ] && break
+              echo "try ${attempt}: ${url} returned ${code}"
+              sleep 30
+            done
+            if [ "$code" != "200" ]; then
+              echo "::error::${url} returned ${code}, not 200"
+              exit 1
+            fi
+            echo "ok ${url} 200"
+          done

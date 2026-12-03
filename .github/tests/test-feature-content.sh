@@ -55,7 +55,7 @@ assert not failed, 'all-on content changed: '+', '.join(failed)
 print(f'PASS all-on visible text: {count} published text files')
 PY
 }
-"$src/.github/scripts/apply-features.sh" "$src" "$tmp/out" build,buildpage,gate,readiness,pricing,cockpit
+"$src/.github/scripts/apply-features.sh" "$src" "$tmp/out" build,buildpage,gate,readiness,pricing,cockpit,upcoming
 check_content "$src" "$tmp/out"
 
 # A broken all-on filter that drops visible source text must be detected.

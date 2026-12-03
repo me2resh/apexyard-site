@@ -81,6 +81,18 @@
 <body data-home>
 
 <a href="#main" class="skip">Skip to content</a>
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
 
 <header class="hdr">
   <div class="hdr__bar">
@@ -260,6 +272,15 @@
     <div class="wrap hero-crew__fine">
       <p class="hero__hint" data-feature="pricing"><!--{{PLAN_HINT}}--><!--/{{PLAN_HINT}}--></p>
       <p class="hero__works">Agent agnostic. Works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.</p>
+      <!-- #236: the marks come from simple-icons (see README). The sentence above names each tool, so the row is hidden from assistive technology. Codex and omp have no mark there, so the row shows their names only. -->
+      <ul class="harness" aria-hidden="true">
+        <li><span class="harness__mark harness__mark--claudecode"></span>Claude Code</li>
+        <li>Codex</li>
+        <li><span class="harness__mark harness__mark--cursor"></span>Cursor</li>
+        <li><span class="harness__mark harness__mark--opencode"></span>OpenCode</li>
+        <li><span class="harness__mark harness__mark--pi"></span>Pi</li>
+        <li>omp</li>
+      </ul>
     </div>
   </section>
 
@@ -332,7 +353,8 @@
         <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener"><img src="https://img.shields.io/github/stars/me2resh/apexyard?style=flat-square&amp;logo=github&amp;label=stars&amp;color=2F6DF6" alt="GitHub stars, live count" width="104" height="20" loading="lazy"></a>
         <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener"><img src="https://img.shields.io/github/forks/me2resh/apexyard?style=flat-square&amp;logo=github&amp;label=forks&amp;color=2F6DF6" alt="GitHub forks, live count" width="102" height="20" loading="lazy"></a>
       </div>
-      <div class="quotes" role="group" aria-label="Customer stories">
+      <!-- #236: the empty story slots stay off production. `upcoming` is off there. -->
+      <div data-feature="upcoming" class="quotes" role="group" aria-label="Customer stories">
         <figure class="quote-slot"><div class="quote-slot__body" aria-hidden="true"><span></span><span></span><span></span></div><figcaption class="quote-slot__note"><span class="mock__tag">Preview</span> A slot for a customer story. It shows no quote until a customer approves one.</figcaption></figure>
         <figure class="quote-slot"><div class="quote-slot__body" aria-hidden="true"><span></span><span></span><span></span></div><figcaption class="quote-slot__note"><span class="mock__tag">Preview</span> A slot for a customer story. It shows no quote until a customer approves one.</figcaption></figure>
         <figure class="quote-slot"><div class="quote-slot__body" aria-hidden="true"><span></span><span></span><span></span></div><figcaption class="quote-slot__note"><span class="mock__tag">Preview</span> A slot for a customer story. It shows no quote until a customer approves one.</figcaption></figure>
@@ -446,6 +468,7 @@
       <div class="faq__ask t-dark">
         <div class="faq__ask-text">
           <h3>Still not sure? Ask your own agent.</h3>
+          <p class="harness harness--ask" aria-hidden="true"><span class="harness__mark harness__mark--claudecode"></span><span class="harness__name">Codex</span><span class="harness__mark harness__mark--cursor"></span></p>
           <p>Paste this into Claude Code, Codex or Cursor, inside the repository you want to check. Your agent reads the text of this site and looks at your code. Your code stays with your agent.</p>
         </div>
         <div class="cmd">
@@ -582,7 +605,7 @@
               <label><input type="checkbox" id="brief-updates" disabled> Send me updates</label>
             </div>
             <p><button type="submit" class="btn btn--primary" data-brief-submit>Send me the brief</button></p>
-            <p class="brief__promise">You get one email with the link. It works for 12 months. There is an unsubscribe link in it, and nothing else is sent. <a href="/privacy#item-brief">Privacy</a></p>
+            <p class="brief__promise">You get one email with the link. It works for 12 months. If you do not open it, we may send one reminder. Every email has an unsubscribe link. <a href="/privacy#item-brief">Privacy</a></p>
           </form>
           <div class="brief__done" id="brief-done" tabindex="-1" hidden>
             <p class="brief__done-title">Check your inbox</p>
@@ -618,19 +641,6 @@
     </div>
   </div>
 </footer>
-
-<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
-  <div class="consent__inner">
-    <p class="consent__msg">
-      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
-      <a href="/privacy">Privacy</a>.
-    </p>
-    <div class="consent__actions">
-      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
-      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
-    </div>
-  </div>
-</div>
 
 <script src="/claims.js" defer></script>
 <script src="/product.js" defer></script>

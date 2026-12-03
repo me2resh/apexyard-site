@@ -67,6 +67,18 @@
 <body data-feature="buildpage">
 
 <a href="#main" class="skip">Skip to content</a>
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
 
 <header class="hdr">
   <div class="hdr__bar">
@@ -285,19 +297,6 @@ $ cd &lt;new-private-repo&gt;
     </div>
   </div>
 </footer>
-
-<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
-  <div class="consent__inner">
-    <p class="consent__msg">
-      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
-      <a href="/privacy">Privacy</a>.
-    </p>
-    <div class="consent__actions">
-      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
-      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
-    </div>
-  </div>
-</div>
 
 <script src="/claims.js" defer></script>
 <script src="/product.js" defer></script>

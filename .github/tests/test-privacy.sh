@@ -240,10 +240,18 @@ brief_entry_complete() {
   e=$(brief_entry)
   [[ "$e" == *'<h3 id="item-brief">Brief request</h3>'* ]] &&
     [[ "$e" == *'your email address, the page, the time and whether you opened the brief'* ]] &&
-    [[ "$e" == *'We delete request-only data after 12 months.'* ]] &&
+    [[ "$e" == *'We send you one email with the link.'* ]] &&
+    [[ "$e" == *'If you do not open the brief, we may send one reminder about it.'* ]] &&
+    [[ "$e" == *'only after a person at ApexScript Ltd approves it'* ]] &&
+    [[ "$e" == *'A reminder holds no offers.'* ]] &&
+    [[ "$e" == *'ApexMuster, keeps a one-way hash of your IP address for up to 2 hours'* ]] &&
+    [[ "$e" != *'one hour'* ]] &&
     [[ "$e" == *'AWS stores the data in London.'* ]] &&
     [[ "$e" == *'Information Commissioner'* ]] &&
-    [[ "$e" == *'<dt>Lawful basis</dt><dd>Our legitimate interests in sending the brief that you asked for and in one check that it arrived. For updates, your consent. You can withdraw it at any time.</dd>'* ]]
+    [[ "$e" == *'<dt>Why</dt>'* ]] &&
+    [[ "$e" == *'<dt>How long</dt><dd>We delete request-only data after 12 months.'* ]] &&
+    [[ "$e" == *'<dt>Lawful basis</dt><dd>Our legitimate interests in sending the brief that you asked for and at most one reminder about it.</dd>'* ]] &&
+    [[ "$e" != *'nothing else'* ]]
 }
 assert "privacy.html has the brief request entry, with its lawful basis" brief_entry_complete
 
@@ -265,6 +273,29 @@ meta_names_brief() {
   [ "$(grep -cF 'waitlist and brief requests' "$page")" -eq 3 ] && ! grep -Fq 'demo requests' "$page"
 }
 assert "the three meta descriptions name brief requests, not demo requests" meta_names_brief
+
+# --- #236 (C3): analytics retention and the Google Analytics cookies ---
+analytics_entry() { awk '/id="item-analytics"/,/<\/article>/' "$page"; }
+analytics_how_long() { analytics_entry | grep -Fq '<dt>How long</dt><dd>Google Analytics keeps the visit data for 14 months at most'; }
+assert "the analytics entry states how long" analytics_how_long
+cookies_part() { awk '/id="cookies"/,/id="recipients"/' "$page"; }
+cookies_named() {
+  local c
+  c=$(cookies_part)
+  [[ "$c" == *'<code>_ga</code>'*'2 years'* ]] && [[ "$c" == *'<code>_ga_G3EMR3CB02</code>'*'2 years'* ]]
+}
+assert "the Cookies part names _ga and _ga_G3EMR3CB02 and their duration" cookies_named
+each_item_has_how_long() {
+  python3 -I - "$page" <<'PY'
+import re, sys
+page = open(sys.argv[1], encoding='utf-8').read()
+items = re.findall(r'<article class="legal__item".*?</article>', page, re.S)
+bad = [re.search(r'id="([^"]+)"', a)[1] for a in items if '<dt>How long</dt>' not in a]
+print('    no How long row: ' + ', '.join(bad)) if bad else None
+sys.exit(1 if bad or not items else 0)
+PY
+}
+assert "every entry has a How long row" each_item_has_how_long
 
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

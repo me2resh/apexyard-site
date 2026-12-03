@@ -37,9 +37,11 @@ env:
 jobs:
   deploy:
     name: publish PR preview
+    # #236 (TM-T3): a pull request from a fork never reaches the AWS role.
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'pull_request'
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == 'me2resh/apexyard-site'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # One fixed group for every preview: two previews must never sync the
@@ -96,6 +98,14 @@ jobs:
       - name: Validate artifact (untrusted input)
         run: .github/scripts/validate-preview-artifact.sh artifact
 
+      # #236: copy only the public files of the artifact. Repo tooling and
+      # *.md.gen stay off. The script comes from the default branch.
+      - name: Keep only the public site files
+        run: |
+          .github/scripts/public-tree.sh artifact "$RUNNER_TEMP/preview-public"
+          rm -rf artifact
+          mv "$RUNNER_TEMP/preview-public" artifact
+
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
         with:
@@ -126,12 +136,13 @@ jobs:
             --exclude "install.html" \
             --exclude "install.source"
 
-      - name: Publish markdown alternates to staging
+      # #236: public-tree.sh writes each *.md.gen at its clean .md name.
+      - name: Publish markdown files to staging
         run: |
           shopt -s nullglob
-          for f in artifact/*.md.gen; do
+          for f in artifact/*.md; do
             [ -f "$f" ] && [ ! -L "$f" ] || continue
-            key="$(basename "${f%.gen}")"
+            key="$(basename "$f")"
             echo "publish ${f} -> s3://${BUCKET}/${key}"
             aws s3 cp "$f" "s3://${BUCKET}/${key}" \
               --content-type "text/markdown; charset=utf-8"

@@ -7,8 +7,9 @@
 # Runs in the staging deploy job, the only job that holds the overlay. It
 # fetches each production page and fails if any overlay value appears in it,
 # raw or HTML-escaped. With no <url-path> arguments it checks every page the
-# site serves: each top-level *.html file at its clean URL, each *.md.gen at
-# its .md key, llms.txt, and llms-full.txt.
+# site serves: each top-level *.html file at its clean URL, each *.md.gen or
+# *.md file at its .md key (public-tree.sh renames *.md.gen, #236), llms.txt,
+# and llms-full.txt.
 #
 # Input: OVERLAY_JSON (the same masked secret apply-overlay.sh reads) and
 # PROD_BASE (default https://apexyard.ai). A 404 counts as clean: the page is
@@ -51,6 +52,8 @@ if not paths:
             paths.append("/" if stem == "index" else f"/{stem}")
         elif name.endswith(".md.gen"):
             paths.append("/" + name[: -len(".gen")])
+        elif name.endswith(".md"):
+            paths.append("/" + name)
     for name in ("llms.txt", "llms-full.txt"):
         if os.path.isfile(os.path.join(site, name)):
             paths.append("/" + name)

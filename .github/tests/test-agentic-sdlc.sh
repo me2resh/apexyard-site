@@ -96,4 +96,45 @@ else
   fail_msg "markdown alternate does not hold seven phases"
 fi
 
+# #236 (S2, G8, A4, A3, S3): page metadata in the production build.
+built=$(mktemp -d "${TMPDIR:-/tmp}/sdlc-meta.XXXXXX")
+"$root/.github/scripts/apply-features.sh" "$root" "$built/site" build >/dev/null
+if python3 -I - "$built/site/agentic-sdlc.html" <<'PY'
+import json, re, sys
+page = open(sys.argv[1], encoding='utf-8').read()
+for tag in ('og:type', 'og:url', 'og:title', 'og:description', 'og:image'):
+    assert f'<meta property="{tag}" content="' in page, tag
+for tag in ('twitter:card', 'twitter:title', 'twitter:description', 'twitter:image'):
+    assert f'<meta name="{tag}" content="' in page, tag
+blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
+art = [b for b in blocks if b.get('@type') == 'TechArticle']
+assert art, 'no TechArticle'
+a = art[0]
+assert a['author']['name'] and a['publisher']['name'], 'author or publisher'
+assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', a['datePublished']) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', a['dateModified'])
+assert a['url'] == 'https://apexyard.ai/agentic-sdlc'
+PY
+then
+  pass "built page has og, twitter and TechArticle JSON-LD with author, publisher and dates"
+else
+  fail_msg "built page lacks og, twitter or TechArticle metadata"
+fi
+rm -rf "$built"
+
+if grep -F '.sdlc-pick[aria-pressed="true"] .sdlc-num' "$page" | grep -Fq 'opacity'; then
+  fail_msg "the selected phase number still has an opacity (A4)"
+else
+  pass "the selected phase number has full opacity"
+fi
+if grep -Eq 'maximum-scale|user-scalable' "$root/game.html"; then
+  fail_msg "game.html still blocks zoom (A3)"
+else
+  pass "game.html lets the visitor zoom"
+fi
+if grep -Fq '<meta name="robots" content="noindex">' "$root/how-it-works.html" && ! grep -Fq 'apexyard.ai/how-it-works<' "$root/sitemap.xml"; then
+  pass "how-it-works is noindex and out of the sitemap"
+else
+  fail_msg "how-it-works is an orphan page that search engines can index (S3)"
+fi
+
 exit "$fail"

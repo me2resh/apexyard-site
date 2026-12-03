@@ -154,9 +154,22 @@ no_sample() {
 }
 assert "index.html holds no sample metrics" no_sample "$root/index.html"
 assert "index.md.gen holds no sample metrics" no_sample "$root/index.md.gen"
-# #204: the customer story slots are public and empty, each marked Preview. No quote is invented.
+# #204: the customer story slots are empty, each marked Preview. No quote is invented.
 slots_preview() { [ "$(grep -c 'class="quote-slot"' "$root/index.html")" -ge 3 ] && ! grep -Fq 'blockquote' "$root/index.html"; }
 assert "index.html holds several empty customer story slots marked Preview" slots_preview
+# #236: the slots sit behind the upcoming flag, so the production build has none.
+slots_flagged() { grep -Fq '<div data-feature="upcoming" class="quotes"' "$root/index.html"; }
+assert "the story slots sit behind the upcoming flag" slots_flagged
+slots_off_in_production() {
+  local out
+  out=$(mktemp -d "${TMPDIR:-/tmp}/slots.XXXXXX")
+  "$root/.github/scripts/apply-features.sh" "$root" "$out/site" build >/dev/null || { rm -rf "$out"; return 1; }
+  ! grep -Eq 'quote-slot|A slot for a customer story' "$out/site/index.html"
+  local rc=$?
+  rm -rf "$out"
+  return $rc
+}
+assert "the production build shows no story slot" slots_off_in_production
 
 # --- 6. Review page ---
 assert "previews.html exists" test -f "$root/previews.html"
