@@ -46,7 +46,7 @@ assert "no public file holds brew install jq" \
 no_strong_code_claims() {
   local f hits=""
   while IFS= read -r f; do
-    if grep -Eiq -- "cannot read your code|never reads your code|can't read your code|doesn't read your code|does not read your code|cannot open" "$f"; then
+    if grep -Eiq -- "cannot read your code|never reads your code|never sees your code|sees your code|can't read your code|doesn't read your code|does not read your code|cannot open" "$f"; then
       hits="$hits ${f#"$root"/}"
     fi
   done < <(public_files)
@@ -91,7 +91,7 @@ assert "content-map holds npx create-apexyard command" \
 keel_pages=(index.html build.html gate.html readiness.html creators.html)
 keel_sentences=(
   'Every API endpoint checks who is calling.'
-  'A rule your team adds to the knowledge base, marked blocking.'
+  'A rule your team adds to its handbook, marked blocking.'
   'Before an agent writes code, it loads your rules. It writes each new endpoint with an auth check.'
   'Rex, the review agent, checks each pull request against the rule. A blocking rule that fails stops the merge.'
   'When a person finds a miss in review, /codify-rule turns the comment into a draft rule. You approve it before it is saved.'
@@ -154,8 +154,22 @@ no_sample() {
 }
 assert "index.html holds no sample metrics" no_sample "$root/index.html"
 assert "index.md.gen holds no sample metrics" no_sample "$root/index.md.gen"
-assert "index.html holds data-staging-only hidden" \
-  grep -Fq 'data-staging-only hidden' "$root/index.html"
+# #204: the customer story slots are empty, each marked Preview. No quote is invented.
+slots_preview() { [ "$(grep -c 'class="quote-slot"' "$root/index.html")" -ge 3 ] && ! grep -Fq 'blockquote' "$root/index.html"; }
+assert "index.html holds several empty customer story slots marked Preview" slots_preview
+# #236: the slots sit behind the upcoming flag, so the production build has none.
+slots_flagged() { grep -Fq '<div data-feature="upcoming" class="quotes"' "$root/index.html"; }
+assert "the story slots sit behind the upcoming flag" slots_flagged
+slots_off_in_production() {
+  local out
+  out=$(mktemp -d "${TMPDIR:-/tmp}/slots.XXXXXX")
+  "$root/.github/scripts/apply-features.sh" "$root" "$out/site" build >/dev/null || { rm -rf "$out"; return 1; }
+  ! grep -Eq 'quote-slot|A slot for a customer story' "$out/site/index.html"
+  local rc=$?
+  rm -rf "$out"
+  return $rc
+}
+assert "the production build shows no story slot" slots_off_in_production
 
 # --- 6. Review page ---
 assert "previews.html exists" test -f "$root/previews.html"
@@ -187,15 +201,36 @@ prod_job() {
     on
   ' "$prod"
 }
-prod_excludes() {
-  local needle="$1"
-  prod_job | grep -vE '^\s*#' | grep -Fq -- "$needle"
+
+# #236: production uploads the public-tree.sh folder. Run the exact
+# public-tree.sh step of deploy-production on a production-flag build, and
+# check that the folder holds neither staging-only file. The job text is read
+# into a variable first: a `grep -q` at the end of a pipe exits early, and
+# under pipefail the broken pipe upstream fails the check on Linux.
+# shellcheck disable=SC2016 # the patterns match literal $ names in the workflow
+prod_tree_lacks() { # <file>...
+  local job line tmp rc=0 f
+  job=$(prod_job | grep -vE '^\s*#')
+  line=$(grep -E 'run: \.github/scripts/public-tree\.sh "\$RUNNER_TEMP/featured" "\$RUNNER_TEMP/published"' <<<"$job")
+  [ "$(grep -c . <<<"$line")" -eq 1 ] || { echo "    deploy-production has no single public-tree.sh step"; return 1; }
+  grep -Fq 'aws s3 sync "$RUNNER_TEMP/published" "s3://${BUCKET_PROD}"' <<<"$job" || { echo "    deploy-production does not sync the public tree"; return 1; }
+  tmp=$(mktemp -d "${TMPDIR:-/tmp}/prod-tree.XXXXXX")
+  "$root/.github/scripts/apply-features.sh" "$root" "$tmp/featured" build >/dev/null || rc=1
+  if [ "$rc" -eq 0 ]; then
+    (cd "$root" && export RUNNER_TEMP="$tmp" && eval "${line#*run: }") >/dev/null || rc=1
+  fi
+  [ -f "$tmp/published/index.html" ] || rc=1
+  for f in "$@"; do
+    if [ -e "$tmp/published/$f" ]; then echo "    production tree holds $f"; rc=1; fi
+  done
+  rm -rf "$tmp"
+  return "$rc"
 }
 
-assert "deploy-production sync excludes previews.html" \
-  prod_excludes '--exclude "previews.html"'
-assert "deploy-production sync excludes staging-only.js" \
-  prod_excludes '--exclude "staging-only.js"'
+assert "the production public tree holds no previews.html" \
+  prod_tree_lacks previews.html
+assert "the production public tree holds no staging-only.js" \
+  prod_tree_lacks staging-only.js
 
 assert "staging deploy has no exclude for previews.html" \
   file_lacks "$staging" '--exclude "previews.html"'
@@ -220,7 +255,7 @@ arch_text_clean() {
 import re, sys
 text = open(sys.argv[1], encoding="utf-8").read()
 m = re.search(
-    r"slug:\s*'quickstart/architecture',[\s\S]*?text:\s*\[([\s\S]*?)\],",
+    r"slug:\s*'quickstart/architecture',\s*title: 'Architecture',\s*description: 'What runs[\s\S]*?text:\s*\[([\s\S]*?)\],",
     text,
 )
 if not m:
@@ -239,13 +274,19 @@ assert "architecture text lists the four App permissions and the check date" arc
 
 # --- 9. Copy checks ---
 assert "gate.html holds agent does not review it" \
-  grep -Fq 'The agent that wrote a change does not review it.' "$root/gate.html"
-assert "gate.html holds agent never gives final sign-off" \
-  grep -Fq 'An agent never gives the final sign-off.' "$root/gate.html"
+  grep -Fq 'The agent that writes a change does not review it.' "$root/gate.html"
+assert "gate.html says the gate needs the approval" \
+  grep -Fq 'The gate needs that approval before the merge.' "$root/gate.html"
 
 plans_line='Build is free and open source. Every paid plan includes Build, Gate and Readiness. Plans differ by repositories, seats and evidence retention.'
 for page in build.html gate.html readiness.html; do
-  assert "$page holds Build is free plans line" grep -Fq "$plans_line" "$root/$page"
+  assert "$page holds Build is free plans line" python3 -I -c '
+import re, sys
+text = open(sys.argv[1]).read()
+text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+text = re.sub(r"<[^>]*>", "", text)
+assert sys.argv[2] in " ".join(text.split())
+' "$root/$page" "$plans_line"
   assert "$page links /pricing" grep -Fq 'href="/pricing"' "$root/$page"
 done
 

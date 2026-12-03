@@ -63,7 +63,7 @@
   .hero-crew__tag{display:inline-block;padding:0 .4em;border:2px dashed currentColor;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 </style>
 </head>
-<body>
+<body data-feature="cockpit">
 <div class="wrap">
 
   <header>
@@ -117,7 +117,7 @@ claude            # start Claude Code in the repo</code></pre></div>
   <p class="note"><strong>Step 1 — install the CLI.</strong> Run from <b>anywhere</b>. Paste the token at the hidden prompt; we export it as <code>APEXYARD_DEPLOY_TOKEN</code> so the wizard reuses it in Step 2 (no second prompt):</p>
   <div class="cmd"><button class="copy">Copy</button><pre><code>read -rs APEXYARD_DEPLOY_TOKEN; export APEXYARD_DEPLOY_TOKEN; echo
 pipx install "&lt;package URL from your invitation&gt;"</code></pre></div>
-  <p class="note">Access is by invitation. <a class="mailto-cta" href="#" data-u="hello" data-d="apexyard.ai" data-s="Book a demo">Book a demo</a> to get set up.</p>
+  <p class="note">Access is by invitation.</p>
 
   <p class="note"><strong>Step 2 — run the wizard.</strong> Run from <b>your apexyard fork</b> (it detects your roots from there). The <code>--confirm</code> flag lets you pick the gated (🔒) skills like <code>/roundtable</code> and enables them for you:</p>
   <div class="cmd"><button class="copy">Copy</button><pre><code>cd ~/path/to/your-apexyard-fork
@@ -148,7 +148,7 @@ pipx install "&lt;package URL from your invitation&gt;"</code></pre></div>
     <tr><th colspan="2">Grow &amp; launch</th></tr>
     <tr><td><code>growth-pack</code></td><td>A whole Growth/Marketing department — Head of Growth (Layla) + Growth Manager (Bilal) roles that activate on go-to-market work.</td></tr>
     <tr><td><code>/go-to-market</code></td><td>Turn a project's docs into a launch kit: positioning brief, one-pager, messaging set, launch checklist.</td></tr>
-    <tr><td><code>growth-skills</code></td><td>The hands-on growth toolkit: <code>/cro</code>, <code>/copywriting</code>, <code>/pricing</code>, <code>/customer-research</code>, <code>/marketing-psychology</code>, <code>/cold-email</code>.</td></tr>
+<!-- feature:pricing -->    <tr><td><code>growth-skills</code></td><td>The hands-on growth toolkit: <code>/cro</code>, <code>/copywriting</code>, <code>/pricing</code>, <code>/customer-research</code>, <code>/marketing-psychology</code>, <code>/cold-email</code>.</td></tr><!-- /feature:pricing -->
   </table>
 
   <h3>1.4 — Open your dashboard (optional, recommended)</h3>
@@ -303,19 +303,11 @@ gh repo create … --private   → the portal's own private repo + register it
   <footer>
     <div class="lockup"><div class="mark xs">AY</div><div style="font-family:Archivo;font-weight:700;font-size:14px;color:var(--ink)">ApexYard</div></div>
     <div>Founder Onboarding</div>
-    <div>ApexScript Ltd. Company number: <span class="hero-crew__tag" data-owner-fact="company-number">Placeholder</span>. <a href="/privacy">Privacy</a></div>
+    <div>ApexScript Ltd.<span data-owner-fact="company-number" hidden> Company number: <span data-owner-value></span>.</span> <a href="/privacy">Privacy</a></div>
   </footer>
 </div>
 
 <script>
-  // Mail links: the address is assembled here, so the HTML holds no address (same as product.js).
-  document.querySelectorAll('.mailto-cta').forEach(function (a) {
-    var u = a.getAttribute('data-u');
-    var d = a.getAttribute('data-d');
-    if (!u || !d) return;
-    a.setAttribute('href', 'mail' + 'to:' + encodeURIComponent(u) + '@' + encodeURIComponent(d) +
-      '?subject=' + encodeURIComponent(a.getAttribute('data-s') || 'ApexYard Team'));
-  });
   document.querySelectorAll('.cmd .copy').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var code = btn.parentElement.querySelector('code');

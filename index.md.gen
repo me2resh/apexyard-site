@@ -2,43 +2,47 @@
 
 > ApexYard gives your agents a team's process, then checks every pull request against it. The framework is open source (MIT).
 
-## Your agents build. The gate decides what ships.
+<!-- feature-all:gate -->## Your agents build. The gate decides what ships.
+<!-- /feature-all:gate -->
+<!-- feature-off:gate --><!-- feature:build -->## Your agents build. Your rules guide every change.<!-- /feature:build -->
+<!-- /feature-off:gate -->
 
 ApexYard gives your agents a team's process, then checks every pull request against it.
 
 Agent agnostic. Works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.
 
-## One process, three places
+<!-- feature:gate readiness -->## One process, three places
 
-Keel is your team's rules and context. Build, the Gate and Readiness all work from it. A miss comes back as a new rule.
+<!-- feature-all:gate readiness -->Keel is your team's rules and context. Build, the Gate and Readiness all work from it. A miss comes back as a new rule.
+<!-- /feature-all:gate readiness -->
+<!-- feature-off:gate readiness -->Keel holds your team's rules and context.
+<!-- feature:build -->Build guides your agents with those rules.<!-- /feature:build -->
+<!-- feature:gate -->Gate checks pull requests against them.<!-- /feature:gate -->
+<!-- feature:readiness -->Readiness measures repositories against them.<!-- /feature:readiness -->
+<!-- /feature-off:gate readiness -->
 
-1. **Keel**: Every API endpoint checks who is calling. A rule your team adds to the knowledge base, marked blocking.
-2. **Build**: Before an agent writes code, it loads your rules. It writes each new endpoint with an auth check.
-3. **Gate**: Rex, the review agent, checks each pull request against the rule. A blocking rule that fails stops the merge.
-4. **Readiness**: The readiness audit fails when a user-facing app has no authentication. On me2resh/ddd-sam-example, the top action was: add authentication to all patient appointment APIs.
+1. **Keel**: Every API endpoint checks who is calling. A rule your team adds to its handbook, marked blocking.
+<!-- feature:build -->2. **Build**: Before an agent writes code, it loads your rules. It writes each new endpoint with an auth check.<!-- /feature:build -->
+<!-- feature:gate -->3. **Gate**: Rex, the review agent, checks each pull request against the rule. A blocking rule that fails stops the merge.<!-- /feature:gate -->
+<!-- feature:readiness -->4. **Readiness**: The readiness audit fails when a user-facing app has no authentication. On me2resh/ddd-sam-example, the report's top action is: add authentication to all patient appointment APIs.<!-- /feature:readiness -->
 5. **A miss becomes a rule**: When a person finds a miss in review, /codify-rule turns the comment into a draft rule. You approve it before it is saved.
 
-- About Build: <https://apexyard.ai/build>
-- About Gate: <https://apexyard.ai/gate>
-- About Readiness: <https://apexyard.ai/readiness>
+<!-- feature:buildpage -->- About Build: <https://apexyard.ai/build><!-- /feature:buildpage -->
+<!-- feature:gate -->- About Gate: <https://apexyard.ai/gate><!-- /feature:gate -->
+<!-- feature:readiness -->- About Readiness: <https://apexyard.ai/readiness><!-- /feature:readiness -->
 
 Underneath: Keel, one evidence store and one dashboard.
+<!-- /feature:gate readiness -->
 
 20 roles, 69 skills, 23 agents and 66 hooks.
 
-From ApexYard building itself, counted on 10 November 2026 in the public repository me2resh/apexyard:
+<!-- feature:gate -->Our servers never fetch your code. The GitHub App sees pull request titles, descriptions and changed file names, not the files. See what the GitHub App can see: <https://apexyard.ai/gate#app-access>.<!-- /feature:gate -->
 
-- 678 merged pull requests with an approving review: <https://github.com/me2resh/apexyard/pulls?q=is%3Apr+is%3Amerged+review%3Aapproved>
-- 283 decision records, one file each: <https://github.com/me2resh/apexyard/tree/dev/docs/agdr>
-- 322 merged pull requests with a comment that says CHANGES REQUESTED: <https://github.com/me2resh/apexyard/pulls?q=is%3Apr+is%3Amerged+%22CHANGES+REQUESTED%22+in%3Acomments>
+<!-- feature:build -->## Install ApexYard<!-- /feature:build -->
 
-Our servers never fetch your code. The GitHub App sees pull request titles, descriptions and changed file names, not the files. See what the GitHub App can see: <https://apexyard.ai/gate#app-access>.
+Open source. MIT. Free to use.
 
-## Install Build
-
-Open source. MIT. Always free.
-
-The hosted parts are paid. Every rule, hook and review agent is a plain file you can read, change or remove.
+<!-- feature:gate readiness pricing -->The hosted parts are paid. <!-- /feature:gate readiness pricing -->Every rule, hook and review agent is a plain file you can read, change or remove.
 
 Install the command line tool, then create your private ops repository. The command asks for the name and the account:
 
@@ -52,15 +56,67 @@ For scripts, use the flag form in the [docs](/docs).
 npx create-apexyard
 ```
 
-## Book a demo
+<!-- feature:build -->
+## Questions before your first merge
 
-Bring one of your repositories, and see what the Gate would have held. Book from <https://apexyard.ai/#book-a-demo>.
+The two every team asks come first.
 
-Free for one person. Pay when a team needs the hosted Gate, shared Keel and evidence. See plans: <https://apexyard.ai/pricing>.
+### What does it cost?
+
+Nothing. ApexYard is open source under the MIT licence. There is no ApexYard account, no card and no call. Every rule, hook and review agent is a plain file in your own repository.
+
+### What can it see, and what leaves my machine?
+
+It runs inside your coding agent, on your machine, and only in the repositories you bring in. It reaches GitHub or GitLab with your own login. It sends nothing to ApexYard while it runs. Your agent still talks to its own model provider, as it does today.
+
+### Which coding agents does it work with?
+
+Claude Code runs the hooks natively. Codex, OpenCode and Pi run the same hooks through a small adapter, and Cursor loads them in the IDE. In each of these tools, the same rule stops an agent turn that breaks it. omp runs through the Pi adapter and is tested with a local scripted model only. Every tool reads the same rule files, so there is no second copy to drift.
+
+### How do I start?
+
+Run the install command above. It uses the GitHub CLI (`gh`) to create your private ops repository on GitHub. Then open that repository in your coding agent and run `/setup`. `/setup` asks you to describe your team and your stack. It proposes defaults, such as the review style and the coverage target, and writes your settings only after you accept or change them. The projects you manage can use GitLab merge requests through `glab`, and another ticket tracker through its command line tool.
+
+### Can I use it with the repositories I already have?
+
+Yes. `/handover` brings in each repository you already have. It scores how ready the code is for agents on five points: type safety, module boundaries, framework conventions, test coverage and lint. It adds the project docs and registers the repository, so one place shows the state of all of them.
+
+### What stops an agent from skipping a step?
+
+Shell hooks run before the agent's commands and file edits. No ticket, no code change. No review and no named approval, no merge. The hooks stop a secret in a commit before it lands. The hooks catch honest mistakes. They do not replace your access controls.
+
+### How do I stop an AI agent merging code without review?
+
+With ApexYard, a hook checks each merge command before it runs. It blocks the merge until Rex, the review agent, approves the pull request and a person you name approves the same commit. A new commit after either approval needs both again. The hook also blocks a merge while CI is red or still running. Keep branch protection on in GitHub or GitLab for people and other tools.
+
+### Who decides what merges?
+
+You do. Rex reviews every pull request, and the merge stays closed until a person you name approves the exact commit that passes.
+
+### Does it keep an audit trail?
+
+Yes, in the places your team already keeps. Each branch name and pull request title names its ticket. Rex posts each review on the pull request and names the commit it reviewed. Agents record each material technical choice as a decision record in `docs/agdr/`. Most audit skills save a dated record of each run.
+
+### Can we change the rules?
+
+Yes. Every role, rule and template is a plain file in your ops repository, so you edit it like any other file. A miss found in review can become a new rule: `/codify-rule` drafts it and saves it only after you approve.
+
+### What kind of projects does it work on?
+
+Any repository your agent can work in. The rules do not depend on the language. `/handover` offers three starter setups: a TypeScript web app, a Python web service and a Go data pipeline. The hooks are Bash scripts, so they run wherever Bash runs.
+
+### How is this different from an AI code review tool?
+
+A review tool reads a pull request after the code exists. ApexYard starts before the code. Your agents work from your rules, and a hook blocks a code change that has no ticket. Rex then reviews each pull request against your handbooks. A person you name approves the exact commit before it merges. The tickets, the decision records and the reviews stay in your own repositories and pull requests.
+
+### What is the agentic SDLC?
+
+The software life cycle you know, with agents doing the steps and you making the calls that matter. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.
+<!-- /feature:build -->
 
 ## More
 
-- Pricing: <https://apexyard.ai/pricing>
+<!-- feature:pricing -->- Pricing: <https://apexyard.ai/pricing><!-- /feature:pricing -->
 - Docs: <https://apexyard.ai/docs>
 - Architecture: <https://apexyard.ai/docs/quickstart/architecture>
 - Skills: <https://apexyard.ai/skills.md>

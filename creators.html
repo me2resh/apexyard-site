@@ -7,10 +7,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Creators: the kit for videos and posts about ApexYard | ApexYard</title>
+<title>Creators: the kit for videos and posts | ApexYard</title>
 <meta name="author" content="me2resh">
 <meta name="description" content="Facts, links, logos, screenshots and a rule diagram for developers and bootcamp graduates who make videos or posts about ApexYard.">
 <link rel="canonical" href="https://apexyard.ai/creators">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ApexYard", "item": "https://apexyard.ai/" },
+    { "@type": "ListItem", "position": 2, "name": "Creators", "item": "https://apexyard.ai/creators" }
+  ]
+}
+</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -20,14 +30,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ApexYard">
 <meta property="og:url" content="https://apexyard.ai/creators">
-<meta property="og:title" content="Creators: the kit for videos and posts about ApexYard | ApexYard">
+<meta property="og:title" content="Creators: the kit for videos and posts | ApexYard">
 <meta property="og:description" content="Facts, links, logos, screenshots and a rule diagram for developers and bootcamp graduates who make videos or posts about ApexYard.">
 <meta property="og:image" content="https://apexyard.ai/og/index.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://apexyard.ai/creators">
-<meta name="twitter:title" content="Creators: the kit for videos and posts about ApexYard | ApexYard">
+<meta name="twitter:title" content="Creators: the kit for videos and posts | ApexYard">
 <meta name="twitter:description" content="Facts, links, logos, screenshots and a rule diagram for developers and bootcamp graduates who make videos or posts about ApexYard.">
 <meta name="twitter:image" content="https://apexyard.ai/og/index.png">
 <script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -67,13 +77,24 @@
 <body>
 
 <a href="#main" class="skip">Skip to content</a>
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
 
 <header class="hdr">
   <div class="hdr__bar">
     <a href="/" class="brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
-    <nav class="nav" id="site-nav" aria-label="Primary"><a href="/build">Build</a><a href="/gate">Gate</a><a href="/readiness">Readiness</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc">Agentic SDLC</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
     <div class="hdr__keys">
-      <a class="key key--primary key--sm mailto-cta" href="#" data-u="hello" data-d="apexyard.ai" data-s="Book a demo"><span class="lamp lamp--white" aria-hidden="true"></span><span>Book a demo</span></a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle hidden>Theme</button></div>
   </div>
@@ -106,7 +127,7 @@
 <div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <div class="wrap">
       <h2 class="section__title" id="kit-title"><span class="stn" aria-hidden="true"></span>The creator kit</h2>
-      <p class="section__lede">A creator kit is the facts, links and files you need to make content. Use any part of it.</p>
+      <p class="section__lede">Facts, links and files for a video or post about ApexYard. Use any of it.</p>
 
       <div class="kit">
 
@@ -114,8 +135,11 @@
           <h3 class="kit__name" id="kit-facts">Key facts</h3>
           <dl class="kit__facts">
             <div><dt>What it is</dt><dd>ApexYard gives your agents a team's process, then checks every pull request against it.</dd></div>
-            <div><dt>Keel</dt><dd>Your team's rules and context, read by every agent.</dd></div>
-            <div><dt>Three products</dt><dd><a href="/build">Build</a> guides the agent. <a href="/gate">Gate</a> checks each pull request. <a href="/readiness">Readiness</a> measures a whole repository.</dd></div>
+            <div data-feature="gate readiness pricing"><dt>Keel</dt><dd>Your team's rules and context, read by every agent.</dd></div>
+<!-- feature-all:gate readiness -->            <div><dt>Three products</dt><dd><a data-feature="buildpage" href="/build">Build</a> guides the agent. <a href="/gate">Gate</a> checks each pull request. <a href="/readiness">Readiness</a> measures a whole repository.</dd></div>
+<!-- /feature-all:gate readiness -->
+<!-- feature-off:gate readiness -->            <div data-feature="buildpage gate readiness"><dt>Products</dt><dd><span data-feature="build"><a data-feature="buildpage" href="/build">Build</a> guides the agent.</span> <span data-feature="gate"><a data-feature="gate" href="/gate">Gate</a> checks each pull request.</span> <span data-feature="readiness"><a data-feature="readiness" href="/readiness">Readiness</a> measures a whole repository.</span></dd></div>
+<!-- /feature-off:gate readiness -->
             <div><dt>Works with</dt><dd>Claude Code, Codex, Cursor, OpenCode, Pi and omp.</dd></div>
             <div><dt>Skills</dt><dd>69 slash commands. See the <a href="/skills">skills page</a>.</dd></div>
             <div><dt>Licence</dt><dd>The framework is open source under the MIT licence.</dd></div>
@@ -153,7 +177,7 @@
           </div>
         </section>
 
-        <section class="kit__row" aria-labelledby="kit-shot">
+        <section data-feature="gate" class="kit__row" aria-labelledby="kit-shot">
           <h3 class="kit__name" id="kit-shot">Product screenshot</h3>
           <figure class="kit__shot">
             <img src="/img/check-pr9.webp" width="2800" height="1130" loading="lazy" alt="The ApexYard check on a GitHub pull request. It lists a linked ticket as passed, a decision record as failed with a warning, and a review as pending, each with the next step.">
@@ -161,10 +185,13 @@
           </figure>
         </section>
 
-        <section class="kit__row kit__row--diagram one-rule" aria-labelledby="kit-diagram">
+        <section data-feature="gate readiness pricing" class="kit__row kit__row--diagram one-rule" aria-labelledby="kit-diagram">
           <h3 class="kit__name" id="kit-diagram">The rule diagram</h3>
           <div class="kit__diagram">
-            <p class="kit__note">Keel holds the rule. Build guides your agents with it. The Gate checks each pull request against it. Readiness measures the whole repository. A miss comes back as a new rule.</p>
+<!-- feature-all:gate readiness -->            <p class="kit__note">Keel holds the rule. Build guides your agents with it. The Gate checks each pull request against it. Readiness measures the whole repository. A miss comes back as a new rule.</p>
+<!-- /feature-all:gate readiness -->
+<!-- feature-off:gate readiness -->            <p class="kit__note" >Keel holds the rule. <span data-feature="build">Build guides your agents with it.</span> <span data-feature="gate">Gate checks each pull request against it.</span> <span data-feature="readiness">Readiness measures the whole repository.</span> A miss comes back as a new rule.</p>
+<!-- /feature-off:gate readiness -->
             <figure class="keel" data-keel aria-labelledby="creators-keel-cap">
               <div class="keel__board">
                 <svg class="keel__svg" viewBox="0 0 400 320" aria-hidden="true" focusable="false">
@@ -174,7 +201,7 @@
                     </marker>
                   </defs>
                   <path class="keel__link" data-path="feed-build" d="M 155 145 L 100 76"/>
-                  <path class="keel__link" data-path="feed-gate" d="M 245 145 L 300 76"/>
+                  <path data-feature="gate" class="keel__link" data-path="feed-gate" d="M 245 145 L 300 76"/>
                   <path class="keel__link" data-path="measure" d="M 200 195 L 200 250"/>
                   <path class="keel__flow" data-path="change" d="M 134 52 L 266 52" marker-end="url(#creators-keel-arrow)"/>
                   <path class="keel__flow keel__flow--miss" data-path="miss" d="M 321 76 C 355 130, 300 195, 240 170" marker-end="url(#creators-keel-arrow)"/>
@@ -183,32 +210,35 @@
                     <text class="keel__label" x="200" y="155" text-anchor="middle">Keel</text>
                     <text class="keel__sub" x="200" y="175" text-anchor="middle">your rules</text>
                   </g>
-                  <g class="keel__node" data-node="build">
+                  <g data-feature="build" class="keel__node" data-node="build">
                     <rect x="24" y="28" width="110" height="48" rx="6" ry="6"/>
-                    <text class="keel__label" x="79" y="58" text-anchor="middle">Build</text>
+                    <text data-feature="build" class="keel__label" x="79" y="58" text-anchor="middle">Build</text>
                   </g>
-                  <g class="keel__node" data-node="gate">
+                  <g data-feature="gate" class="keel__node" data-node="gate">
                     <rect x="266" y="28" width="110" height="48" rx="6" ry="6"/>
-                    <text class="keel__label" x="321" y="58" text-anchor="middle">Gate</text>
+                    <text data-feature="gate" class="keel__label" x="321" y="58" text-anchor="middle">Gate</text>
                     <text class="keel__flag keel__flag--block" x="360" y="42" text-anchor="middle">X</text>
                     <text class="keel__flag keel__flag--pass" x="360" y="42" text-anchor="middle">OK</text>
                   </g>
-                  <g class="keel__node" data-node="readiness">
+                  <g data-feature="readiness" class="keel__node" data-node="readiness">
                     <rect x="130" y="250" width="140" height="48" rx="6" ry="6"/>
-                    <text class="keel__label" x="200" y="280" text-anchor="middle">Readiness</text>
+                    <text data-feature="readiness" class="keel__label" x="200" y="280" text-anchor="middle">Readiness</text>
                   </g>
                   <circle class="keel__dot" r="7" cx="79" cy="52"/>
                 </svg>
               </div>
               <ol class="keel__steps">
-                <li class="keel__step keel__step--rule" data-step="rule"><p class="keel__name">Keel</p><p class="keel__rule">Every API endpoint checks who is calling.</p><p class="keel__text">A rule your team adds to the knowledge base, marked blocking.</p></li>
-                <li class="keel__step" data-step="build"><p class="keel__name">Build</p><p class="keel__text">Before an agent writes code, it loads your rules. It writes each new endpoint with an auth check.</p></li>
-                <li class="keel__step" data-step="gate"><p class="keel__name">Gate</p><p class="keel__text">Rex, the review agent, checks each pull request against the rule. A blocking rule that fails stops the merge.</p></li>
-                <li class="keel__step" data-step="readiness"><p class="keel__name">Readiness</p><p class="keel__text">The readiness audit fails when a user-facing app has no authentication. On me2resh/ddd-sam-example, the top action was: add authentication to all patient appointment APIs.</p></li>
+                <li class="keel__step keel__step--rule" data-step="rule"><p class="keel__name">Keel</p><p class="keel__rule">Every API endpoint checks who is calling.</p><p class="keel__text">A rule your team adds to its handbook, marked blocking.</p></li>
+                <li data-feature="build" class="keel__step" data-step="build"><p class="keel__name">Build</p><p class="keel__text">Before an agent writes code, it loads your rules. It writes each new endpoint with an auth check.</p></li>
+                <li data-feature="gate" class="keel__step" data-step="gate"><p class="keel__name">Gate</p><p class="keel__text">Rex, the review agent, checks each pull request against the rule. A blocking rule that fails stops the merge.</p></li>
+                <li data-feature="readiness" class="keel__step" data-step="readiness"><p class="keel__name">Readiness</p><p class="keel__text">The readiness audit fails when a user-facing app has no authentication. On me2resh/ddd-sam-example, the report's top action is: add authentication to all patient appointment APIs.</p></li>
                 <li class="keel__step" data-step="miss"><p class="keel__name">A miss becomes a rule</p><p class="keel__text">When a person finds a miss in review, /codify-rule turns the comment into a draft rule. You approve it before it is saved.</p></li>
               </ol>
               <p class="keel__tools"><button type="button" class="keel__pause" aria-pressed="false" hidden>Pause animation</button></p>
-              <figcaption class="visually-hidden" id="creators-keel-cap">Keel is in the centre, with Build, Gate and Readiness around it. A change goes from Build to the Gate. The Gate stops it. The miss becomes a new rule in Keel. The next change passes the Gate. Readiness measures each repository against the same rules.</figcaption>
+<!-- feature-all:gate readiness -->              <figcaption class="visually-hidden" id="creators-keel-cap">Keel is in the centre, with Build, Gate and Readiness around it. A change goes from Build to the Gate. The Gate stops it. The miss becomes a new rule in Keel. The next change passes the Gate. Readiness measures each repository against the same rules.</figcaption>
+<!-- /feature-all:gate readiness -->
+<!-- feature-off:gate readiness -->              <figcaption class="visually-hidden" id="creators-keel-cap">Keel holds the rules. <span data-feature="build">Build guides your agents.</span> <span data-feature="gate">Gate checks pull requests.</span> <span data-feature="readiness">Readiness measures repositories.</span></figcaption>
+<!-- /feature-off:gate readiness -->
             </figure>
           </div>
         </section>
@@ -229,10 +259,20 @@
 <div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <div class="wrap">
       <h2 class="section__title" id="examples-title"><span class="stn" aria-hidden="true"></span>Examples</h2>
+      <!-- #216: a click-to-load video. creatorVideo in site-config.js turns it on. While it is empty, the figure stays hidden and no player loads. -->
+      <figure class="video-embed" data-video-embed hidden>
+        <button class="video-embed__play" type="button" data-video-play>
+          <img class="video-embed__thumb" data-video-thumb width="480" height="360" alt="" decoding="async">
+          <span class="video-embed__icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <span class="vh">Play the video: </span>
+        </button>
+        <figcaption class="video-embed__title" data-video-title></figcaption>
+        <p class="video-embed__note">The player loads only after you select it.</p>
+      </figure>
       <div class="creators-empty">
-        <p class="creators-empty__title">No examples yet.</p>
-        <p>Videos and posts about ApexYard will appear here when they exist.</p>
-        <p>Made one? <a href="#" class="mailto-cta" data-u="hello" data-d="apexyard.ai">Write to us</a> with the link.</p>
+        <p class="creators-empty__title" data-video-empty>No examples yet.</p>
+        <p data-video-empty>Videos and posts about ApexYard will appear here when they exist.</p>
+        <p>Made one? <a href="#" class="mailto-cta" data-u="hello" data-d="apexscript.com">Write to us</a> with the link.</p>
       </div>
     </div>
   </section>
@@ -242,10 +282,11 @@
 <footer class="site-footer ftr t-dark">
   <div class="wrap site-footer__inner ftr__in">
     <nav class="ftr__nav" aria-label="Footer">
-      <a href="/build">Build</a>
-      <a href="/gate">Gate</a>
-      <a href="/readiness">Readiness</a>
-      <a href="/pricing">Pricing</a>
+      <a data-feature="buildpage" href="/build">Build</a>
+      <a data-feature="gate" href="/gate">Gate</a>
+      <a data-feature="readiness" href="/readiness">Readiness</a>
+      <a data-feature="pricing" href="/pricing">Pricing</a>
+      <a href="/agentic-sdlc">Agentic SDLC</a>
       <a href="/docs">Docs</a>
       <a href="/docs/quickstart/architecture">Architecture</a>
       <a href="/skills">Skills</a>
@@ -254,22 +295,12 @@
       <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">GitHub</a>
       <a href="/privacy">Privacy</a>
     </nav>
-    <p>&copy; 2026 <a href="https://me2resh.com" target="_blank" rel="noopener">me2resh</a>. ApexScript Ltd. Company number: <span class="hero-crew__tag" data-owner-fact="company-number">Placeholder</span>. The ApexYard framework is open source under the MIT licence.</p>
-  </div>
-</footer>
-
-<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
-  <div class="consent__inner">
-    <p class="consent__msg">
-      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
-      <a href="/privacy">Privacy</a>.
-    </p>
-    <div class="consent__actions">
-      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
-      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    <div class="ftr__legal">
+      <p>Built from <a class="nw" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">me2resh/apexyard<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><a class="nw" href="/llms.txt">Page list for agents (llms.txt)</a></p>
+      <p>&copy; 2026 <a class="nw" href="https://me2resh.com" target="_blank" rel="noopener">me2resh<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">ApexScript Ltd</span><span data-owner-fact="company-number" hidden><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">Company number: <span data-owner-value></span></span></span><span class="ftr__sep" aria-hidden="true"> &middot; </span><a class="nw" href="/privacy">Privacy</a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">MIT licence</span></p>
     </div>
   </div>
-</div>
+</footer>
 
 <script src="/claims.js" defer></script>
 <script src="/product.js" defer></script>

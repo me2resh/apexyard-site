@@ -17,11 +17,12 @@ name: Deploy site v2 to staging (private overlay)
 #     there.
 #
 # AWS access: a job that declares `environment:` presents the OIDC subject
-# `repo:me2resh/apexyard-site:environment:staging`. The shared
-# github-actions-deployer role trusts `ref:refs/heads/main` only, so this job
-# needs its own role, scoped to the staging bucket and distribution. Set its
-# ARN in the STAGING_OVERLAY_ROLE_ARN repo variable. Until then the job stops
-# before any AWS call.
+# `repo:me2resh/apexyard-site:environment:staging`. The two main-branch
+# deploy roles of #240 (production and preview) trust
+# `ref:refs/heads/main` only, so this job needs its own role:
+# apexyard-site-staging-deployer, scoped to the staging bucket and
+# distribution. Set its ARN in the STAGING_OVERLAY_ROLE_ARN repo variable.
+# Until then the job stops before any AWS call.
 #
 # Log rules: no `set -x`, no echo of a value. apply-overlay.sh masks every
 # value before it does anything else.
@@ -56,17 +57,21 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: docs-site/package-lock.json
       - name: Build and check the docs
+        # SITE_FEATURES leaves the sidebar group, pages, search entries and
+        # links of a feature that is off out of the build (#202).
+        env:
+          SITE_FEATURES: ${{ vars.SITE_FEATURES }}
         run: .github/scripts/build-docs.sh "$RUNNER_TEMP/docs-out"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: docs-site
           path: ${{ runner.temp }}/docs-out
@@ -83,7 +88,7 @@ jobs:
       name: staging
       url: https://staging.apexyard.ai/
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
@@ -96,19 +101,30 @@ jobs:
             exit 1
           fi
 
+      - name: Apply feature flags
+        env:
+          SITE_FEATURES: ${{ vars.SITE_FEATURES }}
+        run: .github/scripts/apply-features.sh . "$RUNNER_TEMP/featured" "$SITE_FEATURES"
+
       - name: Check tracked files for overlay values
         env:
           OVERLAY_JSON: ${{ secrets.STAGING_OVERLAY }}
           REQUIRE_PRIVATE_TERMS: "true"
-        run: .github/scripts/check-private-terms.sh .
+        run: .github/scripts/check-private-terms.sh --text-dir "$RUNNER_TEMP/featured"
 
       - name: Apply the private overlay
         env:
+          FEATURE_SOURCE: ${{ github.workspace }}
           OVERLAY_JSON: ${{ secrets.STAGING_OVERLAY }}
-        run: .github/scripts/apply-overlay.sh . "$RUNNER_TEMP/site"
+        run: .github/scripts/apply-overlay.sh "$RUNNER_TEMP/featured" "$RUNNER_TEMP/overlaid"
+
+      # #236: copy only the public files. Repo tooling and *.md.gen stay off.
+      # The install script stays in the tree for its own upload step.
+      - name: Keep only the public site files
+        run: .github/scripts/public-tree.sh "$RUNNER_TEMP/overlaid" "$RUNNER_TEMP/site"
 
       - name: Configure AWS credentials (OIDC)
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
         with:
           role-to-assume: ${{ vars.STAGING_OVERLAY_ROLE_ARN }}
           aws-region: eu-west-1
@@ -137,10 +153,23 @@ jobs:
             --exclude "install.html" \
             --exclude "install.source"
 
-      - uses: actions/download-artifact@v4
+      # #228: pages, stylesheets and scripts get Cache-Control: no-cache, so a
+      # browser never pairs a new page with an old stylesheet.
+      - name: Send pages, stylesheets and scripts with no-cache
+        run: .github/scripts/publish-no-cache.sh "$RUNNER_TEMP/site" "$BUCKET" docs.html
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: docs-site
           path: ${{ runner.temp }}/docs-out
+
+      - name: Apply docs feature flags
+        env:
+          SITE_FEATURES: ${{ vars.SITE_FEATURES }}
+        run: |
+          .github/scripts/apply-features.sh "$RUNNER_TEMP/docs-out" "$RUNNER_TEMP/docs-featured" "$SITE_FEATURES"
+          rm -rf "$RUNNER_TEMP/docs-out"
+          mv "$RUNNER_TEMP/docs-featured" "$RUNNER_TEMP/docs-out"
 
       - name: Publish the docs sub-build to staging
         # build-docs.sh writes docs.html (the /docs home) and docs/ (every
@@ -156,16 +185,37 @@ jobs:
             --delete \
             --only-show-errors \
             --no-follow-symlinks
+          # #234: docs pages are checked on every visit (no-cache), so a page
+          # never points at hashed assets that a later build removed. The
+          # content-hashed _astro files change name on every build, so they
+          # can be cached for a year. Both run on every deploy, so unchanged
+          # files also get the header.
+          aws s3 cp "$out/docs" "s3://${BUCKET}/docs" \
+            --recursive \
+            --exclude "*" \
+            --include "*.html" \
+            --only-show-errors \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "no-cache"
+          if [ -d "$out/docs/_astro" ]; then
+            aws s3 cp "$out/docs/_astro" "s3://${BUCKET}/docs/_astro" \
+              --recursive \
+              --only-show-errors \
+              --cache-control "public, max-age=31536000, immutable"
+          fi
           aws s3 cp "$out/docs.html" "s3://${BUCKET}/docs.html" \
             --only-show-errors \
-            --content-type "text/html; charset=utf-8"
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "no-cache"
           echo "published $(find "$out/docs" -name '*.html' | wc -l | tr -d ' ') docs pages and docs.html"
 
-      - name: Publish markdown alternates to staging
+      # #236: public-tree.sh writes each *.md.gen at its clean .md name. Send
+      # every top-level markdown file again with the markdown type.
+      - name: Publish markdown files to staging
         run: |
           shopt -s nullglob
-          for f in "$RUNNER_TEMP"/site/*.md.gen; do
-            key="$(basename "${f%.gen}")"
+          for f in "$RUNNER_TEMP"/site/*.md; do
+            key="$(basename "$f")"
             echo "publish ${key}"
             aws s3 cp "$f" "s3://${BUCKET}/${key}" \
               --only-show-errors \

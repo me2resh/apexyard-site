@@ -2,8 +2,11 @@ name: Deploy to AWS Staging (S3 + CloudFront)
 
 # Syncs the static site to S3 (apexyard-site-staging) and invalidates
 # CloudFront, the staging mirror of deploy-aws.yml. Auth is via OIDC into the
-# shared deploy role, which trusts the `main` branch only (#91). No long-lived
-# AWS keys. This workflow runs by manual dispatch, and only from `main`. The
+# scoped apexyard-site-preview-deployer role (#240, AgDR-0019). The role
+# trusts this workflow file on the `main` branch only. It can write the
+# staging bucket and distribution only. The AWS_PREVIEW_DEPLOY_ROLE_ARN
+# repository variable holds its ARN. No long-lived AWS keys. This workflow
+# runs by manual dispatch, and only from `main`. The
 # job guard below fails fast for any other ref. Pull request previews use
 # preview-build.yml and preview-deploy.yml.
 #
@@ -27,7 +30,7 @@ concurrency:
 env:
   BUCKET: apexyard-site-staging
   SITE_DOMAIN: staging.apexyard.ai
-  ROLE_ARN: arn:aws:iam::340541183783:role/github-actions-deployer
+  ROLE_ARN: ${{ vars.AWS_PREVIEW_DEPLOY_ROLE_ARN }}
 
 jobs:
   deploy:
@@ -36,21 +39,30 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # #236: copy only the public files. Repo tooling and *.md.gen stay off.
+      - name: Keep only the public site files
+        run: .github/scripts/public-tree.sh . "$RUNNER_TEMP/published"
+
+      - name: Check the scoped deploy role (#240)
+        run: .github/scripts/check-deploy-role.sh AWS_PREVIEW_DEPLOY_ROLE_ARN apexyard-site-preview-deployer
 
       - name: Configure AWS credentials (OIDC)
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
         with:
           role-to-assume: ${{ env.ROLE_ARN }}
           aws-region: eu-west-1
 
       - name: Sync static site to S3
         run: |
-          aws s3 sync . "s3://${BUCKET}" \
+          aws s3 sync "$RUNNER_TEMP/published" "s3://${BUCKET}" \
             --delete \
             --exclude ".git/*" \
             --exclude ".github/*" \
             --exclude "og/node_modules/*" \
+            --exclude "docs/*" \
+            --exclude "docs.html" \
             --exclude "og/templates/*" \
             --exclude "og/render*" \
             --exclude "og/package*.json" \
@@ -66,11 +78,11 @@ jobs:
       - name: Publish markdown alternates at clean .md keys
         run: |
           # The site serves each .md.gen file at a clean .md route.
-          # On CloudFront we publish each .md.gen at its bare .md key so the
-          # LLM-consumer alternates keep resolving.
+          # public-tree.sh writes each one at its .md name (#236). Send every
+          # top-level markdown file again with the markdown type.
           shopt -s nullglob
-          for f in *.md.gen; do
-            key="${f%.gen}"
+          for f in "$RUNNER_TEMP"/published/*.md; do
+            key="$(basename "$f")"
             echo "publish $f -> s3://${BUCKET}/${key}"
             aws s3 cp "$f" "s3://${BUCKET}/${key}" \
               --content-type "text/markdown; charset=utf-8"

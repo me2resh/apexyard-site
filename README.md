@@ -13,7 +13,9 @@ Hand-authored HTML pages (`index.html`, `architecture.html`, `skills.html`, `how
 GitHub Actions sync the repo root to S3 and then clear the CloudFront cache. There is no root build step. The `docs-site/` sub-build makes the `/docs` pages.
 
 - **Staging** (`staging.apexyard.ai`, basic auth): a push to `staging` runs `deploy-staging-v2.yml`.
-- **Production** (`apexyard.ai`): a push to `main` runs `deploy-aws.yml`. The production job waits for approval on the GitHub `production` environment. It does not upload the staging-only files (`previews.html`, `staging-only.js`).
+- **Production** (`apexyard.ai`): a push to `main` runs `deploy-aws.yml`. The production job waits for approval on the GitHub `production` environment. It does not upload the staging-only files (`previews.html`, `staging-only.js`). It publishes the `/docs` sub-build and fails when `/docs` does not return 200.
+
+Each deploy copies only the public files into its upload folder with `.github/scripts/public-tree.sh` (an allowlist). Repo tooling such as `.claude/`, `.githooks/`, `CLAUDE.md` and the raw `*.md.gen` files stays off the site. `AGENTS.md` is public. `.github/tests/test-public-tree.sh` checks the list.
 
 Each deploy uploads every `.md.gen` file at its clean `.md` key with the `text/markdown` type. A CloudFront Function serves extensionless paths such as `/game` from the matching `.html` file. The CloudFront distributions, the function and any response headers live in the infrastructure repository, not here.
 
@@ -112,20 +114,26 @@ diff /tmp/tag-skills.txt /tmp/site-skills.txt && echo "names match"
 
 `verify-counts.sh` checks totals, not names — a rename keeps the total right, so this diff is still a separate step.
 
-### The proof block is NOT covered by any of the above
+### The proof block
 
-The four figures in the `03 / PROOF` section of `index.html` are a different family from the primitive counts, and nothing verifies them:
+The `03 / PROOF` section of `index.html` has one list of figures. Each figure has a checked-in source (#70). `index.md.gen` gives the same figures.
 
-| Figure | On the page | Basis |
-|---|---|---|
-| PRs reviewed & merged, last 90 days | 343 | undocumented; a **rolling window**, so it is wrong again a week after any fix |
-| Production releases shipped | 40 | published GitHub Releases — the one that *is* documented, and current |
-| Technical decisions on record | 72 | undocumented; reads as `docs/agdr/` on the framework's `main` |
-| Bugs caught and fixed before users hit them | 52 | undocumented — no query is known to reproduce it |
+| List | Figures | Source | Check |
+|---|---|---|---|
+| Framework counts | roles, skills, agents, hooks | `derive-counts.sh`, from a framework release tag | `verify-counts.sh` |
 
-Three of the four were written at **v2.0.0** and have not been touched since; the framework is now at v5.10.0. They are excluded from `verify-counts.sh` on purpose rather than by oversight: a verifier that asserts a number whose definition nobody recorded would be encoding a guess as a check.
+The home page holds no figures from ApexYard building itself (#204).
 
-Do not refresh these by picking a plausible query. Two need a decision first — what counts as a "bug caught before users hit them", and whether a rolling 90-day window belongs on a hand-maintained static page at all. Tracked in [#70](https://github.com/me2resh/apexyard-site/issues/70).
+`test-claims.sh` fails in these conditions:
+
+- A figure, its label or the "Counted on" date differs between the page, `index.md.gen` and the evidence file.
+- A figure in the framework list does not name a primitive that `verify-counts.sh` derives.
+- A figure is outside the two lists.
+- A recipe is not pinned.
+
+To refresh the second list, run each recipe with a new cutoff and a new `dev` commit. Then change the evidence file, `index.html` and `index.md.gen` in one commit. Do not change a figure without its recipe.
+
+Before #171, the block showed a rolling 90-day pull request count and a count of bugs caught before users hit them. No recipe could reproduce them. #171 removed them.
 
 ## CI
 
@@ -134,3 +142,58 @@ Do not refresh these by picking a plausible query. Two need a decision first —
 `.github/workflows/shell-tests.yml` shellchecks the shell scripts and runs every `.github/tests/test-*.sh` — currently the CloudFront invalidation guard (#48), the count verifier (#69), and the derive library plus its README-sync assertion (#72). It also triggers on `README.md` and `og/render.sh`, because both are now bound to `derive-counts.sh`: a README edit that desyncs the definition block, or a `render.sh` edit that breaks the source, has to fail somewhere.
 
 It still does **not** run on a PR that only edits page content. Counts are therefore verified by running `verify-counts.sh` yourself, not by CI; wiring that to run per-PR needs a decision about cloning the framework repo in CI and pinning the ref.
+
+## Harness marks
+
+`img/harness/` holds the marks for Claude Code (`claudecode`), Cursor (`cursor`), OpenCode (`opencode`) and Pi (`pi`), copied unchanged from simple-icons 16.39.0 (CC0-1.0); each mark remains the property of its owner. simple-icons 16.39.0 has no mark for Codex (OpenAI) or omp. `openai-blossom-black.svg` and `openai-blossom-white.svg` are the official files from OpenAI's logo pack, copied unchanged and shown as images with no mask or filter (#242). The OpenAI Blossom is a trademark of OpenAI, used as provided in OpenAI's logo pack. omp stays as text.
+
+## Feature flags
+
+Add an area name to `SITE_FEATURES` in the staging environment, or to the
+repository variable `SITE_FEATURES_PRODUCTION` for live, then run the deploy
+again. Initial values: production `build`; staging
+`build,gate,readiness,pricing,cockpit`. Both variables must be set BEFORE this PR merges: merging into `staging` starts the staging deploy.
+An empty or missing value turns every area off.
+
+The deploy copies and filters the site before upload. Disabled pages and
+`data-feature` elements are removed, along with `<!-- feature:pricing -->` …
+`<!-- /feature:pricing -->` regions in text and XML. Space-separated names use
+ANY: `data-feature="build pricing"` stays when either area is on. A removed
+parent removes its children too. Unknown names fail the build.
+
+The v2 staging deploy reads `SITE_FEATURES` from the `staging` environment.
+The main-branch staging job in `deploy-aws.yml` has no environment and reads
+repository `SITE_FEATURES_PRODUCTION`, mirroring live. Set both variables BEFORE
+this PR merges, because merging into `staging` immediately starts its deploy.
+Preview builds read repository `SITE_FEATURES`, falling back to all five; they
+cannot read the staging environment variable.
+
+ANY tags are for containers with individually tagged children. Split prose by
+area; never use ANY to retain a sentence naming disabled products.
+`data-feature="build pricing"` and `<!-- feature:build pricing -->` use ANY:
+they show when at least one listed area is on. `<!-- feature-all:build pricing -->`
+shows only when every listed area is on. `<!-- feature-off:build pricing -->`
+shows when at least one listed area is off, including the all-off state.
+Close regions with the same mode and names: `<!-- /feature-all:build pricing -->`
+or `<!-- /feature-off:build pricing -->`. Nest tags to require another area.
+For example, `<!-- feature-off:gate readiness --><!-- feature:build -->Build guides your agents.<!-- /feature:build --><!-- /feature-off:gate readiness -->`
+shows only when Build is on and Gate or Readiness is off. The only HTML feature
+attribute is `data-feature`; ALL and off modes use comment regions.
+Keep these markers outside inline scripts. The game reads tagged HTML copy.
+
+The filter keeps `docs/`, including built docs and their search index. Each site
+sync excludes `docs/*`; the v2 deploy uploads built docs separately. The filter
+excludes `docs-site/`, `handbooks/`, OG templates and repository README/AGENTS files.
+The empty and single-area tests scan published text, metadata, links and filenames.
+HTML attribute identifiers are not product mentions. Lowercase `build` is a verb
+or compilation noun. Exact generic exceptions are “Build the loop”, “Build a
+level header”, “Build a working prompt”, “Build-only verify”, “Build, under
+governance” and “Apple's gate”. No other capitalised Build or case-insensitive
+Gate, Readiness, Pricing or Cockpit word is exempt.
+The all-on content test detects filtering loss against the current source,
+excluding feature-off alternatives; it does not guard against source edits.
+Bare/empty feature attributes, tagged non-void self-closing HTML and malformed
+feature region names fail the filter.
+
+Disabled Gate output also omits its check screenshot and dashboard/evidence SVGs.
+The architecture OG card is omitted unless Gate and Readiness are both enabled.

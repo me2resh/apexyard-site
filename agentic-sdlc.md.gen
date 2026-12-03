@@ -1,0 +1,197 @@
+# The agentic SDLC: same life cycle, different hands
+
+> In plain English: the phases of software do not change when agents write the code. Plan, design, build, review, test, deploy, operate. What changes is who does each step, how fast it happens, and how each <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> works. This is the agentic SDLC, also called the AI SDLC.
+
+## One workflow, translated
+
+Seven phases. Each phase shows the SDLC you know (people do each step) and the agentic SDLC (agents do the work, you decide). A <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> means: no pass, no next step.
+
+### 1. Plan
+
+The agent writes the first draft. You still own the why.
+
+- The SDLC you know (Product manager): Writes the requirements and the tickets. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Acceptance criteria agreed.
+- The agentic SDLC: Mariam drafts the spec and the tickets. You agree the outcome. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: No ticket, no code. You decide.
+
+**Before**
+
+- Who does it: A product manager, with the team.
+- Who decides: The product manager and the stakeholders.
+- <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: Backlog refinement: the ticket has acceptance criteria.
+- What stays on record: Tickets in the backlog.
+
+**Now, with ApexYard**
+
+- Who does it: Mariam, the planning agent, from your idea.
+- Who decides: You: the outcome, and whether it is worth building.
+- <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: A hook blocks any code change that has no active ticket.
+- What stays on record: The spec, the plan and the ticket, in the repository.
+
+Commands: /idea · /write-spec · /plan-initiative · /start-ticket
+
+### 2. Design
+
+Decisions get written down every time, not only when someone remembers.
+
+- The SDLC you know (Tech lead): Designs how it fits the system. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Design review meeting.
+- The agentic SDLC: An agent drafts the design and records each choice. Tariq reviews it. You approve it. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Decision record and review. You decide.
+
+**Before**
+
+- Who does it: A tech lead or an architect.
+- Who decides: The tech lead, in a review meeting.
+- <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: A design review, when there is time for one.
+- What stays on record: Diagrams and, sometimes, a decision record.
+
+**Now, with ApexYard**
+
+- Who does it: The tech lead agent drafts it. Tariq, the design reviewer, checks it.
+- Who decides: You approve the architecture and the design.
+- <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: An architecture change needs a decision record and an approved review. A UI change needs a design review.
+- What stays on record: An Agent Decision Record (AgDR) for each choice, and the C4 model.
+
+Commands: /c4 · /agdr · /approve-architecture · /design-review
+
+### 3. <!-- feature-all:build -->Build<!-- /feature-all:build --><!-- feature-off:build -->build<!-- /feature-off:build -->
+
+Days become an hour. So the checks have to run themselves.
+
+- The SDLC you know (Developers): Write the code over days. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Tests pass locally.
+- The agentic SDLC: Hadi writes the code and the tests in an hour, from your handbooks. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Hooks block unsafe actions.
+
+**Before**
+
+- Who does it: Developers.
+- Who decides: Each developer, line by line.
+- <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: Local tests and linters, if someone runs them.
+- What stays on record: Commits.
+
+**Now, with ApexYard**
+
+- Who does it: Hadi, the main thread, using your handbooks and golden templates.
+- Who decides: Nobody needs to, unless the agent asks.
+- <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: Hooks block unsafe actions, such as a secret in the code, before it is committed.
+- What stays on record: Commits linked to the ticket.
+
+Commands: /scaffold · handbooks · golden templates
+
+### 4. Review
+
+Every change gets a reviewer, even at agent speed.
+
+- The SDLC you know (A colleague): Reads the pull request when there is time. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: One approval.
+- The agentic SDLC: Rex reviews every change. Hakim reviews each change that touches security. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: No merge without review.
+
+**Before**
+
+- Who does it: Another developer.
+- Who decides: The reviewer.
+- <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: One approval on the pull request.
+- What stays on record: Review comments.
+
+**Now, with ApexYard**
+
+- Who does it: Rex on every pull request. Hakim on each one that touches auth, secrets or user data.
+- Who decides: You, only for the findings that need a person.
+- <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: No merge without a passing review. The reviewer cannot change the code it reviews.
+- What stays on record: The review, on the pull request.
+
+Commands: /code-review · /security-review
+
+### 5. Test
+
+A person still signs, but only for the exact commit that passes.
+
+- The SDLC you know (QA and CI): Test it against the requirements. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Green build.
+- The agentic SDLC: The checks run. You approve the exact commit. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Named approval. You decide.
+
+**Before**
+
+- Who does it: QA and the CI pipeline.
+- Who decides: QA.
+- <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: The build is green.
+- What stays on record: Test results.
+
+**Now, with ApexYard**
+
+- Who does it: The agent runs the checks against what is agreed.
+- Who decides: You approve the exact commit that passes.
+- <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: No merge on a failing check, and no merge without your approval of that exact commit.
+- What stays on record: The check results and your named approval.
+
+Commands: /approve-merge
+
+### 6. Deploy
+
+The release checklist becomes a verdict anyone can run again.
+
+- The SDLC you know (Release manager): Ships it after a checklist. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Release sign-off.
+- The agentic SDLC: /launch-check gives a verdict across ten areas. You say go. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: <!-- feature-all:readiness -->Readiness verdict<!-- /feature-all:readiness --><!-- feature-off:readiness -->Launch verdict<!-- /feature-off:readiness -->. You decide.
+
+**Before**
+
+- Who does it: A release manager or the team lead.
+- Who decides: The release manager.
+- <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: A release checklist and a sign-off.
+- What stays on record: Release notes.
+
+**Now, with ApexYard**
+
+- Who does it: The agent prepares the release and runs the <!-- feature-all:readiness -->readiness<!-- /feature-all:readiness --><!-- feature-off:readiness -->launch<!-- /feature-off:readiness --> check.
+- Who decides: You: go or no-go.
+- <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: A verdict across ten areas. A database migration needs a migration ticket and a rollback plan.
+- What stays on record: The <!-- feature-all:readiness -->readiness<!-- /feature-all:readiness --><!-- feature-off:readiness -->launch<!-- /feature-off:readiness --> verdict.
+
+Commands: /launch-check · /migration · /release
+
+### 7. Operate
+
+A lesson becomes a rule that the next change must follow.
+
+- The SDLC you know (On-call): Watches it and fixes what breaks. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Incident review.
+- The agentic SDLC: Problems become tickets. A miss becomes a rule you approve. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Back to Plan. You decide.
+
+**Before**
+
+- Who does it: The on-call engineer.
+- Who decides: The team, in the incident review.
+- <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: A post-incident review and a ticket.
+- What stays on record: Incident reports.
+
+**Now, with ApexYard**
+
+- Who does it: The agent turns problems into bug tickets and investigations.
+- Who decides: You: what to fix first, and which lessons become rules.
+- <!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->: A fix starts again at Plan. A miss found in review becomes a draft rule, saved only after you approve it.
+- What stays on record: Bugs as tickets, lessons as rules.
+
+Commands: /bug · /investigation · /codify-rule
+
+## What changes when agents write the code
+
+### Speed
+
+- Before: <!-- feature-all:build -->Build takes days<!-- /feature-all:build --><!-- feature-off:build -->Building takes days<!-- /feature-off:build -->, so a review meeting can keep up.
+- Now: <!-- feature-all:build -->Build takes an hour<!-- /feature-all:build --><!-- feature-off:build -->Building takes an hour<!-- /feature-off:build -->. Review becomes the bottleneck unless the checks run themselves.
+
+### Hands
+
+- Before: People do the work and make the calls.
+- Now: Agents do the work. You keep the calls that matter: the outcome, the design, each merge, each release.
+
+### Gates
+
+- Before: Meetings and checklists that people remember.
+- Now: Hooks run on every agent action, not only when someone remembers. They block a change that skips a step.
+
+### Records
+
+- Before: The why lives in chat and in people’s heads.
+- Now: Every step leaves a file in the repository: the ticket, the decision record, the review, the verdict.
+
+## Run this cycle in your own repository
+
+ApexYard runs this cycle in your own repository. Open source. MIT. Free to use. It works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.
+
+- [Install ApexYard](https://apexyard.ai/#install)
+- [Star on GitHub](https://github.com/me2resh/apexyard)

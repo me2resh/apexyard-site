@@ -14,8 +14,28 @@
                       An empty value means the endpoint is not live yet.
                       If a Content-Security-Policy is added later, its
                       connect-src must allow the origin of this URL when it
-                      is on another origin. */
+                      is on another origin.
+   topBarLink         #216. Held for the rollout-help link of the brief form.
+                      The header has no button now (#230), so no page applies
+                      this value to the header.
+   briefEndpoint      #221. The full URL that receives the brief request form
+                      on the home page (HTTP POST, JSON: email, page, website).
+                      An empty value hides the "Make the case" section and
+                      sends no request. If a Content-Security-Policy is added
+                      later, its connect-src must allow the origin of this URL.
+   creatorVideo       #216. The video on the creator page, Examples section.
+                      id is the video id on the video host, title is its title.
+                      An empty id keeps the "No examples yet" text and loads no
+                      player. With an id, the page shows a title and a
+                      thumbnail, and loads the player from the privacy-enhanced
+                      (no-cookie) domain only after a click.
+                      Before you set an id, add the video host to "Who receives
+                      your data" in privacy.html. The thumbnail and the player
+                      send the visitor's IP address to the host. */
 window.APEXYARD_SITE = {
   signinOpen: false,
-  waitlistEndpoint: ''
+  waitlistEndpoint: '',
+  topBarLink: '',
+  briefEndpoint: '',
+  creatorVideo: { id: '', title: '' }
 };

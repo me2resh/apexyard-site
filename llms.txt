@@ -3,24 +3,33 @@
 > Your agents write the code. Your process decides what merges.
 > ApexYard gives your agents a team's process. Then it checks every pull request against that process.
 
-ApexYard has three products and a shared layer.
+<!-- feature-all:gate readiness -->ApexYard has three products and a shared layer.
+<!-- /feature-all:gate readiness -->
+<!-- feature-off:gate readiness --><!-- feature:build -->Build guides your agents with shared rules.<!-- /feature:build -->
+<!-- /feature-off:gate readiness -->
 
-- Build is the open-source framework. It runs on your machine.
-- Gate checks each pull request against your process.
-- Readiness measures each repository.
-- Keel holds your team's rules and context. Every agent reads it.
+<!-- feature:build -->- Build is the open-source framework. It runs on your machine.<!-- /feature:build -->
+<!-- feature:gate -->- Gate checks each pull request against your process.<!-- /feature:gate -->
+<!-- feature:readiness -->- Readiness measures each repository.<!-- /feature:readiness -->
+<!-- feature:gate readiness pricing -->- Keel holds your team's rules and context. Every agent reads it.<!-- /feature:gate readiness pricing -->
 
 ## Pages
 
-- [Home](https://apexyard.ai/): what ApexYard does and how one rule moves through Build, Gate and Readiness
-- [Build](https://apexyard.ai/build): the open-source framework for your agents
-- [Gate](https://apexyard.ai/gate): the check on each pull request, and what the GitHub App can see
-- [Readiness](https://apexyard.ai/readiness): the audit of each repository
-- [Cockpit](https://apexyard.ai/cockpit): a preview of the desktop app for Build, what works today, the known limits and how to get it
-- [Pricing](https://apexyard.ai/pricing): the plans for each product
+<!-- feature-all:gate readiness -->- [Home](https://apexyard.ai/): what ApexYard does and how one rule moves through Build, Gate and Readiness
+<!-- /feature-all:gate readiness -->
+<!-- feature-off:gate readiness -->- [Home](https://apexyard.ai/): what ApexYard does and how your agents use your rules
+<!-- /feature-off:gate readiness -->
+<!-- feature:buildpage -->- [Build](https://apexyard.ai/build): the open-source framework for your agents<!-- /feature:buildpage -->
+<!-- feature:gate -->- [Gate](https://apexyard.ai/gate): the check on each pull request, and what the GitHub App can see<!-- /feature:gate -->
+<!-- feature:readiness -->- [Readiness](https://apexyard.ai/readiness): the audit of each repository<!-- /feature:readiness -->
+<!-- feature:build --><!-- feature:cockpit -->- [Cockpit](https://apexyard.ai/cockpit): a preview of the desktop app for Build, what works today, the known limits and how to get it<!-- /feature:cockpit --><!-- /feature:build -->
+<!-- feature:pricing -->- [Pricing](https://apexyard.ai/pricing): the plans for each product<!-- /feature:pricing -->
 - [Docs](https://apexyard.ai/docs): install guide, daily loop, gates, hooks and rules
+- [Governance for AI coding agents](https://apexyard.ai/docs/quickstart/governance-for-ai-coding-agents): for engineering leaders, what ApexYard enforces, where the audit trail lives and what a person approves (markdown: https://apexyard.ai/docs/quickstart/governance-for-ai-coding-agents.md)
+- [Claude Code hooks: what ApexYard adds](https://apexyard.ai/docs/roles-and-agents/claude-code-hooks): for developers, the hook events ApexYard uses and what each check blocks (markdown: https://apexyard.ai/docs/roles-and-agents/claude-code-hooks.md)
 - [Architecture](https://apexyard.ai/docs/quickstart/architecture): what runs locally, what is hosted, the data flow and the GitHub App permissions
 - [Skills](https://apexyard.ai/skills): the slash commands, grouped by outcome
+- [Agentic SDLC](https://apexyard.ai/agentic-sdlc): each phase of the software life cycle, before and after agents do the work (markdown: https://apexyard.ai/agentic-sdlc.md)
 
 ## For agents
 
@@ -29,13 +38,13 @@ ApexYard has three products and a shared layer.
 
 ## Facts to use
 
-- Build is open source under the MIT licence. It needs no account and no dashboard.
-- Build works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.
-- Gate reads pull requests on GitHub. Our servers never fetch your code.
-- Gate shows if a pull request has a ticket, a decision record, a review and a named approval.
-- Readiness gives a go or no-go for a repository, the gaps in each area and the top actions.
-- Keel is the name for your team's rules and context. Every agent reads it.
-- Each product has its own plans. See the pricing page. This file gives no prices.
+<!-- feature:build -->- Build is open source under the MIT licence. It needs no account and no dashboard.<!-- /feature:build -->
+<!-- feature:build -->- Build works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.<!-- /feature:build -->
+<!-- feature:gate -->- Gate reads pull requests on GitHub. Our servers never fetch your code.<!-- /feature:gate -->
+<!-- feature:gate -->- Gate shows if a pull request has a ticket, a decision record, a review and a named approval.<!-- /feature:gate -->
+<!-- feature:readiness -->- Readiness gives a go or no-go for a repository, the gaps in each area and the top actions.<!-- /feature:readiness -->
+<!-- feature:gate readiness pricing -->- Keel is the name for your team's rules and context. Every agent reads it.<!-- /feature:gate readiness pricing -->
+<!-- feature:pricing -->- Each product has its own plans. See the pricing page. This file gives no prices.<!-- /feature:pricing -->
 
 ## Source
 

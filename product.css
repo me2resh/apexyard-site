@@ -236,9 +236,6 @@ code, pre { font-family: var(--mono); font-weight: 500; font-size: 0.88em; }
   font: 800 clamp(2.6rem, 6vw, 4rem)/1 var(--display); letter-spacing: -0.02em;
 }
 @media (min-width: 820px) { .proof__metrics { grid-template-columns: repeat(4, 1fr); gap: 3rem; } }
-.proof__sub { margin-top: 2.5rem; margin-bottom: 1.25rem; font: 600 1.0625rem/1.3 var(--text); color: var(--ink-2); }
-.proof__metrics--use { grid-template-columns: 1fr; gap: 1.5rem; }
-@media (min-width: 820px) { .proof__metrics--use { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
 .proof__stat { display: block; color: var(--ink-2); text-decoration: none; min-height: 44px; }
 .proof__stat:hover { color: var(--ink); }
 .proof__stat:hover .proof__figure { text-decoration: underline; text-underline-offset: 0.12em; }
@@ -249,6 +246,10 @@ code, pre { font-family: var(--mono); font-weight: 500; font-size: 0.88em; }
 /* #178: the live badges load late. A fixed height keeps the section height the
    same before and after they load, so the track below does not move. */
 .proof__repo img { height: 20px; width: auto; }
+.proof__repo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding: 0.25rem 0; }
+.quotes { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
+@media (min-width: 820px) { .quotes { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+.quotes .quote-slot { margin: 0; }
 .quote-slot {
   margin: 1.5rem 0 0; padding: 1.25rem;
   border: 1px solid var(--line); border-radius: var(--radius);
@@ -293,12 +294,9 @@ code, pre { font-family: var(--mono); font-weight: 500; font-size: 0.88em; }
 .compare__team { border-top: 2px solid var(--brand); }
 .compare__more { margin-top: 1.5rem; }
 
-/* placeholder prices: visible until the overlay supplies the value */
-.price-flag {
-  display: inline-block; margin-left: 0.5rem; padding: 0 0.45rem;
-  font: 600 12px/1.7 var(--text); letter-spacing: 0; color: var(--ink-2);
-  border: 1px dashed var(--ink-2); border-radius: 4px; vertical-align: middle;
-}
+/* #194: a token slot with an empty fallback shows nothing until the overlay
+   supplies a value. Comments do not count as content for :empty. */
+.plan__points li:empty, .pt-sub:empty, .hero__hint:empty { display: none; }
 
 /* capability labels (#160): one per hosted capability, as static text.
    The words carry the state. The colour and the border style only help. */
@@ -346,9 +344,6 @@ code, pre { font-family: var(--mono); font-weight: 500; font-size: 0.88em; }
 @media (min-width: 900px) { .teaser { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; } }
 .teaser .btn { margin-top: 1.5rem; }
 .review__price { margin-top: 1rem; font: 800 1.3rem/1.3 var(--display); }
-.book__mail { margin-top: 1rem; color: var(--ink-2); }
-.book__plans { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--ink-2); max-width: 46ch; }
-.book__plans a { font-weight: 600; margin-left: 0.25rem; }
 
 /* works with */
 .works { padding: clamp(2.5rem, 5vw, 3.5rem) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -363,6 +358,10 @@ code, pre { font-family: var(--mono); font-weight: 500; font-size: 0.88em; }
 .oss { display: grid; gap: 2.5rem; }
 .oss > * { min-width: 0; }
 @media (min-width: 900px) { .oss { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; } }
+/* #206: Hadi's avatar sits left of the install heading, sized a little above its cap height. */
+.oss__title { display: flex; align-items: center; gap: .5rem; }
+.oss__avatar { flex: none; display: block; }
+.oss__avatar img { display: block; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--crew-av); }
 .oss__text p + p { margin-top: 1rem; }
 .oss__text p { color: var(--ink-2); max-width: 48ch; }
 .oss__text p.oss__paid { margin-top: 0.75rem; color: var(--ink-2); max-width: 48ch; }
@@ -831,7 +830,6 @@ code, pre { font-family: var(--mono); font-weight: 500; font-size: 0.88em; }
 /* The planned marker: a small dashed ring, the same dashed language as the old badge. */
 .pt-planned { display: inline-block; width: 12px; height: 12px; flex: none; margin-right: 0.15rem; vertical-align: -1px; border: 1.5px dashed var(--ink-2); border-radius: 50%; }
 .pt-amount { display: block; font: 800 1.2rem/1.3 var(--display); color: var(--ink); }
-.pt-amount .price-flag { margin-left: 0; font-family: var(--text); }
 .pt-sub { display: block; margin-top: 0.25rem; font-size: 14px; color: var(--ink-2); }
 .pt-line { display: block; }
 .pt-line + .pt-line { margin-top: 0.4rem; }
@@ -1092,6 +1090,18 @@ code, pre { font-family: var(--mono); font-weight: 500; font-size: 0.88em; }
 .creators-empty { margin-top: 2rem; max-width: 46rem; padding: 1.75rem 1.5rem; border: 1px dashed var(--line-2); border-radius: var(--r-card); display: grid; gap: 0.6rem; color: var(--ink-2); }
 .creators-empty__title { font: 700 1.2rem/1.3 var(--display); color: var(--ink); }
 .creators-empty a { font-weight: 600; }
+/* #216: click-to-load video. Hidden until creatorVideo in site-config.js has an id. */
+.video-embed { margin-top: 2rem; max-width: 46rem; }
+.video-embed[hidden] { display: none; }
+.video-embed__play, .video-embed__frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; background: #0D1B2A; }
+.video-embed__play { padding: 0; cursor: pointer; }
+.video-embed__play:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.video-embed__thumb { width: 100%; height: 100%; object-fit: cover; }
+.video-embed__icon { position: absolute; left: 50%; top: 50%; width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: #FFFFFF; box-shadow: var(--shadow); }
+.video-embed__icon svg { width: 1.75rem; height: 1.75rem; }
+.video-embed__play:hover .video-embed__icon { background: var(--brand-hover); }
+.video-embed__title { margin-top: .75rem; font: 700 1.125rem/1.3 var(--display); color: var(--ink); text-wrap: balance; }
+.video-embed__note { margin-top: .25rem; font-size: .875rem; color: var(--ink-2); }
 
 /* ---------- readiness: a real report in the hero (#102) ----------
    A real audit of a public sample app, in the score-card look of the mocks.
@@ -1325,3 +1335,38 @@ code, pre { font-family: var(--mono); font-weight: 500; font-size: 0.88em; }
 @media (min-width: 820px) { .review-what__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } }
 .report__sample { margin: 1rem 0 0.25rem; font-size: 15px; line-height: 1.5; color: var(--ink); }
 .report__sample a { font-weight: 600; }
+
+/* Brief request form (#221) */
+.brief[hidden] { display: none; }
+.brief__form[hidden], .brief__done[hidden], .brief__help[hidden], .brief__updates[hidden] { display: none; }
+.brief__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.brief .field { margin: 0 0 1rem; }
+.brief .field input[type="email"] { max-width: 100%; }
+.brief__done-title { font: 700 1.25rem/1.3 var(--display); margin: 0 0 .75rem; }
+.brief__done:focus { outline: none; }
+.brief__status { margin: .5rem 0 0; color: var(--ink-2); font-size: .9375rem; min-height: 1.4em; }
+.brief__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.brief__cover { margin: 0; width: 160px; }
+.brief__cover img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); background: var(--card); }
+.brief__cover figcaption { margin-top: .6rem; color: var(--ink-2); font-size: .875rem; }
+.brief__what-title { font: 700 1.15rem/1.3 var(--display); margin: 0 0 .75rem; }
+.brief__list { margin: 0; padding: 0; list-style: none; display: grid; gap: .85rem; }
+.brief__list li { display: flex; gap: .6rem; align-items: flex-start; color: var(--ink-2); max-width: 48ch; }
+.brief__list strong { color: var(--ink); font-weight: 700; }
+.brief__tick { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .2rem; fill: none; stroke: var(--brand-ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.brief__card { min-width: 0; padding: 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-btn); box-shadow: var(--shadow-sm); }
+.brief__card .btn { margin-top: 0; }
+.brief__promise { margin: .75rem 0 0; color: var(--ink-2); font-size: .875rem; line-height: 1.45; }
+.brief__promise a { font-weight: 600; }
+/* Narrower widths: the cover and the list share a row, the form card wraps below. */
+@media (min-width: 640px) {
+  .brief__grid { grid-template-columns: 200px minmax(0, 1fr); gap: 2rem; }
+  .brief__cover { width: 200px; }
+  .brief__card { grid-column: 1 / -1; max-width: 32rem; }
+}
+/* Desktop: cover | list | form card. */
+@media (min-width: 1200px) {
+  .brief__grid { grid-template-columns: 236px minmax(0, 1fr) minmax(0, 22rem); gap: 2.5rem; align-items: start; }
+  .brief__cover { width: 236px; }
+  .brief__card { grid-column: auto; max-width: none; }
+}

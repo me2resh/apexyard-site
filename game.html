@@ -2,10 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You vs. the LLM — an ApexYard game</title>
-<meta name="description" content="Think you understand how AI actually works? Prove it. A fast, fun game across tokens, embeddings, RAG, prompt injection, and the agent loop — score it and challenge your friends. An ApexYard game.">
+<meta name="description" content="Think you understand how AI works? Eleven quick rounds on tokens, embeddings, RAG, prompt injection and the agent loop. Score it, then challenge your friends.">
 <link rel="canonical" href="https://apexyard.ai/game">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ApexYard", "item": "https://apexyard.ai/" },
+    { "@type": "ListItem", "position": 2, "name": "You vs. the LLM", "item": "https://apexyard.ai/game" }
+  ]
+}
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -14,15 +25,17 @@
 <meta property="og:site_name" content="ApexYard">
 <meta property="og:url" content="https://apexyard.ai/game">
 <meta property="og:title" content="You vs. the LLM — an ApexYard game">
-<meta property="og:description" content="Think you understand how AI actually works? Prove it. 11 quick rounds — tokens, embeddings, RAG, prompt injection, the agent loop, loop engineering — score it and challenge your friends.">
+<meta property="og:description" content="Think you understand how AI works? Eleven quick rounds on tokens, embeddings, RAG, prompt injection and the agent loop. Score it, then challenge your friends.">
 <meta property="og:image" content="https://apexyard.ai/og/game.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@me2resh">
 <meta name="twitter:creator" content="@me2resh">
 <meta name="twitter:title" content="You vs. the LLM — an ApexYard game">
-<meta name="twitter:description" content="Think you understand how AI actually works? Prove it — 11 quick rounds, then challenge your friends to beat your score.">
+<meta name="twitter:description" content="Think you understand how AI works? Eleven quick rounds on tokens, embeddings, RAG, prompt injection and the agent loop. Score it, then challenge your friends.">
 <meta name="twitter:image" content="https://apexyard.ai/og/game.png">
 
 <style>
@@ -65,7 +78,8 @@
     line-height:1.5;-webkit-font-smoothing:antialiased;
     overflow:hidden;
   }
-  #app{display:flex;flex-direction:column;height:100vh;height:100dvh;}
+  /* #236: while the cookie banner shows, the app ends above it (--consent-h). */
+  #app{display:flex;flex-direction:column;height:100vh;height:calc(100dvh - var(--consent-h, 0px));}
   /* ============ HEADER ============ */
   header{
     padding:16px 24px;border-bottom:1px solid var(--line);
@@ -916,6 +930,18 @@
 <!-- end: gtag -->
 </head>
 <body>
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
 <div id="app">
   <header>
     <a class="logo" href="/" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:9px;">
@@ -925,17 +951,27 @@
     <div class="progress" id="progress"></div>
     <div class="score-pill">SCORE <b id="scoreNum">0</b></div>
   </header>
-  <main id="stage"></main>
+  <main id="stage"><div class="intro-card"><h1>You <em>vs.</em><br>the LLM</h1><p>Think you understand how AI works? Eleven quick rounds, from tokens to loop engineering. Score it, then challenge your friends.</p></div></main>
   <footer>
     <span id="footnote">Click "Start" to begin.</span>
     <div class="footer-btns">
       <button class="hint-btn" id="skipBtn" style="visibility:hidden">SKIP</button>
       <button class="hint-btn" id="hintBtn" style="visibility:hidden">HINT</button>
     </div>
-    <div>ApexScript Ltd. Company number: <span class="hero-crew__tag" data-owner-fact="company-number">Placeholder</span>. <a href="/privacy">Privacy</a></div>
+    <div>ApexScript Ltd.<span data-owner-fact="company-number" hidden> Company number: <span data-owner-value></span>.</span> <a href="/privacy">Privacy</a></div>
   </footer>
 </div>
 
+<!-- feature-all:gate --><span hidden id="loop-copy-halt-on">Halt at the human merge gate</span><!-- /feature-all:gate -->
+<!-- feature-off:gate --><span hidden id="loop-copy-halt-off">Halt at the human merge checkpoint</span><!-- /feature-off:gate -->
+<!-- feature-all:gate --><span hidden id="loop-copy-quality-on">✓ Bounded, self-verifying, halts at the human gate.</span><!-- /feature-all:gate -->
+<!-- feature-off:gate --><span hidden id="loop-copy-quality-off">✓ Bounded, self-verifying, halts at the human checkpoint.</span><!-- /feature-off:gate -->
+<!-- feature-all:gate --><span hidden id="loop-copy-verdict-on">✓ Bounded, self-verifying, and it halts at the human gate. That’s a loop you can actually leave running.</span><!-- /feature-all:gate -->
+<!-- feature-off:gate --><span hidden id="loop-copy-verdict-off">✓ Bounded, self-verifying, and it halts at the human checkpoint. That’s a loop you can actually leave running.</span><!-- /feature-off:gate -->
+<!-- feature-all:gate --><span hidden id="loop-copy-result-on">&lt;b&gt;Key idea —&lt;/b&gt; loop engineering is designing the loop that prompts the agent, instead of prompting each step yourself. The leverage is real, but a loop is only as good as its ability to &lt;b&gt;check its own work&lt;/b&gt;, and only safe if it &lt;b&gt;halts&lt;/b&gt;: verify with tests + review (not just a green build), cap the budget, and stop at a human gate it can never skip. Build the loop — but stay the engineer.</span><!-- /feature-all:gate -->
+<!-- feature-off:gate --><span hidden id="loop-copy-result-off">&lt;b&gt;Key idea —&lt;/b&gt; loop engineering is designing the loop that prompts the agent, instead of prompting each step yourself. The leverage is real, but a loop is only as good as its ability to &lt;b&gt;check its own work&lt;/b&gt;, and only safe if it &lt;b&gt;halts&lt;/b&gt;: verify with tests + review (not just a green build), cap the budget, and stop at a human checkpoint it can never skip. Build the loop — but stay the engineer.</span><!-- /feature-off:gate -->
+<!-- feature-all:gate --><span hidden id="loop-copy-lesson-on">A loop is only as good as its ability to &lt;b&gt;check its own work&lt;/b&gt; — and it&#x27;s only safe if it &lt;b&gt;halts&lt;/b&gt;. The guardrails are the point: verify with tests (not just a green build), cap the budget, and stop at a human gate it can never skip.</span><!-- /feature-all:gate -->
+<!-- feature-off:gate --><span hidden id="loop-copy-lesson-off">A loop is only as good as its ability to &lt;b&gt;check its own work&lt;/b&gt; — and it&#x27;s only safe if it &lt;b&gt;halts&lt;/b&gt;. The guardrails are the point: verify with tests (not just a green build), cap the budget, and stop at a human checkpoint it can never skip.</span><!-- /feature-off:gate -->
 <script>
 "use strict";
 
@@ -2608,7 +2644,7 @@ function levelLoop(){
   const OPTS = [
     { id:'verify', label:'Verify with build + tests + review',
       desc:'Run the test suite and a code review every iteration — not just a green build.', risky:false, on:false },
-    { id:'halt',   label:'Halt at the human merge gate',
+    { id:'halt',   label:(document.getElementById('loop-copy-halt-on') || document.getElementById('loop-copy-halt-off')).textContent,
       desc:'The loop builds and reviews, then stops for a person to approve the merge. It never approves its own.', risky:false, on:false },
     { id:'budget', label:'Set a budget + iteration ceiling',
       desc:'Cap the tokens and the number of rounds up front. The loop stops at the ceiling.', risky:false, on:false },
@@ -2679,7 +2715,7 @@ function levelLoop(){
           ? 'Build-only verify ships broken behaviour — add the tests.'
           : 'No budget or cap is the runaway path — set a ceiling.');
     } else if (safe){
-      quality.className='cost-quality good'; quality.textContent='✓ Bounded, self-verifying, halts at the human gate.';
+      quality.className='cost-quality good'; quality.textContent=(document.getElementById('loop-copy-quality-on') || document.getElementById('loop-copy-quality-off')).textContent;
     } else {
       quality.className='cost-quality poor'; quality.textContent='Add the remaining guardrails before you let it run unattended.';
     }
@@ -2705,11 +2741,11 @@ function levelLoop(){
     verdict.innerHTML = riskyOn>0
       ? '✗ That loop runs off a cliff. One that can self-approve, skip tests, or never stop is a confident-mistake machine — fast, unaccountable, expensive.'
       : safe
-        ? '✓ Bounded, self-verifying, and it halts at the human gate. That’s a loop you can actually leave running.'
+        ? (document.getElementById('loop-copy-verdict-on') || document.getElementById('loop-copy-verdict-off')).textContent
         : 'Decent — but an unguarded gap is where a loop quietly goes wrong. All five guardrails together make it safe to run unattended.';
     wrap.appendChild(verdict);
     showResult(sc, 100,
-      `<b>Key idea —</b> loop engineering is designing the loop that prompts the agent, instead of prompting each step yourself. The leverage is real, but a loop is only as good as its ability to <b>check its own work</b>, and only safe if it <b>halts</b>: verify with tests + review (not just a green build), cap the budget, and stop at a human gate it can never skip. Build the loop — but stay the engineer.`,
+      (document.getElementById('loop-copy-result-on') || document.getElementById('loop-copy-result-off')).textContent,
       'var(--amber)');
   });
 
@@ -2818,7 +2854,7 @@ const LEVELS = [
       title:'Stop prompting. Design the loop.',
       points:[
         "Instead of prompting an agent step by step, you design a <b>loop</b> that prompts it: discover → plan → execute → <b>verify</b> → repeat, until a goal is met. You write the loop; the model becomes the subroutine.",
-        "A loop is only as good as its ability to <b>check its own work</b> — and it's only safe if it <b>halts</b>. The guardrails are the point: verify with tests (not just a green build), cap the budget, and stop at a human gate it can never skip."
+        (document.getElementById('loop-copy-lesson-on') || document.getElementById('loop-copy-lesson-off')).textContent
       ],
       terms:['loop engineering','verify + halt','agent loop'] } },
 ];
@@ -2832,18 +2868,6 @@ renderIntro();
      Hidden if a prior choice is stored. On Accept, loads the
      Google tag (window.ayLoadAnalytics in the gtag block, #154).
      ============================================================ -->
-<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
-  <div class="consent__inner">
-    <p class="consent__msg">
-      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
-      <a href="/privacy">Privacy</a>.
-    </p>
-    <div class="consent__actions">
-      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
-      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
-    </div>
-  </div>
-</div>
 <script>
 (function () {
   var KEY = 'ay-consent';
@@ -2851,9 +2875,21 @@ renderIntro();
   if (!el) return;
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) {}
+  // #236 (WCAG 2.4.11): while the banner shows, the page keeps a focused
+  // element above it. Space for the banner plus 16px. The body padding lets
+  // the last links at the foot of the page scroll above the banner too.
+  function pad() {
+    document.documentElement.style.scrollPaddingBottom = el.hidden ? '' : (el.offsetHeight + 16) + 'px';
+    document.body.style.paddingBottom = el.hidden ? '' : el.offsetHeight + 'px';
+    // A page that scrolls inside its own box (game.html) reads --consent-h.
+    document.documentElement.style.setProperty('--consent-h', el.hidden ? '0px' : el.offsetHeight + 'px');
+  }
   if (stored !== 'granted' && stored !== 'denied') {
     el.hidden = false;
   }
+  pad();
+  window.addEventListener('resize', pad);
+  window.addEventListener('load', pad);
   function record(choice) {
     if (el.hidden) return;
     try { localStorage.setItem(KEY, choice); } catch (e) {}
@@ -2872,6 +2908,7 @@ renderIntro();
       }
     }
     el.hidden = true;
+    pad();
   }
   el.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-consent]');

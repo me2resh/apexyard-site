@@ -1,0 +1,840 @@
+<!doctype html>
+<!--
+  ApexYard, &copy; 2026 me2resh
+  apexyard.ai, github.com/me2resh/apexyard, MIT licence
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic SDLC: same life cycle, different hands | ApexYard</title>
+<meta name="author" content="me2resh">
+<meta name="description" content="The phases of software do not change when AI coding agents write the code. See each phase of the SDLC you know next to its agentic version.">
+<link rel="canonical" href="https://apexyard.ai/agentic-sdlc">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="text/markdown" href="/agentic-sdlc.md">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ApexYard", "item": "https://apexyard.ai/" },
+    { "@type": "ListItem", "position": 2, "name": "Agentic SDLC", "item": "https://apexyard.ai/agentic-sdlc" }
+  ]
+}
+</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ApexYard">
+<meta property="og:url" content="https://apexyard.ai/agentic-sdlc">
+<meta property="og:title" content="Agentic SDLC: same life cycle, different hands | ApexYard">
+<meta property="og:description" content="The phases of software do not change when AI coding agents write the code. See each phase of the SDLC you know next to its agentic version.">
+<meta property="og:image" content="https://apexyard.ai/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://apexyard.ai/agentic-sdlc">
+<meta name="twitter:title" content="Agentic SDLC: same life cycle, different hands | ApexYard">
+<meta name="twitter:description" content="The phases of software do not change when AI coding agents write the code. See each phase of the SDLC you know next to its agentic version.">
+<meta name="twitter:image" content="https://apexyard.ai/og/index.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "url": "https://apexyard.ai/agentic-sdlc",
+  "name": "Agentic SDLC: same life cycle, different hands",
+  "headline": "The agentic SDLC",
+  "description": "The phases of software do not change when AI coding agents write the code. See each phase of the SDLC you know next to its agentic version.",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-03",
+  "copyrightYear": "2026",
+  "copyrightHolder": { "@type": "Person", "name": "me2resh", "url": "https://me2resh.com" },
+  "author": { "@type": "Person", "name": "me2resh", "url": "https://me2resh.com" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ApexYard",
+    "url": "https://apexyard.ai/",
+    "logo": "https://apexyard.ai/favicon.svg"
+  },
+  "license": "https://opensource.org/licenses/MIT"
+}
+</script>
+<meta name="theme-color" content="#EEF1F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1B2E" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/product.css">
+<link rel="stylesheet" href="/site.css">
+<style>
+/* Agentic SDLC page (#218). Site tokens only: both themes come from site.css. */
+.sdlc-head { padding-block: calc(var(--join-h) + 1.5rem) clamp(2.5rem, 5vw, 4rem); }
+.sdlc-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: 1.25rem; }
+.sdlc-pill { border: 1px solid var(--brand-ink); color: var(--brand-ink); padding: .2rem .55rem; font: 500 .75rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.sdlc-cap { font: 500 .75rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.sdlc-copy { margin-left: auto; min-height: 40px; padding: 0 .8rem; border: 1px solid var(--field-line); border-radius: 4px; background: var(--page); color: var(--ink); font: 500 .8125rem/1 var(--mono); cursor: pointer; }
+.sdlc-copy:hover:not(:disabled) { border-color: var(--brand-ink); color: var(--brand-ink); }
+.sdlc-head h1 { font-size: clamp(2.5rem, 6.4vw, 4.5rem); line-height: 1.02; letter-spacing: -.03em; max-width: 14em; }
+.sdlc-lead { margin-top: 1.25rem; max-width: 48rem; font-size: clamp(1.0625rem, 1.5vw, 1.1875rem); line-height: 1.6; color: var(--ink-2); }
+.sdlc-lead strong { color: var(--ink); }
+.sdlc-copy:focus-visible, .sdlc-pick:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.sdlc-flow .wrap > * + * { margin-top: 1.25rem; }
+.sdlc-flow__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.25rem; }
+.sdlc-flow h2, .sdlc-shifts h2, .sdlc-close h2 { text-wrap: balance; }
+.sdlc-flow h2 { font-size: clamp(1.625rem, 2.6vw, 1.875rem); }
+.sdlc-legend { display: flex; align-items: center; gap: .5rem; font-size: .875rem; color: var(--ink-2); }
+.sdlc-dia { flex: none; }
+
+.sdlc-scroll { overflow-x: auto; padding-bottom: .4rem; }
+.sdlc-grid {
+  min-width: 1000px;
+  display: grid; grid-template-columns: 7.25rem repeat(7, minmax(0, 1fr)); gap: 0 .5rem;
+}
+.sdlc-lane { grid-column: 1; align-self: center; padding-right: .4rem; }
+.sdlc-lane--old { grid-row: 2; }
+.sdlc-lane--mid { grid-row: 3; }
+.sdlc-lane--new { grid-row: 4; }
+.sdlc-lane__t { font-size: .9375rem; font-weight: 700; color: var(--ink); }
+.sdlc-lane__s { font-size: .8125rem; color: var(--ink-2); }
+.sdlc-lane__s--mono { font-family: var(--mono); }
+
+.sdlc-ph { grid-column: calc(var(--i) + 2); grid-row: 1 / span 4; display: grid; grid-template-rows: subgrid; row-gap: .5rem; min-width: 0; }
+.sdlc-tag { display: none; }
+.sdlc-pick {
+  min-height: 48px; padding: 0 .5rem; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink);
+  font: 700 .9375rem/1.1 var(--text);
+  display: flex; gap: .5rem; align-items: center; justify-content: center;
+}
+.sdlc-pick:hover { border-color: var(--brand-ink); }
+.sdlc-num { font: 500 .8125rem/1 var(--mono); color: var(--ink-3); }
+.sdlc-pick[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.sdlc-pick[aria-pressed="true"] .sdlc-num { color: var(--on-brand); }
+
+.sdlc-old, .sdlc-new {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .75rem;
+  display: flex; flex-direction: column; gap: .5rem; min-width: 0;
+}
+.sdlc-ph.is-on .sdlc-old { border-color: var(--field-line); }
+.sdlc-ph.is-on .sdlc-new { border: 2px solid var(--brand); padding: calc(.75rem - 1px); box-shadow: var(--shadow-sm); }
+.sdlc-who { display: flex; gap: .4rem; align-items: center; font-size: .8125rem; font-weight: 700; color: var(--ink-2); }
+.sdlc-who svg { flex: none; }
+.sdlc-txt { font-size: .875rem; line-height: 1.4; color: var(--ink); }
+.sdlc-chk { margin-top: auto; padding-top: .5rem; border-top: 1px dashed var(--line-2); display: flex; gap: .4rem; align-items: flex-start; font-size: .8125rem; line-height: 1.35; color: var(--ink-2); }
+.sdlc-chk .sdlc-dia { margin-top: .25rem; color: var(--ink-3); }
+.sdlc-chk--new { color: var(--ink); font-weight: 600; }
+.sdlc-chk--new .sdlc-dia { color: var(--pass); }
+.sdlc-arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--rail); }
+.sdlc-ph.is-on .sdlc-arrow { color: var(--brand); }
+.sdlc-becomes { display: none; }
+.sdlc-faces { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; min-height: 28px; }
+.sdlc-face { display: inline-flex; flex: none; margin-right: -.4rem; }
+.sdlc-face img { width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background: var(--av-bg); border: 2px solid var(--card); display: block; }
+.sdlc-chip { margin-left: .5rem; padding: .05rem .5rem; border-radius: 999px; background: color-mix(in srgb, var(--wait) 14%, transparent); color: var(--wait-ink); font-size: .75rem; font-weight: 700; white-space: nowrap; }
+
+.sdlc-detail { background: var(--card); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.sdlc-detail__head { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; }
+.sdlc-detail__title { font-size: clamp(1.375rem, 2.2vw, 1.625rem); }
+.sdlc-detail__shift { font-size: 1.0625rem; color: var(--ink-2); }
+.sdlc-detail__cols { display: flex; flex-wrap: wrap; }
+.sdlc-detail__col { flex: 1 1 22rem; min-width: 0; padding: 1.1rem 1.5rem 1.4rem; }
+.sdlc-detail__col + .sdlc-detail__col { background: var(--page-2); border-left: 1px solid var(--line); }
+.sdlc-kicker { font: 500 .75rem/1.2 var(--mono); letter-spacing: .06em; color: var(--ink-2); margin-bottom: .4rem; }
+.sdlc-kicker--now { color: var(--pass-ink); }
+.sdlc-row { display: flex; flex-wrap: wrap; gap: .15rem 1rem; padding: .65rem 0; border-bottom: 1px dashed var(--line-2); }
+.sdlc-row dt { flex: 0 0 9.5rem; font-size: .875rem; font-weight: 600; color: var(--ink-2); }
+.sdlc-row dt.is-decide { color: var(--wait-ink); }
+.sdlc-row dd { flex: 999 1 12rem; min-width: 0; font-size: .9375rem; line-height: 1.5; color: var(--ink); }
+.sdlc-cmds { margin-top: .85rem; font: 400 .875rem/1.5 var(--mono); color: var(--brand-ink); overflow-wrap: anywhere; }
+
+.sdlc-shifts h2 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.05; max-width: 16em; }
+.sdlc-shifts__grid { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.sdlc-shift { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 1.4rem; display: flex; flex-direction: column; gap: .75rem; }
+/* #231: the title, BEFORE and NOW rows share their heights across the cards in a row,
+   so each NOW line starts at the same height. Each card spans three rows of the grid. */
+@supports (grid-template-rows: subgrid) {
+  .sdlc-shift { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: .75rem; align-content: start; }
+}
+@media (max-width: 1099px) { .sdlc-shifts__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .sdlc-shifts__grid { grid-template-columns: minmax(0, 1fr); } }
+.sdlc-shift h3 { font-size: 1.5rem; }
+.sdlc-shift p { font-size: .9375rem; line-height: 1.5; color: var(--ink-2); }
+.sdlc-shift__now { color: var(--ink) !important; }
+.sdlc-shift .sdlc-kicker { display: inline; margin: 0; color: var(--ink-3); }
+.sdlc-shift .sdlc-kicker--now { color: var(--pass-ink); }
+
+.sdlc-close__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; }
+.sdlc-close h2 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); line-height: 1.1; max-width: 22ch; }
+.sdlc-close__sub { margin-top: .6rem; font-size: 1.125rem; color: var(--ink-2); }
+.sdlc-close__keys { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+@media (max-width: 820px) {
+  .sdlc-scroll { overflow-x: visible; }
+  .sdlc-grid { min-width: 0; display: flex; flex-direction: column; gap: 1.5rem; }
+  .sdlc-lane { display: none; }
+  .sdlc-ph { display: flex; flex-direction: column; gap: .6rem; }
+  .sdlc-pick { justify-content: flex-start; padding: 0 .9rem; font-size: 1.0625rem; }
+  .sdlc-tag { display: block; font: 500 .6875rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+  .sdlc-arrow { flex-direction: row; justify-content: flex-start; gap: .6rem; padding-left: .5rem; }
+  .sdlc-becomes { display: inline; font: 400 .8125rem/1 var(--mono); color: var(--ink-2); order: 2; }
+  .sdlc-arrow svg { width: 16px; height: 22px; }
+  .sdlc-detail__head, .sdlc-detail__col { padding-inline: 1rem; }
+  .sdlc-detail__col + .sdlc-detail__col { border-left: 0; border-top: 1px solid var(--line); }
+  .sdlc-row dt { flex-basis: 100%; }
+  .sdlc-copy { margin-left: 0; flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sdlc-pick, .sdlc-old, .sdlc-new { transition: background-color .15s ease, border-color .15s ease; }
+}
+.sdlc-pick, .sdlc-detail__title { text-transform: capitalize; }
+
+</style>
+
+<!-- begin: gtag  -  keep in sync across all site/*.html pages (#399) -->
+<!-- Google tag (gtag.js) loads only after the visitor presses Accept (#154).
+     Before consent, the page sends no request to Google. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.ayLoadAnalytics = function () {
+    if (window.ayAnalyticsLoaded) return;
+    window.ayAnalyticsLoaded = true;
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-G3EMR3CB02');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-G3EMR3CB02';
+    document.head.appendChild(s);
+  };
+  try {
+    if (localStorage.getItem('ay-consent') === 'granted') window.ayLoadAnalytics();
+  } catch (e) {}
+</script>
+<!-- end: gtag -->
+<script>document.documentElement.classList.add("js")</script>
+<script src="/site.js" defer></script>
+</head>
+<body>
+
+<a href="#main" class="skip">Skip to content</a>
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="hdr__bar">
+    <a href="/" class="brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc" aria-current="page">Agentic SDLC</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
+    <div class="hdr__keys">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle hidden>Theme</button></div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="sdlc-head sec t-panel" aria-labelledby="page-h" data-side="r">
+<div class="rail" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sdlc-eyebrow">
+        <span class="sdlc-pill">apexyard / agentic sdlc</span>
+        <span class="sdlc-cap">The SDLC you know, with agents doing the work</span>
+        <button class="copy-for-ai sdlc-copy" data-md-url="/agentic-sdlc.md" type="button">Copy as Markdown for AI</button>
+      </div>
+      <h1 id="page-h">Same life cycle. Different hands.</h1>
+      <p class="sdlc-lead"><strong>In plain English:</strong> the phases of software do not change when agents write the code. Plan, design, build, review, test, deploy, operate. What changes is who does each step, how fast it happens, and how each <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> works. This is the agentic SDLC, also called the AI SDLC.</p>
+    </div>
+  </section>
+
+  <section class="sdlc-flow sec t-deep" aria-labelledby="flow-h" data-side="l">
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sdlc-flow__top">
+        <h2 id="flow-h">One workflow, translated</h2>
+        <p class="sdlc-legend"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>a <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate -->: no pass, no next step. Pick a phase to compare.</span></p>
+      </div>
+      <div class="sdlc-scroll">
+        <div class="sdlc-grid">
+          <div class="sdlc-lane sdlc-lane--old"><p class="sdlc-lane__t">The SDLC you know</p><p class="sdlc-lane__s">people do each step</p></div>
+          <div class="sdlc-lane sdlc-lane--mid"><p class="sdlc-lane__s sdlc-lane__s--mono">becomes</p></div>
+          <div class="sdlc-lane sdlc-lane--new"><p class="sdlc-lane__t">The agentic SDLC</p><p class="sdlc-lane__s">agents do the work, you decide</p></div>
+      <div class="sdlc-ph is-on" style="--i:0">
+        <button type="button" class="sdlc-pick" aria-pressed="true" aria-controls="sdlc-detail" data-pick="0"><span class="sdlc-num">1</span>plan</button>
+        <div class="sdlc-old">
+          <p class="sdlc-tag">The SDLC you know</p>
+          <p class="sdlc-who"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Product manager</p>
+          <p class="sdlc-txt">Writes the requirements and the tickets.</p>
+          <p class="sdlc-chk"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>Acceptance criteria agreed</span></p>
+        </div>
+        <div class="sdlc-arrow" aria-hidden="true"><span class="sdlc-becomes">becomes</span><svg width="20" height="26" viewBox="0 0 20 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v20M4 16l6 6 6-6"/></svg></div>
+        <div class="sdlc-new">
+          <p class="sdlc-tag">The agentic SDLC</p>
+          <div class="sdlc-faces"><span class="sdlc-face"><picture><source type="image/avif" srcset="/img/crew/av-mariam-48.avif 48w, /img/crew/av-mariam-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-mariam-48.webp 48w, /img/crew/av-mariam-96.webp 96w" sizes="28px"><img src="/img/crew/av-mariam-96.png" srcset="/img/crew/av-mariam-48.png 48w, /img/crew/av-mariam-96.png 96w" sizes="28px" width="28" height="28" alt="Mariam, the planning agent" loading="lazy" decoding="async"></picture></span><span class="sdlc-chip">you decide</span></div>
+          <p class="sdlc-txt">Mariam drafts the spec and the tickets. You agree the outcome.</p>
+          <p class="sdlc-chk sdlc-chk--new"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>No ticket, no code</span></p>
+        </div>
+      </div>
+      <div class="sdlc-ph" style="--i:1">
+        <button type="button" class="sdlc-pick" aria-pressed="false" aria-controls="sdlc-detail" data-pick="1"><span class="sdlc-num">2</span>design</button>
+        <div class="sdlc-old">
+          <p class="sdlc-tag">The SDLC you know</p>
+          <p class="sdlc-who"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Tech lead</p>
+          <p class="sdlc-txt">Designs how it fits the system.</p>
+          <p class="sdlc-chk"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>Design review meeting</span></p>
+        </div>
+        <div class="sdlc-arrow" aria-hidden="true"><span class="sdlc-becomes">becomes</span><svg width="20" height="26" viewBox="0 0 20 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v20M4 16l6 6 6-6"/></svg></div>
+        <div class="sdlc-new">
+          <p class="sdlc-tag">The agentic SDLC</p>
+          <div class="sdlc-faces"><span class="sdlc-face"><picture><source type="image/avif" srcset="/img/crew/av-tariq-48.avif 48w, /img/crew/av-tariq-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-tariq-48.webp 48w, /img/crew/av-tariq-96.webp 96w" sizes="28px"><img src="/img/crew/av-tariq-96.png" srcset="/img/crew/av-tariq-48.png 48w, /img/crew/av-tariq-96.png 96w" sizes="28px" width="28" height="28" alt="Tariq, the design reviewer" loading="lazy" decoding="async"></picture></span><span class="sdlc-chip">you decide</span></div>
+          <p class="sdlc-txt">An agent drafts the design and records each choice. Tariq reviews it. You approve it.</p>
+          <p class="sdlc-chk sdlc-chk--new"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>Decision record and review</span></p>
+        </div>
+      </div>
+      <div class="sdlc-ph" style="--i:2">
+        <button type="button" class="sdlc-pick" aria-pressed="false" aria-controls="sdlc-detail" data-pick="2"><span class="sdlc-num">3</span>build</button>
+        <div class="sdlc-old">
+          <p class="sdlc-tag">The SDLC you know</p>
+          <p class="sdlc-who"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Developers</p>
+          <p class="sdlc-txt">Write the code over days.</p>
+          <p class="sdlc-chk"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>Tests pass locally</span></p>
+        </div>
+        <div class="sdlc-arrow" aria-hidden="true"><span class="sdlc-becomes">becomes</span><svg width="20" height="26" viewBox="0 0 20 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v20M4 16l6 6 6-6"/></svg></div>
+        <div class="sdlc-new">
+          <p class="sdlc-tag">The agentic SDLC</p>
+          <div class="sdlc-faces"><span class="sdlc-face"><picture><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="28px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="28px" width="28" height="28" alt="Hadi, the main thread" loading="lazy" decoding="async"></picture></span></div>
+          <p class="sdlc-txt">Hadi writes the code and the tests in an hour, from your handbooks.</p>
+          <p class="sdlc-chk sdlc-chk--new"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>Hooks block unsafe actions</span></p>
+        </div>
+      </div>
+      <div class="sdlc-ph" style="--i:3">
+        <button type="button" class="sdlc-pick" aria-pressed="false" aria-controls="sdlc-detail" data-pick="3"><span class="sdlc-num">4</span>review</button>
+        <div class="sdlc-old">
+          <p class="sdlc-tag">The SDLC you know</p>
+          <p class="sdlc-who"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>A colleague</p>
+          <p class="sdlc-txt">Reads the pull request when there is time.</p>
+          <p class="sdlc-chk"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>One approval</span></p>
+        </div>
+        <div class="sdlc-arrow" aria-hidden="true"><span class="sdlc-becomes">becomes</span><svg width="20" height="26" viewBox="0 0 20 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v20M4 16l6 6 6-6"/></svg></div>
+        <div class="sdlc-new">
+          <p class="sdlc-tag">The agentic SDLC</p>
+          <div class="sdlc-faces"><span class="sdlc-face"><picture><source type="image/avif" srcset="/img/crew/av-rex-48.avif 48w, /img/crew/av-rex-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-rex-48.webp 48w, /img/crew/av-rex-96.webp 96w" sizes="28px"><img src="/img/crew/av-rex-96.png" srcset="/img/crew/av-rex-48.png 48w, /img/crew/av-rex-96.png 96w" sizes="28px" width="28" height="28" alt="Rex, the review agent" loading="lazy" decoding="async"></picture></span><span class="sdlc-face"><picture><source type="image/avif" srcset="/img/crew/av-hakim-48.avif 48w, /img/crew/av-hakim-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-hakim-48.webp 48w, /img/crew/av-hakim-96.webp 96w" sizes="28px"><img src="/img/crew/av-hakim-96.png" srcset="/img/crew/av-hakim-48.png 48w, /img/crew/av-hakim-96.png 96w" sizes="28px" width="28" height="28" alt="Hakim, the security agent" loading="lazy" decoding="async"></picture></span></div>
+          <p class="sdlc-txt">Rex reviews every change. Hakim reviews each change that touches security.</p>
+          <p class="sdlc-chk sdlc-chk--new"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>No merge without review</span></p>
+        </div>
+      </div>
+      <div class="sdlc-ph" style="--i:4">
+        <button type="button" class="sdlc-pick" aria-pressed="false" aria-controls="sdlc-detail" data-pick="4"><span class="sdlc-num">5</span>test</button>
+        <div class="sdlc-old">
+          <p class="sdlc-tag">The SDLC you know</p>
+          <p class="sdlc-who"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>QA and CI</p>
+          <p class="sdlc-txt">Test it against the requirements.</p>
+          <p class="sdlc-chk"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>Green build</span></p>
+        </div>
+        <div class="sdlc-arrow" aria-hidden="true"><span class="sdlc-becomes">becomes</span><svg width="20" height="26" viewBox="0 0 20 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v20M4 16l6 6 6-6"/></svg></div>
+        <div class="sdlc-new">
+          <p class="sdlc-tag">The agentic SDLC</p>
+          <div class="sdlc-faces"><span class="sdlc-face"><picture><source type="image/avif" srcset="/img/crew/av-founder-48.avif 48w, /img/crew/av-founder-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-founder-48.webp 48w, /img/crew/av-founder-96.webp 96w" sizes="28px"><img src="/img/crew/av-founder-96.png" srcset="/img/crew/av-founder-48.png 48w, /img/crew/av-founder-96.png 96w" sizes="28px" width="28" height="28" alt="You, the person who approves" loading="lazy" decoding="async"></picture></span><span class="sdlc-chip">you decide</span></div>
+          <p class="sdlc-txt">The checks run. You approve the exact commit.</p>
+          <p class="sdlc-chk sdlc-chk--new"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>Named approval</span></p>
+        </div>
+      </div>
+      <div class="sdlc-ph" style="--i:5">
+        <button type="button" class="sdlc-pick" aria-pressed="false" aria-controls="sdlc-detail" data-pick="5"><span class="sdlc-num">6</span>deploy</button>
+        <div class="sdlc-old">
+          <p class="sdlc-tag">The SDLC you know</p>
+          <p class="sdlc-who"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Release manager</p>
+          <p class="sdlc-txt">Ships it after a checklist.</p>
+          <p class="sdlc-chk"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>Release sign-off</span></p>
+        </div>
+        <div class="sdlc-arrow" aria-hidden="true"><span class="sdlc-becomes">becomes</span><svg width="20" height="26" viewBox="0 0 20 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v20M4 16l6 6 6-6"/></svg></div>
+        <div class="sdlc-new">
+          <p class="sdlc-tag">The agentic SDLC</p>
+          <div class="sdlc-faces"><span class="sdlc-face"><picture><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="28px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="28px" width="28" height="28" alt="Hadi, the main thread" loading="lazy" decoding="async"></picture></span><span class="sdlc-chip">you decide</span></div>
+          <p class="sdlc-txt">/launch-check gives a verdict across ten areas. You say go.</p>
+          <p class="sdlc-chk sdlc-chk--new"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span><!-- feature-all:readiness -->Readiness verdict<!-- /feature-all:readiness --><!-- feature-off:readiness -->Launch verdict<!-- /feature-off:readiness --></span></p>
+        </div>
+      </div>
+      <div class="sdlc-ph" style="--i:6">
+        <button type="button" class="sdlc-pick" aria-pressed="false" aria-controls="sdlc-detail" data-pick="6"><span class="sdlc-num">7</span>operate</button>
+        <div class="sdlc-old">
+          <p class="sdlc-tag">The SDLC you know</p>
+          <p class="sdlc-who"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>On-call</p>
+          <p class="sdlc-txt">Watches it and fixes what breaks.</p>
+          <p class="sdlc-chk"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>Incident review</span></p>
+        </div>
+        <div class="sdlc-arrow" aria-hidden="true"><span class="sdlc-becomes">becomes</span><svg width="20" height="26" viewBox="0 0 20 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v20M4 16l6 6 6-6"/></svg></div>
+        <div class="sdlc-new">
+          <p class="sdlc-tag">The agentic SDLC</p>
+          <div class="sdlc-faces"><span class="sdlc-face"><picture><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="28px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="28px" width="28" height="28" alt="Hadi, the main thread" loading="lazy" decoding="async"></picture></span><span class="sdlc-chip">you decide</span></div>
+          <p class="sdlc-txt">Problems become tickets. A miss becomes a rule you approve.</p>
+          <p class="sdlc-chk sdlc-chk--new"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>Back to Plan</span></p>
+        </div>
+      </div>
+        </div>
+      </div>
+      <div class="sdlc-detail" id="sdlc-detail" role="region" aria-live="polite" aria-label="Plan, before and now">
+        <div class="sdlc-detail__head">
+          <h3 class="sdlc-detail__title" data-d="title">1 · plan</h3>
+          <p class="sdlc-detail__shift" data-d="shift">The agent writes the first draft. You still own the why.</p>
+        </div>
+        <div class="sdlc-detail__cols">
+          <div class="sdlc-detail__col">
+            <p class="sdlc-kicker">BEFORE</p>
+            <dl data-d="before">
+            <div class="sdlc-row"><dt>Who does it</dt><dd>A product manager, with the team.</dd></div>
+            <div class="sdlc-row"><dt>Who decides</dt><dd>The product manager and the stakeholders.</dd></div>
+            <div class="sdlc-row"><dt><!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate --></dt><dd>Backlog refinement: the ticket has acceptance criteria.</dd></div>
+            <div class="sdlc-row"><dt>What stays on record</dt><dd>Tickets in the backlog.</dd></div>
+            </dl>
+          </div>
+          <div class="sdlc-detail__col sdlc-detail__col--now">
+            <p class="sdlc-kicker sdlc-kicker--now">NOW, WITH APEXYARD</p>
+            <dl data-d="now">
+            <div class="sdlc-row"><dt>Who does it</dt><dd>Mariam, the planning agent, from your idea.</dd></div>
+            <div class="sdlc-row"><dt class="is-decide">Who decides</dt><dd>You: the outcome, and whether it is worth building.</dd></div>
+            <div class="sdlc-row"><dt><!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate --></dt><dd>A hook blocks any code change that has no active ticket.</dd></div>
+            <div class="sdlc-row"><dt>What stays on record</dt><dd>The spec, the plan and the ticket, in the repository.</dd></div>
+            </dl>
+            <p class="sdlc-cmds" data-d="cmds"><span class="vh">Commands: </span>/idea · /write-spec · /plan-initiative · /start-ticket</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sdlc-shifts sec t-dark" aria-labelledby="shift-h" data-side="r">
+<div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 id="shift-h">What changes when agents write the code</h2>
+      <div class="sdlc-shifts__grid">
+        <div class="sdlc-shift">
+          <h3>Speed</h3>
+          <p><span class="sdlc-kicker">BEFORE </span><!-- feature-all:build -->Build takes days<!-- /feature-all:build --><!-- feature-off:build -->Building takes days<!-- /feature-off:build -->, so a review meeting can keep up.</p>
+          <p class="sdlc-shift__now"><span class="sdlc-kicker sdlc-kicker--now">NOW </span><!-- feature-all:build -->Build takes an hour<!-- /feature-all:build --><!-- feature-off:build -->Building takes an hour<!-- /feature-off:build -->. Review becomes the bottleneck unless the checks run themselves.</p>
+        </div>
+        <div class="sdlc-shift">
+          <h3>Hands</h3>
+          <p><span class="sdlc-kicker">BEFORE </span>People do the work and make the calls.</p>
+          <p class="sdlc-shift__now"><span class="sdlc-kicker sdlc-kicker--now">NOW </span>Agents do the work. You keep the calls that matter: the outcome, the design, each merge, each release.</p>
+        </div>
+        <div class="sdlc-shift">
+          <h3>Gates</h3>
+          <p><span class="sdlc-kicker">BEFORE </span>Meetings and checklists that people remember.</p>
+          <p class="sdlc-shift__now"><span class="sdlc-kicker sdlc-kicker--now">NOW </span>Hooks run on every agent action, not only when someone remembers. They block a change that skips a step.</p>
+        </div>
+        <div class="sdlc-shift">
+          <h3>Records</h3>
+          <p><span class="sdlc-kicker">BEFORE </span>The why lives in chat and in people’s heads.</p>
+          <p class="sdlc-shift__now"><span class="sdlc-kicker sdlc-kicker--now">NOW </span>Every step leaves a file in the repository: the ticket, the decision record, the review, the verdict.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sdlc-close sec t-panel" aria-labelledby="close-h" data-side="l">
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+    <div class="wrap sdlc-close__in">
+      <div>
+        <h2 id="close-h">ApexYard runs this cycle in your own repository.</h2>
+        <p class="sdlc-close__sub">Open source. MIT. Free to use. It works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.</p>
+      </div>
+      <div class="sdlc-close__keys">
+        <a class="btn btn--primary" href="/#install">Install ApexYard</a>
+        <a class="btn btn--quiet gh-star" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener" data-gh-stars><svg class="gh-star__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.6l1.95 3.95 4.35.63-3.15 3.07.74 4.33L8 11.53l-3.89 2.05.74-4.33L1.7 6.18l4.35-.63z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Star on GitHub</span><span class="gh-star__count is-loading" data-gh-stars-count aria-hidden="true"></span><span class="vh"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer ftr t-dark">
+  <div class="wrap site-footer__inner ftr__in">
+    <nav class="ftr__nav" aria-label="Footer">
+      <a data-feature="buildpage" href="/build">Build</a>
+      <a data-feature="gate" href="/gate">Gate</a>
+      <a data-feature="readiness" href="/readiness">Readiness</a>
+      <a data-feature="pricing" href="/pricing">Pricing</a>
+      <a href="/agentic-sdlc">Agentic SDLC</a>
+      <a href="/docs">Docs</a>
+      <a href="/docs/quickstart/architecture">Architecture</a>
+      <a href="/skills">Skills</a>
+      <a href="/creators">Creators</a>
+      <a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">Changelog</a>
+      <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">GitHub</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+    <div class="ftr__legal">
+      <p>Built from <a class="nw" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">me2resh/apexyard<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><a class="nw" href="/llms.txt">Page list for agents (llms.txt)</a></p>
+      <p>&copy; 2026 <a class="nw" href="https://me2resh.com" target="_blank" rel="noopener">me2resh<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">ApexScript Ltd</span><span data-owner-fact="company-number" hidden><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">Company number: <span data-owner-value></span></span></span><span class="ftr__sep" aria-hidden="true"> &middot; </span><a class="nw" href="/privacy">Privacy</a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">MIT licence</span></p>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="sdlc-data">
+[
+ {
+  "name": "plan",
+  "shift": "The agent writes the first draft. You still own the why.",
+  "before": [
+   [
+    "Who does it",
+    "A product manager, with the team."
+   ],
+   [
+    "Who decides",
+    "The product manager and the stakeholders."
+   ],
+   [
+    "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
+    "Backlog refinement: the ticket has acceptance criteria."
+   ],
+   [
+    "What stays on record",
+    "Tickets in the backlog."
+   ]
+  ],
+  "now": [
+   [
+    "Who does it",
+    "Mariam, the planning agent, from your idea."
+   ],
+   [
+    "Who decides",
+    "You: the outcome, and whether it is worth building."
+   ],
+   [
+    "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
+    "A hook blocks any code change that has no active ticket."
+   ],
+   [
+    "What stays on record",
+    "The spec, the plan and the ticket, in the repository."
+   ]
+  ],
+  "cmds": "/idea · /write-spec · /plan-initiative · /start-ticket"
+ },
+ {
+  "name": "design",
+  "shift": "Decisions get written down every time, not only when someone remembers.",
+  "before": [
+   [
+    "Who does it",
+    "A tech lead or an architect."
+   ],
+   [
+    "Who decides",
+    "The tech lead, in a review meeting."
+   ],
+   [
+    "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
+    "A design review, when there is time for one."
+   ],
+   [
+    "What stays on record",
+    "Diagrams and, sometimes, a decision record."
+   ]
+  ],
+  "now": [
+   [
+    "Who does it",
+    "The tech lead agent drafts it. Tariq, the design reviewer, checks it."
+   ],
+   [
+    "Who decides",
+    "You approve the architecture and the design."
+   ],
+   [
+    "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
+    "An architecture change needs a decision record and an approved review. A UI change needs a design review."
+   ],
+   [
+    "What stays on record",
+    "An Agent Decision Record (AgDR) for each choice, and the C4 model."
+   ]
+  ],
+  "cmds": "/c4 · /agdr · /approve-architecture · /design-review"
+ },
+ {
+  "name": "build",
+  "shift": "Days become an hour. So the checks have to run themselves.",
+  "before": [
+   [
+    "Who does it",
+    "Developers."
+   ],
+   [
+    "Who decides",
+    "Each developer, line by line."
+   ],
+   [
+    "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
+    "Local tests and linters, if someone runs them."
+   ],
+   [
+    "What stays on record",
+    "Commits."
+   ]
+  ],
+  "now": [
+   [
+    "Who does it",
+    "Hadi, the main thread, using your handbooks and golden templates."
+   ],
+   [
+    "Who decides",
+    "Nobody needs to, unless the agent asks."
+   ],
+   [
+    "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
+    "Hooks block unsafe actions, such as a secret in the code, before it is committed."
+   ],
+   [
+    "What stays on record",
+    "Commits linked to the ticket."
+   ]
+  ],
+  "cmds": "/scaffold · handbooks · golden templates"
+ },
+ {
+  "name": "review",
+  "shift": "Every change gets a reviewer, even at agent speed.",
+  "before": [
+   [
+    "Who does it",
+    "Another developer."
+   ],
+   [
+    "Who decides",
+    "The reviewer."
+   ],
+   [
+    "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
+    "One approval on the pull request."
+   ],
+   [
+    "What stays on record",
+    "Review comments."
+   ]
+  ],
+  "now": [
+   [
+    "Who does it",
+    "Rex on every pull request. Hakim on each one that touches auth, secrets or user data."
+   ],
+   [
+    "Who decides",
+    "You, only for the findings that need a person."
+   ],
+   [
+    "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
+    "No merge without a passing review. The reviewer cannot change the code it reviews."
+   ],
+   [
+    "What stays on record",
+    "The review, on the pull request."
+   ]
+  ],
+  "cmds": "/code-review · /security-review"
+ },
+ {
+  "name": "test",
+  "shift": "A person still signs, but only for the exact commit that passes.",
+  "before": [
+   [
+    "Who does it",
+    "QA and the CI pipeline."
+   ],
+   [
+    "Who decides",
+    "QA."
+   ],
+   [
+    "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
+    "The build is green."
+   ],
+   [
+    "What stays on record",
+    "Test results."
+   ]
+  ],
+  "now": [
+   [
+    "Who does it",
+    "The agent runs the checks against what is agreed."
+   ],
+   [
+    "Who decides",
+    "You approve the exact commit that passes."
+   ],
+   [
+    "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
+    "No merge on a failing check, and no merge without your approval of that exact commit."
+   ],
+   [
+    "What stays on record",
+    "The check results and your named approval."
+   ]
+  ],
+  "cmds": "/approve-merge"
+ },
+ {
+  "name": "deploy",
+  "shift": "The release checklist becomes a verdict anyone can run again.",
+  "before": [
+   [
+    "Who does it",
+    "A release manager or the team lead."
+   ],
+   [
+    "Who decides",
+    "The release manager."
+   ],
+   [
+    "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
+    "A release checklist and a sign-off."
+   ],
+   [
+    "What stays on record",
+    "Release notes."
+   ]
+  ],
+  "now": [
+   [
+    "Who does it",
+    "The agent prepares the release and runs the <!-- feature-all:readiness -->readiness<!-- /feature-all:readiness --><!-- feature-off:readiness -->launch<!-- /feature-off:readiness --> check."
+   ],
+   [
+    "Who decides",
+    "You: go or no-go."
+   ],
+   [
+    "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
+    "A verdict across ten areas. A database migration needs a migration ticket and a rollback plan."
+   ],
+   [
+    "What stays on record",
+    "The <!-- feature-all:readiness -->readiness<!-- /feature-all:readiness --><!-- feature-off:readiness -->launch<!-- /feature-off:readiness --> verdict."
+   ]
+  ],
+  "cmds": "/launch-check · /migration · /release"
+ },
+ {
+  "name": "operate",
+  "shift": "A lesson becomes a rule that the next change must follow.",
+  "before": [
+   [
+    "Who does it",
+    "The on-call engineer."
+   ],
+   [
+    "Who decides",
+    "The team, in the incident review."
+   ],
+   [
+    "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
+    "A post-incident review and a ticket."
+   ],
+   [
+    "What stays on record",
+    "Incident reports."
+   ]
+  ],
+  "now": [
+   [
+    "Who does it",
+    "The agent turns problems into bug tickets and investigations."
+   ],
+   [
+    "Who decides",
+    "You: what to fix first, and which lessons become rules."
+   ],
+   [
+    "<!-- feature-all:gate -->The gate<!-- /feature-all:gate --><!-- feature-off:gate -->The checkpoint<!-- /feature-off:gate -->",
+    "A fix starts again at Plan. A miss found in review becomes a draft rule, saved only after you approve it."
+   ],
+   [
+    "What stays on record",
+    "Bugs as tickets, lessons as rules."
+   ]
+  ],
+  "cmds": "/bug · /investigation · /codify-rule"
+ }
+]
+</script>
+<script>
+(function () {
+  "use strict";
+  var dataEl = document.getElementById("sdlc-data");
+  var panel = document.getElementById("sdlc-detail");
+  if (!dataEl || !panel) return;
+  var phases;
+  try { phases = JSON.parse(dataEl.textContent); } catch (e) { return; }
+  var picks = document.querySelectorAll("[data-pick]");
+  var cols = document.querySelectorAll(".sdlc-ph");
+  var phone = window.matchMedia("(max-width: 820px)");
+
+  function rows(dl, list, now) {
+    dl.textContent = "";
+    list.forEach(function (r) {
+      var row = document.createElement("div");
+      row.className = "sdlc-row";
+      var dt = document.createElement("dt");
+      dt.textContent = r[0];
+      if (now && r[0] === "Who decides") dt.className = "is-decide";
+      var dd = document.createElement("dd");
+      dd.textContent = r[1];
+      row.appendChild(dt);
+      row.appendChild(dd);
+      dl.appendChild(row);
+    });
+  }
+
+  function show(i, scroll) {
+    var d = phases[i];
+    if (!d) return;
+    picks.forEach(function (b, n) { b.setAttribute("aria-pressed", n === i ? "true" : "false"); });
+    cols.forEach(function (c, n) { c.classList.toggle("is-on", n === i); });
+    panel.setAttribute("aria-label", d.name + ", before and now");
+    panel.querySelector('[data-d="title"]').textContent = (i + 1) + " · " + d.name;
+    panel.querySelector('[data-d="shift"]').textContent = d.shift;
+    rows(panel.querySelector('[data-d="before"]'), d.before, false);
+    rows(panel.querySelector('[data-d="now"]'), d.now, true);
+    var cmds = panel.querySelector('[data-d="cmds"]');
+    cmds.textContent = "";
+    var vh = document.createElement("span");
+    vh.className = "vh";
+    vh.textContent = "Commands: ";
+    cmds.appendChild(vh);
+    cmds.appendChild(document.createTextNode(d.cmds));
+    if (scroll && phone.matches) {
+      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      panel.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  picks.forEach(function (b) {
+    b.addEventListener("click", function () { show(parseInt(b.getAttribute("data-pick"), 10), true); });
+  });
+})();
+
+</script>
+<script src="/copy-for-ai.js" defer></script>
+<script src="/product.js" defer></script>
+<script src="/gh-stars.js" defer></script>
+</body>
+</html>

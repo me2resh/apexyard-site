@@ -41,13 +41,35 @@ body {
   height: 100%;
 }
 
+/* The lockup holds two links (#226): the mark and name go to the site home,
+   the section label goes to the docs home. The look is unchanged. */
 .ay-brand {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   color: var(--ay-text);
-  text-decoration: none;
   flex-shrink: 0;
+}
+
+.ay-brand__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ay-text);
+  text-decoration: none;
+}
+
+.ay-brand__home:hover .ay-brand__name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+a.ay-brand__section {
+  text-decoration: none;
+}
+
+a.ay-brand__section:hover {
+  color: var(--ay-text);
 }
 
 .ay-mark {
@@ -512,7 +534,8 @@ site-search button[data-open-modal]:hover {
 .ay-row__icon { color: var(--ay-blue); }
 .ay-brand__name { font-family: var(--ay-font-display); font-weight: 800; font-size: 1.1875rem; }
 @media (max-width: 50rem) {
-  .ay-row a, .ay-home__more a, .ay-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  /* #216: only the previous and next links. The legal lines keep their own line height. */
+  .ay-row a, .ay-home__more a, .ay-footer .pagination-links a { display: inline-flex; align-items: center; min-height: 44px; }
   .ay-index__head { flex-wrap: wrap; }
 }
 
@@ -520,3 +543,13 @@ site-search button[data-open-modal]:hover {
 
 /* Search field border: 3:1 or more against the field and the page (WCAG 1.4.11). */
 #starlight__search { --pagefind-ui-border: var(--ay-rule-strong); }
+
+/* Footer legal lines (#216): two short muted lines with " · " separators.
+   No link text breaks across lines. Links keep one colour, also after a visit.
+   The site footer (.ftr__legal in site.css) uses the same structure. */
+.ay-footer__legal { margin-top: 1.5rem; padding-top: .9rem; border-top: 1px solid var(--ay-rule); font-size: .8125rem; line-height: 1.6; color: var(--ay-text-muted); }
+.ay-footer__legal p { margin: 0; max-width: none; text-wrap: pretty; }
+.ay-footer__legal p + p { margin-top: .125rem; }
+.ay-footer__legal a, .ay-footer__legal a:visited { color: var(--ay-link); text-decoration: underline; text-underline-offset: .2em; }
+.ay-footer__legal a:hover { color: var(--ay-text); }
+.ay-nw { white-space: nowrap; }

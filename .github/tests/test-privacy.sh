@@ -41,7 +41,7 @@ assert "privacy.html holds the registered-office placeholder" \
   file_has "$page" 'data-owner-fact="registered-office"'
 assert "privacy.html names ApexScript Ltd" file_has "$page" 'ApexScript Ltd'
 assert "privacy.html uses the obfuscated mail link" \
-  file_has "$page" 'class="mailto-cta" data-u="hello" data-d="apexyard.ai"'
+  file_has "$page" 'class="mailto-cta" data-u="hello" data-d="apexscript.com"'
 assert "privacy.html links the ICO" file_has "$page" 'https://ico.org.uk'
 assert "privacy.html states 12 months retention" file_has "$page" '12 months after our last contact'
 assert "privacy.html has the reopen button" file_has "$page" 'data-consent-reopen'
@@ -218,6 +218,112 @@ assert "inline consent scripts are identical and set ga-disable on Decline" inli
 assert "privacy.html says the site sends nothing to Google before Accept" \
   file_has "$page" 'Before that, the site sends nothing to Google.'
 assert "privacy.html has no cookieless-signal text" file_lacks "$page" 'signal'
+
+# --- #216: a page that calls an outside service names it as a recipient ---
+recipients() { awk '/id="recipients"/,/<\/ul>/' "$page"; }
+github_recipient() {
+  local r
+  r=$(recipients)
+  [[ "$r" == *'<strong>GitHub</strong>'* ]] && [[ "$r" == *'IP address'* ]] &&
+    [[ "$r" == *'at most once an hour in each browser tab'* ]] && [[ "$r" == *'no cookie'* ]] &&
+    [[ "$r" == *'href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"'* ]]
+}
+if grep -Fq 'api.github.com' "$root/gh-stars.js" 2>/dev/null; then
+  assert "privacy.html lists GitHub as a recipient of the star-count request" github_recipient
+fi
+assert "privacy.html lists the ay-gh-stars session key" file_has "$page" '<code>ay-gh-stars</code>'
+
+# --- #221: the brief request entry ---
+brief_entry() { awk '/id="item-brief"/,/<\/article>/' "$page"; }
+brief_entry_complete() {
+  local e
+  e=$(brief_entry)
+  [[ "$e" == *'<h3 id="item-brief">Brief request</h3>'* ]] &&
+    [[ "$e" == *'your email address, the page, the time and whether you opened the brief'* ]] &&
+    [[ "$e" == *'We send you one email with the link.'* ]] &&
+    [[ "$e" == *'If you do not open the brief, we may send one reminder about it.'* ]] &&
+    [[ "$e" == *'only after a person at ApexScript Ltd approves it'* ]] &&
+    [[ "$e" == *'A reminder holds no offers.'* ]] &&
+    [[ "$e" == *'ApexMuster, keeps a one-way hash of your IP address for up to 2 hours'* ]] &&
+    [[ "$e" != *'one hour'* ]] &&
+    [[ "$e" == *'AWS stores the data in London.'* ]] &&
+    [[ "$e" == *'Information Commissioner'* ]] &&
+    [[ "$e" == *'<dt>Why</dt>'* ]] &&
+    [[ "$e" == *'<dt>How long</dt><dd>We delete request-only data after 12 months.'* ]] &&
+    [[ "$e" == *'<dt>Lawful basis</dt><dd>Our legitimate interests in sending the brief that you asked for and at most one reminder about it.</dd>'* ]] &&
+    [[ "$e" != *'nothing else'* ]]
+}
+assert "privacy.html has the brief request entry, with its lawful basis" brief_entry_complete
+
+# --- #221: the call bookings entry, after "Book a demo" was removed (#230) ---
+calls_entry() { awk '/id="item-calls"/,/<\/article>/' "$page"; }
+calls_entry_reworded() {
+  local e
+  e=$(calls_entry)
+  [[ "$e" == *'<h3 id="item-calls">Call bookings</h3>'* ]] &&
+    [[ "$e" == *'&ldquo;Book an assessment&rdquo;'* ]] &&
+    [[ "$e" == *'&ldquo;Book a readiness call&rdquo;'* ]] &&
+    [[ "$e" == *'<dt>Why</dt><dd>To arrange the call, and to reply to you.</dd>'* ]] &&
+    [[ "$e" != *'demo'* && "$e" != *'Demo'* ]]
+}
+assert "privacy.html has the call bookings entry, with no demo" calls_entry_reworded
+assert "privacy.html has no item-demo anchor" file_lacks "$page" 'item-demo'
+assert "the call bookings article is labelled by its heading" file_has "$page" '<article class="legal__item" aria-labelledby="item-calls">'
+meta_names_brief() {
+  [ "$(grep -cF 'waitlist and brief requests' "$page")" -eq 3 ] && ! grep -Fq 'demo requests' "$page"
+}
+assert "the three meta descriptions name brief requests, not demo requests" meta_names_brief
+
+# --- #236 step 12: server logs (CloudFront access logs), for every visitor ---
+logs_entry() { awk '/id="item-logs"/,/<\/article>/' "$page"; }
+logs_entry_complete() {
+  local e
+  e=$(logs_entry)
+  [[ "$e" == *'<h3 id="item-logs">Server logs</h3>'* ]] &&
+    [[ "$e" == *'your IP address, the user agent of your browser, the page address with its query string, the referring page and the time'* ]] &&
+    [[ "$e" == *'Ireland (eu-west-1)'* ]] &&
+    [[ "$e" == *'<dt>Why</dt><dd>To keep the site secure and working, and to investigate errors or abuse.</dd>'* ]] &&
+    [[ "$e" == *'<dt>Lawful basis</dt><dd>Our legitimate interests'* ]] &&
+    [[ "$e" == *'<dt>How long</dt><dd>90 days. AWS then deletes each log automatically.</dd>'* ]]
+}
+assert "privacy.html has the server logs entry" logs_entry_complete
+logs_not_flagged() {
+  grep -Fq '<article class="legal__item" aria-labelledby="item-logs">' "$page" &&
+    ! logs_entry | grep -Eq 'data-feature|data-brief-item|hidden|feature(-off|-all)?:'
+}
+assert "the server logs entry shows for every visitor (no flag)" logs_not_flagged
+logs_in_production() {
+  local out rc=0
+  out=$(mktemp -d "${TMPDIR:-/tmp}/logs-entry.XXXXXX")
+  "$root/.github/scripts/apply-features.sh" "$root" "$out/site" build >/dev/null || rc=1
+  [ "$rc" -eq 0 ] && grep -Fq 'id="item-logs"' "$out/site/privacy.html" || rc=1
+  rm -rf "$out"
+  return "$rc"
+}
+assert "the production build keeps the server logs entry" logs_in_production
+
+# --- #236 (C3): analytics retention and the Google Analytics cookies ---
+analytics_entry() { awk '/id="item-analytics"/,/<\/article>/' "$page"; }
+analytics_how_long() { analytics_entry | grep -Fq '<dt>How long</dt><dd>Google Analytics keeps the visit data for 14 months at most'; }
+assert "the analytics entry states how long" analytics_how_long
+cookies_part() { awk '/id="cookies"/,/id="recipients"/' "$page"; }
+cookies_named() {
+  local c
+  c=$(cookies_part)
+  [[ "$c" == *'<code>_ga</code>'*'2 years'* ]] && [[ "$c" == *'<code>_ga_G3EMR3CB02</code>'*'2 years'* ]]
+}
+assert "the Cookies part names _ga and _ga_G3EMR3CB02 and their duration" cookies_named
+each_item_has_how_long() {
+  python3 -I - "$page" <<'PY'
+import re, sys
+page = open(sys.argv[1], encoding='utf-8').read()
+items = re.findall(r'<article class="legal__item".*?</article>', page, re.S)
+bad = [re.search(r'id="([^"]+)"', a)[1] for a in items if '<dt>How long</dt>' not in a]
+print('    no How long row: ' + ', '.join(bad)) if bad else None
+sys.exit(1 if bad or not items else 0)
+PY
+}
+assert "every entry has a How long row" each_item_has_how_long
 
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

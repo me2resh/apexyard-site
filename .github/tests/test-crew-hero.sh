@@ -35,19 +35,23 @@ crew_refs_exist() {
 assert "every crew image named in a page exists" crew_refs_exist
 
 # The headline is one h1 with one span per sentence (#176). The tags go, the text stays exact.
-headline_text() { grep -o '<h1 id="hero-title">.*</h1>' "$root/index.html" | sed -e 's/<[^>]*>//g'; }
+hero_tmp=$(mktemp -d)
+trap 'rm -rf "$hero_tmp"' EXIT
+"$root/.github/scripts/apply-features.sh" "$root" "$hero_tmp/all-on" build,gate,readiness,pricing,cockpit
+headline_text() { grep -o '<h1 id="hero-title">.*</h1>' "$hero_tmp/all-on/index.html" | sed -e 's/<[^>]*>//g'; }
 assert "home headline" test "$(headline_text)" = 'Your agents build. The gate decides what ships.'
 assert "home headline is two sentence lines" test "$(grep -o 'class="hero-crew__line"' "$root/index.html" | wc -l | tr -d ' ')" = 2
 assert "hero image is preloaded as AVIF" grep -Eq '<link rel="preload" as="image" type="image/avif"[^>]*crew-base-1152\.avif' "$root/index.html"
-assert "gate card holds two examples of five rows, each with a merged footer" bash -c "[ \$(grep -c '<li class=\"gc-row' '$root/index.html') -eq 10 ] && grep -Fq 'fa4bf37' '$root/index.html' && grep -Fq '8d0df1b' '$root/index.html'"
-assert "Replay control is a button" grep -Fq '<button class="gc-replay" type="button" data-replay' "$root/index.html"
+assert "gate card holds two examples of five rows, each with a merged footer" bash -c "[ \$(grep -c '<li class=\"gc-row' '$root/index.html') -eq 10 ] && grep -Fq 'c873b9c' '$root/index.html' && grep -Fq '8d0df1b' '$root/index.html'"
+no_replay_link() { ! grep -Eq 'gc-replay|data-replay|>Replay<' "$root/index.html" "$root/crew-hero.js" "$root/site.css"; }
+assert "the hero card has no Replay link (#216)" no_replay_link
 assert "reduced motion turns the story off" grep -Fq '.is-playing *, .is-playing *::before, .is-playing *::after { animation: none !important; }' "$root/site.css"
 
 hero_avif=$(wc -c < "$root/img/crew/crew-base-1152.avif")
 assert "hero AVIF at 1440 px is 150 KB or less" test "$hero_avif" -le 153600
 
 intro_count=$(cat "$root/index.html" "$root/build.html" "$root/gate.html" | grep -c 'class="crew-intro"')
-assert "six section intros" test "$intro_count" -eq 6
+assert "five section intros" test "$intro_count" -eq 5
 assert "intro images have alt text" bash -c "! grep -hE 'pt-[a-z]+-320\.png\" srcset=[^>]*alt=\"\"' '$root'/index.html '$root'/build.html '$root'/gate.html"
 
 no_old_mark() { ! grep -lE '<text[^>]*>AY</text>' "$root"/*.html; }
@@ -76,8 +80,16 @@ hadi_images_exist() {
   return "$missing"
 }
 assert "the twelve Hadi images exist" hadi_images_exist
-assert "the crew intro names Hadi, the main thread" grep -Fq '<p class="crew-intro__role">The main thread</p><p class="crew-intro__name">Hadi</p>' "$root/index.html"
 assert "the hero alt text names Hadi, the main thread" grep -Fq 'Hadi, the main thread, routes the work to the crew' "$root/index.html"
+
+# #206: the install heading carries Hadi's avatar inline; the old role card is gone.
+install_section() { sed -n '/id="open-source"/,/<\/section>/p' "$root/index.html"; }
+no_main_thread_label() { ! install_section | grep -Eiq 'the main thread'; }
+assert "no main-thread role label in the install section" no_main_thread_label
+install_heading_has_hadi_avatar() { sed -n '/id="oss-title"/,/<\/h2>/p' "$root/index.html" | grep -Fq '/img/crew/av-hadi-'; }
+assert "the install heading carries Hadi's avatar" install_heading_has_hadi_avatar
+no_old_role_card_in_install() { ! install_section | grep -Fq 'crew-intro'; }
+assert "the old role card is gone from the install section" no_old_role_card_in_install
 hadi_slots() { [ "$(grep -c '<span class="gc-hadi[^"]*" aria-hidden="true"></span>' "$root/index.html")" -eq 12 ]; }
 assert "Hadi has a decorative slot in each gate row and beside Merged, in both examples" hadi_slots
 assert "the story waits for the card to scroll into view" grep -Fq 'IntersectionObserver' "$root/crew-hero.js"
@@ -109,14 +121,15 @@ assert "large Hadi never carries text, a tick or a state" sprite_is_plain
 for k in 0 1 2 3 4; do
   assert "large Hadi has a stop $k beside a crew member" grep -Eq -- "--lh-s$k: [0-9.]+;" "$css"
 done
-hop_block() { sed -n '/^\.is-playing \.hero-crew__hadi {/,/^}/p' "$css"; }
-hops_use_timeline() {
-  local v
-  for v in r0 r1 r2 r3 r4 human; do
-    hop_block | grep -Fq "var(--gc-$v)" || { echo "    no var(--gc-$v) in the large Hadi hops"; return 1; }
-  done
-}
-assert "large Hadi hops use the card timeline, not their own clock" hops_use_timeline
+# #204: large Hadi never walks the crew. He enters last, from the right edge, and parks at home.
+no_walk() { ! grep -Eq '^[[:space:]]+gc-lh-[0-5] ' "$css"; }
+assert "large Hadi has no walk animation: never from the left, never in the middle of the crew" no_walk
+hidden_until_finale() { grep -Eq '^\.has-finale\.is-playing \.hero-crew__hadi \{ opacity: 0; \}' "$css"; }
+assert "large Hadi is hidden until the finale" hidden_until_finale
+from_right() { sed -n '/@keyframes gc-finale-roll/,/^}/p' "$css" | grep -Eq '0% \{ opacity: 0; transform: translateX\(2[0-9]+%\)'; }
+assert "the finale enters from the right edge" from_right
+home_is_right() { sed -n '/^\.hero-crew__hadi {/,/^}/p' "$css" | grep -Fq -- '--lh-home: 88.5'; }
+assert "large Hadi parks at the bottom right, next to the Founder" home_is_right
 one_clock() { [ "$(grep -c -- '--gc-t0: 1s;' "$css")" -eq 1 ] && grep -Fq '.is-playing[data-run="blocked"] {' "$css"; }
 assert "the timeline variables are set in one place for both examples" one_clock
 stack_block() { sed -n '/^@media (max-width: 899px)/,/^}/p' "$css"; }
@@ -163,12 +176,14 @@ evidence_ok() {
   [ "$n" -eq 10 ] || { echo "    $n hidden panels"; return 1; }
   n=$(echo "$h" | grep -o '<dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/' | wc -l)
   [ "$n" -eq 10 ] || { echo "    $n evidence links"; return 1; }
-  n=$(echo "$h" | grep -c '<dt>Checked</dt>')
-  [ "$n" -eq 10 ] || { echo "    $n checked lines"; return 1; }
+  n=$(echo "$h" | grep -o '<dt>Check</dt>' | wc -l)
+  [ "$n" -eq 10 ] || { echo "    $n check lines"; return 1; }
+  n=$(echo "$h" | grep -o '<dt>Result</dt>' | wc -l)
+  [ "$n" -eq 10 ] || { echo "    $n result lines"; return 1; }
   n=$(echo "$h" | grep -c '<dt>By</dt>')
   [ "$n" -eq 10 ]
 }
-assert "each row has an evidence button and a hidden panel: what was checked, by whom, a link" evidence_ok
+assert "each row has an evidence button and a hidden panel: the check, the result, by whom, a link" evidence_ok
 controls_real() {
   local id
   while IFS= read -r id; do
@@ -177,13 +192,13 @@ controls_real() {
 }
 assert "every aria-controls value names a real panel" controls_real
 assert "the script opens evidence with aria-expanded and closes it on Escape" bash -c "grep -Fq 'aria-expanded' '$js' && grep -Fq \"'Escape'\" '$js' && grep -Fq 'btn.focus()' '$js'"
-assert "the script switches examples through data-run and replays the active one" bash -c "grep -Fq \"hero.setAttribute('data-run'\" '$js' && grep -Fq 'replays[r].addEventListener' '$js'"
+assert "the script switches examples through data-run and plays the selected one" bash -c "grep -Fq \"hero.setAttribute('data-run'\" '$js' && sed -n '/function show(name)/,/^  }/p' '$js' | grep -Fq 'play();'"
 assert "the row evidence has a visible focus ring" grep -Fq '.gc-more:focus-visible::after { outline: 3px solid var(--focus)' "$css"
 assert "evidence links stay above the row's click area" bash -c "sed -n '/^\.gc-fact {/p' '$css' | grep -Fq 'z-index: 2'"
 
 # ---- #160: the buyer's question ----
 assert "the buyer's question leads the hero" bash -c "sed -n '/<div class=\"hero-crew__copy\">/,/<h1/p' '$home' | grep -Fq 'An agent wrote it. Who approved it?'"
-assert "the supporting lines stay as they were" bash -c "grep -Fq 'Use AI coding agents with a controlled engineering process.' '$home' && grep -Fq 'Every merge leaves a record: what was checked, who approved it, and the exact commit.' '$home'"
+assert "the supporting lines stay as they were" bash -c "grep -Fq 'Use AI coding agents with a controlled engineering process.' '$home' && grep -Fq 'Each merge needs a passing check and the approval of a person your team names.' '$home'"
 hero_html() { sed -n '/id="hero"/,/<\/section>/p' "$home"; }
 no_price() { ! hero_html | grep -Eq '(\$|\xC2\xA3|\xE2\x82\xAC)[0-9]'; }
 assert "no price in the hero" no_price
@@ -191,15 +206,18 @@ assert "no price in the hero" no_price
 outside='Vercel|Linear|Stripe|Notion|Figma|Cursor Cloud|Midjourney'
 assert "no outside product names in hero or intros" bash -c "! sed -n '/id=\"hero\"/,/<\\/section>/p' '$root/index.html' | grep -Eiq '$outside'"
 
-# ---- #174: a complete passed example (me2resh/apexyard#934, ticket #914) and new-tab links ----
+# ---- #231: a complete passed example (me2resh/apexyard#2180, ticket #2177 with scenarios) and new-tab links ----
 clean_html() { sed -n '/class="gc-run gc-run--clean/,/class="gc-run gc-run--blocked"/p' "$home"; }
-assert "the passed example names pull request 934 and its ticket 914" bash -c "grep -Fq 'me2resh/apexyard#934' '$home' && grep -Fq 'issues/914\"' '$home' && grep -Fq 'feat(#914)' '$home'"
-old_run_gone() { ! grep -Eq 'apexyard#1925|issues/1919|pull/1925|pull/1923|fd1b505|apexyard#1584|issues/1576|pull/1578|c40c4c7' "$home"; }
-assert "the earlier passed examples (#1925, #1584) are gone" old_run_gone
+assert "the passed example names pull request 2180 and its ticket 2177" bash -c "grep -Fq 'me2resh/apexyard#2180' '$home' && grep -Fq 'issues/2177\"' '$home' && grep -Fq 'feat(#2177)' '$home'"
+# Capture first: `grep -q` exits early, sed then gets SIGPIPE, and pipefail fails the check at random.
+plan_names_scenarios() { local c; c=$(clean_html); grep -Fq '>#2177, 9 acceptance criteria, 6 scenarios<' <<<"$c"; }
+assert "the passed example's plan step names the criteria and the scenarios" plan_names_scenarios
+old_run_gone() { ! grep -Eq 'apexyard#1925|issues/1919|pull/1925|pull/1923|fd1b505|apexyard#1584|issues/1576|pull/1578|c40c4c7|apexyard#934|issues/914|pull/934|pull/930|9a7f7f7|fa4bf37' "$home"; }
+assert "the earlier passed examples (#1925, #1584, #934) are gone" old_run_gone
 passed_records() {
   local h c
   h=$(clean_html)
-  for c in pull/934#pullrequestreview-4712910975 pull/934#pullrequestreview-4712906106 pull/934#pullrequestreview-4712973274 pull/930#pullrequestreview-4712404847 commit/fa4bf376474b5553f8c3711e40e6ae3f541ad1f5; do
+  for c in pull/2180#pullrequestreview-6126695214 pull/2180#pullrequestreview-6128492009 pull/2180#pullrequestreview-6125598392 pull/2180#pullrequestreview-6126366828 pull/2180#pullrequestreview-6127682187 pull/2180#pullrequestreview-6125506889 pull/2180#pullrequestreview-6127823817 commit/c873b9cb9975a2f5aaf33a813dd77307e896e4db; do
     echo "$h" | grep -Fq "$c" || { echo "    missing $c"; return 1; }
   done
 }
@@ -211,7 +229,7 @@ links_open_new_tab() {
     echo "$a" | grep -Fq 'target="_blank"' || { echo "    no target: $a"; bad=1; }
     echo "$a" | grep -Eq 'rel="[^"]*noopener' || { echo "    no noopener: $a"; bad=1; }
   done < <(card_html | grep -o '<a [^>]*>')
-  [ "$n" -eq 29 ] || { echo "    $n links, expected 29"; bad=1; }
+  [ "$n" -eq 32 ] || { echo "    $n links, expected 32"; bad=1; }
   return "$bad"
 }
 assert "every link in the gate card opens in a new tab with rel noopener" links_open_new_tab
@@ -219,6 +237,17 @@ new_tab_hint() {
   [ "$(card_html | grep -o '</a>' | wc -l)" -eq "$(card_html | grep -o '<span class="vh"> (opens in a new tab)</span></a>' | wc -l)" ]
 }
 assert "every link in the gate card tells screen readers it opens in a new tab" new_tab_hint
+
+# The finale (#190): Hadi rolls in from the right when the story's last element ends.
+assert "the finale starts on the animationend of the last story element, not a timer" bash -c "grep -q \"addEventListener('animationend'\" '$root/crew-hero.js' && grep -q \"'gc-merged'\" '$root/crew-hero.js' && ! grep -Eq 'setTimeout|setInterval' '$root/crew-hero.js'"
+assert "the finale is skipped when the visitor prefers reduced motion" grep -q "prefers-reduced-motion: reduce" "$root/crew-hero.js"
+assert "the finale animates only transform and opacity" bash -c "! sed -n '/@keyframes gc-finale-roll/,/^}/p;/@keyframes gc-finale-glow/p' '$root/site.css' | grep -Eq '(left|right|top|bottom|width|height|margin|filter):'"
+assert "the finale never loops and leaves no finale-done state" bash -c "! grep -q 'finale-done' '$root/crew-hero.js' && ! grep -Eq 'infinite' <(sed -n '/THE FINALE (#190)/,/The story waits until/p' '$root/site.css')"
+card_ends_at_merged() { ! grep -Fq 'visibility: hidden' <(grep -F 'html.js .gate-card > .gc-run' "$css"); }
+assert "the gate card holds only the active run, so nothing sits below Merged (#204)" card_ends_at_merged
+no_hint_in_hero() { grep -Fq '<p class="hero__hint" data-feature="pricing">' "$home"; }
+assert "the free-checks hint sits behind a paid flag (#204)" no_hint_in_hero
+assert "the reduced-motion block shows Hadi at rest" grep -q "has-finale .hero-crew__hadi, .has-finale .hero-crew__floor i.idle { opacity: 1 !important" "$root/site.css"
 
 echo
 echo "passed $pass, failed $fail"

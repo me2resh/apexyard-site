@@ -9,10 +9,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A day with ApexYard</title>
+<!-- #236 (S3): no page links this walkthrough and the sitemap leaves it out. -->
+<meta name="robots" content="noindex">
 <meta name="author" content="me2resh">
 <meta name="copyright" content="&copy; 2026 ApexYard &#183; MIT">
 <meta name="description" content="A walkthrough of one realistic day using ApexYard, for an engineering lead. Open your inbox in the morning, ship by evening.">
 <link rel="canonical" href="https://apexyard.ai/how-it-works">
+<link rel="alternate" type="text/markdown" href="/how-it-works.md">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -626,13 +629,88 @@ main { background: var(--paper); }
 <body>
 
 <a href="#main" class="skip">Skip to content</a>
+<!-- begin: consent  -  keep in sync across all site/*.html pages (#399) -->
+<!-- ============================================================
+     COOKIE CONSENT BANNER
+     Hidden if a prior choice is stored. On Accept, loads the
+     Google tag (window.ayLoadAnalytics in the gtag block, #154).
+     ============================================================ -->
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = 'ay-consent';
+  var el = document.getElementById('consent');
+  if (!el) return;
+  var stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  // #236 (WCAG 2.4.11): while the banner shows, the page keeps a focused
+  // element above it. Space for the banner plus 16px. The body padding lets
+  // the last links at the foot of the page scroll above the banner too.
+  function pad() {
+    document.documentElement.style.scrollPaddingBottom = el.hidden ? '' : (el.offsetHeight + 16) + 'px';
+    document.body.style.paddingBottom = el.hidden ? '' : el.offsetHeight + 'px';
+    // A page that scrolls inside its own box (game.html) reads --consent-h.
+    document.documentElement.style.setProperty('--consent-h', el.hidden ? '0px' : el.offsetHeight + 'px');
+  }
+  if (stored !== 'granted' && stored !== 'denied') {
+    el.hidden = false;
+  }
+  pad();
+  window.addEventListener('resize', pad);
+  window.addEventListener('load', pad);
+  function record(choice) {
+    if (el.hidden) return;
+    try { localStorage.setItem(KEY, choice); } catch (e) {}
+    // ga-disable stops a loaded tag from sending anything after Decline (#154).
+    if (choice === 'granted') {
+      window['ga-disable-G-G3EMR3CB02'] = false;
+      if (window.ayAnalyticsLoaded) {
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
+      } else if (typeof window.ayLoadAnalytics === 'function') {
+        window.ayLoadAnalytics();
+      }
+    } else if (choice === 'denied') {
+      window['ga-disable-G-G3EMR3CB02'] = true;
+      if (window.ayAnalyticsLoaded) {
+        gtag('consent', 'update', { 'analytics_storage': 'denied' });
+      }
+    }
+    el.hidden = true;
+    pad();
+  }
+  el.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-consent]');
+    if (!btn) return;
+    record(btn.getAttribute('data-consent'));
+  });
+  // Escape dismisses the banner as "denied" - keyboard users without
+  // a mouse shouldn't be stuck with a fixed-bottom banner they cannot
+  // dismiss. "Denied" is the non-consenting default per Consent Mode v2.
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !el.hidden) {
+      record('denied');
+    }
+  });
+})();
+</script>
+<!-- end: consent -->
 
 <header class="hdr">
   <div class="hdr__bar">
     <a href="/" class="brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
-    <nav class="nav" id="site-nav" aria-label="Primary"><a href="/build">Build</a><a href="/gate">Gate</a><a href="/readiness">Readiness</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc">Agentic SDLC</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
     <div class="hdr__keys">
-      <a class="key key--primary key--sm mailto-cta" href="#" data-u="hello" data-d="apexyard.ai" data-s="Book a demo"><span class="lamp lamp--white" aria-hidden="true"></span><span>Book a demo</span></a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle hidden>Theme</button></div>
   </div>
@@ -653,7 +731,10 @@ main { background: var(--paper); }
         This page describes one day with ApexYard. It uses plain language and no terminal output. It shows what the tool does and when you use it.
       </p>
       <p class="tagline ai-lead-hidden" id="ai-lead" aria-hidden="false">
-        <strong>What ApexYard is</strong> ApexYard supports a daily workflow. You review work, respond to findings, check release readiness, and record the result.
+<!-- feature-all:readiness -->        <strong>What ApexYard is</strong> ApexYard supports a daily workflow. You review work, respond to findings, check release readiness, and record the result.
+<!-- /feature-all:readiness -->
+<!-- feature-off:readiness -->        <strong>What ApexYard is</strong> ApexYard supports a daily workflow. You review work, respond to findings, check release preparation, and record the result.
+<!-- /feature-off:readiness -->
         <strong>What ApexYard does</strong> ApexYard adds review, guardrails and process to each change your agents make.
         <strong>What you need to start</strong> Install the CLI. Run <code>/setup</code> in your project. The page below is a narrative; see <a href="/#quickstart" class="uline">quickstart</a> for the install steps.
       </p>
@@ -762,7 +843,10 @@ main { background: var(--paper); }
       </div>
       <div class="day__body">
         <p class="lede">
-          The billing change is ready for release. Before customers see it, you run a launch-readiness check.
+<!-- feature-all:readiness -->          The billing change is ready for release. Before customers see it, you run a launch-readiness check.
+<!-- /feature-all:readiness -->
+<!-- feature-off:readiness -->          The billing change is ready for release. Before customers see it, you run a launch-preparation check.
+<!-- /feature-off:readiness -->
         </p>
         <p>
           The check produces a structured report for security, accessibility, performance, privacy, monitoring, documentation, and other configured dimensions.
@@ -791,7 +875,7 @@ main { background: var(--paper); }
       </div>
       <div class="day__body">
         <p class="lede">
-          You finish the day. The framework has recorded the work that matters.
+          You finish the day. The framework records the work that matters.
         </p>
         <p>
           Technical decisions are stored with their reasons. Reviews, launch checks, approvals, and contractor changes remain part of the project history.
@@ -814,7 +898,7 @@ main { background: var(--paper); }
     <div class="final__inner">
       <div>
         <h2>Install the CLI.<br>Run <span class="acc">/setup</span> in your project.<br>Start your first day.</h2>
-        <p>
+        <p data-feature="gate">
           Start free with the open-source framework. Add the Gate when your team needs proof of each approval.
         </p>
       </div>
@@ -840,10 +924,11 @@ main { background: var(--paper); }
 <footer class="site-footer ftr t-dark">
   <div class="wrap site-footer__inner ftr__in">
     <nav class="ftr__nav" aria-label="Footer">
-      <a href="/build">Build</a>
-      <a href="/gate">Gate</a>
-      <a href="/readiness">Readiness</a>
-      <a href="/pricing">Pricing</a>
+      <a data-feature="buildpage" href="/build">Build</a>
+      <a data-feature="gate" href="/gate">Gate</a>
+      <a data-feature="readiness" href="/readiness">Readiness</a>
+      <a data-feature="pricing" href="/pricing">Pricing</a>
+      <a href="/agentic-sdlc">Agentic SDLC</a>
       <a href="/docs">Docs</a>
       <a href="/docs/quickstart/architecture">Architecture</a>
       <a href="/skills">Skills</a>
@@ -852,91 +937,12 @@ main { background: var(--paper); }
       <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">GitHub</a>
       <a href="/privacy">Privacy</a>
     </nav>
-    <p>&copy; 2026 <a href="https://me2resh.com" target="_blank" rel="noopener">me2resh</a>. ApexScript Ltd. Company number: <span class="hero-crew__tag" data-owner-fact="company-number">Placeholder</span>. The ApexYard framework is open source under the MIT licence.</p>
-  </div>
-</footer>
-<div class="wrap legacy-legal">
-  <div class="page-footer__inner">
-    <div class="page-footer__brand">apexyard.ai: install the framework, register your repos, ship.</div>
-    <nav class="page-footer__nav" aria-label="Footer">
-      <a href="/how-it-works">how it works</a>
-      <a href="/#quickstart">get started</a>
-      <a href="/pricing">pricing</a>
-      <a href="/docs">docs</a>
-      <a href="/docs/quickstart/architecture">architecture</a>
-      <a href="/skills">skills</a>
-      <a href="/game">play the game</a>
-      <a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">changelog &#8599;</a>
-      <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">github &#8599;</a>
-      <a href="/privacy">privacy</a>
-    </nav>
-    <div class="page-footer__meta">&copy; 2026 <a href="https://me2resh.com" target="_blank" rel="noopener">me2resh</a> &#183; ApexYard &#183; open source &#183; plain markdown &#183; zero dependencies</div>
-  </div>
-</div>
-
-<!-- begin: consent  -  keep in sync across all site/*.html pages (#399) -->
-<!-- ============================================================
-     COOKIE CONSENT BANNER
-     Hidden if a prior choice is stored. On Accept, loads the
-     Google tag (window.ayLoadAnalytics in the gtag block, #154).
-     ============================================================ -->
-<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
-  <div class="consent__inner">
-    <p class="consent__msg">
-      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
-      <a href="/privacy">Privacy</a>.
-    </p>
-    <div class="consent__actions">
-      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
-      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    <div class="ftr__legal">
+      <p>Built from <a class="nw" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">me2resh/apexyard<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><a class="nw" href="/llms.txt">Page list for agents (llms.txt)</a></p>
+      <p>&copy; 2026 <a class="nw" href="https://me2resh.com" target="_blank" rel="noopener">me2resh<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">ApexScript Ltd</span><span data-owner-fact="company-number" hidden><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">Company number: <span data-owner-value></span></span></span><span class="ftr__sep" aria-hidden="true"> &middot; </span><a class="nw" href="/privacy">Privacy</a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">MIT licence</span></p>
     </div>
   </div>
-</div>
-<script>
-(function () {
-  var KEY = 'ay-consent';
-  var el = document.getElementById('consent');
-  if (!el) return;
-  var stored = null;
-  try { stored = localStorage.getItem(KEY); } catch (e) {}
-  if (stored !== 'granted' && stored !== 'denied') {
-    el.hidden = false;
-  }
-  function record(choice) {
-    if (el.hidden) return;
-    try { localStorage.setItem(KEY, choice); } catch (e) {}
-    // ga-disable stops a loaded tag from sending anything after Decline (#154).
-    if (choice === 'granted') {
-      window['ga-disable-G-G3EMR3CB02'] = false;
-      if (window.ayAnalyticsLoaded) {
-        gtag('consent', 'update', { 'analytics_storage': 'granted' });
-      } else if (typeof window.ayLoadAnalytics === 'function') {
-        window.ayLoadAnalytics();
-      }
-    } else if (choice === 'denied') {
-      window['ga-disable-G-G3EMR3CB02'] = true;
-      if (window.ayAnalyticsLoaded) {
-        gtag('consent', 'update', { 'analytics_storage': 'denied' });
-      }
-    }
-    el.hidden = true;
-  }
-  el.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-consent]');
-    if (!btn) return;
-    record(btn.getAttribute('data-consent'));
-  });
-  // Escape dismisses the banner as "denied" - keyboard users without
-  // a mouse shouldn't be stuck with a fixed-bottom banner they cannot
-  // dismiss. "Denied" is the non-consenting default per Consent Mode v2.
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !el.hidden) {
-      record('denied');
-    }
-  });
-})();
-</script>
-<!-- end: consent -->
+</footer>
 
 <script src="/copy-for-ai.js" defer></script>
 <script src="/nav-toggle.js" defer></script>

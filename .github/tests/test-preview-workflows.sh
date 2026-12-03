@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
 # Regression guard for #91: the PR preview must not run pull request code next
-# to AWS credentials, and AWS jobs must not declare `environment:` (the shared
-# deploy role trusts the main branch subject only).
+# to AWS credentials, and AWS jobs must not declare `environment:` (the scoped
+# deploy roles trust the main branch subject only, #240).
 
 set -uo pipefail
 
@@ -42,10 +42,19 @@ assert "deploy invalidates with the shared script"  has "$deploy" '^\s*run: \.gi
 assert "deploy never touches the prod bucket"       bash -c "! grep -q 'apexyard-site-prod' '$deploy'"
 assert "deploy validates PR number as digits"       has "$deploy" '\^\[0-9\]\+\$'
 assert "deploy does not use pull request head"      bash -c "! grep -q 'pull_request.head' '$deploy'"
+# #236 (TM-T3): a fork pull request never reaches the AWS role.
+fork_guard() {
+  awk '/^    if: >-/,/^    runs-on:/' "$deploy" | grep -Fq "github.event.workflow_run.head_repository.full_name == 'me2resh/apexyard-site'"
+}
+assert "deploy runs only for a same-repo head"      fork_guard
+# #240: the preview job assumes the staging-only preview role.
+assert "deploy assumes the preview role variable"   has "$deploy" '^  ROLE_ARN: \$\{\{ vars\.AWS_PREVIEW_DEPLOY_ROLE_ARN \}\}$'
+assert "deploy checks for the preview role"         has "$deploy" 'check-deploy-role\.sh AWS_PREVIEW_DEPLOY_ROLE_ARN apexyard-site-preview-deployer$'
+assert "deploy never names the shared role"         bash -c "! grep -q 'github-actions-deployer' '$deploy'"
 
-# No job that assumes the shared role may declare environment:. The one
-# exception is the #102 staging overlay job: it declares the `staging`
-# environment and assumes its own scoped role, never the shared one.
+# No job that assumes a main-branch deploy role may declare environment:. The
+# one exception is the #102 staging overlay job: it declares the `staging`
+# environment and assumes its own environment-scoped role.
 envcheck() {
   python3 - "$@" <<'PY'
 import os, sys, yaml
@@ -78,15 +87,18 @@ fi
 
 # deploy-production must need approve-production and have no if: that can bypass it.
 prod_needs_approval() {
-  python3 - "$wf/deploy-aws.yml" <<'PY'
-import sys, yaml
-job = yaml.safe_load(open(sys.argv[1]))["jobs"]["deploy-production"]
-needs = job.get("needs")
-needs = [needs] if isinstance(needs, str) else (needs or [])
-cond = str(job.get("if", ""))
-if "approve-production" not in needs or "always()" in cond or "cancelled()" in cond:
+  python3 -I - "$wf/deploy-aws.yml" <<'PYTEST'
+import re, sys
+text = open(sys.argv[1]).read()
+match = re.search(r"^  deploy-production:\n(.*?)(?=^  [a-z][a-z0-9_-]*:|\Z)", text, re.M | re.S)
+if not match:
     sys.exit(1)
-PY
+job = match[1]
+if not re.search(r"^    needs: (?:approve-production|\[approve-production\])$", job, re.M):
+    sys.exit(1)
+if re.search(r"^    if:.*(?:always\(\)|cancelled\(\))", job, re.M):
+    sys.exit(1)
+PYTEST
 }
 
 assert "staging dispatch is manual only"            bash -c "! grep -qE '^\s*push:' '$wf/deploy-aws-staging.yml'"

@@ -21,7 +21,8 @@
   if (document.body.hasAttribute('data-home') && hash && moved.indexOf(hash) !== -1 &&
       !document.getElementById(hash)) {
     var toPricing = hash === 'paths' || hash === 'commercial' || hash === 'demo';
-    location.replace(toPricing ? '/pricing' : '/docs#' + hash);
+    var pricingOn = document.querySelector('a[href="/pricing"]');
+    location.replace(toPricing && pricingOn ? '/pricing' : '/docs#' + hash);
     return;
   }
 
@@ -118,12 +119,33 @@
       navigator.clipboard.writeText(text).then(done, function () {});
     }
   }
+  // data-copy-status and data-copy-event are optional (#224). The install
+  // card uses the defaults.
   document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var el = document.getElementById(btn.getAttribute('data-copy-target'));
       if (!el) return;
-      track('quickstart_copy');
-      copy(el.textContent || '', btn, document.getElementById('tabs-status'));
+      track(btn.getAttribute('data-copy-event') || 'quickstart_copy');
+      copy(el.textContent || '', btn,
+        document.getElementById(btn.getAttribute('data-copy-status') || 'tabs-status'));
+    });
+  });
+
+  // Home questions (#224): disclosure buttons, one answer open at a time.
+  // The page ships every answer open, so without scripts all text shows.
+  document.querySelectorAll('[data-faq]').forEach(function (list) {
+    var btns = Array.prototype.slice.call(list.querySelectorAll('button[aria-controls]'));
+    function setOpen(btn, open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !open;
+    }
+    btns.forEach(function (btn) {
+      setOpen(btn, false);
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btns.forEach(function (other) { setOpen(other, other === btn && open); });
+      });
     });
   });
 
@@ -167,7 +189,8 @@
     if (!u || !d) return;
     a.setAttribute('href', 'mail' + 'to:' + encodeURIComponent(u) + '@' + encodeURIComponent(d) +
       '?subject=' + encodeURIComponent(a.getAttribute('data-s') || 'ApexYard Team'));
-    a.addEventListener('click', function () { track('mailto_click'); });
+    // site-switches.js removes mailto-cta when topBarLink points the link elsewhere.
+    a.addEventListener('click', function () { if (a.classList.contains('mailto-cta')) track('mailto_click'); });
   });
 
   // Cookie consent (same contract as the other pages, #399).
@@ -177,7 +200,17 @@
   if (banner) {
     var stored = null;
     try { stored = localStorage.getItem(KEY); } catch (e) {}
+    // #236 (WCAG 2.4.11): while the banner shows, the page keeps a focused
+    // element above it. Space for the banner plus 16px. The body padding lets
+    // the last links at the foot of the page scroll above the banner too.
+    var pad = function () {
+      document.documentElement.style.scrollPaddingBottom = banner.hidden ? '' : (banner.offsetHeight + 16) + 'px';
+      document.body.style.paddingBottom = banner.hidden ? '' : banner.offsetHeight + 'px';
+    };
     if (stored !== 'granted' && stored !== 'denied') banner.hidden = false;
+    pad();
+    window.addEventListener('resize', pad);
+    window.addEventListener('load', pad);
     var record = function (choice) {
       if (banner.hidden) return;
       try { localStorage.setItem(KEY, choice); } catch (e) {}
@@ -195,6 +228,7 @@
         if (analyticsOn()) window.gtag('consent', 'update', { analytics_storage: 'denied' });
       }
       banner.hidden = true;
+      pad();
     };
     banner.addEventListener('click', function (e) {
       var b = e.target.closest('[data-consent]');
@@ -215,6 +249,7 @@
           window.gtag('consent', 'update', { analytics_storage: 'denied' });
         }
         banner.hidden = false;
+        pad();
         var first = banner.querySelector('[data-consent]');
         if (first) first.focus();
       });
@@ -222,14 +257,24 @@
   }
 })();
 
-// Site flag and waitlist (#122). The two files load in order, config first.
+// Site flag and waitlist (#122), and the site switches (#216). The files load in order, config first.
 (function () {
-  ['/site-config.js', '/waitlist.js'].forEach(function (src) {
+  var files = ['/site-config.js', '/waitlist.js', '/site-switches.js'];
+  function add(src) {
     var s = document.createElement('script');
     s.src = src;
     s.async = false;
     document.head.appendChild(s);
+    return s;
+  }
+  var config = add(files[0]);
+  // The brief form and its header key (#221) load on every page, but only when
+  // site-config.js sets briefEndpoint. An empty value downloads nothing more.
+  config.addEventListener('load', function () {
+    var c = window.APEXYARD_SITE || {};
+    if (typeof c.briefEndpoint === 'string' && c.briefEndpoint.trim()) add('/brief-form.js');
   });
+  files.slice(1).forEach(add);
 })();
 
 // staging.apexyard.ai is SITE_DOMAIN in .github/workflows/deploy-staging-v2.yml; production excludes staging-only.js (AgDR-0011).
