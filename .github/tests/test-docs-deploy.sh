@@ -97,6 +97,10 @@ assert "prod: docs HTML upload sets no-cache"       has "$prod_deploy" '--cache-
 assert "prod: caches hashed _astro files long"      has "$prod_deploy" '--cache-control "public, max-age=31536000, immutable"'
 assert "prod: checks /docs returns 200"             has "$prod_deploy" 'for path in /docs /docs/quickstart/start-here'
 assert "prod: the check fails the job"              has "$prod_deploy" 'not 200'
+# #240: the production deploy assumes the scoped production role only.
+assert "prod: deploy reads the production role"     has "$prod_deploy" '^      ROLE_ARN: \$\{\{ vars\.AWS_PROD_DEPLOY_ROLE_ARN \}\}$'
+assert "prod: deploy checks the production role"    has "$prod_deploy" 'check-deploy-role\.sh AWS_PROD_DEPLOY_ROLE_ARN apexyard-site-prod-deployer$'
+assert "prod: deploy never names the shared role"   bash -c "! grep -q 'github-actions-deployer' '$prod_deploy'"
 
 echo
 echo "passed $pass, failed $fail"

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
 # Regression guard for #91: the PR preview must not run pull request code next
-# to AWS credentials, and AWS jobs must not declare `environment:` (the shared
-# deploy role trusts the main branch subject only).
+# to AWS credentials, and AWS jobs must not declare `environment:` (the scoped
+# deploy roles trust the main branch subject only, #240).
 
 set -uo pipefail
 
@@ -47,10 +47,14 @@ fork_guard() {
   awk '/^    if: >-/,/^    runs-on:/' "$deploy" | grep -Fq "github.event.workflow_run.head_repository.full_name == 'me2resh/apexyard-site'"
 }
 assert "deploy runs only for a same-repo head"      fork_guard
+# #240: the preview job assumes the staging-only preview role.
+assert "deploy assumes the preview role variable"   has "$deploy" '^  ROLE_ARN: \$\{\{ vars\.AWS_PREVIEW_DEPLOY_ROLE_ARN \}\}$'
+assert "deploy checks for the preview role"         has "$deploy" 'check-deploy-role\.sh AWS_PREVIEW_DEPLOY_ROLE_ARN apexyard-site-preview-deployer$'
+assert "deploy never names the shared role"         bash -c "! grep -q 'github-actions-deployer' '$deploy'"
 
-# No job that assumes the shared role may declare environment:. The one
-# exception is the #102 staging overlay job: it declares the `staging`
-# environment and assumes its own scoped role, never the shared one.
+# No job that assumes a main-branch deploy role may declare environment:. The
+# one exception is the #102 staging overlay job: it declares the `staging`
+# environment and assumes its own environment-scoped role.
 envcheck() {
   python3 - "$@" <<'PY'
 import os, sys, yaml
