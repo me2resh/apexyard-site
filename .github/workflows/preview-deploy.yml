@@ -10,9 +10,16 @@ name: Deploy PR preview to staging
 # writes to the production bucket. The PR number is used for logs and the
 # summary only.
 #
+# AWS access: the job assumes the scoped apexyard-site-preview-deployer role
+# (#240, AgDR-0019). It can write the staging bucket and distribution only,
+# so preview content can never reach production. The role trusts this
+# workflow file on the `main` branch subject only. A workflow_run job runs
+# from the default branch, so it presents that subject. The
+# AWS_PREVIEW_DEPLOY_ROLE_ARN repository variable holds the ARN.
+#
 # Do not add a `ref` to the checkout below. Do not run any file from the
 # artifact. Do not add `environment:` to the job: a job that declares an
-# environment cannot assume the shared deploy role, which trusts the `main`
+# environment cannot assume the preview role, which trusts the `main`
 # branch subject only.
 #
 # A workflow_run workflow only runs from the default branch, so this file has
@@ -32,7 +39,7 @@ permissions:
 env:
   BUCKET: apexyard-site-staging
   SITE_DOMAIN: staging.apexyard.ai
-  ROLE_ARN: arn:aws:iam::340541183783:role/github-actions-deployer
+  ROLE_ARN: ${{ vars.AWS_PREVIEW_DEPLOY_ROLE_ARN }}
 
 jobs:
   deploy:
@@ -105,6 +112,9 @@ jobs:
           .github/scripts/public-tree.sh artifact "$RUNNER_TEMP/preview-public"
           rm -rf artifact
           mv "$RUNNER_TEMP/preview-public" artifact
+
+      - name: Check the scoped deploy role (#240)
+        run: .github/scripts/check-deploy-role.sh AWS_PREVIEW_DEPLOY_ROLE_ARN apexyard-site-preview-deployer
 
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1

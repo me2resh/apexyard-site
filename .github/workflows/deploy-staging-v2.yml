@@ -17,11 +17,12 @@ name: Deploy site v2 to staging (private overlay)
 #     there.
 #
 # AWS access: a job that declares `environment:` presents the OIDC subject
-# `repo:me2resh/apexyard-site:environment:staging`. The shared
-# github-actions-deployer role trusts `ref:refs/heads/main` only, so this job
-# needs its own role, scoped to the staging bucket and distribution. Set its
-# ARN in the STAGING_OVERLAY_ROLE_ARN repo variable. Until then the job stops
-# before any AWS call.
+# `repo:me2resh/apexyard-site:environment:staging`. The two main-branch
+# deploy roles of #240 (production and preview) trust
+# `ref:refs/heads/main` only, so this job needs its own role:
+# apexyard-site-staging-deployer, scoped to the staging bucket and
+# distribution. Set its ARN in the STAGING_OVERLAY_ROLE_ARN repo variable.
+# Until then the job stops before any AWS call.
 #
 # Log rules: no `set -x`, no echo of a value. apply-overlay.sh masks every
 # value before it does anything else.

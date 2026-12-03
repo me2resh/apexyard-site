@@ -2,8 +2,11 @@ name: Deploy to AWS Staging (S3 + CloudFront)
 
 # Syncs the static site to S3 (apexyard-site-staging) and invalidates
 # CloudFront, the staging mirror of deploy-aws.yml. Auth is via OIDC into the
-# shared deploy role, which trusts the `main` branch only (#91). No long-lived
-# AWS keys. This workflow runs by manual dispatch, and only from `main`. The
+# scoped apexyard-site-preview-deployer role (#240, AgDR-0019). The role
+# trusts this workflow file on the `main` branch only. It can write the
+# staging bucket and distribution only. The AWS_PREVIEW_DEPLOY_ROLE_ARN
+# repository variable holds its ARN. No long-lived AWS keys. This workflow
+# runs by manual dispatch, and only from `main`. The
 # job guard below fails fast for any other ref. Pull request previews use
 # preview-build.yml and preview-deploy.yml.
 #
@@ -27,7 +30,7 @@ concurrency:
 env:
   BUCKET: apexyard-site-staging
   SITE_DOMAIN: staging.apexyard.ai
-  ROLE_ARN: arn:aws:iam::340541183783:role/github-actions-deployer
+  ROLE_ARN: ${{ vars.AWS_PREVIEW_DEPLOY_ROLE_ARN }}
 
 jobs:
   deploy:
@@ -41,6 +44,9 @@ jobs:
       # #236: copy only the public files. Repo tooling and *.md.gen stay off.
       - name: Keep only the public site files
         run: .github/scripts/public-tree.sh . "$RUNNER_TEMP/published"
+
+      - name: Check the scoped deploy role (#240)
+        run: .github/scripts/check-deploy-role.sh AWS_PREVIEW_DEPLOY_ROLE_ARN apexyard-site-preview-deployer
 
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1

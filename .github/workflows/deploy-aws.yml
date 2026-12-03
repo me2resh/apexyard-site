@@ -4,12 +4,22 @@ name: Deploy to AWS (staging then production)
 # waits for approval on the GitHub `production` environment (required
 # reviewers). Configure the protection rule in repository Settings, Environments.
 #
-# The shared AWS deploy role trusts the `main` branch subject only. A job that
-# declares `environment:` presents an environment subject instead, so it cannot
-# assume the role. The approval therefore lives in its own job, `approve-production`,
-# which has no AWS access. `deploy-production` has no `environment:` and runs only
-# after the approval job passes. Do not add `environment:` to a job that assumes
-# the role. No long-lived AWS keys are stored in this repository.
+# Each AWS job assumes a scoped deploy role (#240, AgDR-0019):
+#   - deploy-staging assumes apexyard-site-preview-deployer. It can write the
+#     staging bucket and distribution only.
+#   - deploy-production assumes apexyard-site-prod-deployer. It can write the
+#     production bucket and distribution only.
+# The repository variables AWS_PREVIEW_DEPLOY_ROLE_ARN and
+# AWS_PROD_DEPLOY_ROLE_ARN hold the ARNs. check-deploy-role.sh stops a job
+# before any AWS call when its variable names a different role.
+#
+# Both roles trust this workflow file on the `main` branch subject only. A job
+# that declares `environment:` presents an environment subject instead, so it
+# cannot assume its role. The approval therefore lives in its own job,
+# `approve-production`, which has no AWS access. `deploy-production` has no
+# `environment:` and runs only after the approval job passes. Do not add
+# `environment:` to a job that assumes a role. No long-lived AWS keys are
+# stored in this repository.
 
 on:
   push:
@@ -25,7 +35,6 @@ env:
   BUCKET_STAGING: apexyard-site-staging
   SITE_DOMAIN_PROD: apexyard.ai
   SITE_DOMAIN_STAGING: staging.apexyard.ai
-  ROLE_ARN: arn:aws:iam::340541183783:role/github-actions-deployer
 
 concurrency:
   group: deploy-aws-${{ github.ref }}
@@ -73,6 +82,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     env:
       SITE_DOMAIN: staging.apexyard.ai
+      ROLE_ARN: ${{ vars.AWS_PREVIEW_DEPLOY_ROLE_ARN }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -84,6 +94,9 @@ jobs:
       # #236: copy only the public files. Repo tooling and *.md.gen stay off.
       - name: Keep only the public site files
         run: .github/scripts/public-tree.sh "$RUNNER_TEMP/featured" "$RUNNER_TEMP/published"
+
+      - name: Check the scoped deploy role (#240)
+        run: .github/scripts/check-deploy-role.sh AWS_PREVIEW_DEPLOY_ROLE_ARN apexyard-site-preview-deployer
 
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
@@ -148,7 +161,7 @@ jobs:
     needs: [deploy-staging, docs]
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Approval gate only. This job must not assume the AWS role.
+    # Approval gate only. This job must not assume an AWS role.
     permissions: {}
     environment:
       name: production
@@ -160,10 +173,13 @@ jobs:
   deploy-production:
     name: deploy production
     needs: approve-production
+    # The production role trusts the main branch only.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       SITE_DOMAIN: apexyard.ai
+      ROLE_ARN: ${{ vars.AWS_PROD_DEPLOY_ROLE_ARN }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -189,6 +205,9 @@ jobs:
           .github/scripts/apply-features.sh "$RUNNER_TEMP/docs-out" "$RUNNER_TEMP/docs-featured" "$SITE_FEATURES"
           rm -rf "$RUNNER_TEMP/docs-out"
           mv "$RUNNER_TEMP/docs-featured" "$RUNNER_TEMP/docs-out"
+
+      - name: Check the scoped deploy role (#240)
+        run: .github/scripts/check-deploy-role.sh AWS_PROD_DEPLOY_ROLE_ARN apexyard-site-prod-deployer
 
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
