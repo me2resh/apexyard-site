@@ -57,3 +57,5 @@ robots.txt allows every named AI crawler. This file adds no block.
 
 - Framework: https://github.com/me2resh/apexyard
 - Licence: MIT
+
+- [How it compares: ApexYard and agent frameworks or orchestrators](https://apexyard.ai/vs-agent-frameworks) (markdown: https://apexyard.ai/vs-agent-frameworks.md)
