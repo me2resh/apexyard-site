@@ -1,0 +1,11 @@
+# Claims mapping for the comparison pages (#248).
+# Each row ties one claim in an FAQ answer to a file in the framework
+# repository at the release below, and to a string that the file holds there.
+# test-compare-claims.sh checks that each claim is in the visible answer and
+# in the FAQPage JSON-LD. With APEXYARD_REPO set to a framework clone, it also
+# checks each source.
+# Columns: page<TAB>question<TAB>claim<TAB>source path<TAB>source text
+ref	v5.10.1
+vs-agent-frameworks.html	What evidence does the ApexYard process keep?	keeps the ticket in your tracker	.claude/rules/workflow-gates.md	exist in your ticket tracker
+vs-agent-frameworks.html	What evidence does the ApexYard process keep?	review findings on the pull request	.claude/skills/code-review/SKILL.md	Posts a GitHub review comment with:
+vs-agent-frameworks.html	What evidence does the ApexYard process keep?	an approval record tied to the head SHA	.claude/skills/approve-merge/SKILL.md	sha=<40-char hex — must be the PR HEAD
