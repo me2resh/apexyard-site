@@ -123,4 +123,5 @@ The software life cycle you know, with agents doing the steps and you making the
 - Source: <https://github.com/me2resh/apexyard>
 - Changelog: <https://github.com/me2resh/apexyard/releases>
 
-[How it compares: branch protection and code-owner files](/vs-branch-protection).
+- [How it compares: ApexYard and AI code review tools](/vs-ai-code-review)
+- [How it compares: branch protection and code-owner files](/vs-branch-protection)

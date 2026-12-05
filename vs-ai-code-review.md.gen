@@ -1,0 +1,40 @@
+# ApexYard and AI code review tools
+
+An AI code review tool is software that uses AI to analyse code changes and provide review comments.
+
+ApexYard is a framework that puts agent-written code through a recorded process of tickets, plans, independent review and named human approval before merge.
+
+| Focus | AI code review tools | ApexYard |
+|---|---|---|
+| Starting point | Code changes to analyse. | A ticket and plan before code changes. |
+| Review | Feedback on code, such as possible defects and suggested changes. | Independent reviewer agents check the change within the development process. |
+| Merge decision | Feedback informs the decision; merge policy is a separate concern. | Review approval and a named human approving the exact commit before merge. |
+| Record | Review comments and findings. | Tickets, decision records and reviews linked to the work. |
+
+## Where each fits
+
+AI code review tools fit when you want feedback on a code change. ApexYard fits when you want that review within a process that starts before coding and records what supports the merge decision.
+
+## Using them together
+
+Use AI code review comments as input to fixes and review discussions. Keep the ApexYard ticket and plan, independent reviewer agents, and approval by a named human for the exact commit being merged. Keep the evidence with the work. A review comment supports the process; it does not replace the required approvals.
+
+## FAQ
+
+### What is the difference between ApexYard and AI code review tools?
+
+AI code review tools analyse code changes and provide feedback. ApexYard puts review within a process: a ticket and plan before code, independent review, and a named human approving the exact commit before merge.
+
+### Does a code review comment approve a merge?
+
+A comment provides feedback. In ApexYard, merge requires approval from the review agent and explicit approval from the named human for the pull request. The human approval is tied to the head SHA, the identifier of the exact commit.
+
+### Where does ApexYard keep the evidence?
+
+Tickets and decision records stay in your repositories and trackers. Reviews stay on the pull request and identify the commit reviewed.
+
+### Can AI code review tools and ApexYard work together?
+
+Yes. Use AI code review feedback to inform fixes and review discussions. Keep the ticket, plan, independent review and named human approval in the ApexYard process. Using them together keeps code feedback within a recorded path to merge.
+
+[ApexYard home](/) · [Governance process](/docs/quickstart/governance-for-ai-coding-agents) · [Agentic SDLC](/agentic-sdlc)
