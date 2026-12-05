@@ -292,7 +292,7 @@ An agent orchestrator is a system that coordinates agent tasks and handoffs.
 | Before code | Define agent instructions and the execution flow. | Start with a ticket and a plan. |
 | Review | Can route work to a reviewer agent. | Require independent reviewer agents, separate from the author. |
 | Merge decision | A workflow can include human checkpoints. | Require a named human to approve the exact commit (head SHA) before merge. |
-| Records | Outputs and run records depend on the workflow. | Keep the ticket, plan, review and approval evidence. |
+| Records | Outputs and run records depend on the workflow. | Keep the ticket, the review findings and the approval record. |
 
 ## Where each fits
 
@@ -324,6 +324,5 @@ The framework source documents adapters for supported coding agents, with proof 
 
 ### What evidence does the ApexYard process keep?
 
-The process keeps the ticket and plan in the repository, review findings on the pull request, and an approval record tied to the head SHA.
+The process keeps the ticket in your tracker, review findings on the pull request, and an approval record tied to the head SHA.
 
-[Using them together](#together-h)
