@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApexYard and agent frameworks or orchestrators</title>
+<meta name="description" content="Agent frameworks and orchestrators run agents. ApexYard governs software work through tickets, plans, independent review and human merge approval.">
+<link rel="canonical" href="https://apexyard.ai/vs-agent-frameworks">
+<link rel="alternate" type="text/markdown" href="/vs-agent-frameworks.md">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ApexYard and agent frameworks or orchestrators">
+<meta property="og:description" content="Agent frameworks and orchestrators run agents. ApexYard governs software work through tickets, plans, independent review and human merge approval.">
+<meta property="og:url" content="https://apexyard.ai/vs-agent-frameworks">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "ApexYard and agent frameworks or orchestrators",
+  "description": "Agent frameworks and orchestrators run agents. ApexYard governs software work through tickets, plans, independent review and human merge approval.",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "author": {
+    "@type": "Person",
+    "name": "Ahmed Mohamed",
+    "url": "https://me2resh.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ApexScript Ltd",
+    "url": "https://apexscript.com"
+  },
+  "about": [
+    "ApexYard",
+    "Agent frameworks",
+    "Agent orchestrators"
+  ],
+  "url": "https://apexyard.ai/vs-agent-frameworks"
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between ApexYard and an agent framework?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An agent framework supplies building blocks for running agents. ApexYard supplies a software development process: a ticket, a plan, independent review and a named human approving the exact commit before merge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does an orchestrator replace human merge approval?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orchestration coordinates agent work. In the ApexYard process, an agent approval does not satisfy the human approval requirement. A named person approves the pull request at its head SHA."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does ApexYard work with every agent framework?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The framework source documents adapters for supported coding agents, with proof and limits for each adapter. Check that support before choosing how to connect an agent framework or orchestrator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What evidence does the ApexYard process keep?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The process keeps the ticket and plan in the repository, review findings on the pull request, and an approval record tied to the head SHA."
+      }
+    }
+  ]
+}</script>
+<script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/product.css">
+<link rel="stylesheet" href="/site.css">
+<style>
+.compare-head { padding-block: calc(var(--join-h) + 2rem) 2rem; }
+.compare-head h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 22ch; line-height: 1.1; }
+.compare-head p { margin-top: 1.25rem; max-width: 65ch; }
+.compare-body .wrap { max-width: 960px; }
+.compare-body h2 { margin-bottom: 1.25rem; }
+.compare-body h3 { margin-top: 1.75rem; font-size: 1.2rem; }
+.compare-body p { margin-block: .75rem 1.25rem; max-width: 70ch; }
+.compare-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: clamp(.875rem, 1.5vw, 1rem); }
+.compare-table th, .compare-table td { padding: .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.compare-table th:first-child { width: 22%; }
+@media (max-width: 480px) { .compare-table th, .compare-table td { padding: .5rem .3rem; } }
+</style>
+<script>document.documentElement.classList.add("js")</script>
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="hdr">
+  <div class="hdr__bar">
+    <a href="/" class="brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a href="/">Home</a><a href="/agentic-sdlc">Agentic SDLC</a><a href="/docs">Docs</a><a href="/vs-agent-frameworks" aria-current="page">How it compares</a></nav>
+    <div class="hdr__keys">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle hidden>Theme</button></div>
+  </div>
+</header>
+<main id="main">
+<section class="compare-head sec t-panel" aria-labelledby="page-h" data-side="r">
+<div class="rail" aria-hidden="true"></div>
+<div class="wrap">
+<h1 id="page-h">ApexYard and agent frameworks or orchestrators</h1>
+<p>ApexYard is a framework that gives coding agents a software development process with tickets, plans, reviews and human merge approval.</p>
+<p>An agent framework is a set of building blocks for running agents.</p>
+<p>An agent orchestrator is a system that coordinates agent tasks and handoffs.</p>
+</div>
+</section>
+<section class="compare-body sec t-deep" aria-labelledby="comparison-h" data-side="l">
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+<div class="wrap">
+<h2 id="comparison-h">At a glance</h2>
+<table class="compare-table">
+<caption>ApexYard and agent frameworks or orchestrators</caption>
+<thead><tr><th scope="col">Focus</th><th scope="col">Agent frameworks and orchestrators</th><th scope="col">ApexYard</th></tr></thead>
+<tbody>
+<tr><th scope="row">Purpose</th><td>Run and coordinate agents.</td><td>Govern software work from ticket to merge.</td></tr>
+<tr><th scope="row">Before code</th><td>Define agent instructions and the execution flow.</td><td>Start with a ticket and a plan.</td></tr>
+<tr><th scope="row">Review</th><td>Can route work to a reviewer agent.</td><td>Require independent reviewer agents, separate from the author.</td></tr>
+<tr><th scope="row">Merge decision</th><td>A workflow can include human checkpoints.</td><td>Require a named human to approve the exact commit (head SHA) before merge.</td></tr>
+<tr><th scope="row">Records</th><td>Outputs and run records depend on the workflow.</td><td>Keep the ticket, plan, review and approval evidence.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="compare-body sec t-panel" aria-labelledby="fits-h" data-side="r">
+<div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+<div class="wrap">
+<h2 id="fits-h">Where each fits</h2>
+<p>Use an agent framework to define agent behaviour and an orchestrator to coordinate tasks and handoffs. Their execution flow can include reviews, records and human checkpoints when you design it that way.</p>
+<p>Use ApexYard for the software development process around that work: a ticket first, a plan, independent reviewer agents and a named human approving the exact commit before merge. Read the <a href="/agentic-sdlc">Agentic SDLC page</a> for the life cycle.</p>
+</div>
+</section>
+<section class="compare-body sec t-deep" aria-labelledby="together-h" data-side="l">
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+<div class="wrap">
+<h2 id="together-h">Using them together</h2>
+<p>Keep agent execution and work governance connected. Check the documented adapter support and its limits for your coding agent. Use the framework or orchestrator to run the work within the ApexYard process: ticket, plan, implementation, independent review and human approval of the head SHA before merge.</p>
+<p>The local approval record is a backstop, not a security boundary. Server-side branch protection provides the hard control.</p>
+<p>Return to the <a href="/">ApexYard home page</a> for the product overview.</p>
+</div>
+</section>
+<section class="compare-body sec t-panel" aria-labelledby="faq-h" data-side="r">
+<div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+<div class="wrap">
+<h2 id="faq-h">Frequently asked questions</h2>
+<h3>What is the difference between ApexYard and an agent framework?</h3>
+<p>An agent framework supplies building blocks for running agents. ApexYard supplies a software development process: a ticket, a plan, independent review and a named human approving the exact commit before merge.</p>
+<h3>Does an orchestrator replace human merge approval?</h3>
+<p>Orchestration coordinates agent work. In the ApexYard process, an agent approval does not satisfy the human approval requirement. A named person approves the pull request at its head SHA.</p>
+<h3>Does ApexYard work with every agent framework?</h3>
+<p>The framework source documents adapters for supported coding agents, with proof and limits for each adapter. Check that support before choosing how to connect an agent framework or orchestrator.</p>
+<h3>What evidence does the ApexYard process keep?</h3>
+<p>The process keeps the ticket and plan in the repository, review findings on the pull request, and an approval record tied to the head SHA.</p>
+<p><a href="#together-h">Using them together</a></p>
+</div>
+</section>
+</main>
+<footer class="site-footer ftr t-dark">
+<div class="wrap site-footer__inner ftr__in">
+<nav class="ftr__nav" aria-label="Footer">
+      <a href="/">Home</a>
+
+      <a href="/agentic-sdlc">Agentic SDLC</a>
+
+      <a href="/docs">Docs</a>
+
+      <a href="/privacy">Privacy</a>
+
+      <a href="https://agentsdlc.ai">Agent SDLC</a>
+
+      <a href="https://orbitspec.dev">ORBIT</a>
+
+      <a href="https://agdr.dev">AgDR</a>
+</nav>
+<div class="ftr__legal">
+      <p><a class="nw" href="/llms.txt">Page list for agents (llms.txt)</a></p>
+      <p>&copy; 2026 ApexYard<span data-owner-fact="company-number" hidden> &middot; Company number: <span data-owner-value></span></span></p>
+    </div>
+</div>
+</footer>
+<script src="/product.js" defer></script>
+</body>
+</html>

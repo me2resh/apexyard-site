@@ -140,3 +140,5 @@ diff path, prompt). Plain markdown + shell; open source; no SaaS; no vendor lock
 - Source: <https://github.com/me2resh/apexyard>
 - Marketing site: <https://apexyard.ai>
 - License: MIT
+
+- [How it compares: ApexYard and agent frameworks or orchestrators](https://apexyard.ai/vs-agent-frameworks) (markdown: https://apexyard.ai/vs-agent-frameworks.md)
