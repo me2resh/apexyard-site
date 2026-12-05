@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Guard for #218: the agentic SDLC page exists, works as a selector, is
+# Guard for #218: the Agent SDLC page exists, works as a selector, is
 # linked from the site nav, footer and home page, is listed for search and
 # agents, and names nothing paid. The owner chose on 2 Dec 2026 to make the
 # page visible and indexable.
@@ -40,7 +40,7 @@ for f in "$root"/*.html; do
   grep -q 'id="site-nav"' "$f" || continue
   name=$(basename "$f")
   if grep -q '<nav class="nav" id="site-nav"[^>]*>.*<a href="/agentic-sdlc"' "$f" \
-     && grep -Eq '^[[:space:]]*<a href="/agentic-sdlc">Agentic SDLC</a>$' "$f"; then
+     && grep -Eq '^[[:space:]]*<a href="/agentic-sdlc">Agent SDLC</a>$' "$f"; then
     pass "$name links to the page in the nav and the footer"
   else
     fail_msg "$name lacks the nav or footer link"

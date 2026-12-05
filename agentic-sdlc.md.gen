@@ -1,17 +1,17 @@
-# The agentic SDLC: same life cycle, different hands
+# The Agent SDLC: same life cycle, different hands
 
-> In plain English: the phases of software do not change when agents write the code. Plan, design, build, review, test, deploy, operate. What changes is who does each step, how fast it happens, and how each <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> works. This is the agentic SDLC, also called the AI SDLC.
+> In plain English: the phases of software do not change when agents write the code. Plan, design, build, review, test, deploy, operate. What changes is who does each step, how fast it happens, and how each <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> works. This is the [Agent SDLC](https://agentsdlc.ai), also called the AI SDLC.
 
 ## One workflow, translated
 
-Seven phases. Each phase shows the SDLC you know (people do each step) and the agentic SDLC (agents do the work, you decide). A <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> means: no pass, no next step.
+Seven phases. Each phase shows the SDLC you know (people do each step) and the Agent SDLC (agents do the work, you decide). A <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> means: no pass, no next step.
 
 ### 1. Plan
 
 The agent writes the first draft. You still own the why.
 
 - The SDLC you know (Product manager): Writes the requirements and the tickets. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Acceptance criteria agreed.
-- The agentic SDLC: Mariam drafts the spec and the tickets. You agree the outcome. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: No ticket, no code. You decide.
+- The Agent SDLC: Mariam drafts the spec and the tickets. You agree the outcome. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: No ticket, no code. You decide.
 
 **Before**
 
@@ -34,7 +34,7 @@ Commands: /idea · /write-spec · /plan-initiative · /start-ticket
 Decisions get written down every time, not only when someone remembers.
 
 - The SDLC you know (Tech lead): Designs how it fits the system. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Design review meeting.
-- The agentic SDLC: An agent drafts the design and records each choice. Tariq reviews it. You approve it. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Decision record and review. You decide.
+- The Agent SDLC: An agent drafts the design and records each choice. Tariq reviews it. You approve it. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Decision record and review. You decide.
 
 **Before**
 
@@ -57,7 +57,7 @@ Commands: /c4 · /agdr · /approve-architecture · /design-review
 Days become an hour. So the checks have to run themselves.
 
 - The SDLC you know (Developers): Write the code over days. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Tests pass locally.
-- The agentic SDLC: Hadi writes the code and the tests in an hour, from your handbooks. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Hooks block unsafe actions.
+- The Agent SDLC: Hadi writes the code and the tests in an hour, from your handbooks. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Hooks block unsafe actions.
 
 **Before**
 
@@ -80,7 +80,7 @@ Commands: /scaffold · handbooks · golden templates
 Every change gets a reviewer, even at agent speed.
 
 - The SDLC you know (A colleague): Reads the pull request when there is time. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: One approval.
-- The agentic SDLC: Rex reviews every change. Hakim reviews each change that touches security. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: No merge without review.
+- The Agent SDLC: Rex reviews every change. Hakim reviews each change that touches security. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: No merge without review.
 
 **Before**
 
@@ -103,7 +103,7 @@ Commands: /code-review · /security-review
 A person still signs, but only for the exact commit that passes.
 
 - The SDLC you know (QA and CI): Test it against the requirements. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Green build.
-- The agentic SDLC: The checks run. You approve the exact commit. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Named approval. You decide.
+- The Agent SDLC: The checks run. You approve the exact commit. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Named approval. You decide.
 
 **Before**
 
@@ -126,7 +126,7 @@ Commands: /approve-merge
 The release checklist becomes a verdict anyone can run again.
 
 - The SDLC you know (Release manager): Ships it after a checklist. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Release sign-off.
-- The agentic SDLC: /launch-check gives a verdict across ten areas. You say go. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: <!-- feature-all:readiness -->Readiness verdict<!-- /feature-all:readiness --><!-- feature-off:readiness -->Launch verdict<!-- /feature-off:readiness -->. You decide.
+- The Agent SDLC: /launch-check gives a verdict across ten areas. You say go. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: <!-- feature-all:readiness -->Readiness verdict<!-- /feature-all:readiness --><!-- feature-off:readiness -->Launch verdict<!-- /feature-off:readiness -->. You decide.
 
 **Before**
 
@@ -149,7 +149,7 @@ Commands: /launch-check · /migration · /release
 A lesson becomes a rule that the next change must follow.
 
 - The SDLC you know (On-call): Watches it and fixes what breaks. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Incident review.
-- The agentic SDLC: Problems become tickets. A miss becomes a rule you approve. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Back to Plan. You decide.
+- The Agent SDLC: Problems become tickets. A miss becomes a rule you approve. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Back to Plan. You decide.
 
 **Before**
 

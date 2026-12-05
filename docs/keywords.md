@@ -17,7 +17,7 @@ Revise this list from Search Console data after the production release. Search C
 - audit trail
 - human approval
 - AI coding policy
-- agentic SDLC
+- Agent SDLC
 
 ## Developers
 

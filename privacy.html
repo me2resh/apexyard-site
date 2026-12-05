@@ -77,23 +77,11 @@
 <body>
 
 <a href="#main" class="skip">Skip to content</a>
-<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
-  <div class="consent__inner">
-    <p class="consent__msg">
-      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
-      <a href="/privacy">Privacy</a>.
-    </p>
-    <div class="consent__actions">
-      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
-      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
-    </div>
-  </div>
-</div>
 
 <header class="hdr">
   <div class="hdr__bar">
     <a href="/" class="brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
-    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc">Agentic SDLC</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc">Agent SDLC</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
     <div class="hdr__keys">
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle hidden>Theme</button></div>
@@ -199,7 +187,7 @@
       <ul class="legal__list">
         <li><strong>Our analytics provider</strong> (Google), only after you accept analytics.</li>
         <li><strong>Our hosting provider and content delivery network</strong>, which send the pages to your browser.</li>
-        <li><strong>GitHub</strong>, which gives the public star count for the &ldquo;Star on GitHub&rdquo; button on the home page and the agentic SDLC page. Your browser asks the public GitHub API for the count at most once an hour in each browser tab, so GitHub receives your IP address. The request sends no cookie. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement<span class="vh"> (opens in a new tab)</span></a>.</li>
+        <li><strong>GitHub</strong>, which gives the public star count for the &ldquo;Star on GitHub&rdquo; button on the home page and the Agent SDLC page. Your browser asks the public GitHub API for the count at most once an hour in each browser tab, so GitHub receives your IP address. The request sends no cookie. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement<span class="vh"> (opens in a new tab)</span></a>.</li>
         <li><strong>The image service that shows the GitHub star and fork counts</strong> on the home page. Your browser loads these images from that service on each visit to the home page, so it receives your IP address.</li>
       </ul>
 
@@ -227,6 +215,18 @@
   </section>
 
 </main>
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
 
 <footer class="site-footer ftr t-dark">
   <div class="wrap site-footer__inner ftr__in">
@@ -235,7 +235,7 @@
       <a data-feature="gate" href="/gate">Gate</a>
       <a data-feature="readiness" href="/readiness">Readiness</a>
       <a data-feature="pricing" href="/pricing">Pricing</a>
-      <a href="/agentic-sdlc">Agentic SDLC</a>
+      <a href="/agentic-sdlc">Agent SDLC</a>
       <a href="/docs">Docs</a>
       <a href="/docs/quickstart/architecture">Architecture</a>
       <a href="/skills">Skills</a>

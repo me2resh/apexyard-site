@@ -930,6 +930,16 @@
 <!-- end: gtag -->
 </head>
 <body>
+<div id="app">
+  <header>
+    <a class="logo" href="/" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:9px;">
+      <img src="/brand/apexyard-mark.svg" width="32" height="32" alt="" style="display:block;">
+      <span>ApexYard <span style="color:var(--faint);font-weight:400;">·</span> <em>You vs. the LLM</em></span>
+    </a>
+    <div class="progress" id="progress"></div>
+    <div class="score-pill">SCORE <b id="scoreNum">0</b></div>
+  </header>
+  <main id="stage"><div class="intro-card"><h1>You <em>vs.</em><br>the LLM</h1><p>Think you understand how AI works? Eleven quick rounds, from tokens to loop engineering. Score it, then challenge your friends.</p></div></main>
 <div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
   <div class="consent__inner">
     <p class="consent__msg">
@@ -942,16 +952,6 @@
     </div>
   </div>
 </div>
-<div id="app">
-  <header>
-    <a class="logo" href="/" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:9px;">
-      <img src="/brand/apexyard-mark.svg" width="32" height="32" alt="" style="display:block;">
-      <span>ApexYard <span style="color:var(--faint);font-weight:400;">·</span> <em>You vs. the LLM</em></span>
-    </a>
-    <div class="progress" id="progress"></div>
-    <div class="score-pill">SCORE <b id="scoreNum">0</b></div>
-  </header>
-  <main id="stage"><div class="intro-card"><h1>You <em>vs.</em><br>the LLM</h1><p>Think you understand how AI works? Eleven quick rounds, from tokens to loop engineering. Score it, then challenge your friends.</p></div></main>
   <footer>
     <span id="footnote">Click "Start" to begin.</span>
     <div class="footer-btns">

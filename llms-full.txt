@@ -128,7 +128,7 @@ Any repository your agent can work in. The rules do not depend on the language. 
 
 A review tool reads a pull request after the code exists. ApexYard starts before the code. Your agents work from your rules, and a hook blocks a code change that has no ticket. Rex then reviews each pull request against your handbooks. A person you name approves the exact commit before it merges. The tickets, the decision records and the reviews stay in your own repositories and pull requests.
 
-### What is the agentic SDLC?
+### What is the Agent SDLC?
 
 The software life cycle you know, with agents doing the steps and you making the calls that matter. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.
 
@@ -259,7 +259,7 @@ Plan limits are not set yet. We publish them when the plans open. [Planned for 1
 - Claude Code hooks, what ApexYard adds: https://apexyard.ai/docs/roles-and-agents/claude-code-hooks. For developers: the hook events ApexYard uses, what each check blocks, and what ApexYard adds to plain hooks.
 - Architecture: https://apexyard.ai/docs/quickstart/architecture. What runs on your machine, what is hosted, the data flow and the GitHub App permissions.
 - Skills: https://apexyard.ai/skills. The slash commands, grouped by outcome.
-- Agentic SDLC: https://apexyard.ai/agentic-sdlc. Each phase of the software life cycle (plan, design, build, review, test, deploy, operate), before and after agents do the work. The full page as markdown: https://apexyard.ai/agentic-sdlc.md.
+- Agent SDLC: https://apexyard.ai/agentic-sdlc. Each phase of the software life cycle (plan, design, build, review, test, deploy, operate), before and after agents do the work. The full page as markdown: https://apexyard.ai/agentic-sdlc.md.
 
 ---
 
@@ -269,12 +269,106 @@ Read the creator brief: https://apexyard.ai/creator-brief.md
 
 ---
 
+# Crawlers
+
+robots.txt allows every named AI crawler. This file adds no block.
+
 # Source and licence
 
 - Framework: https://github.com/me2resh/apexyard
 - Licence: MIT
 
 ---
+
+# ApexYard and AI code review tools
+
+An AI code review tool is software that uses AI to analyse code changes and provide review comments.
+
+ApexYard is a framework that puts agent-written code through a recorded process of tickets, plans, independent review and named human approval before merge.
+
+| Focus | AI code review tools | ApexYard |
+|---|---|---|
+| Starting point | Code changes to analyse. | A ticket and plan before code changes. |
+| Review | Feedback on code, such as possible defects and suggested changes. | Independent reviewer agents check the change within the development process. |
+| Merge decision | Feedback informs the decision; merge policy is a separate concern. | Review approval and a named human approving the exact commit before merge. |
+| Record | Review comments and findings. | Tickets, decision records and reviews linked to the work. |
+
+## Where each fits
+
+AI code review tools fit when you want feedback on a code change. ApexYard fits when you want that review within a process that starts before coding and records what supports the merge decision.
+
+## Using them together
+
+Use AI code review comments as input to fixes and review discussions. Keep the ApexYard ticket and plan, independent reviewer agents, and approval by a named human for the exact commit being merged. Keep the evidence with the work. A review comment supports the process; it does not replace the required approvals.
+
+## FAQ
+
+### What is the difference between ApexYard and AI code review tools?
+
+AI code review tools analyse code changes and provide feedback. ApexYard puts review within a process: a ticket and plan before code, independent review, and a named human approving the exact commit before merge.
+
+### Does a code review comment approve a merge?
+
+A comment provides feedback. In ApexYard, merge requires approval from the review agent and explicit approval from the named human for the pull request. The human approval is tied to the head SHA, the identifier of the exact commit.
+
+### Where does ApexYard keep the evidence?
+
+Tickets and decision records stay in your repositories and trackers. Reviews stay on the pull request and identify the commit reviewed.
+
+### Can AI code review tools and ApexYard work together?
+
+Yes. Use AI code review feedback to inform fixes and review discussions. Keep the ticket, plan, independent review and named human approval in the ApexYard process. Using them together keeps code feedback within a recorded path to merge.
+
+[ApexYard home](/) · [Governance process](/docs/quickstart/governance-for-ai-coding-agents) · [Agent SDLC](/agentic-sdlc)
+
+# ApexYard compared with branch protection and code-owner files alone (https://apexyard.ai/vs-branch-protection)
+
+ApexYard is a framework that gives coding agents a team’s process through tickets, plans, rules and reviews, with human approval before merge.
+
+Branch protection is a set of repository rules that controls when changes can merge into a branch.
+
+A code-owner file is a mapping from repository paths to the people or teams responsible for reviewing changes.
+
+| Concern | Branch protection and code-owner files alone | ApexYard framework |
+| --- | --- | --- |
+| Merge conditions | Configured rules can require checks and reviews before merge. | The framework checks review and human approval against the pull request head SHA. |
+| Ownership | Code-owner files map paths to reviewers; merge rules can require their approval. | A separate reviewer agent reviews the change; a named human approves the merge. |
+| Before code | These controls alone do not define a ticket or planning workflow. | A ticket and a plan guide the work before code. |
+| Evidence | Checks and review history document the configured merge conditions. | The spec, plan, ticket, pull request review and local approval records keep the workflow evidence. |
+
+## Where each fits
+
+Branch protection fits the merge boundary: it enforces the conditions a repository configures. Code-owner files fit ownership review: they route changes to the people responsible for the affected paths. Requiring owner approval depends on the merge rules.
+
+ApexYard fits work before and around that boundary. A ticket and a plan guide the agent, a separate reviewer agent checks the change, and a named human approves the specific pull request at its head SHA. The framework keeps evidence of the work and its approvals.
+
+The comparison covers the framework workflow. Local approval records are not a security boundary: anyone who can write them can forge them. Verified carry-over can preserve an approval after a clean base merge; changes outside that verified case require fresh approval.
+
+## Using them together
+
+Keep branch protection and code-owner review in place. Use ApexYard to guide the work and record its review and approval. Configure the required merge checks to enforce the conditions your team chooses; a code-owner approval and an independent agent review serve different roles.
+
+[Read the ApexYard workflow](/agentic-sdlc) or [return home](/).
+
+## FAQ
+
+### Does ApexYard replace branch protection?
+
+No. Branch protection enforces configured merge conditions. ApexYard adds the workflow around the change: a ticket, a plan, independent agent review and human approval tied to the commit.
+
+### Do code-owner files require a ticket or a plan?
+
+A code-owner file maps paths to reviewers. It does not itself define a ticket or planning workflow. Teams can add those requirements through separate process checks.
+
+### Who approves an ApexYard merge?
+
+A person your team names approves the specific pull request. The approval is tied to its head SHA; approval of a plan alone does not approve a merge.
+
+### What evidence does ApexYard keep?
+
+The framework keeps the spec, plan and ticket in the repository, the review on the pull request, and local approval records. These records support checking what is reviewed and approved; they are not a tamper-proof archive.
+
+Using them together: keep merge controls, ownership review and the agent workflow connected.
 
 # ApexYard and agent frameworks or orchestrators
 
@@ -298,7 +392,7 @@ An agent orchestrator is a system that coordinates agent tasks and handoffs.
 
 Use an agent framework to define agent behaviour and an orchestrator to coordinate tasks and handoffs. Their execution flow can include reviews, records and human checkpoints when you design it that way.
 
-Use ApexYard for the software development process around that work: a ticket first, a plan, independent reviewer agents and a named human approving the exact commit before merge. Read the [Agentic SDLC page](/agentic-sdlc) for the life cycle.
+Use ApexYard for the software development process around that work: a ticket first, a plan, independent reviewer agents and a named human approving the exact commit before merge. Read the [Agent SDLC page](/agentic-sdlc) for the life cycle.
 
 ## Using them together
 

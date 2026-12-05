@@ -20,7 +20,7 @@ An agent orchestrator is a system that coordinates agent tasks and handoffs.
 
 Use an agent framework to define agent behaviour and an orchestrator to coordinate tasks and handoffs. Their execution flow can include reviews, records and human checkpoints when you design it that way.
 
-Use ApexYard for the software development process around that work: a ticket first, a plan, independent reviewer agents and a named human approving the exact commit before merge. Read the [Agentic SDLC page](/agentic-sdlc) for the life cycle.
+Use ApexYard for the software development process around that work: a ticket first, a plan, independent reviewer agents and a named human approving the exact commit before merge. Read the [Agent SDLC page](/agentic-sdlc) for the life cycle.
 
 ## Using them together
 

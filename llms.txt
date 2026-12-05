@@ -29,7 +29,10 @@
 - [Claude Code hooks: what ApexYard adds](https://apexyard.ai/docs/roles-and-agents/claude-code-hooks): for developers, the hook events ApexYard uses and what each check blocks (markdown: https://apexyard.ai/docs/roles-and-agents/claude-code-hooks.md)
 - [Architecture](https://apexyard.ai/docs/quickstart/architecture): what runs locally, what is hosted, the data flow and the GitHub App permissions
 - [Skills](https://apexyard.ai/skills): the slash commands, grouped by outcome
-- [Agentic SDLC](https://apexyard.ai/agentic-sdlc): each phase of the software life cycle, before and after agents do the work (markdown: https://apexyard.ai/agentic-sdlc.md)
+- [Agent SDLC](https://apexyard.ai/agentic-sdlc): each phase of the software life cycle, before and after agents do the work (markdown: https://apexyard.ai/agentic-sdlc.md)
+
+- [ApexYard and AI code review tools](https://apexyard.ai/vs-ai-code-review): code feedback and the recorded path to merge (markdown: https://apexyard.ai/vs-ai-code-review.md)
+- [How it compares: branch protection and code-owner files](https://apexyard.ai/vs-branch-protection): workflow, merge controls and using them together (markdown: https://apexyard.ai/vs-branch-protection.md)
 
 ## For agents
 
@@ -45,6 +48,10 @@
 <!-- feature:readiness -->- Readiness gives a go or no-go for a repository, the gaps in each area and the top actions.<!-- /feature:readiness -->
 <!-- feature:gate readiness pricing -->- Keel is the name for your team's rules and context. Every agent reads it.<!-- /feature:gate readiness pricing -->
 <!-- feature:pricing -->- Each product has its own plans. See the pricing page. This file gives no prices.<!-- /feature:pricing -->
+
+## Crawlers
+
+robots.txt allows every named AI crawler. This file adds no block.
 
 ## Source
 
