@@ -31,6 +31,8 @@
 - [Skills](https://apexyard.ai/skills): the slash commands, grouped by outcome
 - [Agent SDLC](https://apexyard.ai/agentic-sdlc): each phase of the software life cycle, before and after agents do the work (markdown: https://apexyard.ai/agentic-sdlc.md)
 
+- [ApexYard and AI code review tools](https://apexyard.ai/vs-ai-code-review): code feedback and the recorded path to merge (markdown: https://apexyard.ai/vs-ai-code-review.md)
+
 ## For agents
 
 - [llms-full.txt](https://apexyard.ai/llms-full.txt): the page content in one file
