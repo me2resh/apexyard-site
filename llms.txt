@@ -32,6 +32,7 @@
 - [Agentic SDLC](https://apexyard.ai/agentic-sdlc): each phase of the software life cycle, before and after agents do the work (markdown: https://apexyard.ai/agentic-sdlc.md)
 
 - [ApexYard and AI code review tools](https://apexyard.ai/vs-ai-code-review): code feedback and the recorded path to merge (markdown: https://apexyard.ai/vs-ai-code-review.md)
+- [How it compares: branch protection and code-owner files](https://apexyard.ai/vs-branch-protection): workflow, merge controls and using them together (markdown: https://apexyard.ai/vs-branch-protection.md)
 
 ## For agents
 

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApexYard compared with branch protection and code-owner files alone</title>
+<meta name="description" content="Branch protection and code-owner files control merges. Compare their role with the ApexYard ticket, plan, independent review, exact-commit human approval and evidence.">
+<link rel="canonical" href="https://apexyard.ai/vs-branch-protection">
+<link rel="alternate" type="text/markdown" href="/vs-branch-protection.md">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/product.css">
+<link rel="stylesheet" href="/site.css">
+<style>
+.comparison table { min-width: 0; table-layout: fixed; overflow-wrap: anywhere; }
+.comparison caption { padding: 1rem; text-align: left; font-weight: 600; }
+.comparison-copy { max-width: 72ch; }
+.comparison-copy p + p { margin-top: 1rem; }
+.comparison-faq article { margin-top: 2rem; }
+@media (max-width: 480px) {
+  .comparison th, .comparison td { padding: .65rem .4rem; font-size: .8rem; }
+  .comparison thead th { font-size: .85rem; }
+}
+</style>
+<script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>document.documentElement.classList.add("js")</script>
+<script src="/site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "ApexYard compared with branch protection and code-owner files alone",
+  "description": "Branch protection and code-owner files control merges. Compare their role with the ApexYard ticket, plan, independent review, exact-commit human approval and evidence.",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "author": {
+    "@type": "Person",
+    "name": "Ahmed Mohamed",
+    "url": "https://me2resh.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ApexScript Ltd",
+    "url": "https://apexscript.com"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "ApexYard"
+    },
+    {
+      "@type": "Thing",
+      "name": "Branch protection"
+    },
+    {
+      "@type": "Thing",
+      "name": "Code-owner files"
+    }
+  ],
+  "url": "https://apexyard.ai/vs-branch-protection"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does ApexYard replace branch protection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Branch protection enforces configured merge conditions. ApexYard adds the workflow around the change: a ticket, a plan, independent agent review and human approval tied to the commit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do code-owner files require a ticket or a plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A code-owner file maps paths to reviewers. It does not itself define a ticket or planning workflow. Teams can add those requirements through separate process checks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who approves an ApexYard merge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A person your team names approves the specific pull request. The approval is tied to its head SHA; approval of a plan alone does not approve a merge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What evidence does ApexYard keep?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The framework keeps the spec, plan and ticket in the repository, the review on the pull request, and local approval records. These records support checking what is reviewed and approved; they are not a tamper-proof archive."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="hdr">
+  <div class="hdr__bar">
+    <a href="/" class="brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a href="/agentic-sdlc">Agentic SDLC</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
+    <div class="hdr__keys">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle hidden>Theme</button></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="product-head" aria-labelledby="page-h">
+    <div class="wrap">
+      <p class="product-head__name">How it compares</p>
+      <h1 id="page-h">ApexYard compared with branch protection and code-owner files alone</h1>
+      <p class="product-head__who">ApexYard is a framework that gives coding agents a team’s process through tickets, plans, rules and reviews, with human approval before merge.</p>
+      <p class="product-head__who">Branch protection is a set of repository rules that controls when changes can merge into a branch.</p>
+      <p class="product-head__who">A code-owner file is a mapping from repository paths to the people or teams responsible for reviewing changes.</p>
+      <div class="compare comparison">
+        <table>
+          <caption>Workflow and merge controls</caption>
+          <thead><tr><th scope="col">Concern</th><th scope="col">Branch protection and code-owner files alone</th><th scope="col">ApexYard framework</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Merge conditions</th><td>Configured rules can require checks and reviews before merge.</td><td>The framework checks review and human approval against the pull request head SHA.</td></tr>
+            <tr><th scope="row">Ownership</th><td>Code-owner files map paths to reviewers; merge rules can require their approval.</td><td>A separate reviewer agent reviews the change; a named human approves the merge.</td></tr>
+            <tr><th scope="row">Before code</th><td>These controls alone do not define a ticket or planning workflow.</td><td>A ticket and a plan guide the work before code.</td></tr>
+            <tr><th scope="row">Evidence</th><td>Checks and review history document the configured merge conditions.</td><td>The spec, plan, ticket, pull request review and local approval records keep the workflow evidence.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="section sec t-deep" aria-labelledby="fits-title">
+    <div class="wrap comparison-copy">
+      <h2 class="section__title" id="fits-title">Where each fits</h2>
+      <p>Branch protection fits the merge boundary: it enforces the conditions a repository configures. Code-owner files fit ownership review: they route changes to the people responsible for the affected paths. Requiring owner approval depends on the merge rules.</p>
+      <p>ApexYard fits work before and around that boundary. A ticket and a plan guide the agent, a separate reviewer agent checks the change, and a named human approves the specific pull request at its head SHA. The framework keeps evidence of the work and its approvals.</p>
+      <p>The comparison covers the framework workflow. Local approval records are not a security boundary: anyone who can write them can forge them. Verified carry-over can preserve an approval after a clean base merge; changes outside that verified case require fresh approval.</p>
+    </div>
+  </section>
+  <section class="section sec" aria-labelledby="together-title">
+    <div class="wrap comparison-copy">
+      <h2 class="section__title" id="together-title">Using them together</h2>
+      <p>Keep branch protection and code-owner review in place. Use ApexYard to guide the work and record its review and approval. Configure the required merge checks to enforce the conditions your team chooses; a code-owner approval and an independent agent review serve different roles.</p>
+      <p><a href="/agentic-sdlc">Read the ApexYard workflow</a> or <a href="/">return home</a>.</p>
+    </div>
+  </section>
+  <section class="section sec t-deep comparison-faq" aria-labelledby="faq-title">
+    <div class="wrap comparison-copy">
+      <h2 class="section__title" id="faq-title">FAQ</h2>
+      <article><h3>Does ApexYard replace branch protection?</h3><p>No. Branch protection enforces configured merge conditions. ApexYard adds the workflow around the change: a ticket, a plan, independent agent review and human approval tied to the commit.</p></article>
+      <article><h3>Do code-owner files require a ticket or a plan?</h3><p>A code-owner file maps paths to reviewers. It does not itself define a ticket or planning workflow. Teams can add those requirements through separate process checks.</p></article>
+      <article><h3>Who approves an ApexYard merge?</h3><p>A person your team names approves the specific pull request. The approval is tied to its head SHA; approval of a plan alone does not approve a merge.</p></article>
+      <article><h3>What evidence does ApexYard keep?</h3><p>The framework keeps the spec, plan and ticket in the repository, the review on the pull request, and local approval records. These records support checking what is reviewed and approved; they are not a tamper-proof archive.</p></article>
+      <p class="compare__more">Using them together: keep merge controls, ownership review and the agent workflow connected.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer ftr t-dark">
+  <div class="wrap site-footer__inner ftr__in">
+    <nav class="ftr__nav" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/agentic-sdlc">Agentic SDLC</a>
+      <a href="/docs">Docs</a>
+      <a href="/llms.txt">Page list for agents</a>
+      <a href="/privacy">Privacy</a>
+      <span>Open standards</span>
+      <a href="https://agentsdlc.ai">agentsdlc.ai</a>
+      <a href="https://orbitspec.dev">orbitspec.dev</a>
+      <a href="https://agdr.dev">agdr.dev</a>
+    </nav>
+    <div class="ftr__legal">
+      <p><a class="nw" href="/">ApexYard home</a><span class="ftr__sep" aria-hidden="true"> &middot; </span><a class="nw" href="/llms.txt">Page list for agents (llms.txt)</a></p>
+      <p>&copy; 2026 ApexScript Ltd<span data-owner-fact="company-number" hidden><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">Company number: <span data-owner-value></span></span></span><span class="ftr__sep" aria-hidden="true"> &middot; </span><a class="nw" href="/privacy">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+<script src="/product.js" defer></script>
+</body>
+</html>
