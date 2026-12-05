@@ -48,3 +48,38 @@ for (const file of htmlFiles(DIST)) {
 }
 fs.rmSync(path.join(DIST, '404.html'), { force: true });
 console.log(`postbuild: cleaned links in ${n} files`);
+
+// #252: every built /docs page is in dist/sitemap.xml. Starlight may also
+// write sitemap-index.xml. Clean those locs to the extensionless URLs the
+// site serves, then write the list this build actually produced.
+function cleanLoc(loc) {
+  if (/\.xml(?:$|[#?])/.test(loc)) return loc;
+  let u = loc.replace(/\/index\.html(?=$|[#?])/, '').replace(/\.html(?=$|[#?])/, '');
+  u = u.replace(/\/index(?=$|[#?])/, '');
+  if (u.length > 'https://apexyard.ai'.length && u.endsWith('/')) u = u.slice(0, -1);
+  return u;
+}
+
+for (const name of fs.readdirSync(DIST)) {
+  if (!/^sitemap.*\.xml$/.test(name)) continue;
+  const file = path.join(DIST, name);
+  const before = fs.readFileSync(file, 'utf8');
+  const after = before.replace(/<loc>([^<]+)<\/loc>/g, (_, loc) => `<loc>${cleanLoc(loc)}</loc>`);
+  if (after !== before) fs.writeFileSync(file, after);
+}
+
+const pages = [];
+for (const file of htmlFiles(DIST)) {
+  const rel = path.relative(DIST, file).split(path.sep).join('/');
+  if (rel.startsWith('pagefind/') || rel.startsWith('_astro/') || rel === '404.html') continue;
+  const route = rel === 'index.html' ? '' : rel.replace(/\.html$/, '');
+  pages.push(`https://apexyard.ai/docs${route ? `/${route}` : ''}`);
+}
+pages.sort();
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
+console.log(`postbuild: sitemap.xml lists ${pages.length} docs pages`);

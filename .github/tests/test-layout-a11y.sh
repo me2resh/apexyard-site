@@ -3,8 +3,8 @@
 # #236. Layout and accessibility fixes from the 2 Dec 2026 audits.
 #
 # Checks:
-#   - A1: each page puts the cookie banner right after the skip link (or
-#     first in the body), and the banner scripts reserve scroll space for it;
+#   - A1: each page puts the cookie banner immediately after </main>, and
+#     the banner scripts reserve scroll space for it;
 #   - A2: the hero uses the lighter focus colour in the dark theme;
 #   - step 10: the pinned question cards share row heights on two columns;
 #   - step 11: the harness marks are local files, painted in the text colour,
@@ -20,7 +20,7 @@ bad() { fail=$((fail + 1)); printf '  FAIL  %s\n' "$1"; }
 assert() { local n="$1"; shift; if "$@"; then ok "$n"; else bad "$n"; fi; }
 has() { grep -Fq -- "$2" "$1"; }
 
-banner_first() {
+banner_after_main() {
   python3 -I - "$root" <<'PY'
 import glob, os, re, sys
 bad = []
@@ -28,17 +28,19 @@ for path in sorted(glob.glob(os.path.join(sys.argv[1], '*.html'))):
     page = open(path, encoding='utf-8').read()
     if 'id="consent"' not in page:
         continue
-    body = page[re.search(r'<body[^>]*>', page).end():]
-    body = re.sub(r'<a href="#main" class="skip">Skip to content</a>', '', body, count=1)
-    body = re.sub(r'<!--.*?-->', '', body, flags=re.S).lstrip()
-    if not body.startswith('<div id="consent"'):
+    main = page.find('</main>')
+    if main < 0:
+        bad.append(os.path.basename(path) + '(no main)')
+        continue
+    after = re.sub(r'<!--.*?-->', '', page[main + len('</main>'):], flags=re.S).lstrip()
+    if not after.startswith('<div id="consent"'):
         bad.append(os.path.basename(path))
 if bad:
-    print('    banner not first in: ' + ' '.join(bad))
+    print('    banner not after main in: ' + ' '.join(bad))
 sys.exit(1 if bad else 0)
 PY
 }
-assert "every banner comes right after the skip link" banner_first
+assert "every banner comes immediately after main" banner_after_main
 assert "product.js reserves scroll space for the banner" \
   has "$root/product.js" "document.documentElement.style.scrollPaddingBottom = banner.hidden ? '' : (banner.offsetHeight + 16) + 'px';"
 inline_pad() {
