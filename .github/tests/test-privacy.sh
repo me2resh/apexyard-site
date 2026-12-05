@@ -70,6 +70,52 @@ footers_link_privacy() {
 }
 assert "every footer links /privacy" footers_link_privacy
 
+standards_links() {
+  python3 -I - "$root" <<'PYTEST'
+from html.parser import HTMLParser
+from pathlib import Path
+import subprocess
+import sys
+
+class Footers(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.footers = []
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'footer':
+            self.current = set()
+            self.footers.append(self.current)
+        elif tag == 'a' and self.current is not None:
+            self.current.add(dict(attrs).get('href'))
+
+    def handle_endtag(self, tag):
+        if tag == 'footer':
+            self.current = None
+
+root = Path(sys.argv[1])
+paths = subprocess.check_output(['git', 'ls-files', '--', '*.html'], cwd=root, text=True).splitlines()
+paths.append('docs-site/src/components/Footer.astro')
+required = {'https://agentsdlc.ai', 'https://orbitspec.dev', 'https://agdr.dev'}
+errors = []
+count = 0
+for path in paths:
+    parser = Footers()
+    parser.feed((root / path).read_text())
+    for links in parser.footers:
+        count += 1
+        missing = required - links
+        if missing:
+            errors.append(f'{path}: missing {", ".join(sorted(missing))}')
+print(f'    {count} footers checked')
+for error in errors:
+    print('    ' + error)
+sys.exit(1 if errors or not count else 0)
+PYTEST
+}
+assert "every HTML and docs footer links the three open standards" standards_links
+
 footers_have_placeholder() {
   local f hits=""
   while IFS= read -r f; do
