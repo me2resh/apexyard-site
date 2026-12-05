@@ -320,3 +320,52 @@ Tickets and decision records stay in your repositories and trackers. Reviews sta
 Yes. Use AI code review feedback to inform fixes and review discussions. Keep the ticket, plan, independent review and named human approval in the ApexYard process. Using them together keeps code feedback within a recorded path to merge.
 
 [ApexYard home](/) · [Governance process](/docs/quickstart/governance-for-ai-coding-agents) · [Agent SDLC](/agentic-sdlc)
+
+# ApexYard compared with branch protection and code-owner files alone (https://apexyard.ai/vs-branch-protection)
+
+ApexYard is a framework that gives coding agents a team’s process through tickets, plans, rules and reviews, with human approval before merge.
+
+Branch protection is a set of repository rules that controls when changes can merge into a branch.
+
+A code-owner file is a mapping from repository paths to the people or teams responsible for reviewing changes.
+
+| Concern | Branch protection and code-owner files alone | ApexYard framework |
+| --- | --- | --- |
+| Merge conditions | Configured rules can require checks and reviews before merge. | The framework checks review and human approval against the pull request head SHA. |
+| Ownership | Code-owner files map paths to reviewers; merge rules can require their approval. | A separate reviewer agent reviews the change; a named human approves the merge. |
+| Before code | These controls alone do not define a ticket or planning workflow. | A ticket and a plan guide the work before code. |
+| Evidence | Checks and review history document the configured merge conditions. | The spec, plan, ticket, pull request review and local approval records keep the workflow evidence. |
+
+## Where each fits
+
+Branch protection fits the merge boundary: it enforces the conditions a repository configures. Code-owner files fit ownership review: they route changes to the people responsible for the affected paths. Requiring owner approval depends on the merge rules.
+
+ApexYard fits work before and around that boundary. A ticket and a plan guide the agent, a separate reviewer agent checks the change, and a named human approves the specific pull request at its head SHA. The framework keeps evidence of the work and its approvals.
+
+The comparison covers the framework workflow. Local approval records are not a security boundary: anyone who can write them can forge them. Verified carry-over can preserve an approval after a clean base merge; changes outside that verified case require fresh approval.
+
+## Using them together
+
+Keep branch protection and code-owner review in place. Use ApexYard to guide the work and record its review and approval. Configure the required merge checks to enforce the conditions your team chooses; a code-owner approval and an independent agent review serve different roles.
+
+[Read the ApexYard workflow](/agentic-sdlc) or [return home](/).
+
+## FAQ
+
+### Does ApexYard replace branch protection?
+
+No. Branch protection enforces configured merge conditions. ApexYard adds the workflow around the change: a ticket, a plan, independent agent review and human approval tied to the commit.
+
+### Do code-owner files require a ticket or a plan?
+
+A code-owner file maps paths to reviewers. It does not itself define a ticket or planning workflow. Teams can add those requirements through separate process checks.
+
+### Who approves an ApexYard merge?
+
+A person your team names approves the specific pull request. The approval is tied to its head SHA; approval of a plan alone does not approve a merge.
+
+### What evidence does ApexYard keep?
+
+The framework keeps the spec, plan and ticket in the repository, the review on the pull request, and local approval records. These records support checking what is reviewed and approved; they are not a tamper-proof archive.
+
+Using them together: keep merge controls, ownership review and the agent workflow connected.
