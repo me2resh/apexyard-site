@@ -192,6 +192,21 @@ for (const p of navPages) {
 if (!fs.existsSync(path.join(DIST, 'pagefind', 'pagefind.js'))) fail('search: dist/pagefind/pagefind.js is missing.');
 if (!fs.existsSync(path.join(DIST, 'llms.txt'))) fail('agents: dist/llms.txt is missing.');
 
+// ------------------------------------------------------------ 5. sitemap
+
+const sitemapPath = path.join(DIST, 'sitemap.xml');
+if (!fs.existsSync(sitemapPath)) {
+  fail('sitemap: dist/sitemap.xml is missing.');
+} else {
+  const locs = new Set([...fs.readFileSync(sitemapPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+  const homeLoc = 'https://apexyard.ai/docs';
+  if (!locs.has(homeLoc)) fail(`sitemap: missing ${homeLoc}.`);
+  for (const p of navPages) {
+    const loc = `https://apexyard.ai/docs/${p.slug}`;
+    if (!locs.has(loc)) fail(`sitemap: missing ${loc}.`);
+  }
+}
+
 // ------------------------------------------------------------ report
 
 console.log(`check-output: ${built.length} pages, ${linkCount} internal links, ${nav.sections.map((s) => `${s.title} ${s.count}`).join(', ')}`);

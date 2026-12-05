@@ -128,7 +128,7 @@ Any repository your agent can work in. The rules do not depend on the language. 
 
 A review tool reads a pull request after the code exists. ApexYard starts before the code. Your agents work from your rules, and a hook blocks a code change that has no ticket. Rex then reviews each pull request against your handbooks. A person you name approves the exact commit before it merges. The tickets, the decision records and the reviews stay in your own repositories and pull requests.
 
-### What is the agentic SDLC?
+### What is the Agent SDLC?
 
 The software life cycle you know, with agents doing the steps and you making the calls that matter. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.
 
@@ -259,7 +259,7 @@ Plan limits are not set yet. We publish them when the plans open. [Planned for 1
 - Claude Code hooks, what ApexYard adds: https://apexyard.ai/docs/roles-and-agents/claude-code-hooks. For developers: the hook events ApexYard uses, what each check blocks, and what ApexYard adds to plain hooks.
 - Architecture: https://apexyard.ai/docs/quickstart/architecture. What runs on your machine, what is hosted, the data flow and the GitHub App permissions.
 - Skills: https://apexyard.ai/skills. The slash commands, grouped by outcome.
-- Agentic SDLC: https://apexyard.ai/agentic-sdlc. Each phase of the software life cycle (plan, design, build, review, test, deploy, operate), before and after agents do the work. The full page as markdown: https://apexyard.ai/agentic-sdlc.md.
+- Agent SDLC: https://apexyard.ai/agentic-sdlc. Each phase of the software life cycle (plan, design, build, review, test, deploy, operate), before and after agents do the work. The full page as markdown: https://apexyard.ai/agentic-sdlc.md.
 
 ---
 
@@ -268,6 +268,10 @@ Plan limits are not set yet. We publish them when the plans open. [Planned for 1
 Read the creator brief: https://apexyard.ai/creator-brief.md
 
 ---
+
+# Crawlers
+
+robots.txt allows every named AI crawler. This file adds no block.
 
 # Source and licence
 
@@ -315,7 +319,7 @@ Tickets and decision records stay in your repositories and trackers. Reviews sta
 
 Yes. Use AI code review feedback to inform fixes and review discussions. Keep the ticket, plan, independent review and named human approval in the ApexYard process. Using them together keeps code feedback within a recorded path to merge.
 
-[ApexYard home](/) · [Governance process](/docs/quickstart/governance-for-ai-coding-agents) · [Agentic SDLC](/agentic-sdlc)
+[ApexYard home](/) · [Governance process](/docs/quickstart/governance-for-ai-coding-agents) · [Agent SDLC](/agentic-sdlc)
 
 # ApexYard compared with branch protection and code-owner files alone (https://apexyard.ai/vs-branch-protection)
 

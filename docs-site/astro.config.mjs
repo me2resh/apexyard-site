@@ -57,6 +57,9 @@ export default defineConfig({
       favicon: '/favicon.svg',
       customCss: ['./src/styles/tokens.css', './src/styles/docs.css'],
       pagefind: true,
+      // Starlight writes a sitemap when `site` is set. postbuild.mjs also
+      // writes dist/sitemap.xml from the built pages (#252). robots.txt
+      // points at https://apexyard.ai/docs/sitemap.xml.
       lastUpdated: false,
       pagination: true,
       disable404Route: true,
