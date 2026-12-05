@@ -124,5 +124,25 @@ assert "README carries the OpenAI trademark credit" has "$root/README.md" "The O
 game_footer_wraps() { grep -A3 '^  footer{' "$root/game.html" | grep -q 'flex-wrap:wrap'; }
 assert "the game page footer wraps on narrow screens" game_footer_wraps
 
+# Each comparison link in the home footer names its topic, and no footer
+# label repeats, so screen readers can tell the links apart (#248).
+footer_compare_labels() {
+  python3 -I - "$root/index.html" <<'PY'
+import re, sys
+page = open(sys.argv[1], encoding="utf-8").read()
+nav = re.search(r'<nav class="ftr__nav"[^>]*>(.*?)</nav>', page, re.S)
+if not nav:
+    sys.exit(1)
+links = re.findall(r'<a\b[^>]*href="([^"]*)"[^>]*>(.*?)</a>', nav.group(1), re.S)
+labels = [re.sub(r"<[^>]+>", "", t).strip() for _, t in links]
+if len(labels) != len(set(labels)):
+    sys.exit(1)
+for href, text in links:
+    if href.startswith("/vs-") and not re.fullmatch(r"How it compares: \S.*", text.strip()):
+        sys.exit(1)
+PY
+}
+assert "each home footer comparison link names its topic and no footer label repeats" footer_compare_labels
+
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]
