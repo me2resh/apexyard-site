@@ -41,6 +41,8 @@ jobs:
           # exist as local files, so they're excluded — Netlify's own
           # deploy-preview + redirect-rules checks validate that internal
           # routing. me2resh.com (author's blog, up; CI-flaky 301) is excluded.
+          # ico.org.uk returns 403 to automated clients and 200 in a browser
+          # (same exclusion as staging, #154).
           # Verified locally: 97 OK / 0 errors / 64 excluded.
           args: >-
             --no-progress
@@ -49,9 +51,10 @@ jobs:
             --max-retries 3
             --retry-wait-time 2
             --root-dir "${{ github.workspace }}"
-            --exclude "/(game|skills|architecture|how-it-works)(\.md)?$"
+            --exclude "/(game|skills|architecture|how-it-works|privacy)(\.md)?$"
             --exclude "/(index|architecture|skills|how-it-works|game)\.md$"
             --exclude "https?://(www\.)?me2resh\.com"
+            --exclude "^https://ico\.org\.uk/?$"
             "*.html"
             "*.md"
           fail: true
