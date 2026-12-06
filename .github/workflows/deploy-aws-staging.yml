@@ -42,6 +42,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # #236: copy only the public files. Repo tooling and *.md.gen stay off.
+      - name: Check shared menu and footer
+        run: python3 .github/scripts/shared-chrome.py --check
+
       - name: Keep only the public site files
         run: .github/scripts/public-tree.sh . "$RUNNER_TEMP/published"
 

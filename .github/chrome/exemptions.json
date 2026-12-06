@@ -1,0 +1,6 @@
+{
+  "game.html": "Interactive full-screen game keeps its game controls and compact footer.",
+  "apexdock/index.html": "Download page keeps its ApexDock navigation and download footer.",
+  "apexdock/onboarding/index.html": "Onboarding flow keeps its task navigation.",
+  "docs-site/**": "Separate docs build owns its navigation and footer."
+}

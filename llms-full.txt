@@ -420,3 +420,13 @@ The framework source documents adapters for supported coding agents, with proof 
 
 The process keeps the ticket in your tracker, review findings on the pull request, and an approval record tied to the head SHA.
 
+## Shared site navigation
+
+Top menu: <!-- feature:buildpage -->[Build](https://apexyard.ai/build) · <!-- /feature:buildpage --><!-- feature:gate -->[Gate](https://apexyard.ai/gate) · <!-- /feature:gate --><!-- feature:readiness -->[Readiness](https://apexyard.ai/readiness) · <!-- /feature:readiness --><!-- feature:pricing -->[Pricing](https://apexyard.ai/pricing) · <!-- /feature:pricing -->[Agent SDLC](https://apexyard.ai/agentic-sdlc) · [Docs](https://apexyard.ai/docs)<!-- feature:gate --> · [Log in](https://apexyard.ai/waitlist?src=nav-login)<!-- /feature:gate -->
+
+Footer:
+- Product: <!-- feature:buildpage -->[Build](https://apexyard.ai/build) <!-- /feature:buildpage --><!-- feature:gate -->[Gate](https://apexyard.ai/gate) <!-- /feature:gate --><!-- feature:readiness -->[Readiness](https://apexyard.ai/readiness) <!-- /feature:readiness --><!-- feature:pricing -->[Pricing](https://apexyard.ai/pricing)<!-- /feature:pricing -->
+- How it compares: [AI code review](https://apexyard.ai/vs-ai-code-review) · [Branch protection](https://apexyard.ai/vs-branch-protection) · [Agent frameworks](https://apexyard.ai/vs-agent-frameworks)
+- Learn: [Agent SDLC](https://apexyard.ai/agentic-sdlc) · [Docs](https://apexyard.ai/docs) · [Architecture](https://apexyard.ai/docs/quickstart/architecture) · [Skills](https://apexyard.ai/skills) · [Changelog ↗](https://github.com/me2resh/apexyard/releases)
+- Open standards: [agentsdlc.ai ↗](https://agentsdlc.ai) · [orbitspec.dev ↗](https://orbitspec.dev) · [agdr.dev ↗](https://agdr.dev)
+- Bottom row: [Creators](https://apexyard.ai/creators) · [GitHub ↗](https://github.com/me2resh/apexyard) · [Privacy](https://apexyard.ai/privacy) · [Page list for agents (llms.txt)](https://apexyard.ai/llms.txt)

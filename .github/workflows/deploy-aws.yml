@@ -86,6 +86,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
+      - name: Check shared menu and footer
+        run: python3 .github/scripts/shared-chrome.py --check
+
       - name: Apply feature flags
         env:
           SITE_FEATURES: ${{ vars.SITE_FEATURES_PRODUCTION }}
@@ -182,6 +185,9 @@ jobs:
       ROLE_ARN: ${{ vars.AWS_PROD_DEPLOY_ROLE_ARN }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Check shared menu and footer
+        run: python3 .github/scripts/shared-chrome.py --check
 
       - name: Apply feature flags
         env:

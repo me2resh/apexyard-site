@@ -197,3 +197,25 @@ feature region names fail the filter.
 
 Disabled Gate output also omits its check screenshot and dashboard/evidence SVGs.
 The architecture OG card is omitted unless Gate and Readiness are both enabled.
+
+## Shared menu and footer (#256)
+
+`.github/chrome/header.partial` and `footer.partial` own the public page chrome.
+Run `python3 .github/scripts/shared-chrome.py` after editing either partial;
+the script writes the marked regions in the checked-in HTML. There is no
+runtime fetch, so the menu and footer work before JavaScript loads. CI and
+the deploy/preview build steps run the same script with `--check` before
+feature filtering. This keeps the deployed markup identical to the partials,
+subject to the existing feature flags. `site.css` owns the responsive layout.
+
+`.github/tests/test-shared-chrome.sh` checks every published root and ApexDock
+HTML page, reads `.github/chrome/exemptions.json`, and proves that a changed
+footer fails with the page name. The exemptions are:
+
+- `game.html`: the full-screen game keeps its game controls and compact footer.
+- `apexdock/index.html`: the download page keeps its ApexDock navigation and footer.
+- `apexdock/onboarding/index.html`: onboarding keeps its task navigation.
+- `docs-site/**`: the separate docs build owns its navigation and footer.
+
+Architecture keeps its redirect and uses the shared chrome in its fallback.
+OG templates are render inputs rather than published pages.
