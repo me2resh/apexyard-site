@@ -61,6 +61,8 @@ done
 
 # Every published page, in subfolders too (apexdock/), sends nothing to
 # Google before consent: no static tag and no font from a public font host.
+no_font_host()  { ! grep -qE 'fonts\.(googleapis|gstatic)\.com' "$1"; }
+no_static_tag() { ! grep -qE '<script[^>]*src="https://www\.googletagmanager\.com' "$1"; }
 pub=$(mktemp -d); trap 'rm -rf "$pub"' EXIT
 if ! bash "$root/.github/scripts/public-tree.sh" "$root" "$pub/site" >/dev/null; then
   bad "the public tree builds"
@@ -69,8 +71,8 @@ pages=0
 while IFS= read -r f; do
   pages=$((pages + 1))
   rel=${f#"$pub/site"/}
-  assert "$rel: no public font host" bash -c '! grep -qE "fonts\.(googleapis|gstatic)\.com" "$1"' _ "$f"
-  assert "$rel: no static Google tag script" bash -c '! grep -qE "<script[^>]*src=\"https://www\.googletagmanager\.com" "$1"' _ "$f"
+  assert "$rel: no public font host" no_font_host "$f"
+  assert "$rel: no static Google tag script" no_static_tag "$f"
 done < <(find "$pub/site" -name '*.html' -type f)
 assert "the scan covers the apexdock pages" grep -q apexdock <<<"$(find "$pub/site" -name '*.html')"
 assert "the scan covers more than the top-level pages" test "$pages" -gt 7
