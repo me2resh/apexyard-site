@@ -11,7 +11,9 @@
 #   - privacy.html exists, has its canonical URL, the cookie choice button
 #     and a sitemap entry;
 #   - the footer of each content page links /privacy;
-#   - the home page sends a tracking event only after the tag loads.
+#   - the home page sends a tracking event only after the tag loads;
+#   - every published page, subfolders included, loads no public font and
+#     no static Google tag.
 
 set -uo pipefail
 
@@ -56,6 +58,22 @@ s = open(sys.argv[1], encoding="utf-8").read()
 m = re.search(r"<footer\b.*?</footer>", s, re.S)
 sys.exit(0 if m and "href=\"/privacy\"" in m.group(0) else 1)' "$root/$page"
 done
+
+# Every published page, in subfolders too (apexdock/), sends nothing to
+# Google before consent: no static tag and no font from a public font host.
+pub=$(mktemp -d); trap 'rm -rf "$pub"' EXIT
+if ! bash "$root/.github/scripts/public-tree.sh" "$root" "$pub/site" >/dev/null; then
+  bad "the public tree builds"
+fi
+pages=0
+while IFS= read -r f; do
+  pages=$((pages + 1))
+  rel=${f#"$pub/site"/}
+  assert "$rel: no public font host" bash -c '! grep -qE "fonts\.(googleapis|gstatic)\.com" "$1"' _ "$f"
+  assert "$rel: no static Google tag script" bash -c '! grep -qE "<script[^>]*src=\"https://www\.googletagmanager\.com" "$1"' _ "$f"
+done < <(find "$pub/site" -name '*.html' -type f)
+assert "the scan covers the apexdock pages" grep -q apexdock <<<"$(find "$pub/site" -name '*.html')"
+assert "the scan covers more than the top-level pages" test "$pages" -gt 7
 
 assert "index.html: events wait for the loaded tag" has index.html "if (window.ayAnalyticsLoaded === true && typeof gtag === 'function') {"
 
