@@ -18,15 +18,24 @@ for page in sorted(root.rglob('*.html')):
     rel = page.relative_to(root).as_posix()
     if any(part.startswith('.') or part == 'node_modules' for part in page.relative_to(root).parts):
         continue
-    # Only published root and ApexDock pages; OG templates are render inputs.
-    if '/' in rel and not rel.startswith(('apexdock/', 'docs-site/')):
+    # OG templates are render inputs, not published pages.
+    if rel.startswith('og/templates/'):
         continue
     if any(fnmatch.fnmatch(rel, pattern) for pattern in exemptions):
+        continue
+    if page.is_symlink() and not args.check:
         continue
     text = page.read_text()
     updated = text
     for part in ('header', 'footer'):
         canonical = (source / (part + '.partial')).read_text().rstrip()
+        href = '/' + (rel[:-5] if rel != 'index.html' else '')
+        canonical = re.sub(
+            r'<a\b[^>]*>',
+            lambda m: m[0][:-1] + ' aria-current="page">'
+            if re.search(r'\bhref="' + re.escape(href) + r'"', m[0]) else m[0],
+            canonical,
+        )
         block = f'<!-- BEGIN shared:{part} -->\n{canonical}\n<!-- END shared:{part} -->'
         pattern = rf'<!-- BEGIN shared:{part} -->.*?<!-- END shared:{part} -->'
         matches = list(re.finditer(pattern, updated, re.S))
