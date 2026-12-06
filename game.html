@@ -25,9 +25,8 @@
 <meta name="twitter:description" content="Think you understand how AI actually works? Prove it — 11 quick rounds, then challenge your friends to beat your score.">
 <meta name="twitter:image" content="https://apexyard.ai/og/game.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- #258: no font from a public font host. The game uses the fallback
+     fonts in its font stacks (serif, sans-serif and monospace). -->
 <style>
   :root{
     /* ApexYard-inspired light / paper theme */
@@ -868,25 +867,30 @@
 </style>
 
 <!-- begin: gtag — keep in sync across all site/*.html pages (#399) -->
-<!-- Google tag (gtag.js) with Consent Mode v2 - analytics_storage defaults to denied
-     until the consent banner below records an explicit choice. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-G3EMR3CB02"></script>
+<!-- Google tag (gtag.js) loads only after the visitor presses Accept (#154, #258).
+     Before consent, the page sends no request to Google. Same loader as staging. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {
-    'ad_storage': 'denied',
-    'ad_user_data': 'denied',
-    'ad_personalization': 'denied',
-    'analytics_storage': 'denied'
-  });
+  window.ayLoadAnalytics = function () {
+    if (window.ayAnalyticsLoaded) return;
+    window.ayAnalyticsLoaded = true;
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-G3EMR3CB02');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-G3EMR3CB02';
+    document.head.appendChild(s);
+  };
   try {
-    if (localStorage.getItem('ay-consent') === 'granted') {
-      gtag('consent', 'update', { 'analytics_storage': 'granted' });
-    }
+    if (localStorage.getItem('ay-consent') === 'granted') window.ayLoadAnalytics();
   } catch (e) {}
-  gtag('js', new Date());
-  gtag('config', 'G-G3EMR3CB02');
 </script>
 <!-- end: gtag -->
 </head>
@@ -2803,14 +2807,16 @@ renderIntro();
 <!-- begin: consent — keep in sync across all site/*.html pages (#399) -->
 <!-- ============================================================
      COOKIE CONSENT BANNER
-     Hidden if a prior choice is stored. On Accept, updates gtag
-     Consent Mode to grant analytics_storage.
+     Hidden if a prior choice is stored. Accept loads the Google tag
+     (window.ayLoadAnalytics). Decline stops a loaded tag. A
+     [data-consent-reopen] button clears the choice and shows the
+     banner again. Same contract as staging's product.js (#154, #258).
      ============================================================ -->
 <div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
   <div class="consent__inner">
     <p class="consent__msg">
       This site uses Google Analytics to count visits. No ads, no cross-site tracking.
-      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a>.
+      <a href="/privacy">Privacy</a>.
     </p>
     <div class="consent__actions">
       <button type="button" class="consent__btn" data-consent="denied">Decline</button>
@@ -2821,8 +2827,12 @@ renderIntro();
 <script>
 (function () {
   var KEY = 'ay-consent';
+  var GA_OFF = 'ga-disable-G-G3EMR3CB02';
   var el = document.getElementById('consent');
   if (!el) return;
+  function analyticsOn() {
+    return window.ayAnalyticsLoaded === true && typeof window.gtag === 'function';
+  }
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) {}
   if (stored !== 'granted' && stored !== 'denied') {
@@ -2831,8 +2841,17 @@ renderIntro();
   function record(choice) {
     if (el.hidden) return;
     try { localStorage.setItem(KEY, choice); } catch (e) {}
-    if (choice === 'granted' && typeof gtag === 'function') {
-      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    if (choice === 'granted') {
+      window[GA_OFF] = false;
+      if (analyticsOn()) {
+        window.gtag('consent', 'update', { 'analytics_storage': 'granted' });
+      } else if (typeof window.ayLoadAnalytics === 'function') {
+        window.ayLoadAnalytics();
+      }
+    } else if (choice === 'denied') {
+      // A loaded tag cannot be unloaded. Stop it and turn analytics storage off.
+      window[GA_OFF] = true;
+      if (analyticsOn()) window.gtag('consent', 'update', { 'analytics_storage': 'denied' });
     }
     el.hidden = true;
   }
@@ -2841,13 +2860,26 @@ renderIntro();
     if (!btn) return;
     record(btn.getAttribute('data-consent'));
   });
-  // Escape dismisses the banner as "denied" - keyboard users without
-  // a mouse shouldn't be stuck with a fixed-bottom banner they can't
-  // dismiss. "Denied" is the non-consenting default per Consent Mode v2.
+  // Escape dismisses the banner as "denied". A keyboard user can then
+  // close the fixed banner without a mouse.
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !el.hidden) {
       record('denied');
     }
+  });
+  // Change your cookie choice: withdrawing is as easy as giving consent.
+  document.querySelectorAll('[data-consent-reopen]').forEach(function (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      window[GA_OFF] = true;
+      if (analyticsOn()) {
+        window.gtag('consent', 'update', { 'analytics_storage': 'denied' });
+      }
+      el.hidden = false;
+      var first = el.querySelector('[data-consent]');
+      if (first) first.focus();
+    });
   });
 })();
 </script>

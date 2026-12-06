@@ -9,9 +9,14 @@
 <meta charset="utf-8">
 <title>ApexYard Skills — 69 active slash commands for Claude Code</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<!-- Self-hosted fonts (#258), the same files as staging (OFL 1.1, licences in /fonts).
+     No page loads a font from a public font host. -->
+<style>
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('/fonts/archivo-latin.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-700-normal.woff2') format('woff2'); }
+</style>
 <meta name="author" content="me2resh">
 <meta name="copyright" content="© 2026 ApexYard · MIT">
 <meta name="description" content="ApexYard ships 69 active slash commands across audits, tickets, architecture, decisions, portfolio, and framework ops. Drop into any Claude Code session.">
@@ -83,18 +88,6 @@
   "license": "https://opensource.org/licenses/MIT"
 }
 </script>
-<!-- Theme: apply a stored light/dark choice before first paint so the page
-     never flashes the wrong palette. theme-toggle.js owns the button; this
-     snippet is repeated verbatim in every themed page (index, architecture,
-     skills, how-it-works, 404). -->
-<script>
-(function () {
-  var t = null;
-  try { t = localStorage.getItem('ay-theme'); } catch (e) {}
-  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-})();
-</script>
-
 <style>
 /* ============================================================
    ApexYard skills page — mirrors site/index.html design tokens.
@@ -120,11 +113,8 @@
   --gutter: clamp(1.25rem, 4vw, 3rem);
 }
 
-/* Dark tokens, two ways in: the OS setting (this media block — skipped when
-   the toggle pinned light) and the toggle pinning dark (data-theme on <html>,
-   set by theme-toggle.js). Same values in both blocks — keep them in sync. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     --paper:    #0B1226;
     --paper-2:  #121A30;
     --paper-3:  #1B2540;
@@ -137,19 +127,6 @@
     --rule:        #F7F9FC;
     --rule-faint:  #283349;
   }
-}
-:root[data-theme="dark"] {
-  --paper:    #0B1226;
-  --paper-2:  #121A30;
-  --paper-3:  #1B2540;
-  --ink:       #F7F9FC;
-  --ink-soft:  #C3CCDB;
-  --ink-faint: #8B95A7;
-  --ink-ghost: #4A5468;
-  --accent:      #5B8CFF;
-  --accent-soft: #84A8FF;
-  --rule:        #F7F9FC;
-  --rule-faint:  #283349;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -256,36 +233,6 @@ a:hover { color: var(--accent); }
   .nav-enhanced.is-open .nav-toggle > span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
   .nav-enhanced.is-open .nav-toggle > span:nth-child(2) { opacity: 0; }
   .nav-enhanced.is-open .nav-toggle > span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-}
-/* light / dark toggle (progressive enhancement: theme-toggle.js adds
-   .theme-enhanced; with JS off the button stays hidden and the page keeps
-   following the OS setting via prefers-color-scheme). It is the last item in
-   the nav markup, so it is the last tab stop and sits in the hamburger
-   dropdown on mobile. */
-.theme-toggle { display: none; }
-.theme-enhanced .theme-toggle {
-  display: inline-flex; align-items: center; justify-content: center; padding: 0.45rem;
-  background: none; border: 1px solid var(--rule); color: var(--ink); cursor: pointer;
-}
-.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
-.theme-toggle svg { width: 14px; height: 14px; }
-.theme-toggle .theme-toggle__sun { display: none; }
-.theme-toggle.is-dark .theme-toggle__sun { display: block; }
-.theme-toggle.is-dark .theme-toggle__moon { display: none; }
-@media (min-width: 701px) {
-  /* Desktop: a compact icon out of the flow, in the titlebar's right gutter.
-     The nav already fills its row at some widths, so an in-flow button would
-     push it onto another line. theme-toggle.js sets `top` to keep the icon
-     level with the first row. */
-  .titlebar__inner { position: relative; }
-  .theme-enhanced .theme-toggle {
-    position: absolute; right: max(6px, calc(var(--gutter) / 2 - 12px)); transform: translateY(-50%);
-    width: 24px; height: 24px; padding: 0; border: 0;
-  }
-}
-@media (max-width: 700px) {
-  /* inside the hamburger dropdown it becomes a full-width row, like the CTA chips */
-  .nav-enhanced .titlebar__right .theme-toggle { margin-top: 0.6rem; padding: 0.65rem; }
 }
 .titlebar__right a { color: var(--ink-faint); transition: color 0.15s ease; }
 .titlebar__right a:hover { color: var(--accent); }
@@ -576,25 +523,30 @@ main {
 </style>
 
 <!-- begin: gtag — keep in sync across all site/*.html pages (#399) -->
-<!-- Google tag (gtag.js) with Consent Mode v2 - analytics_storage defaults to denied
-     until the consent banner below records an explicit choice. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-G3EMR3CB02"></script>
+<!-- Google tag (gtag.js) loads only after the visitor presses Accept (#154, #258).
+     Before consent, the page sends no request to Google. Same loader as staging. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {
-    'ad_storage': 'denied',
-    'ad_user_data': 'denied',
-    'ad_personalization': 'denied',
-    'analytics_storage': 'denied'
-  });
+  window.ayLoadAnalytics = function () {
+    if (window.ayAnalyticsLoaded) return;
+    window.ayAnalyticsLoaded = true;
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-G3EMR3CB02');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-G3EMR3CB02';
+    document.head.appendChild(s);
+  };
   try {
-    if (localStorage.getItem('ay-consent') === 'granted') {
-      gtag('consent', 'update', { 'analytics_storage': 'granted' });
-    }
+    if (localStorage.getItem('ay-consent') === 'granted') window.ayLoadAnalytics();
   } catch (e) {}
-  gtag('js', new Date());
-  gtag('config', 'G-G3EMR3CB02');
 </script>
 <!-- end: gtag -->
 </head>
@@ -621,10 +573,6 @@ main {
       <a href="/game" class="always">play the game</a>
       <a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">changelog →</a>
       <a href="https://github.com/me2resh/apexyard" class="is-cta" target="_blank" rel="noopener">github →</a>
-      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
-        <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.2A9 9 0 1 0 20.8 13.7A7.5 7.5 0 0 1 10.3 3.2z"/></svg>
-        <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.64 5.64l1.77 1.77M16.59 16.59l1.77 1.77M5.64 18.36l1.77-1.77M16.59 7.41l1.77-1.77"/></svg>
-      </button>
     </nav>
   </div>
 </header>
@@ -1165,6 +1113,7 @@ main {
       <a href="/game">play the game</a>
       <a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">changelog ↗</a>
       <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">github ↗</a>
+      <a href="/privacy">privacy</a>
       <a href="https://github.com/me2resh/apexyard/tree/main/.claude/skills" target="_blank" rel="noopener">skill source ↗</a>
     </nav>
     <div class="page-footer__meta">© 2026 <a href="https://me2resh.com" target="_blank" rel="noopener">me2resh</a> · ApexYard · open source · plain markdown · zero dependencies</div>
@@ -1174,14 +1123,16 @@ main {
 <!-- begin: consent — keep in sync across all site/*.html pages (#399) -->
 <!-- ============================================================
      COOKIE CONSENT BANNER
-     Hidden if a prior choice is stored. On Accept, updates gtag
-     Consent Mode to grant analytics_storage.
+     Hidden if a prior choice is stored. Accept loads the Google tag
+     (window.ayLoadAnalytics). Decline stops a loaded tag. A
+     [data-consent-reopen] button clears the choice and shows the
+     banner again. Same contract as staging's product.js (#154, #258).
      ============================================================ -->
 <div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
   <div class="consent__inner">
     <p class="consent__msg">
       This site uses Google Analytics to count visits. No ads, no cross-site tracking.
-      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a>.
+      <a href="/privacy">Privacy</a>.
     </p>
     <div class="consent__actions">
       <button type="button" class="consent__btn" data-consent="denied">Decline</button>
@@ -1192,8 +1143,12 @@ main {
 <script>
 (function () {
   var KEY = 'ay-consent';
+  var GA_OFF = 'ga-disable-G-G3EMR3CB02';
   var el = document.getElementById('consent');
   if (!el) return;
+  function analyticsOn() {
+    return window.ayAnalyticsLoaded === true && typeof window.gtag === 'function';
+  }
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) {}
   if (stored !== 'granted' && stored !== 'denied') {
@@ -1202,8 +1157,17 @@ main {
   function record(choice) {
     if (el.hidden) return;
     try { localStorage.setItem(KEY, choice); } catch (e) {}
-    if (choice === 'granted' && typeof gtag === 'function') {
-      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    if (choice === 'granted') {
+      window[GA_OFF] = false;
+      if (analyticsOn()) {
+        window.gtag('consent', 'update', { 'analytics_storage': 'granted' });
+      } else if (typeof window.ayLoadAnalytics === 'function') {
+        window.ayLoadAnalytics();
+      }
+    } else if (choice === 'denied') {
+      // A loaded tag cannot be unloaded. Stop it and turn analytics storage off.
+      window[GA_OFF] = true;
+      if (analyticsOn()) window.gtag('consent', 'update', { 'analytics_storage': 'denied' });
     }
     el.hidden = true;
   }
@@ -1212,13 +1176,26 @@ main {
     if (!btn) return;
     record(btn.getAttribute('data-consent'));
   });
-  // Escape dismisses the banner as "denied" - keyboard users without
-  // a mouse shouldn't be stuck with a fixed-bottom banner they cannot
-  // dismiss. "Denied" is the non-consenting default per Consent Mode v2.
+  // Escape dismisses the banner as "denied". A keyboard user can then
+  // close the fixed banner without a mouse.
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !el.hidden) {
       record('denied');
     }
+  });
+  // Change your cookie choice: withdrawing is as easy as giving consent.
+  document.querySelectorAll('[data-consent-reopen]').forEach(function (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      window[GA_OFF] = true;
+      if (analyticsOn()) {
+        window.gtag('consent', 'update', { 'analytics_storage': 'denied' });
+      }
+      el.hidden = false;
+      var first = el.querySelector('[data-consent]');
+      if (first) first.focus();
+    });
   });
 })();
 </script>
@@ -1226,6 +1203,5 @@ main {
 
 <script src="/copy-for-ai.js" defer></script>
 <script src="/nav-toggle.js" defer></script>
-<script src="/theme-toggle.js" defer></script>
 </body>
 </html>

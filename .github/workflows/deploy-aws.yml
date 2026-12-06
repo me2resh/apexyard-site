@@ -57,29 +57,25 @@ jobs:
           role-to-assume: ${{ env.ROLE_ARN }}
           aws-region: eu-west-1
 
+      # #258: copy only the public site files (port of staging's #236).
+      # CLAUDE.md, netlify.toml, docs/, the OG tooling and *.md.gen stay off.
+      - name: Keep only the public site files
+        if: vars.SITE_V2_ON_STAGING != 'true'
+        run: .github/scripts/public-tree.sh . "$RUNNER_TEMP/published"
+
       - name: Sync static site to staging S3
         if: vars.SITE_V2_ON_STAGING != 'true'
         run: |
-          aws s3 sync . "s3://${BUCKET_STAGING}" \
-            --delete \
-            --exclude ".git/*" \
-            --exclude ".github/*" \
-            --exclude "og/node_modules/*" \
-            --exclude "og/templates/*" \
-            --exclude "og/render*" \
-            --exclude "og/package*.json" \
-            --exclude "og/.gitignore" \
-            --exclude "og/README.md" \
-            --exclude "README.md" \
-            --exclude ".gitignore" \
-            --exclude ".lycheeignore"
+          aws s3 sync "$RUNNER_TEMP/published" "s3://${BUCKET_STAGING}" --delete
 
+      # #258: public-tree.sh writes each *.md.gen at its clean .md name. Send
+      # every top-level markdown file again with the markdown type.
       - name: Publish markdown alternates to staging
         if: vars.SITE_V2_ON_STAGING != 'true'
         run: |
           shopt -s nullglob
-          for f in *.md.gen; do
-            key="${f%.gen}"
+          for f in "$RUNNER_TEMP"/published/*.md; do
+            key="$(basename "$f")"
             echo "publish $f -> s3://${BUCKET_STAGING}/${key}"
             aws s3 cp "$f" "s3://${BUCKET_STAGING}/${key}" \
               --content-type "text/markdown; charset=utf-8"
@@ -132,27 +128,22 @@ jobs:
           role-to-assume: ${{ env.ROLE_ARN }}
           aws-region: eu-west-1
 
+      # #258: copy only the public site files (port of staging's #236).
+      # CLAUDE.md, netlify.toml, docs/, the OG tooling and *.md.gen stay off.
+      - name: Keep only the public site files
+        run: .github/scripts/public-tree.sh . "$RUNNER_TEMP/published"
+
       - name: Sync static site to production S3
         run: |
-          aws s3 sync . "s3://${BUCKET_PROD}" \
-            --delete \
-            --exclude ".git/*" \
-            --exclude ".github/*" \
-            --exclude "og/node_modules/*" \
-            --exclude "og/templates/*" \
-            --exclude "og/render*" \
-            --exclude "og/package*.json" \
-            --exclude "og/.gitignore" \
-            --exclude "og/README.md" \
-            --exclude "README.md" \
-            --exclude ".gitignore" \
-            --exclude ".lycheeignore"
+          aws s3 sync "$RUNNER_TEMP/published" "s3://${BUCKET_PROD}" --delete
 
+      # #258: public-tree.sh writes each *.md.gen at its clean .md name. Send
+      # every top-level markdown file again with the markdown type.
       - name: Publish markdown alternates to production
         run: |
           shopt -s nullglob
-          for f in *.md.gen; do
-            key="${f%.gen}"
+          for f in "$RUNNER_TEMP"/published/*.md; do
+            key="$(basename "$f")"
             echo "publish $f -> s3://${BUCKET_PROD}/${key}"
             aws s3 cp "$f" "s3://${BUCKET_PROD}/${key}" \
               --content-type "text/markdown; charset=utf-8"

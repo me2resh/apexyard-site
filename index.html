@@ -8,15 +8,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/site-flags.js"></script>
-<script>
-(function () {
-  var flags = window.APEXYARD_FLAGS || {};
-  if (flags.oneCommandInstall) {
-    document.documentElement.dataset.oneCommandInstall = 'on';
-  }
-})();
-</script>
 <title>ApexYard — ship AI-built software like a real engineering team</title>
 <meta name="author" content="me2resh">
 <meta name="copyright" content="© 2026 ApexYard · MIT">
@@ -114,21 +105,14 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-
-<!-- Theme: apply a stored light/dark choice before first paint so the page
-     never flashes the wrong palette. theme-toggle.js owns the button; this
-     snippet is repeated verbatim in every themed page (index, architecture,
-     skills, how-it-works, 404). -->
-<script>
-(function () {
-  var t = null;
-  try { t = localStorage.getItem('ay-theme'); } catch (e) {}
-  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-})();
-</script>
+<!-- Self-hosted fonts (#258), the same files as staging (OFL 1.1, licences in /fonts).
+     No page loads a font from a public font host. -->
+<style>
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('/fonts/archivo-latin.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-700-normal.woff2') format('woff2'); }
+</style>
 
 <style>
 /* ============================================================
@@ -167,11 +151,8 @@
   --gutter: clamp(1.25rem, 4vw, 3rem);
 }
 
-/* Dark tokens, two ways in: the OS setting (this media block — skipped when
-   the toggle pinned light) and the toggle pinning dark (data-theme on <html>,
-   set by theme-toggle.js). Same values in both blocks — keep them in sync. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     --paper:    #0B1226;
     --paper-2:  #121A30;
     --paper-3:  #1B2540;
@@ -184,19 +165,6 @@
     --rule:        #F7F9FC;
     --rule-faint:  #283349;
   }
-}
-:root[data-theme="dark"] {
-  --paper:    #0B1226;
-  --paper-2:  #121A30;
-  --paper-3:  #1B2540;
-  --ink:       #F7F9FC;
-  --ink-soft:  #C3CCDB;
-  --ink-faint: #8B95A7;
-  --ink-ghost: #4A5468;
-  --accent:      #5B8CFF;
-  --accent-soft: #84A8FF;
-  --rule:        #F7F9FC;
-  --rule-faint:  #283349;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -335,37 +303,6 @@ a:hover { color: var(--accent); }
   .nav-enhanced.is-open .nav-toggle > span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
   .nav-enhanced.is-open .nav-toggle > span:nth-child(2) { opacity: 0; }
   .nav-enhanced.is-open .nav-toggle > span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-}
-/* light / dark toggle (progressive enhancement: theme-toggle.js adds
-   .theme-enhanced; with JS off the button stays hidden and the page keeps
-   following the OS setting via prefers-color-scheme). It is the last item in
-   the nav markup, so it is the last tab stop and sits in the hamburger
-   dropdown on mobile. */
-.theme-toggle { display: none; }
-.theme-enhanced .theme-toggle {
-  display: inline-flex; align-items: center; justify-content: center; padding: 0.45rem;
-  background: none; border: 1px solid var(--rule); color: var(--ink); cursor: pointer;
-}
-.theme-toggle svg { width: 14px; height: 14px; }
-.theme-toggle .theme-toggle__sun { display: none; }
-.theme-toggle.is-dark .theme-toggle__sun { display: block; }
-.theme-toggle.is-dark .theme-toggle__moon { display: none; }
-@media (min-width: 701px) {
-  /* Desktop: a compact icon out of the flow, in the titlebar's right gutter.
-     The nav already fills its row at some widths, so an in-flow button would
-     push it onto another line. theme-toggle.js sets `top` to keep the icon
-     level with the first row. */
-  .titlebar__inner { position: relative; }
-  .theme-enhanced .theme-toggle {
-    position: absolute; right: max(6px, calc(var(--gutter) / 2 - 12px)); transform: translateY(-50%);
-    width: 24px; height: 24px; padding: 0; border: 0;
-  }
-  .theme-toggle:hover { color: var(--accent); }
-}
-@media (max-width: 700px) {
-  /* inside the hamburger dropdown it becomes a full-width row, like the CTA chips */
-  .nav-enhanced .titlebar__right .theme-toggle { margin-top: 0.6rem; padding: 0.65rem; }
-  .theme-toggle:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 }
 .titlebar__right a {
   color: var(--ink-soft);
@@ -1763,89 +1700,33 @@ a:hover { color: var(--accent); }
   border-color: var(--accent);
 }
 /* end: consent-css */
-
-/* ============================================================
-   feature flag: oneCommandInstall — hide new markup by default;
-   hide old fork path when the flag is on. Place last so equal-
-   specificity display rules win over earlier class display.
-   ============================================================ */
-[data-flag="one-command-install"]{display:none}
-html[data-one-command-install="on"] [data-flag="one-command-install"]{display:revert}
-html[data-one-command-install="on"] [data-flag-off="one-command-install"]{display:none}
-
-/* install method tabs (one-command path) — tokens only, no restyle */
-.install-tabs {
-  max-width: 780px;
-  margin: 0 0 1.25rem;
-}
-.install-tabs__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-bottom: 0.75rem;
-}
-.install-tabs__tab {
-  background: transparent;
-  border: 1px solid var(--rule-faint);
-  color: var(--ink-soft);
-  font-family: inherit;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-transform: lowercase;
-  min-width: 24px;
-  min-height: 24px;
-  padding: 0.55rem 0.9rem;
-  cursor: pointer;
-}
-.install-tabs__tab[aria-selected="true"] {
-  border-color: var(--rule);
-  color: var(--ink);
-}
-.install-tabs__tab:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-.install-tabs__panel[hidden] { display: none; }
-.install-tabs__hint {
-  font-size: 13px;
-  color: var(--ink-soft);
-  margin-top: 0.75rem;
-}
-.install-tabs__status {
-  font-size: 12px;
-  color: var(--ink-faint);
-  min-height: 1.2em;
-  margin-top: 0.35rem;
-}
-@media (max-width: 520px) {
-  .install-tabs .install__cmd {
-    white-space: normal;
-    overflow-x: visible;
-    word-break: break-all;
-  }
-}
 </style>
 
 <!-- begin: gtag — keep in sync across all site/*.html pages (#399) -->
-<!-- Google tag (gtag.js) with Consent Mode v2 - analytics_storage defaults to denied
-     until the consent banner below records an explicit choice. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-G3EMR3CB02"></script>
+<!-- Google tag (gtag.js) loads only after the visitor presses Accept (#154, #258).
+     Before consent, the page sends no request to Google. Same loader as staging. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', {
-    'ad_storage': 'denied',
-    'ad_user_data': 'denied',
-    'ad_personalization': 'denied',
-    'analytics_storage': 'denied'
-  });
+  window.ayLoadAnalytics = function () {
+    if (window.ayAnalyticsLoaded) return;
+    window.ayAnalyticsLoaded = true;
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-G3EMR3CB02');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-G3EMR3CB02';
+    document.head.appendChild(s);
+  };
   try {
-    if (localStorage.getItem('ay-consent') === 'granted') {
-      gtag('consent', 'update', { 'analytics_storage': 'granted' });
-    }
+    if (localStorage.getItem('ay-consent') === 'granted') window.ayLoadAnalytics();
   } catch (e) {}
-  gtag('js', new Date());
-  gtag('config', 'G-G3EMR3CB02');
 </script>
 <!-- end: gtag -->
 </head>
@@ -1874,10 +1755,6 @@ html[data-one-command-install="on"] [data-flag-off="one-command-install"]{displa
       <a href="/game" class="always">play the game</a>
       <a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">changelog →</a>
       <a href="https://github.com/me2resh/apexyard" class="is-cta" target="_blank" rel="noopener">github →</a>
-      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
-        <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.2A9 9 0 1 0 20.8 13.7A7.5 7.5 0 0 1 10.3 3.2z"/></svg>
-        <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.64 5.64l1.77 1.77M16.59 16.59l1.77 1.77M5.64 18.36l1.77-1.77M16.59 7.41l1.77-1.77"/></svg>
-      </button>
     </nav>
   </div>
 </header>
@@ -1912,45 +1789,10 @@ html[data-one-command-install="on"] [data-flag-off="one-command-install"]{displa
       ApexYard is an SDLC framework for AI-assisted software development. It adds gates, reviews, and records to each change. It governs its own development; <a href="#gate-replay" class="uline">check the log</a>. <a href="/how-it-works" class="uline" style="white-space:nowrap;">See a day with it →</a>
     </p>
 
-    <!-- flag: oneCommandInstall -->
-    <div class="install-tabs rise rise-4" data-flag="one-command-install" id="install-tabs">
-      <div class="install-tabs__list" role="tablist" aria-label="Install methods">
-        <button type="button" class="install-tabs__tab" role="tab" id="install-tab-curl" aria-controls="install-panel-curl" aria-selected="true" tabindex="0">curl</button>
-        <button type="button" class="install-tabs__tab" role="tab" id="install-tab-brew" aria-controls="install-panel-brew" aria-selected="false" tabindex="-1">Homebrew</button>
-        <button type="button" class="install-tabs__tab" role="tab" id="install-tab-npx" aria-controls="install-panel-npx" aria-selected="false" tabindex="-1">npx</button>
-      </div>
-      <div class="install-tabs__panel" role="tabpanel" id="install-panel-curl" aria-labelledby="install-tab-curl" tabindex="0">
-        <div class="install">
-          <span class="install__prompt">$</span>
-          <code class="install__cmd" id="install-cmd-curl">curl -fsSL https://apexyard.ai/install | sh</code>
-          <button type="button" class="install__copy" data-copy-target="install-cmd-curl" aria-label="Copy curl install command">copy</button>
-        </div>
-      </div>
-      <div class="install-tabs__panel" role="tabpanel" id="install-panel-brew" aria-labelledby="install-tab-brew" tabindex="0" hidden>
-        <div class="install">
-          <span class="install__prompt">$</span>
-          <code class="install__cmd" id="install-cmd-brew">brew install me2resh/tap/apexyard</code>
-          <button type="button" class="install__copy" data-copy-target="install-cmd-brew" aria-label="Copy Homebrew install command">copy</button>
-        </div>
-      </div>
-      <div class="install-tabs__panel" role="tabpanel" id="install-panel-npx" aria-labelledby="install-tab-npx" tabindex="0" hidden>
-        <div class="install">
-          <span class="install__prompt">$</span>
-          <code class="install__cmd" id="install-cmd-npx">npx create-apexyard</code>
-          <button type="button" class="install__copy" data-copy-target="install-cmd-npx" aria-label="Copy npx install command">copy</button>
-        </div>
-      </div>
-      <p class="install-tabs__hint">Then run <code>apexyard init</code>.</p>
-      <div class="install-tabs__status" aria-live="polite" id="install-tabs-status"></div>
-    </div>
-
     <div class="hero__cta rise rise-4">
-      <!-- flag: oneCommandInstall (off path) -->
-      <a href="#quickstart" class="cta cta--primary" data-flag-off="one-command-install">Quickstart — fork, then <code>/setup</code> →</a>
-      <!-- flag: oneCommandInstall -->
-      <a href="#quickstart" class="cta cta--primary" data-flag="one-command-install">Quickstart — install, then <code>apexyard init</code> →</a>
-      <span class="cta__sep" aria-hidden="true" data-flag-off="one-command-install">·</span>
-      <a href="https://github.com/me2resh/apexyard" class="cta cta--ghost" data-flag-off="one-command-install" target="_blank" rel="noopener">⑂ Fork on GitHub ↗</a>
+      <a href="#quickstart" class="cta cta--primary">Quickstart — fork, then <code>/setup</code> →</a>
+      <span class="cta__sep" aria-hidden="true">·</span>
+      <a href="https://github.com/me2resh/apexyard" class="cta cta--ghost" target="_blank" rel="noopener">⑂ Fork on GitHub ↗</a>
     </div>
 
     <p class="hero__builtby rise rise-4">
@@ -2275,8 +2117,7 @@ html[data-one-command-install="on"] [data-flag-off="one-command-install"]{displa
       </div>
     </div>
 
-    <!-- flag: oneCommandInstall (off path) -->
-    <div class="install-row rise rise-4" data-flag-off="one-command-install">
+    <div class="install-row rise rise-4">
       <div class="install" id="install-block">
         <span class="install__prompt">$</span>
         <code class="install__cmd" id="install-cmd">gh repo fork me2resh/apexyard --clone</code>
@@ -2290,7 +2131,7 @@ html[data-one-command-install="on"] [data-flag-off="one-command-install"]{displa
       </a>
     </div>
 
-    <p class="install__caveat rise rise-4" data-flag-off="one-command-install">
+    <p class="install__caveat rise rise-4">
       One command forks apexyard into your org and clones the fork locally. The fork <strong>is</strong> your ops repo — no nested installs, no symlinks. Want the plain-English version of what happens next? Read <a href="/how-it-works" class="uline">how it works</a>. Want the technical setup? Jump to the <a href="#quickstart" class="uline">quickstart</a>.
     </p>
 
@@ -2314,46 +2155,6 @@ html[data-one-command-install="on"] [data-flag-off="one-command-install"]{displa
   </div>
 </section>
 
-<!-- flag: oneCommandInstall -->
-<section class="section" id="alternatives" data-flag="one-command-install" aria-label="Prefer to fork">
-  <div class="section__head">
-    <span class="section__num">· / ALTERNATIVES</span>
-    <h2 class="section__title">Prefer to fork?</h2>
-    <p class="section__lede">
-      Fork the repo if you want the classic path. Clone it with the GitHub CLI, or open
-      <a href="https://github.com/me2resh/apexyard" class="uline" target="_blank" rel="noopener">https://github.com/me2resh/apexyard</a>.
-    </p>
-  </div>
-  <div style="max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter);">
-    <div class="install">
-      <span class="install__prompt">$</span>
-      <code class="install__cmd" id="install-cmd-fork-alt">gh repo fork me2resh/apexyard --clone</code>
-      <button type="button" class="install__copy" data-copy-target="install-cmd-fork-alt" aria-label="Copy fork command">copy</button>
-    </div>
-  </div>
-</section>
-
-<!-- flag: oneCommandInstall -->
-<section class="section section--alt" id="migrate" data-flag="one-command-install" aria-label="Migrate an existing install">
-  <div class="section__head">
-    <span class="section__num">· / MIGRATE</span>
-    <h2 class="section__title">Already installed? Migrate in one command.</h2>
-    <p class="section__lede">
-      It moves an existing fork to the new layout and keeps your own files.
-      It reads <code>.claude/ownership-manifest.yaml</code> and leaves adopter-owned files alone.
-    </p>
-  </div>
-  <div style="max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter);">
-    <div class="install">
-      <span class="install__prompt">$</span>
-      <code class="install__cmd" id="install-cmd-migrate">apexyard migrate</code>
-      <button type="button" class="install__copy" data-copy-target="install-cmd-migrate" aria-label="Copy migrate command">copy</button>
-    </div>
-    <div class="install-tabs__status" aria-live="polite" id="migrate-copy-status"></div>
-  </div>
-</section>
-
-
 <!-- ============================================================
      SECTION 01 - quickstart
      ============================================================ -->
@@ -2362,18 +2163,11 @@ html[data-one-command-install="on"] [data-flag-off="one-command-install"]{displa
   <div class="section__head">
     <span class="section__num">07 / QUICKSTART</span>
     <h2 class="section__title">How do I get started?</h2>
-    <!-- flag: oneCommandInstall (off path) -->
-    <p class="section__lede" data-flag-off="one-command-install">
+    <p class="section__lede">
       Start with a fork and one project. Run <code>/setup</code>, answer its three questions, and create the first governed ticket. No separate service or account is required. Read <a href="/how-it-works" class="uline">how it works</a> first if you want to see the complete daily loop.
-    </p>
-    <!-- flag: oneCommandInstall -->
-    <p class="section__lede" data-flag="one-command-install">
-      Install ApexYard, then run <code>apexyard init</code> in your project folder. Open your agent tool and run <code>/setup</code>. Read <a href="/how-it-works" class="uline">how it works</a> first if you want to see the complete daily loop.
     </p>
   </div>
 
-  <!-- flag: oneCommandInstall (off path) -->
-  <div data-flag-off="one-command-install">
   <div class="steps">
 
     <article class="step">
@@ -2404,41 +2198,6 @@ claude
 <span class="acc">/idea</span>                  <span class="cm"># new concept → ideas-backlog.md, optional GitHub issue</span></pre>
     </article>
 
-  </div>
-  </div>
-
-  <!-- flag: oneCommandInstall -->
-  <div data-flag="one-command-install">
-  <div class="steps">
-
-    <article class="step">
-      <div class="step__num">01 - install</div>
-      <h3 class="step__title">Install ApexYard</h3>
-      <p class="step__desc">Pick one install command. Use curl, Homebrew, or npx.</p>
-      <pre class="step__code">curl -fsSL https://apexyard.ai/install | sh
-brew install me2resh/tap/apexyard
-npx create-apexyard</pre>
-    </article>
-
-    <article class="step">
-      <div class="step__num">02 - init and /setup</div>
-      <h3 class="step__title">Init, then run <code>/setup</code></h3>
-      <p class="step__desc">Run <code>apexyard init</code> in your project folder. Open your agent tool. Run <code>/setup</code>.</p>
-      <pre class="step__code">cd your-project
-apexyard init
-<span class="cm"># then open your agent tool</span>
-<span class="acc">/setup</span></pre>
-    </article>
-
-    <article class="step step--wide" style="grid-column: 1 / -1;">
-      <div class="step__num">03 - bring a project in, or capture an idea</div>
-      <h3 class="step__title">Adopt, or originate</h3>
-      <p class="step__desc">Choose the entry point that matches your project. <code>/handover</code> records the shape of an existing repository and adds it to the registry. <code>/idea</code> records a new product concept and keeps it available for later planning.</p>
-      <pre class="step__code"><span class="acc">/handover</span> &lt;repo-url&gt;   <span class="cm"># existing project → assessment + registry + architecture stub</span>
-<span class="acc">/idea</span>                  <span class="cm"># new concept → ideas-backlog.md, optional GitHub issue</span></pre>
-    </article>
-
-  </div>
   </div>
 
   <div style="max-width: var(--max-w); margin: 2.5rem auto 0; padding: 0 var(--gutter);">
@@ -2631,7 +2390,7 @@ confirm it skips the missing column before you ship."</span></pre>
     <span class="section__num">10 / PROFESSIONAL SETUP &amp; SUPPORT</span>
     <h2 class="section__title">Free forever. Or set up for you.</h2>
     <p class="section__lede">
-      The framework itself is MIT, forever: fork it, run it, change anything, never pay a cent. Going independent from 19 November. Talk then.
+      The framework itself is MIT, forever: fork it, run it, change anything, never pay a cent. What is not free is the premium cockpit and the self-hosted Box, plus having me personally wire either one into your repos instead of doing it yourself. Get in touch and we'll scope it to what you are actually bringing.
     </p>
   </div>
 
@@ -2681,12 +2440,7 @@ confirm it skips the missing column before you ship."</span></pre>
   <div class="final__inner">
     <div>
       <h2>Ship like you finally<br>have <span class="acc">the team</span>.</h2>
-      <!-- flag: oneCommandInstall -->
-      <p data-flag="one-command-install">
-        Install it, run <code>apexyard init</code> and <code>/setup</code>, and start your first day. Free and open source — change anything to match how you work.
-      </p>
-      <!-- flag: oneCommandInstall (off path) -->
-      <p data-flag-off="one-command-install">
+      <p>
         Fork it, run <code>/setup</code>, start your first day. Free and open source — fork freely, change anything to match how you work. No SaaS, no monthly fee, no vendor lock-in.
       </p>
       <p>
@@ -2721,7 +2475,7 @@ confirm it skips the missing column before you ship."</span></pre>
      ============================================================ -->
 <footer class="page-footer" role="contentinfo">
   <div class="page-footer__inner">
-    <div class="page-footer__brand"><span data-flag-off="one-command-install">apexyard.ai — fork the framework, register your repos, ship.</span><span data-flag="one-command-install">apexyard.ai — install the framework, register your repos, ship.</span></div>
+    <div class="page-footer__brand">apexyard.ai — fork the framework, register your repos, ship.</div>
     <nav class="page-footer__nav" aria-label="Footer">
       <a href="/how-it-works">how it works</a>
       <a href="#quickstart">quickstart</a>
@@ -2730,6 +2484,7 @@ confirm it skips the missing column before you ship."</span></pre>
       <a href="/game">play the game</a>
       <a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">changelog ↗</a>
       <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">github ↗</a>
+      <a href="/privacy">privacy</a>
       <a href="https://github.com/me2resh" target="_blank" rel="noopener">me2resh ↗</a>
       <a href="https://www.youtube.com/@learnWithMe2resh" target="_blank" rel="noopener">youtube ↗</a>
       <a href="https://app.slack.com/client/T0BD7E3SYD8/C0BD5BF7XAA" target="_blank" rel="noopener">community ↗</a>
@@ -2739,16 +2494,16 @@ confirm it skips the missing column before you ship."</span></pre>
 </footer>
 
 <!-- ============================================================
-     conversion instrumentation — two events, via the gtag already
-     loaded above (Consent Mode v2; gtag no-ops until the visitor
-     grants analytics_storage, so this never needs its own consent
-     check). No third-party script added beyond the gtag already on
-     the page, no tracking beyond the two named clicks the brief
-     asks for.
+     conversion instrumentation — two events, via the gtag loader
+     above. The Google tag loads only after the visitor presses
+     Accept (#258), so an event is sent only once the tag is loaded.
+     An event before consent is dropped, not queued. No third-party
+     script added beyond the gtag on the page, no telemetry beyond
+     the two named clicks the brief asks for.
      ============================================================ -->
 <script>
 function apexyardTrack(eventName) {
-  if (typeof gtag === 'function') {
+  if (window.ayAnalyticsLoaded === true && typeof gtag === 'function') {
     gtag('event', eventName);
   }
 }
@@ -2790,84 +2545,6 @@ function apexyardTrack(eventName) {
       btn.textContent = prev;
     }, 1600);
   }
-})();
-
-/* flag: oneCommandInstall — tabs + shared copy buttons */
-(function () {
-  function copyText(text, btn, statusEl) {
-    function confirm() {
-      if (btn) {
-        btn.classList.add('is-copied');
-        var prev = btn.textContent;
-        btn.textContent = 'copied';
-        setTimeout(function () {
-          btn.classList.remove('is-copied');
-          btn.textContent = prev;
-        }, 1600);
-      }
-      if (statusEl) statusEl.textContent = 'Copied.';
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(confirm, function () {});
-    } else {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); confirm(); } catch (_) {}
-      document.body.removeChild(ta);
-    }
-  }
-
-  document.querySelectorAll('.install__copy[data-copy-target]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var id = btn.getAttribute('data-copy-target');
-      var el = id ? document.getElementById(id) : null;
-      if (!el) return;
-      var status = document.getElementById('install-tabs-status')
-        || document.getElementById('migrate-copy-status');
-      if (btn.closest('#migrate')) status = document.getElementById('migrate-copy-status');
-      if (btn.closest('#install-tabs')) status = document.getElementById('install-tabs-status');
-      apexyardTrack('quickstart_copy');
-      copyText(el.textContent || '', btn, status);
-    });
-  });
-
-  var root = document.getElementById('install-tabs');
-  if (!root) return;
-  var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-  var panels = Array.prototype.slice.call(root.querySelectorAll('[role="tabpanel"]'));
-
-  function selectTab(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-    });
-    panels.forEach(function (p) {
-      var show = p.id === tab.getAttribute('aria-controls');
-      if (show) p.removeAttribute('hidden');
-      else p.setAttribute('hidden', '');
-    });
-    if (focus) tab.focus();
-  }
-
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () { selectTab(tab, false); });
-    tab.addEventListener('keydown', function (e) {
-      var i = tabs.indexOf(tab);
-      var next = -1;
-      if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
-      else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
-      else if (e.key === 'Home') next = 0;
-      else if (e.key === 'End') next = tabs.length - 1;
-      if (next < 0) return;
-      e.preventDefault();
-      selectTab(tabs[next], true);
-    });
-  });
 })();
 
 // ---- badge-snippet copy-to-clipboard (Governed by ApexYard block) ----
@@ -3293,14 +2970,16 @@ function apexyardTrack(eventName) {
 <!-- begin: consent — keep in sync across all site/*.html pages (#399) -->
 <!-- ============================================================
      COOKIE CONSENT BANNER
-     Hidden if a prior choice is stored. On Accept, updates gtag
-     Consent Mode to grant analytics_storage.
+     Hidden if a prior choice is stored. Accept loads the Google tag
+     (window.ayLoadAnalytics). Decline stops a loaded tag. A
+     [data-consent-reopen] button clears the choice and shows the
+     banner again. Same contract as staging's product.js (#154, #258).
      ============================================================ -->
 <div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
   <div class="consent__inner">
     <p class="consent__msg">
       This site uses Google Analytics to count visits. No ads, no cross-site tracking.
-      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a>.
+      <a href="/privacy">Privacy</a>.
     </p>
     <div class="consent__actions">
       <button type="button" class="consent__btn" data-consent="denied">Decline</button>
@@ -3311,8 +2990,12 @@ function apexyardTrack(eventName) {
 <script>
 (function () {
   var KEY = 'ay-consent';
+  var GA_OFF = 'ga-disable-G-G3EMR3CB02';
   var el = document.getElementById('consent');
   if (!el) return;
+  function analyticsOn() {
+    return window.ayAnalyticsLoaded === true && typeof window.gtag === 'function';
+  }
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) {}
   if (stored !== 'granted' && stored !== 'denied') {
@@ -3321,8 +3004,17 @@ function apexyardTrack(eventName) {
   function record(choice) {
     if (el.hidden) return;
     try { localStorage.setItem(KEY, choice); } catch (e) {}
-    if (choice === 'granted' && typeof gtag === 'function') {
-      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    if (choice === 'granted') {
+      window[GA_OFF] = false;
+      if (analyticsOn()) {
+        window.gtag('consent', 'update', { 'analytics_storage': 'granted' });
+      } else if (typeof window.ayLoadAnalytics === 'function') {
+        window.ayLoadAnalytics();
+      }
+    } else if (choice === 'denied') {
+      // A loaded tag cannot be unloaded. Stop it and turn analytics storage off.
+      window[GA_OFF] = true;
+      if (analyticsOn()) window.gtag('consent', 'update', { 'analytics_storage': 'denied' });
     }
     el.hidden = true;
   }
@@ -3331,13 +3023,26 @@ function apexyardTrack(eventName) {
     if (!btn) return;
     record(btn.getAttribute('data-consent'));
   });
-  // Escape dismisses the banner as "denied" - keyboard users without
-  // a mouse shouldn't be stuck with a fixed-bottom banner they cannot
-  // dismiss. "Denied" is the non-consenting default per Consent Mode v2.
+  // Escape dismisses the banner as "denied". A keyboard user can then
+  // close the fixed banner without a mouse.
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !el.hidden) {
       record('denied');
     }
+  });
+  // Change your cookie choice: withdrawing is as easy as giving consent.
+  document.querySelectorAll('[data-consent-reopen]').forEach(function (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      window[GA_OFF] = true;
+      if (analyticsOn()) {
+        window.gtag('consent', 'update', { 'analytics_storage': 'denied' });
+      }
+      el.hidden = false;
+      var first = el.querySelector('[data-consent]');
+      if (first) first.focus();
+    });
   });
 })();
 </script>
@@ -3345,6 +3050,5 @@ function apexyardTrack(eventName) {
 
 <script src="/copy-for-ai.js" defer></script>
 <script src="/nav-toggle.js" defer></script>
-<script src="/theme-toggle.js" defer></script>
 </body>
 </html>
