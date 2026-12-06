@@ -1,0 +1,45 @@
+<footer class="site-footer ftr t-dark">
+  <div class="wrap site-footer__inner ftr__in">
+    <nav class="ftr__nav" aria-label="Footer">
+      <section data-feature="buildpage gate readiness pricing" aria-labelledby="footer-group-0">
+        <h2 id="footer-group-0">Product</h2>
+        <ul>
+          <li data-feature="buildpage"><a href="/build">Build</a></li>
+          <li data-feature="gate"><a href="/gate">Gate</a></li>
+          <li data-feature="readiness"><a href="/readiness">Readiness</a></li>
+          <li data-feature="pricing"><a href="/pricing">Pricing</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-1">
+        <h2 id="footer-group-1">How it compares</h2>
+        <ul>
+          <li><a href="/vs-ai-code-review">AI code review</a></li>
+          <li><a href="/vs-branch-protection">Branch protection</a></li>
+          <li><a href="/vs-agent-frameworks">Agent frameworks</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-2">
+        <h2 id="footer-group-2">Learn</h2>
+        <ul>
+          <li><a href="/agentic-sdlc">Agent SDLC</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/docs/quickstart/architecture">Architecture</a></li>
+          <li><a href="/skills">Skills</a></li>
+          <li><a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">Changelog ↗</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-3">
+        <h2 id="footer-group-3">Open standards</h2>
+        <ul>
+          <li><a href="https://agentsdlc.ai" target="_blank" rel="noopener">agentsdlc.ai ↗</a></li>
+          <li><a href="https://orbitspec.dev" target="_blank" rel="noopener">orbitspec.dev ↗</a></li>
+          <li><a href="https://agdr.dev" target="_blank" rel="noopener">agdr.dev ↗</a></li>
+        </ul>
+      </section>
+    </nav>
+    <div class="ftr__legal">
+      <p><a href="/creators">Creators</a> &middot; <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">GitHub ↗</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/llms.txt">Page list for agents (llms.txt)</a></p>
+      <p>&copy; 2026 <a class="nw" href="https://me2resh.com" target="_blank" rel="noopener">me2resh<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">ApexScript Ltd</span><span data-owner-fact="company-number" hidden><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">Company number: <span data-owner-value></span></span></span><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">MIT licence</span></p>
+    </div>
+  </div>
+</footer>

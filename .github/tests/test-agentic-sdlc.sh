@@ -40,7 +40,7 @@ for f in "$root"/*.html; do
   grep -q 'id="site-nav"' "$f" || continue
   name=$(basename "$f")
   if grep -q '<nav class="nav" id="site-nav"[^>]*>.*<a href="/agentic-sdlc"' "$f" \
-     && grep -Eq '^[[:space:]]*<a href="/agentic-sdlc">Agent SDLC</a>$' "$f"; then
+     && grep -Eq '^[[:space:]]*<li><a href="/agentic-sdlc"( aria-current="page")?>Agent SDLC</a></li>$' "$f"; then
     pass "$name links to the page in the nav and the footer"
   else
     fail_msg "$name lacks the nav or footer link"
