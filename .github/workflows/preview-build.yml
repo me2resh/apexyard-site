@@ -34,6 +34,8 @@ on:
       - "img/**"
       - ".github/scripts/apply-features.sh"
       - ".github/scripts/shared-chrome.py"
+      - ".github/scripts/render-testimonials.py"
+      - "data/testimonials.json"
       - ".github/chrome/**"
       - "site.css"
       - ".github/workflows/preview-build.yml"
@@ -79,6 +81,11 @@ jobs:
             --exclude ".gitignore" \
             --exclude ".lycheeignore" \
             ./ site/
+
+      - name: Render testimonials
+        run: |
+          python3 .github/scripts/render-testimonials.py --root site
+          rm -rf site/data
 
       - name: Apply preview feature flags
         env:

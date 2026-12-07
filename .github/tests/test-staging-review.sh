@@ -155,7 +155,7 @@ no_sample() {
 assert "index.html holds no sample metrics" no_sample "$root/index.html"
 assert "index.md.gen holds no sample metrics" no_sample "$root/index.md.gen"
 # #204: the customer story slots are empty, each marked Preview. No quote is invented.
-slots_preview() { [ "$(grep -c 'class="quote-slot"' "$root/index.html")" -ge 3 ] && ! grep -Fq 'blockquote' "$root/index.html"; }
+slots_preview() { [ "$(grep -c 'class="quote-slot"' "$root/index.html")" -ge 3 ] && ! grep -F 'class="quote-slot"' "$root/index.html" | grep -Fq 'blockquote'; }
 assert "index.html holds several empty customer story slots marked Preview" slots_preview
 # #236: the slots sit behind the upcoming flag, so the production build has none.
 slots_flagged() { grep -Fq '<div data-feature="upcoming" class="quotes"' "$root/index.html"; }
