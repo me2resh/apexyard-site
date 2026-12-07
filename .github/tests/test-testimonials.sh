@@ -56,8 +56,10 @@ with tempfile.TemporaryDirectory() as directory:
     entries.clear()
     write(); run(); run(check=True)
     assert 'id="testimonials"' not in page.read_text() and 'What teams say' not in page.read_text()
-    # Packaging renders fresh data without publishing the source file.
+    # Packaging publishes the committed page as it is and never the data file.
+    page.write_text((root / 'index.html').read_text())
     subprocess.run(['bash', str(root / '.github/scripts/public-tree.sh'), str(fixture), str(fixture / 'published')], check=True)
     assert not (fixture / 'published/data').exists()
+    assert (fixture / 'published/index.html').read_text() == page.read_text()
 print('testimonials: drift, shared list template, credit, validation, escaping, empty data and packaging pass')
 PY

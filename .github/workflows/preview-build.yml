@@ -80,12 +80,8 @@ jobs:
             --exclude "/README.md" \
             --exclude ".gitignore" \
             --exclude ".lycheeignore" \
+            --exclude "/data/" \
             ./ site/
-
-      - name: Render testimonials
-        run: |
-          python3 .github/scripts/render-testimonials.py --root site
-          rm -rf site/data
 
       - name: Apply preview feature flags
         env:

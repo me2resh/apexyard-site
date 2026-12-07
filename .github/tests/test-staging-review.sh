@@ -155,8 +155,22 @@ no_sample() {
 assert "index.html holds no sample metrics" no_sample "$root/index.html"
 assert "index.md.gen holds no sample metrics" no_sample "$root/index.md.gen"
 # #204: the customer story slots are empty, each marked Preview. No quote is invented.
-slots_preview() { [ "$(grep -c 'class="quote-slot"' "$root/index.html")" -ge 3 ] && ! grep -F 'class="quote-slot"' "$root/index.html" | grep -Fq 'blockquote'; }
+slots_preview() { [ "$(grep -c 'class="quote-slot"' "$root/index.html")" -ge 3 ]; }
 assert "index.html holds several empty customer story slots marked Preview" slots_preview
+# #260: every quote on the page is an approved testimonial. A quote outside
+# the rendered testimonials block, or more quotes than data entries, fails.
+quotes_from_data() {
+  python3 -I - "$root/index.html" "$root/data/testimonials.json" <<'PY'
+import json, re, sys
+html = open(sys.argv[1], encoding='utf-8').read()
+entries = json.load(open(sys.argv[2], encoding='utf-8'))
+m = re.search(r'<!-- BEGIN testimonials -->(.*?)<!-- END testimonials -->', html, re.S)
+inside = m.group(1) if m else ''
+outside = html.replace(inside, '') if m else html
+sys.exit(0 if '<blockquote' not in outside and inside.count('<blockquote') == len(entries) else 1)
+PY
+}
+assert "every quote on the home page comes from the testimonials data" quotes_from_data
 # #236: the slots sit behind the upcoming flag, so the production build has none.
 slots_flagged() { grep -Fq '<div data-feature="upcoming" class="quotes"' "$root/index.html"; }
 assert "the story slots sit behind the upcoming flag" slots_flagged

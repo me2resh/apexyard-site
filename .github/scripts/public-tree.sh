@@ -93,10 +93,4 @@ if [ -d "$src/og" ] && [ ! -L "$src/og" ]; then
   for f in "$src"/og/*.png; do copy_file "$f" "og/$(basename "$f")"; done
 fi
 
-# Render approved data before publishing; the data directory is never copied.
-if [ -f "$src/data/testimonials.json" ] && [ -f "$out/index.html" ]; then
-  python3 "$(dirname "${BASH_SOURCE[0]}")/render-testimonials.py" \
-    --root "$out" --data "$src/data/testimonials.json"
-fi
-
 echo "public-tree: copied ${copied} public files"
