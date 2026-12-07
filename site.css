@@ -2392,3 +2392,10 @@ html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
 @media (max-width: 540px) {
   .ftr .ftr__nav { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Approved customer quotes: editorial text, without a card grid. */
+.testimonial { margin: 2rem 0 0; max-width: 52rem; }
+.testimonial blockquote { margin: 0; font-size: clamp(1.25rem, 2.5vw, 1.75rem); line-height: 1.5; color: var(--ink); }
+.testimonial figcaption { margin-top: 1.25rem; color: var(--ink-2); font-weight: 600; }
+.testimonials__list { list-style: none; padding: 0; margin: 0; }
+.testimonials__list > li + li { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); }

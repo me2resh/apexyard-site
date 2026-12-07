@@ -41,7 +41,8 @@ css = (src / 'product.css').read_text()
 check('the badge row has a gap', re.search(r'\.proof__repo \{[^}]*gap:', css) is not None)
 # #236: the empty slots stay off production (free flag) and return with `upcoming`.
 check('no customer story slot with the free flag', 'quote-slot' not in home and 'A slot for a customer story' not in text)
-check('three empty customer slots marked Preview with every flag', home_all.count('class="quote-slot"') >= 3 and home_all.count('mock__tag">Preview') >= 3 and 'blockquote' not in home_all)
+check('three empty customer slots marked Preview with every flag', home_all.count('class="quote-slot"') >= 3 and home_all.count('mock__tag">Preview') >= 3 and not re.search(r'<figure class="quote-slot">(?:(?!</figure>).)*<blockquote', home_all, re.S))
+check('approved testimonials appear with both feature sets', all('id="testimonials"' in page and '<figcaption>Mostafa, Founding Engineer</figcaption>' in page for page in (home, home_all)))
 check('the slots are public, not staging-only', 'data-staging-only' not in home)
 # Hero
 check('the free-checks hint is hidden (free)', 'class="hero__hint"' not in home)
