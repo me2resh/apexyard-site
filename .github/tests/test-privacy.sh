@@ -292,7 +292,8 @@ brief_entry_complete() {
     [[ "$e" == *'A reminder holds no offers.'* ]] &&
     [[ "$e" == *'ApexMuster, keeps a one-way hash of your IP address for up to 2 hours'* ]] &&
     [[ "$e" != *'one hour'* ]] &&
-    [[ "$e" == *'AWS stores the data in London.'* ]] &&
+    [[ "$e" == *'AWS stores the data in Ireland (eu-west-1), in the EU.'* ]] &&
+    [[ "$e" != *'London'* ]] &&
     [[ "$e" == *'Information Commissioner'* ]] &&
     [[ "$e" == *'<dt>Why</dt>'* ]] &&
     [[ "$e" == *'<dt>How long</dt><dd>We delete request-only data after 12 months.'* ]] &&
