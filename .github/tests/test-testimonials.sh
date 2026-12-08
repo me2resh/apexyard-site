@@ -18,7 +18,8 @@ with tempfile.TemporaryDirectory() as directory:
     page = fixture / 'index.html'
     page.write_text((root / 'index.html').read_text())
     data = fixture / 'data/testimonials.json'
-    entries = json.loads((root / 'data/testimonials.json').read_text())
+    # Start from the first entry, so the cases below hold for any data size.
+    entries = json.loads((root / 'data/testimonials.json').read_text())[:1]
     def write():
         data.write_text(json.dumps(entries))
     def run(check=False, success=True):
