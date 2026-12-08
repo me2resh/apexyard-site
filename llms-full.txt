@@ -431,4 +431,4 @@ Footer:
 - How it compares: [AI code review](https://apexyard.ai/vs-ai-code-review) · [Branch protection](https://apexyard.ai/vs-branch-protection) · [Agent frameworks](https://apexyard.ai/vs-agent-frameworks)
 - Learn: [Agent SDLC](https://apexyard.ai/agentic-sdlc) · [Docs](https://apexyard.ai/docs) · [Architecture](https://apexyard.ai/docs/quickstart/architecture) · [Skills](https://apexyard.ai/skills) · [Changelog ↗](https://github.com/me2resh/apexyard/releases)
 - Open standards: [agentsdlc.ai ↗](https://agentsdlc.ai) · [orbitspec.dev ↗](https://orbitspec.dev) · [agdr.dev ↗](https://agdr.dev)
-- Bottom row: [Creators](https://apexyard.ai/creators) · [GitHub ↗](https://github.com/me2resh/apexyard) · [Privacy](https://apexyard.ai/privacy) · [Page list for agents (llms.txt)](https://apexyard.ai/llms.txt)
+- Bottom row: [Creators](https://apexyard.ai/creators) · [GitHub ↗](https://github.com/me2resh/apexyard) · [What ApexScript offers ↗](https://apexscript.com) · [Privacy](https://apexyard.ai/privacy) · [Page list for agents (llms.txt)](https://apexyard.ai/llms.txt)

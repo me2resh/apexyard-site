@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy notice: how apexyard.ai uses your data | ApexYard</title>
 <meta name="author" content="me2resh">
-<meta name="description" content="How ApexScript Ltd uses your data on apexyard.ai: analytics after consent, waitlist and brief requests, retention and your rights.">
+<meta name="description" content="How ApexScript Ltd uses your data on apexyard.ai: analytics after consent, server logs, retention and your rights.">
 <link rel="canonical" href="https://apexyard.ai/privacy">
 <script type="application/ld+json">
 {
@@ -31,14 +31,14 @@
 <meta property="og:site_name" content="ApexYard">
 <meta property="og:url" content="https://apexyard.ai/privacy">
 <meta property="og:title" content="Privacy notice: how apexyard.ai uses your data | ApexYard">
-<meta property="og:description" content="How ApexScript Ltd uses your data on apexyard.ai: analytics after consent, waitlist and brief requests, retention and your rights.">
+<meta property="og:description" content="How ApexScript Ltd uses your data on apexyard.ai: analytics after consent, server logs, retention and your rights.">
 <meta property="og:image" content="https://apexyard.ai/og/index.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://apexyard.ai/privacy">
 <meta name="twitter:title" content="Privacy notice: how apexyard.ai uses your data | ApexYard">
-<meta name="twitter:description" content="How ApexScript Ltd uses your data on apexyard.ai: analytics after consent, waitlist and brief requests, retention and your rights.">
+<meta name="twitter:description" content="How ApexScript Ltd uses your data on apexyard.ai: analytics after consent, server logs, retention and your rights.">
 <meta name="twitter:image" content="https://apexyard.ai/og/index.png">
 <script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="/product.css">
@@ -135,7 +135,8 @@
         </dl>
       </article>
 
-      <article class="legal__item" aria-labelledby="item-waitlist">
+      <!-- #268: the waitlist page is part of the gate feature. Production has no waitlist, so the build drops this item. -->
+      <article class="legal__item" aria-labelledby="item-waitlist" data-feature="gate">
         <h3 id="item-waitlist">Waitlist answers</h3>
         <dl class="legal__rows">
           <div><dt>What</dt><dd>The waitlist page does not send your answers to us. When you press the button, the page shows an email link that holds your answers. The email address that you type on the page is not in that email. If you send the email from your own email program, we receive your answers and the email address that you send from.</dd></div>
@@ -145,7 +146,8 @@
         </dl>
       </article>
 
-      <article class="legal__item" aria-labelledby="item-calls">
+      <!-- #268: production has no booking buttons. The build drops this item when the features of the booking pages are off. -->
+      <article class="legal__item" aria-labelledby="item-calls" data-feature="pricing readiness">
         <h3 id="item-calls">Call bookings</h3>
         <dl class="legal__rows">
           <div><dt>What</dt><dd>Each booking button opens an email to us in your email app: &ldquo;Book an assessment&rdquo;<span data-feature="readiness"> and &ldquo;Book a readiness call&rdquo;</span>. We receive the details that you write in the email.</dd></div>
@@ -271,7 +273,7 @@
       </section>
     </nav>
     <div class="ftr__legal">
-      <p><a href="/creators">Creators</a> &middot; <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">GitHub ↗</a> &middot; <a href="/privacy" aria-current="page">Privacy</a> &middot; <a href="/llms.txt">Page list for agents (llms.txt)</a></p>
+      <p><a href="/creators">Creators</a> &middot; <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">GitHub ↗</a> &middot; <a href="https://apexscript.com" target="_blank" rel="noopener">What ApexScript offers ↗</a> &middot; <a href="/privacy" aria-current="page">Privacy</a> &middot; <a href="/llms.txt">Page list for agents (llms.txt)</a></p>
       <p>&copy; 2026 <a class="nw" href="https://me2resh.com" target="_blank" rel="noopener">me2resh<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">ApexScript Ltd</span><span data-owner-fact="company-number" hidden><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">Company number: <span data-owner-value></span></span></span><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">MIT licence</span></p>
     </div>
   </div>

@@ -134,6 +134,10 @@ try:
             (out/'img'/asset).unlink(missing_ok=True)
     if not {'gate', 'readiness'} <= enabled:
         (out/'og/architecture.png').unlink(missing_ok=True)
+    # #268: only the readiness and pricing pages link the sample report.
+    # With both off, the report stays off the site.
+    if not {'readiness', 'pricing'} & enabled:
+        (out/'reports/sample-readiness-report.pdf').unlink(missing_ok=True)
     for p in list(out.rglob('*')):
         if not p.is_file() or any(part.startswith('.') for part in p.relative_to(out).parts): continue
         if p.suffix not in {'.html','.txt','.xml','.md'} and not p.name.endswith('.md.gen'): continue
