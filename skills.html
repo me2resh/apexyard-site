@@ -1,24 +1,16 @@
 <!doctype html>
 <!--
-  ApexYard · © 2026 me2resh
-  apexyard.ai · github.com/me2resh/apexyard · MIT
+  ApexYard &#183; &copy; 2026 me2resh
+  apexyard.ai &#183; github.com/me2resh/apexyard &#183; MIT
   Multi-project SDLC framework for Claude Code.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ApexYard Skills — 69 active slash commands for Claude Code</title>
+<title>Skills: 69 active slash commands | ApexYard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Self-hosted fonts (#258), the same files as staging (OFL 1.1, licences in /fonts).
-     No page loads a font from a public font host. -->
-<style>
-@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('/fonts/archivo-latin.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-700-normal.woff2') format('woff2'); }
-</style>
 <meta name="author" content="me2resh">
-<meta name="copyright" content="© 2026 ApexYard · MIT">
+<meta name="copyright" content="&copy; 2026 ApexYard &#183; MIT">
 <meta name="description" content="ApexYard ships 69 active slash commands across audits, tickets, architecture, decisions, portfolio, and framework ops. Drop into any Claude Code session.">
 <link rel="canonical" href="https://apexyard.ai/skills">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -30,7 +22,7 @@
 <meta name="llm:token-count" content="11945">
 <meta name="llm:doc-length" content="47780 chars">
 
-<meta property="og:title" content="ApexYard Skills — 69 active slash commands for Claude Code">
+<meta property="og:title" content="Skills: 69 active slash commands | ApexYard">
 <meta property="og:description" content="69 active slash commands available in any apexyard-managed project. Run any of these in a Claude Code session inside your fork.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://apexyard.ai/skills">
@@ -41,8 +33,8 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://apexyard.ai/skills">
-<meta name="twitter:title" content="ApexYard Skills — 69 active slash commands for Claude Code">
-<meta name="twitter:description" content="The full ApexYard slash-command surface — 69 active skills, what each one does, and how to invoke it.">
+<meta name="twitter:title" content="Skills: 69 active slash commands | ApexYard">
+<meta name="twitter:description" content="The full ApexYard slash-command surface  -  69 active skills, what each one does, and how to invoke it.">
 <meta name="twitter:image" content="https://apexyard.ai/og/skills.png">
 
 <!-- Structured data: BreadcrumbList -->
@@ -71,7 +63,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "url": "https://apexyard.ai/skills",
-  "name": "ApexYard Skills — 69 active slash commands for Claude Code",
+  "name": "Skills: 69 active slash commands | ApexYard",
   "headline": "ApexYard Skills",
   "description": "ApexYard ships 69 active slash commands grouped under outcome headings.",
   "datePublished": "2026-04-09",
@@ -90,7 +82,7 @@
 </script>
 <style>
 /* ============================================================
-   ApexYard skills page — mirrors site/index.html design tokens.
+   ApexYard skills page  -  mirrors site/index.html design tokens.
    Swiss Graphite: Archivo + IBM Plex Mono, cool light canvas, blue accent.
    No gradients. No shadows. Sharp corners.
    ============================================================ */
@@ -169,7 +161,7 @@ a:hover { color: var(--accent); }
 
 .dim { color: var(--ink-faint); }
 
-/* titlebar — identical shape on every page */
+/* titlebar  -  identical shape on every page */
 .titlebar {
   position: sticky;
   top: 0;
@@ -204,13 +196,13 @@ a:hover { color: var(--accent); }
 .titlebar__right {
   /* #9: shrink-and-scroll on narrow screens so the nav never forces the page
      wider than the viewport (the .always links defeated the old mobile hide).
-     No-op on desktop — nothing overflows, so nothing scrolls. */
+     No-op on desktop  -  nothing overflows, so nothing scrolls. */
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none; display: flex; gap: 1.25rem; align-items: center; font-size: 12px; }
 .titlebar__right::-webkit-scrollbar { display: none; }
-/* #9 follow-up: hamburger on mobile (progressive enhancement — nav-toggle.js
+/* #9 follow-up: hamburger on mobile (progressive enhancement  -  nav-toggle.js
    adds .nav-enhanced; with JS off the nav stays the scroll strip above). */
 .nav-toggle { display: none; }
 .nav-toggle > span { display: block; width: 18px; height: 2px; background: var(--ink); transition: transform 0.2s, opacity 0.2s; }
@@ -249,7 +241,7 @@ a:hover { color: var(--accent); }
   .titlebar__right a.always { display: inline; }
 }
 
-/* page header — shared shape with architecture.html */
+/* page header  -  shared shape with architecture.html */
 .page-header {
   border-bottom: 1px solid var(--rule);
   padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(1.5rem, 3vw, 2.5rem);
@@ -413,9 +405,11 @@ main {
 
 @media (max-width: 720px) {
   .skill {
-    grid-template-columns: 1fr;
+    /* minmax(0, 1fr): a long command or argument wraps instead of widening the page */
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.4rem;
   }
+  .skill__name, .skill__desc { overflow-wrap: anywhere; }
 }
 
 /* closing CTA (let the skill-browser end with a fork action) */
@@ -470,7 +464,7 @@ main {
 }
 .page-footer a { color: var(--ink-soft); border-bottom: 1px dotted currentColor; padding-bottom: 1px; }
 .page-footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-/* begin: consent-css — keep in sync across all site/*.html pages (#399) */
+/* begin: consent-css  -  keep in sync across all site/*.html pages (#399) */
 .consent {
   position: fixed;
   bottom: 0;
@@ -522,9 +516,9 @@ main {
 /* end: consent-css */
 </style>
 
-<!-- begin: gtag — keep in sync across all site/*.html pages (#399) -->
-<!-- Google tag (gtag.js) loads only after the visitor presses Accept (#154, #258).
-     Before consent, the page sends no request to Google. Same loader as staging. -->
+<!-- begin: gtag  -  keep in sync across all site/*.html pages (#399) -->
+<!-- Google tag (gtag.js) loads only after the visitor presses Accept (#154).
+     Before consent, the page sends no request to Google. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -549,37 +543,30 @@ main {
   } catch (e) {}
 </script>
 <!-- end: gtag -->
+<script>document.documentElement.classList.add("js")</script>
+<script src="/site.js" defer></script>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 
 <a href="#main" class="skip">Skip to content</a>
 
-<header class="titlebar">
-  <div class="titlebar__inner">
-    <div class="titlebar__left">
-      <span class="titlebar__dots" aria-hidden="true">
-        <span class="titlebar__dot"></span>
-        <span class="titlebar__dot"></span>
-        <span class="titlebar__dot is-warn"></span>
-      </span>
-      <span class="titlebar__path">~/<a href="/"><b>apexyard</b></a> <span class="dim">· skills</span></span>
-    </div>
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
-    <nav class="titlebar__right" id="primary-nav" aria-label="Primary">
-      <a href="/how-it-works" class="always">how it works</a>
-      <a href="/#quickstart" class="is-cta always">quickstart</a>
-      <a href="/architecture" class="always">architecture</a>
-      <a href="/skills" class="is-current always">skills</a>
-      <a href="/game" class="always">play the game</a>
-      <a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">changelog →</a>
-      <a href="https://github.com/me2resh/apexyard" class="is-cta" target="_blank" rel="noopener">github →</a>
-    </nav>
+<!-- BEGIN shared:header -->
+<header class="hdr">
+  <div class="hdr__bar">
+    <a href="/" class="brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc">Agent SDLC</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
+    <div class="hdr__keys">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle hidden>Theme</button></div>
   </div>
 </header>
+<!-- END shared:header -->
 
 <main id="main">
 
-  <section class="page-header">
+  <section class="page-header sec t-panel" data-side="r">
+<div class="rail" aria-hidden="true"></div>
     <div class="page-header__inner">
       <div class="page-header__eyebrow">
         <span class="pill">apexyard / skills</span>
@@ -592,7 +579,10 @@ main {
       </p>
       <p class="tagline" id="ai-lead">
         <strong>What ApexYard is</strong> ApexYard ships 69 slash commands grouped by outcome.
-        <strong>What ApexYard does</strong> Each <code>/&lt;name&gt;</code> is a structured workflow with safety rails. For example, <code>/approve-merge</code> writes a record that the merge gate verifies before the merge runs.
+<!-- feature-all:gate -->        <strong>What ApexYard does</strong> Each <code>/&lt;name&gt;</code> is a structured workflow with safety rails. For example, <code>/approve-merge</code> writes a record that the merge gate verifies before the merge runs.
+<!-- /feature-all:gate -->
+<!-- feature-off:gate -->        <strong>What ApexYard does</strong> Each <code>/&lt;name&gt;</code> is a structured workflow with safety rails. For example, <code>/approve-merge</code> writes a record that the merge checkpoint verifies before the merge runs.
+<!-- /feature-off:gate -->
         <strong>What you need to start</strong> Run <code>/setup</code> in a fork, then use the command that matches your next task. Every skill is defined in <code>.claude/skills/&lt;name&gt;/SKILL.md</code>.
       </p>
       <p class="meta">
@@ -611,9 +601,15 @@ main {
     </div>
   </section>
 
-  <section class="section" id="quality">
+<div class="skfind wrap" data-skill-find hidden>
+  <label for="skill-filter">Find a skill</label>
+  <input id="skill-filter" type="search" placeholder="Search skills" aria-describedby="skill-filter-count">
+  <p id="skill-filter-count" data-skill-count role="status" aria-live="polite">All skills</p>
+</div>
+  <section class="section skills-sec sec t-deep" id="quality" data-side="l">
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <h2>Keep quality high</h2>
-    <p class="section__intro">The skills that catch mistakes before they reach customers — reviews, audits, security checks. Run <code>/launch-check</code> at milestone boundaries for the full sweep; the individual audits below are the deep-dive companions.</p>
+    <p class="section__intro">The skills that catch mistakes before they reach customers  -  reviews, audits, security checks. Run <code>/launch-check</code> at milestone boundaries for the full sweep; the individual audits below are the deep-dive companions.</p>
 
     <article class="skill">
       <header class="skill__head">
@@ -644,7 +640,10 @@ main {
         <code class="skill__name">/launch-check</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">Production readiness audit — multi-dimension sweep (security, accessibility, compliance, analytics, SEO, performance, monitoring, docs) with a scored go / conditional-go / no-go verdict. Use at milestone boundaries, not on every PR.</p>
+<!-- feature-all:readiness -->      <p class="skill__desc">Production readiness audit  -  multi-dimension sweep (security, accessibility, compliance, analytics, SEO, performance, monitoring, docs) with a scored go / conditional-go / no-go verdict. Use at milestone boundaries, not on every PR.</p>
+<!-- /feature-all:readiness -->
+<!-- feature-off:readiness -->      <p class="skill__desc">Production preparation audit  -  multi-dimension sweep (security, accessibility, compliance, analytics, SEO, performance, monitoring, docs) with a scored go / conditional-go / no-go verdict. Use at milestone boundaries, not on every PR.</p>
+<!-- /feature-off:readiness -->
     </article>
 
     <article class="skill">
@@ -652,7 +651,7 @@ main {
         <code class="skill__name">/threat-model</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">Threat-modelling exercise across six attack categories — spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. Surfaces where your system is exposed before someone finds out the hard way.</p>
+      <p class="skill__desc">Threat-modelling exercise across six attack categories  -  spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. Surfaces where your system is exposed before someone finds out the hard way.</p>
     </article>
 
     <article class="skill">
@@ -660,7 +659,7 @@ main {
         <code class="skill__name">/accessibility-audit</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">Comprehensive WCAG 2.1 AA accessibility audit — perceivable, operable, understandable, and robust criteria across the codebase.</p>
+      <p class="skill__desc">Comprehensive WCAG 2.1 AA accessibility audit  -  perceivable, operable, understandable, and robust criteria across the codebase.</p>
     </article>
 
     <article class="skill">
@@ -668,7 +667,7 @@ main {
         <code class="skill__name">/compliance-check</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">GDPR and ePrivacy compliance audit — cookie consent, privacy policy, data handling, right to deletion, data processing agreements.</p>
+      <p class="skill__desc">GDPR and ePrivacy compliance audit  -  cookie consent, privacy policy, data handling, right to deletion, data processing agreements.</p>
     </article>
 
     <article class="skill">
@@ -676,7 +675,7 @@ main {
         <code class="skill__name">/analytics-audit</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">Analytics coverage and event taxonomy audit — SDK configuration, event naming, funnel completeness, dashboard existence.</p>
+      <p class="skill__desc">Analytics coverage and event taxonomy audit  -  SDK configuration, event naming, funnel completeness, dashboard existence.</p>
     </article>
 
     <article class="skill">
@@ -684,7 +683,10 @@ main {
         <code class="skill__name">/seo-audit</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">Technical SEO audit — meta tags, Open Graph, sitemap, robots.txt, structured data, mobile-friendliness, Core Web Vitals readiness.</p>
+<!-- feature-all:readiness -->      <p class="skill__desc">Technical SEO audit  -  meta tags, Open Graph, sitemap, robots.txt, structured data, mobile-friendliness, Core Web Vitals readiness.</p>
+<!-- /feature-all:readiness -->
+<!-- feature-off:readiness -->      <p class="skill__desc">Technical SEO audit  -  meta tags, Open Graph, sitemap, robots.txt, structured data, mobile-friendliness, Core Web Vitals preparation.</p>
+<!-- /feature-off:readiness -->
     </article>
 
     <article class="skill">
@@ -692,7 +694,10 @@ main {
         <code class="skill__name">/performance-audit</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">Performance analysis — bundle size, image optimization, lazy loading, code splitting, caching, Core Web Vitals readiness.</p>
+<!-- feature-all:readiness -->      <p class="skill__desc">Performance analysis  -  bundle size, image optimization, lazy loading, code splitting, caching, Core Web Vitals readiness.</p>
+<!-- /feature-all:readiness -->
+<!-- feature-off:readiness -->      <p class="skill__desc">Performance analysis  -  bundle size, image optimization, lazy loading, code splitting, caching, Core Web Vitals preparation.</p>
+<!-- /feature-off:readiness -->
     </article>
 
     <article class="skill">
@@ -700,7 +705,10 @@ main {
         <code class="skill__name">/monitoring-audit</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">Observability and incident readiness audit — logging, error tracking, health endpoints, alerting rules, runbooks, incident response.</p>
+<!-- feature-all:readiness -->      <p class="skill__desc">Observability and incident readiness audit  -  logging, error tracking, health endpoints, alerting rules, runbooks, incident response.</p>
+<!-- /feature-all:readiness -->
+<!-- feature-off:readiness -->      <p class="skill__desc">Observability and incident preparation audit  -  logging, error tracking, health endpoints, alerting rules, runbooks, incident response.</p>
+<!-- /feature-off:readiness -->
     </article>
 
     <article class="skill">
@@ -708,7 +716,7 @@ main {
         <code class="skill__name">/docs-audit</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">Documentation completeness audit using the Diataxis framework — tutorials, how-to guides, reference, explanation. Checks README quality, API docs, deployment guides, changelog, and staleness.</p>
+      <p class="skill__desc">Documentation completeness audit using the Diataxis framework  -  tutorials, how-to guides, reference, explanation. Checks README quality, API docs, deployment guides, changelog, and staleness.</p>
     </article>
 
     <article class="skill">
@@ -716,7 +724,7 @@ main {
         <code class="skill__name">/geo-audit</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">GEO + AEO audit — checks <code>llms.txt</code>, <code>AGENTS.md</code>, AI-crawler robots directives, and JSON-LD citation grounding so your site is discoverable by LLMs and coding agents. Sibling to <code>/seo-audit</code>; <code>/launch-check</code> fans out to both at milestone boundaries.</p>
+      <p class="skill__desc">GEO + AEO audit  -  checks <code>llms.txt</code>, <code>AGENTS.md</code>, AI-crawler robots directives, and JSON-LD citation grounding so your site is discoverable by LLMs and coding agents. Sibling to <code>/seo-audit</code>; <code>/launch-check</code> fans out to both at milestone boundaries.</p>
     </article>
 
     <article class="skill">
@@ -724,13 +732,14 @@ main {
         <code class="skill__name">/mutation-test</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">Mutation testing sensor — language-dispatched (Stryker / MutPy / go-mutesting / mutant) that injects small code changes and checks whether your tests catch them. Milestone cadence (not per-PR), exit-3 graceful-degrade if no mutation tool is installed for the language.</p>
+      <p class="skill__desc">Mutation testing sensor  -  language-dispatched (Stryker / MutPy / go-mutesting / mutant) that injects small code changes and checks whether your tests catch them. Milestone cadence (not per-PR), exit-3 graceful-degrade if no mutation tool is installed for the language.</p>
     </article>
   </section>
 
-  <section class="section" id="move">
+  <section class="section skills-sec sec t-dark" id="move" data-side="r">
+<div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <h2>Move work forward</h2>
-    <p class="section__intro">Capture an idea, file a ticket, record a decision, approve a merge — everything that turns half-formed thoughts into shipped software.</p>
+    <p class="section__intro">Capture an idea, file a ticket, record a decision, approve a merge  -  everything that turns half-formed thoughts into shipped software.</p>
 
     <article class="skill">
       <header class="skill__head">
@@ -745,7 +754,7 @@ main {
         <code class="skill__name">/approve-merge</code>
         <code class="skill__args">&lt;pr-number&gt; [--no-merge]</code>
       </header>
-      <p class="skill__desc">Record per-PR CEO approval and merge the PR in a single turn. ONLY invoke on an explicit user message that names the PR and says "approved" / "merge" / "ship it" — never on an umbrella "go" / "continue". The marker is structured (<code>sha=</code>, <code>approved_by=user</code>, <code>skill_version=2</code>) so a raw <code>echo</code> bypass is mechanically rejected.</p>
+      <p class="skill__desc">Record per-PR CEO approval and merge the PR in a single turn. ONLY invoke on an explicit user message that names the PR and says "approved" / "merge" / "ship it"  -  never on an umbrella "go" / "continue". The marker is structured (<code>sha=</code>, <code>approved_by=user</code>, <code>skill_version=2</code>) so a raw <code>echo</code> bypass is mechanically rejected.</p>
     </article>
 
     <article class="skill">
@@ -753,7 +762,10 @@ main {
         <code class="skill__name">/approve-design</code>
         <code class="skill__args">&lt;pr-number&gt;</code>
       </header>
-      <p class="skill__desc">Record per-PR design-review approval so the design-review merge gate lets the PR through. Same per-PR-naming discipline as <code>/approve-merge</code>.</p>
+<!-- feature-all:gate -->      <p class="skill__desc">Record per-PR design-review approval so the design-review merge gate lets the PR through. Same per-PR-naming discipline as <code>/approve-merge</code>.</p>
+<!-- /feature-all:gate -->
+<!-- feature-off:gate -->      <p class="skill__desc">Record per-PR design-review approval so the design-review merge checkpoint lets the PR through. Same per-PR-naming discipline as <code>/approve-merge</code>.</p>
+<!-- /feature-off:gate -->
     </article>
 
     <article class="skill">
@@ -761,7 +773,7 @@ main {
         <code class="skill__name">/decide</code>
         <code class="skill__args">&lt;what you are deciding&gt;</code>
       </header>
-      <p class="skill__desc">Make a technical decision with structured reasoning and record it permanently — what you considered, what you picked, and why. Use when choosing between libraries, frameworks, implementation approaches, or architectural patterns; the record means the next person (or future you) does not have to re-litigate the call.</p>
+      <p class="skill__desc">Make a technical decision with structured reasoning and record it permanently  -  what you considered, what you picked, and why. Use when choosing between libraries, frameworks, implementation approaches, or architectural patterns; the record means the next person (or future you) does not have to re-litigate the call.</p>
     </article>
 
     <article class="skill">
@@ -777,7 +789,10 @@ main {
         <code class="skill__name">/validate-idea</code>
         <code class="skill__args">&lt;IDEA-NNN | project-name | free-form description&gt;</code>
       </header>
-      <p class="skill__desc">Lightweight 5-question idea validation. Sits between <code>/idea</code> and <code>/write-spec</code> as a 10-minute gate that catches "this is not worth speccing" without heavyweight strategy ceremony.</p>
+<!-- feature-all:gate -->      <p class="skill__desc">Lightweight 5-question idea validation. Sits between <code>/idea</code> and <code>/write-spec</code> as a 10-minute gate that catches "this is not worth speccing" without heavyweight strategy ceremony.</p>
+<!-- /feature-all:gate -->
+<!-- feature-off:gate -->      <p class="skill__desc">Lightweight 5-question idea validation. Sits between <code>/idea</code> and <code>/write-spec</code> as a 10-minute checkpoint that catches "this is not worth speccing" without heavyweight strategy ceremony.</p>
+<!-- /feature-off:gate -->
     </article>
 
     <article class="skill">
@@ -817,7 +832,7 @@ main {
         <code class="skill__name">/spike</code>
         <code class="skill__args">&lt;short title&gt;</code>
       </header>
-      <p class="skill__desc">Create a hypothesis-driven, time-boxed, throw-away spike ticket — Hypothesis, Budget, Kill Criteria, Disposition. Spike PRs are exempt from the decision-record + 80% coverage gates; Rex + security auditor still apply.</p>
+      <p class="skill__desc">Create a hypothesis-driven, time-boxed, throw-away spike ticket  -  Hypothesis, Budget, Kill Criteria, Disposition. Spike PRs are exempt from the decision-record + 80% coverage gates; Rex + security auditor still apply.</p>
     </article>
 
     <article class="skill">
@@ -825,7 +840,10 @@ main {
         <code class="skill__name">/spike-close</code>
         <code class="skill__args">&lt;ticket&gt; --promote | --discard</code>
       </header>
-      <p class="skill__desc">Disposition gate for spikes. <code>--promote</code> files a follow-up <code>[Feature]</code> ticket with cross-references; <code>--discard</code> writes a memo to <code>docs/spike-memos/&lt;slug&gt;.md</code>. Closing without running this gate leaves no record of what was learned.</p>
+<!-- feature-all:gate -->      <p class="skill__desc">Disposition gate for spikes. <code>--promote</code> files a follow-up <code>[Feature]</code> ticket with cross-references; <code>--discard</code> writes a memo to <code>docs/spike-memos/&lt;slug&gt;.md</code>. Closing without running this gate leaves no record of what was learned.</p>
+<!-- /feature-all:gate -->
+<!-- feature-off:gate -->      <p class="skill__desc">Disposition checkpoint for spikes. <code>--promote</code> files a follow-up <code>[Feature]</code> ticket with cross-references; <code>--discard</code> writes a memo to <code>docs/spike-memos/&lt;slug&gt;.md</code>. Closing without running this checkpoint leaves no record of what was learned.</p>
+<!-- /feature-off:gate -->
     </article>
 
     <article class="skill">
@@ -833,7 +851,7 @@ main {
         <code class="skill__name">/migration</code>
         <code class="skill__args">[&lt;project&gt;]</code>
       </header>
-      <p class="skill__desc">Create a structured database-migration ticket and its matching decision record (rollback plan, downtime estimate, who's affected) in one guided flow. Use BEFORE touching any migration files — the framework blocks edits otherwise.</p>
+      <p class="skill__desc">Create a structured database-migration ticket and its matching decision record (rollback plan, downtime estimate, who's affected) in one guided flow. Use BEFORE touching any migration files  -  the framework blocks edits otherwise.</p>
     </article>
 
     <article class="skill">
@@ -841,7 +859,7 @@ main {
         <code class="skill__name">/investigation</code>
         <code class="skill__args">&lt;short title&gt;</code>
       </header>
-      <p class="skill__desc">Create a structured investigation ticket + live-doc for sustained root-cause work — incident retros, bug archaeology, regression hunts, performance mysteries, competitive analyses. Distinct from <code>/spike</code> (forward-looking hypothesis with a budget) and <code>/bug</code> (immediate-fix). Closes when every follow-up action lands, not on PR merge.</p>
+      <p class="skill__desc">Create a structured investigation ticket + live-doc for sustained root-cause work  -  incident retros, bug archaeology, regression hunts, performance mysteries, competitive analyses. Distinct from <code>/spike</code> (forward-looking hypothesis with a budget) and <code>/bug</code> (immediate-fix). Closes when every follow-up action lands, not on PR merge.</p>
     </article>
 
     <article class="skill">
@@ -849,7 +867,7 @@ main {
         <code class="skill__name">/tickets-batch</code>
         <code class="skill__args">[&lt;optional bulk description&gt;]</code>
       </header>
-      <p class="skill__desc">File 5–20 structured GitHub Issues in one flow. Asks shared-context questions ONCE for the whole batch, then runs a 3-question micro-interview per ticket. Output conforms to <code>.ticket.required_sections</code> by construction.</p>
+      <p class="skill__desc">File 5-20 structured GitHub Issues in one flow. Asks shared-context questions ONCE for the whole batch, then runs a 3-question micro-interview per ticket. Output conforms to <code>.ticket.required_sections</code> by construction.</p>
     </article>
 
     <article class="skill">
@@ -869,7 +887,8 @@ main {
     </article>
   </section>
 
-  <section class="section" id="see">
+  <section class="section skills-sec sec t-panel" id="see" data-side="l">
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <h2>See everything at once</h2>
     <p class="section__intro">When you manage more than one project, these skills show what needs your attention without requiring a separate search in every repository.</p>
 
@@ -885,12 +904,12 @@ main {
 
     <article class="skill">
       <header class="skill__head"><code class="skill__name">/status</code></header>
-      <p class="skill__desc">Snapshot of the current project — git state, open PRs with CI, recent merges, in-progress issue. Multi-project aware. Use to orient yourself in a fresh session.</p>
+      <p class="skill__desc">Snapshot of the current project  -  git state, open PRs with CI, recent merges, in-progress issue. Multi-project aware. Use to orient yourself in a fresh session.</p>
     </article>
 
     <article class="skill">
       <header class="skill__head"><code class="skill__name">/tasks</code></header>
-      <p class="skill__desc">A flat actionable task list with direct URLs for everything needing your action — PRs to review, issues to triage, comments to respond to, failing CI. Multi-project aware.</p>
+      <p class="skill__desc">A flat actionable task list with direct URLs for everything needing your action  -  PRs to review, issues to triage, comments to respond to, failing CI. Multi-project aware.</p>
     </article>
 
     <article class="skill">
@@ -918,7 +937,8 @@ main {
     </article>
   </section>
 
-  <section class="section" id="onboard">
+  <section class="section skills-sec sec t-deep" id="onboard" data-side="r">
+<div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <h2>Onboard new code</h2>
     <p class="section__intro">Use these skills when you start with a fresh fork, inherit a project, or need to understand a codebase. They generate artifacts from the repository rather than from memory.</p>
 
@@ -932,7 +952,7 @@ main {
         <code class="skill__name">/setup</code>
         <code class="skill__args">[--reset]</code>
       </header>
-      <p class="skill__desc">First-run framework bootstrap for a new ApexYard fork. Three exchanges — describe your stack, accept defaults, customize — and the fork is configured. Re-run anytime to update.</p>
+      <p class="skill__desc">First-run framework bootstrap for a new ApexYard fork. Three exchanges  -  describe your stack, accept defaults, customize  -  and the fork is configured. Re-run anytime to update.</p>
     </article>
 
     <article class="skill">
@@ -964,7 +984,7 @@ main {
         <code class="skill__name">/dfd</code>
         <code class="skill__args">[project-name | . | --scope-all] [--format=mermaid|dragon|all]</code>
       </header>
-      <p class="skill__desc">Extract a data-flow diagram from a codebase — what data moves where, what trust boundaries it crosses, what is sensitive. Renders on GitHub as a markdown diagram; feeds into <code>/threat-model</code> and <code>/compliance-check</code> automatically. Threat-Dragon JSON export available via <code>--format=dragon</code>.</p>
+      <p class="skill__desc">Extract a data-flow diagram from a codebase  -  what data moves where, what trust boundaries it crosses, what is sensitive. Renders on GitHub as a markdown diagram; feeds into <code>/threat-model</code> and <code>/compliance-check</code> automatically. Threat-Dragon JSON export available via <code>--format=dragon</code>.</p>
     </article>
 
     <article class="skill">
@@ -972,7 +992,7 @@ main {
         <code class="skill__name">/process</code>
         <code class="skill__args">&lt;process-slug&gt; [--from-endpoint METHOD /path] [--from-machine ClassName] [--scope dir/]</code>
       </header>
-      <p class="skill__desc">Extract the business process actually implemented by your code — state machines, queue chains, cron jobs, API choreography — interview only on the gaps, then emit a standard business-process diagram file that opens in any process modeller.</p>
+      <p class="skill__desc">Extract the business process actually implemented by your code  -  state machines, queue chains, cron jobs, API choreography  -  interview only on the gaps, then emit a standard business-process diagram file that opens in any process modeller.</p>
     </article>
 
     <article class="skill">
@@ -980,7 +1000,7 @@ main {
         <code class="skill__name">/extract-features</code>
         <code class="skill__args">[project-name | .]</code>
       </header>
-      <p class="skill__desc">Scan an existing codebase and produce a structured Feature Inventory — six discovery axes (HTTP routes, data models, async jobs, test names, UI screens, documented features) consolidated into a "what we must preserve" specification suitable for a greenfield rewrite.</p>
+      <p class="skill__desc">Scan an existing codebase and produce a structured Feature Inventory  -  six discovery axes (HTTP routes, data models, async jobs, test names, UI screens, documented features) consolidated into a "what we must preserve" specification suitable for a greenfield rewrite.</p>
     </article>
 
     <article class="skill">
@@ -988,7 +1008,7 @@ main {
         <code class="skill__name">/tech-vision</code>
         <code class="skill__args">[project-slug | . | --framework]</code>
       </header>
-      <p class="skill__desc">Interactive section-by-section author for the technical / architecture vision template — Scope, Principles, Target-state, Current-vs-Target gap table, multi-quarter Migration path, explicit Anti-scope, Review cadence. Writes <code>projects/&lt;name&gt;/architecture/vision.md</code>.</p>
+      <p class="skill__desc">Interactive section-by-section author for the technical / architecture vision template  -  Scope, Principles, Target-state, Current-vs-Target gap table, multi-quarter Migration path, explicit Anti-scope, Review cadence. Writes <code>projects/&lt;name&gt;/architecture/vision.md</code>.</p>
     </article>
 
     <article class="skill">
@@ -996,7 +1016,7 @@ main {
         <code class="skill__name">/journey</code>
         <code class="skill__args">&lt;feature-slug&gt; [--from-prd &lt;path&gt;]</code>
       </header>
-      <p class="skill__desc">Generate a single self-contained HTML user-journey map — boxes-and-arrows graph with a clickable modal per page. Sits between PRD and tech-design as a "preview before build" artifact, surfacing flow-level logic gaps before any implementation begins.</p>
+      <p class="skill__desc">Generate a single self-contained HTML user-journey map  -  boxes-and-arrows graph with a clickable modal per page. Sits between PRD and tech-design as a "preview before build" artifact, surfacing flow-level logic gaps before any implementation begins.</p>
     </article>
 
     <article class="skill">
@@ -1004,7 +1024,7 @@ main {
         <code class="skill__name">/feature-diagram</code>
         <code class="skill__args">&lt;feature-slug&gt;</code>
       </header>
-      <p class="skill__desc">Per-feature Mermaid flowchart showing the routes, models, jobs, and screens that participate in one feature. Consumes the inventory from <code>/extract-features</code> — different lens (per-feature slice) on the same codebase as <code>/c4</code> (system topology) and <code>/dfd</code> (data flows).</p>
+      <p class="skill__desc">Per-feature Mermaid flowchart showing the routes, models, jobs, and screens that participate in one feature. Consumes the inventory from <code>/extract-features</code>  -  different lens (per-feature slice) on the same codebase as <code>/c4</code> (system topology) and <code>/dfd</code> (data flows).</p>
     </article>
 
     <article class="skill">
@@ -1012,11 +1032,15 @@ main {
         <code class="skill__name">/codify-rule</code>
         <code class="skill__args">[&lt;pr-comment-url&gt;]</code>
       </header>
-      <p class="skill__desc">Turn a human review comment that caught a Rex-miss into a draft handbook entry so the same miss does not happen again. Y/N gate, source-PR footer for traceability, auto-routes by file:line context to the right handbook bucket (architecture / general / language / domain).</p>
+<!-- feature-all:gate -->      <p class="skill__desc">Turn a human review comment that catches a Rex-miss into a draft handbook entry so the same miss does not happen again. Y/N gate, source-PR footer for traceability, auto-routes by file:line context to the right handbook bucket (architecture / general / language / domain).</p>
+<!-- /feature-all:gate -->
+<!-- feature-off:gate -->      <p class="skill__desc">Turn a human review comment that catches a Rex-miss into a draft handbook entry so the same miss does not happen again. Y/N checkpoint, source-PR footer for traceability, auto-routes by file:line context to the right handbook bucket (architecture / general / language / domain).</p>
+<!-- /feature-off:gate -->
     </article>
   </section>
 
-  <section class="section" id="run">
+  <section class="section skills-sec sec t-dark" id="run" data-side="l">
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <h2>Run things</h2>
     <p class="section__intro">Sync the framework when there is an update, parallelise independent work, cut a release, debug something hairy, share a PDF with a non-technical stakeholder.</p>
 
@@ -1041,7 +1065,7 @@ main {
         <code class="skill__name">/release</code>
         <code class="skill__args">&lt;optional explicit version, e.g. v1.2.0&gt;</code>
       </header>
-      <p class="skill__desc">Cut a new apexyard release — diff dev against main, pick a semver bump, generate a CHANGELOG draft from conventional commits, open the release PR, and (after merge) tag + push. Framework-only.</p>
+      <p class="skill__desc">Cut a new apexyard release  -  diff dev against main, pick a semver bump, generate a CHANGELOG draft from conventional commits, open the release PR, and (after merge) tag + push. Framework-only.</p>
     </article>
 
     <article class="skill">
@@ -1049,7 +1073,7 @@ main {
         <code class="skill__name">/debug</code>
         <code class="skill__args">[symptom summary]</code>
       </header>
-      <p class="skill__desc">Structured hypothesis-driven debugging for issues whose cause is not immediately obvious. Forces architecture-first reading and evidence-before-fix to prevent ad-hoc patching loops. Invoke when a bug has resisted one or more naïve fix attempts.</p>
+      <p class="skill__desc">Structured hypothesis-driven debugging for issues whose cause is not immediately obvious. Forces architecture-first reading and evidence-before-fix to prevent ad-hoc patching loops. Invoke when a bug has resisted one or more na&#239;ve fix attempts.</p>
     </article>
 
     <article class="skill">
@@ -1069,23 +1093,27 @@ main {
     </article>
   </section>
 
-  <section class="cta-close" aria-label="Closing call to action">
+  <section class="cta-close sec t-panel" aria-label="Closing call to action" data-side="r">
+<div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <div class="cta-close__inner">
       <p class="cta-close__lede"><strong>Try these in your own fork.</strong><br>Three quickstart steps and every skill above is ready to use in your next Claude Code session.</p>
       <div class="cta-close__actions">
-        <a class="cta-close__btn cta-close__btn--primary" href="/#quickstart">Quickstart — fork &amp; <code>/setup</code> in minutes →</a>
-        <a class="cta-close__btn" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">⑂ Fork on GitHub ↗</a>
-        <a class="cta-close__btn" href="/how-it-works">See a day with it →</a>
+        <a class="cta-close__btn cta-close__btn--primary" href="/#quickstart">Quickstart: install and <code>/setup</code> &rarr;</a>
+        <a class="cta-close__btn" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">View on GitHub &#8599;</a>
       </div>
     </div>
   </section>
 
 
-  <section class="section" id="recent">
+  <section class="section skills-sec sec t-deep" id="recent" data-side="l">
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <h2>Added in the v5.5 release line</h2>
     <p class="section__intro">These commands are part of the current 69-skill framework surface.</p>
 
-    <article class="skill"><header class="skill__head"><code class="skill__name">/approve-architecture</code><code class="skill__args">&lt;pr-number&gt;</code></header><p class="skill__desc">Record approval for an architecture review before the merge gate can proceed.</p></article>
+<!-- feature-all:gate -->    <article class="skill"><header class="skill__head"><code class="skill__name">/approve-architecture</code><code class="skill__args">&lt;pr-number&gt;</code></header><p class="skill__desc">Record approval for an architecture review before the merge gate can proceed.</p></article>
+<!-- /feature-all:gate -->
+<!-- feature-off:gate -->    <article class="skill"><header class="skill__head"><code class="skill__name">/approve-architecture</code><code class="skill__args">&lt;pr-number&gt;</code></header><p class="skill__desc">Record approval for an architecture review before the merge checkpoint can proceed.</p></article>
+<!-- /feature-off:gate -->
     <article class="skill"><header class="skill__head"><code class="skill__name">/challenge</code><code class="skill__args">&lt;plan-or-decision&gt;</code></header><p class="skill__desc">Challenge a plan or decision before implementation and record the resulting questions.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/design-review</code><code class="skill__args">&lt;pr-number&gt;</code></header><p class="skill__desc">Review a user-facing design against its brief, acceptance criteria, and available evidence.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/design-sync</code><code class="skill__args">&lt;project&gt;</code></header><p class="skill__desc">Align design decisions with the implementation record before work moves forward.</p></article>
@@ -1101,32 +1129,11 @@ main {
   </section>
 
   </main>
-
-<footer class="page-footer" role="contentinfo">
-  <div class="page-footer__inner">
-    <div class="page-footer__brand">apexyard.ai — fork the framework, register your repos, ship.</div>
-    <nav class="page-footer__nav" aria-label="Footer">
-      <a href="/how-it-works">how it works</a>
-      <a href="/#quickstart">quickstart</a>
-      <a href="/architecture">architecture</a>
-      <a href="/skills">skills</a>
-      <a href="/game">play the game</a>
-      <a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">changelog ↗</a>
-      <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">github ↗</a>
-      <a href="/privacy">privacy</a>
-      <a href="https://github.com/me2resh/apexyard/tree/main/.claude/skills" target="_blank" rel="noopener">skill source ↗</a>
-    </nav>
-    <div class="page-footer__meta">© 2026 <a href="https://me2resh.com" target="_blank" rel="noopener">me2resh</a> · ApexYard · open source · plain markdown · zero dependencies</div>
-  </div>
-</footer>
-
-<!-- begin: consent — keep in sync across all site/*.html pages (#399) -->
+<!-- begin: consent  -  keep in sync across all site/*.html pages (#399) -->
 <!-- ============================================================
      COOKIE CONSENT BANNER
-     Hidden if a prior choice is stored. Accept loads the Google tag
-     (window.ayLoadAnalytics). Decline stops a loaded tag. A
-     [data-consent-reopen] button clears the choice and shows the
-     banner again. Same contract as staging's product.js (#154, #258).
+     Hidden if a prior choice is stored. On Accept, loads the
+     Google tag (window.ayLoadAnalytics in the gtag block, #154).
      ============================================================ -->
 <div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
   <div class="consent__inner">
@@ -1143,65 +1150,112 @@ main {
 <script>
 (function () {
   var KEY = 'ay-consent';
-  var GA_OFF = 'ga-disable-G-G3EMR3CB02';
   var el = document.getElementById('consent');
   if (!el) return;
-  function analyticsOn() {
-    return window.ayAnalyticsLoaded === true && typeof window.gtag === 'function';
-  }
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) {}
+  // #236 (WCAG 2.4.11): while the banner shows, the page keeps a focused
+  // element above it. Space for the banner plus 16px. The body padding lets
+  // the last links at the foot of the page scroll above the banner too.
+  function pad() {
+    document.documentElement.style.scrollPaddingBottom = el.hidden ? '' : (el.offsetHeight + 16) + 'px';
+    document.body.style.paddingBottom = el.hidden ? '' : el.offsetHeight + 'px';
+    // A page that scrolls inside its own box (game.html) reads --consent-h.
+    document.documentElement.style.setProperty('--consent-h', el.hidden ? '0px' : el.offsetHeight + 'px');
+  }
   if (stored !== 'granted' && stored !== 'denied') {
     el.hidden = false;
   }
+  pad();
+  window.addEventListener('resize', pad);
+  window.addEventListener('load', pad);
   function record(choice) {
     if (el.hidden) return;
     try { localStorage.setItem(KEY, choice); } catch (e) {}
+    // ga-disable stops a loaded tag from sending anything after Decline (#154).
     if (choice === 'granted') {
-      window[GA_OFF] = false;
-      if (analyticsOn()) {
-        window.gtag('consent', 'update', { 'analytics_storage': 'granted' });
+      window['ga-disable-G-G3EMR3CB02'] = false;
+      if (window.ayAnalyticsLoaded) {
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
       } else if (typeof window.ayLoadAnalytics === 'function') {
         window.ayLoadAnalytics();
       }
     } else if (choice === 'denied') {
-      // A loaded tag cannot be unloaded. Stop it and turn analytics storage off.
-      window[GA_OFF] = true;
-      if (analyticsOn()) window.gtag('consent', 'update', { 'analytics_storage': 'denied' });
+      window['ga-disable-G-G3EMR3CB02'] = true;
+      if (window.ayAnalyticsLoaded) {
+        gtag('consent', 'update', { 'analytics_storage': 'denied' });
+      }
     }
     el.hidden = true;
+    pad();
   }
   el.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-consent]');
     if (!btn) return;
     record(btn.getAttribute('data-consent'));
   });
-  // Escape dismisses the banner as "denied". A keyboard user can then
-  // close the fixed banner without a mouse.
+  // Escape dismisses the banner as "denied" - keyboard users without
+  // a mouse shouldn't be stuck with a fixed-bottom banner they cannot
+  // dismiss. "Denied" is the non-consenting default per Consent Mode v2.
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !el.hidden) {
       record('denied');
     }
   });
-  // Change your cookie choice: withdrawing is as easy as giving consent.
-  document.querySelectorAll('[data-consent-reopen]').forEach(function (btn) {
-    btn.hidden = false;
-    btn.addEventListener('click', function () {
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      window[GA_OFF] = true;
-      if (analyticsOn()) {
-        window.gtag('consent', 'update', { 'analytics_storage': 'denied' });
-      }
-      el.hidden = false;
-      var first = el.querySelector('[data-consent]');
-      if (first) first.focus();
-    });
-  });
 })();
 </script>
 <!-- end: consent -->
 
+<!-- BEGIN shared:footer -->
+<footer class="site-footer ftr t-dark">
+  <div class="wrap site-footer__inner ftr__in">
+    <nav class="ftr__nav" aria-label="Footer">
+      <section data-feature="buildpage gate readiness pricing" aria-labelledby="footer-group-0">
+        <h2 id="footer-group-0">Product</h2>
+        <ul>
+          <li data-feature="buildpage"><a href="/build">Build</a></li>
+          <li data-feature="gate"><a href="/gate">Gate</a></li>
+          <li data-feature="readiness"><a href="/readiness">Readiness</a></li>
+          <li data-feature="pricing"><a href="/pricing">Pricing</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-1">
+        <h2 id="footer-group-1">How it compares</h2>
+        <ul>
+          <li><a href="/vs-ai-code-review">AI code review</a></li>
+          <li><a href="/vs-branch-protection">Branch protection</a></li>
+          <li><a href="/vs-agent-frameworks">Agent frameworks</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-2">
+        <h2 id="footer-group-2">Learn</h2>
+        <ul>
+          <li><a href="/agentic-sdlc">Agent SDLC</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/docs/quickstart/architecture">Architecture</a></li>
+          <li><a href="/skills" aria-current="page">Skills</a></li>
+          <li><a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">Changelog ↗</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-3">
+        <h2 id="footer-group-3">Open standards</h2>
+        <ul>
+          <li><a href="https://agentsdlc.ai" target="_blank" rel="noopener">agentsdlc.ai ↗</a></li>
+          <li><a href="https://orbitspec.dev" target="_blank" rel="noopener">orbitspec.dev ↗</a></li>
+          <li><a href="https://agdr.dev" target="_blank" rel="noopener">agdr.dev ↗</a></li>
+        </ul>
+      </section>
+    </nav>
+    <div class="ftr__legal">
+      <p><a href="/creators">Creators</a> &middot; <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">GitHub ↗</a> &middot; <a href="https://apexscript.com" target="_blank" rel="noopener">What ApexScript offers ↗</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/llms.txt">Page list for agents (llms.txt)</a></p>
+      <p>&copy; 2026 <a class="nw" href="https://me2resh.com" target="_blank" rel="noopener">me2resh<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">ApexScript Ltd</span><span data-owner-fact="company-number" hidden><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">Company number: <span data-owner-value></span></span></span><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">MIT licence</span></p>
+    </div>
+  </div>
+</footer>
+<!-- END shared:footer -->
+
 <script src="/copy-for-ai.js" defer></script>
 <script src="/nav-toggle.js" defer></script>
+<script src="/product.js" defer></script>
 </body>
 </html>

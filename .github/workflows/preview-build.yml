@@ -24,12 +24,20 @@ on:
       - "apple-touch-icon.png"
       - "brand/**"
       - "apexdock/**"
-      - "_headers"
-      - "_redirects"
       - "robots.txt"
       - "sitemap.xml"
       - "nav-toggle.js"
       - "copy-for-ai.js"
+      - "product.css"
+      - "product.js"
+      - "claims.js"
+      - "img/**"
+      - ".github/scripts/apply-features.sh"
+      - ".github/scripts/shared-chrome.py"
+      - ".github/scripts/render-testimonials.py"
+      - "data/testimonials.json"
+      - ".github/chrome/**"
+      - "site.css"
       - ".github/workflows/preview-build.yml"
       - ".github/workflows/preview-deploy.yml"
 
@@ -47,9 +55,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out pull request
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+
+      - name: Check shared menu and footer
+        run: python3 .github/scripts/shared-chrome.py --check
 
       - name: Assemble site output
         run: |
@@ -60,6 +71,7 @@ jobs:
             --exclude ".git/" \
             --exclude ".github/" \
             --exclude "og/node_modules/" \
+            --exclude "docs/*" \
             --exclude "og/templates/" \
             --exclude "og/render*" \
             --exclude "og/package*.json" \
@@ -68,10 +80,19 @@ jobs:
             --exclude "/README.md" \
             --exclude ".gitignore" \
             --exclude ".lycheeignore" \
+            --exclude "/data/" \
             ./ site/
 
+      - name: Apply preview feature flags
+        env:
+          SITE_FEATURES: ${{ vars.SITE_FEATURES || 'build,gate,readiness,pricing,cockpit' }}
+        run: |
+          .github/scripts/apply-features.sh site "$RUNNER_TEMP/preview-featured" "$SITE_FEATURES"
+          rm -rf site
+          mv "$RUNNER_TEMP/preview-featured" site
+
       - name: Upload preview artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: preview-site
           path: site

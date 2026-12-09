@@ -1,0 +1,20 @@
+# Claims mapping for the home page questions (#238).
+# Each row ties one claim in an answer to a file in the framework repository
+# at the release below, and to a string that the file holds at that release.
+# test-faq-claims.sh checks that each claim is in the answer on index.html.
+# With APEXYARD_REPO set to a framework clone, it also checks each source.
+# Columns, separated by one tab: question, claim, source path, source text.
+ref	v5.10.1
+How do I stop an AI agent merging code without review?	a hook checks each merge command before it runs.	.claude/hooks/block-unreviewed-merge.sh	PreToolUse hook on `gh pr merge`
+How do I stop an AI agent merging code without review?	It blocks the merge until Rex, the review agent, approves the pull request and a person you name approves the same commit.	.claude/hooks/block-unreviewed-merge.sh	Both markers must exist, and both SHAs must match the live HEAD
+How do I stop an AI agent merging code without review?	A new commit after either approval needs both again.	.claude/hooks/block-unreviewed-merge.sh	commits pushed after approval invalidate both
+How do I stop an AI agent merging code without review?	The hook also blocks a merge while CI is red or still running.	.claude/hooks/block-merge-on-red-ci.sh	the CI conclusion the forge reports
+Does it keep an audit trail?	Each branch name and pull request title names its ticket.	.claude/hooks/validate-branch-name.sh	Format: {type}/{TICKET-ID}-{description}
+Does it keep an audit trail?	Each branch name and pull request title names its ticket.	.claude/hooks/validate-pr-create.sh	PR title matches format: type(TICKET): description
+Does it keep an audit trail?	Rex posts each review on the pull request and names the commit it reviewed.	.claude/agents/code-reviewer.md	MUST include the commit SHA in the body
+Does it keep an audit trail?	Agents record each material technical choice as a decision record in docs/agdr/.	.claude/rules/agdr-decisions.md	{project}/docs/agdr/AgDR-NNNN-{slug}.md
+Does it keep an audit trail?	Most audit skills save a dated record of each run.	.claude/hooks/_lib-audit-history.sh	local md_path="$dim_dir/$ts_safe.md"
+How is this different from an AI code review tool?	Your agents work from your rules	CLAUDE.md	Load a named file under `.claude/rules/` when the work matches that rule.
+How is this different from an AI code review tool?	a hook blocks a code change that has no ticket.	.claude/hooks/require-active-ticket.sh	Blocks Edit/Write/MultiEdit on code paths when no active ticket is set
+How is this different from an AI code review tool?	Rex then reviews each pull request against your handbooks.	.claude/agents/code-reviewer.md	**Adopter handbooks** at `handbooks/**/*.md`
+How is this different from an AI code review tool?	A person you name approves the exact commit before it merges.	.claude/hooks/block-unreviewed-merge.sh	Written ONLY by the /approve-merge <pr> skill on explicit user

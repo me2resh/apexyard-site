@@ -14,6 +14,16 @@ name: Shell Tests
 # .github/scripts/derive-counts.sh: the README's definition block is asserted
 # byte-identical to `--recipes`, and render.sh sources the library. Editing
 # either outside .github/ can now break a test, so both have to trigger the run.
+#
+# The public page files are in the filter because #102 added
+# test-overlay-isolation.sh: it fails when a page holds a bare placeholder
+# token or price-shaped text, so a content change must trigger the run.
+#
+# The docs lint files are in the filter because #107 added test-docs-lint.sh,
+# which runs docs-site/scripts/lint-docs.mjs on fixtures.
+#
+# creator-brief.md and skill.md are in the filter because #102 added
+# test-works-with.sh, which reads both files.
 
 # The two path lists are duplicated rather than shared via a YAML anchor:
 # GitHub Actions' workflow parser does not support anchors/aliases, so `&`/`*`
@@ -23,21 +33,91 @@ on:
     paths:
       - ".github/scripts/**"
       - ".github/tests/**"
+      # #70: test-claims.sh reads the proof block evidence.
+      - ".github/evidence/**"
       - ".github/workflows/deploy-aws*.yml"
+      - ".github/workflows/deploy-staging-v2.yml"
       - ".github/workflows/preview-*.yml"
       - ".github/workflows/shell-tests.yml"
+      - ".github/workflows/private-terms.yml"
+      - ".github/workflows/private-terms-pr-text.yml"
+      - ".githooks/**"
       - "og/render.sh"
       - "README.md"
+      - "*.html"
+      - "site.css"
+      - "data/testimonials.json"
+      - ".github/chrome/**"
+      - "*.md.gen"
+      - "*.txt"
+      - "*.xml"
+      - "skill.md"
+      - "creator-brief.md"
+      - "claims.js"
+      - "waitlist.js"
+      - "site-config.js"
+      # #137: test-staging-review.sh reads the page scripts and the docs content map and config.
+      - "*.js"
+      - "docs-site/content-map.mjs"
+      - "docs-site/astro.config.mjs"
+      # #154: test-privacy.sh reads the docs footer.
+      - "docs-site/src/components/Footer.astro"
+      # #194: test-no-placeholder.sh reads the images and the docs sources.
+      - "img/**"
+      - "docs-site/src/**"
+      - "docs-site/public/**"
+      - "product.css"
+      - "apexdock/**"
+      - "docs-site/scripts/lint-docs.mjs"
+      - "docs-site/lint/**"
+      - "docs-site/package.json"
+      - "install"
+      - "install.source"
   push:
-    branches: [main]
+    branches: [main, staging]
     paths:
       - ".github/scripts/**"
       - ".github/tests/**"
+      # #70: test-claims.sh reads the proof block evidence.
+      - ".github/evidence/**"
       - ".github/workflows/deploy-aws*.yml"
+      - ".github/workflows/deploy-staging-v2.yml"
       - ".github/workflows/preview-*.yml"
       - ".github/workflows/shell-tests.yml"
+      - ".github/workflows/private-terms.yml"
+      - ".github/workflows/private-terms-pr-text.yml"
+      - ".githooks/**"
       - "og/render.sh"
       - "README.md"
+      - "*.html"
+      - "site.css"
+      - "data/testimonials.json"
+      - ".github/chrome/**"
+      - "*.md.gen"
+      - "*.txt"
+      - "*.xml"
+      - "skill.md"
+      - "creator-brief.md"
+      - "claims.js"
+      - "waitlist.js"
+      - "site-config.js"
+      # #137: test-staging-review.sh reads the page scripts and the docs content map and config.
+      - "*.js"
+      - "docs-site/content-map.mjs"
+      - "docs-site/astro.config.mjs"
+      # #154: test-privacy.sh reads the docs footer.
+      - "docs-site/src/components/Footer.astro"
+      # #194: test-no-placeholder.sh reads the images and the docs sources.
+      - "img/**"
+      - "docs-site/src/**"
+      - "docs-site/public/**"
+      - "product.css"
+      - "apexdock/**"
+      - "docs-site/scripts/lint-docs.mjs"
+      - "docs-site/lint/**"
+      - "docs-site/package.json"
+      - "install"
+      - "install.source"
   workflow_dispatch:
 
 permissions:
@@ -49,7 +129,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # -x + --source-path=SCRIPTDIR so shellcheck follows the `.` into
       # derive-counts.sh from both callers and resolves it relative to each
@@ -58,7 +138,7 @@ jobs:
       - name: Lint shell scripts
         run: |
           shellcheck -x --source-path=SCRIPTDIR \
-            .github/scripts/*.sh .github/tests/*.sh og/render.sh
+            .github/scripts/*.sh .github/tests/*.sh .githooks/*-private-terms .githooks/private-terms-lib.sh og/render.sh
 
       - name: Run test suites
         run: |

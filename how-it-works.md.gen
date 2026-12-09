@@ -4,15 +4,15 @@
 
 ## What ApexYard is
 
-ApexYard supports a daily workflow. You review work, respond to findings, check release readiness, and record the result.
+<!-- feature:readiness -->ApexYard supports a daily workflow. You review work, respond to findings, check release readiness, and record the result.<!-- /feature:readiness -->
 
 ## What ApexYard does
 
-ApexYard adds review, guardrails, and process to each change made with Claude Code.
+ApexYard adds review, guardrails and process to each change your agents make.
 
 ## What you need to start
 
-Fork apexyard, run `/setup`, register your projects. The walkthrough below is a narrative; the install steps live on the [home page](https://apexyard.ai/index.md).
+Install the CLI. Run `/setup` in your project. The walkthrough below is a narrative; the install steps live on the [home page](https://apexyard.ai/index.md).
 
 ## The shape of a day with ApexYard
 
@@ -58,7 +58,7 @@ The review runs again against the new commit. When the findings are resolved, yo
 
 ## Afternoon — getting ready to launch
 
-The billing change is ready for release. Before customers see it, you run a launch-readiness check.
+<!-- feature:readiness -->The billing change is ready for release. Before customers see it, you run a launch-readiness check.<!-- /feature:readiness -->
 
 The check produces a structured report for security, accessibility, performance, privacy, monitoring, documentation, and other configured dimensions.
 
@@ -72,7 +72,7 @@ You run the check again. The report now shows the release criteria as complete.
 
 ## End of day — nothing gets lost
 
-You finish the day. The framework has recorded the work that matters.
+You finish the day. The framework records the work that matters.
 
 Technical decisions are stored with their reasons. Reviews, launch checks, approvals, and contractor changes remain part of the project history.
 
@@ -92,14 +92,14 @@ That is the point. You get the engineering rigor without becoming an engineer. Y
 
 ## Start your first day
 
-Fork apexyard. Run `/setup`. Start your first day.
+Install the CLI. Run `/setup` in your project. Start your first day.
 
-Free and open source. Plain markdown and shell. No SaaS, no monthly fee, no vendor lock-in. Fork it, edit anything to match how you work, and ship with a repeatable process.
+<!-- feature:gate -->Start free with the open-source framework. Add the Gate when your team needs proof of each approval.<!-- /feature:gate -->
 
 ## Links
 
 - Home: <https://apexyard.ai/index.md>
-- Architecture: <https://apexyard.ai/architecture.md>
+- Architecture: <https://apexyard.ai/docs/quickstart/architecture>
 - Skills: <https://apexyard.ai/skills.md>
 - GitHub: <https://github.com/me2resh/apexyard>
 - Setup guide: <https://github.com/me2resh/apexyard/blob/main/docs/multi-project.md>

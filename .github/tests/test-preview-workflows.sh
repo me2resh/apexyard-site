@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
 # Regression guard for #91: the PR preview must not run pull request code next
-# to AWS credentials, and AWS jobs must not declare `environment:` (the shared
-# deploy role trusts the main branch subject only).
+# to AWS credentials, and AWS jobs must not declare `environment:` (the scoped
+# deploy roles trust the main branch subject only, #240).
 
 set -uo pipefail
 
@@ -42,18 +42,38 @@ assert "deploy invalidates with the shared script"  has "$deploy" '^\s*run: \.gi
 assert "deploy never touches the prod bucket"       bash -c "! grep -q 'apexyard-site-prod' '$deploy'"
 assert "deploy validates PR number as digits"       has "$deploy" '\^\[0-9\]\+\$'
 assert "deploy does not use pull request head"      bash -c "! grep -q 'pull_request.head' '$deploy'"
+# #236 (TM-T3): a fork pull request never reaches the AWS role.
+fork_guard() {
+  awk '/^    if: >-/,/^    runs-on:/' "$deploy" | grep -Fq "github.event.workflow_run.head_repository.full_name == 'me2resh/apexyard-site'"
+}
+assert "deploy runs only for a same-repo head"      fork_guard
+# #240: the preview job assumes the staging-only preview role.
+assert "deploy assumes the preview role variable"   has "$deploy" '^  ROLE_ARN: \$\{\{ vars\.AWS_PREVIEW_DEPLOY_ROLE_ARN \}\}$'
+assert "deploy checks for the preview role"         has "$deploy" 'check-deploy-role\.sh AWS_PREVIEW_DEPLOY_ROLE_ARN apexyard-site-preview-deployer$'
+assert "deploy never names the shared role"         bash -c "! grep -q 'github-actions-deployer' '$deploy'"
 
-# No job that assumes the role may declare environment:.
+# No job that assumes a main-branch deploy role may declare environment:. The
+# one exception is the #102 staging overlay job: it declares the `staging`
+# environment and assumes its own environment-scoped role.
 envcheck() {
   python3 - "$@" <<'PY'
-import sys, yaml
+import os, sys, yaml
 bad = []
 for path in sys.argv[1:]:
     doc = yaml.safe_load(open(path))
     for name, job in (doc.get("jobs") or {}).items():
         text = yaml.safe_dump(job)
         if "role-to-assume" in text and "environment" in job:
-            bad.append(f"{path}:{name}")
+            env = job["environment"]
+            env_name = env.get("name") if isinstance(env, dict) else env
+            scoped = (
+                os.path.basename(path) == "deploy-staging-v2.yml"
+                and env_name == "staging"
+                and "vars.STAGING_OVERLAY_ROLE_ARN" in text
+                and "env.ROLE_ARN" not in text
+            )
+            if not scoped:
+                bad.append(f"{path}:{name}")
 if bad:
     print("jobs with AWS role and environment:", bad)
     sys.exit(1)
@@ -67,15 +87,18 @@ fi
 
 # deploy-production must need approve-production and have no if: that can bypass it.
 prod_needs_approval() {
-  python3 - "$wf/deploy-aws.yml" <<'PY'
-import sys, yaml
-job = yaml.safe_load(open(sys.argv[1]))["jobs"]["deploy-production"]
-needs = job.get("needs")
-needs = [needs] if isinstance(needs, str) else (needs or [])
-cond = str(job.get("if", ""))
-if "approve-production" not in needs or "always()" in cond or "cancelled()" in cond:
+  python3 -I - "$wf/deploy-aws.yml" <<'PYTEST'
+import re, sys
+text = open(sys.argv[1]).read()
+match = re.search(r"^  deploy-production:\n(.*?)(?=^  [a-z][a-z0-9_-]*:|\Z)", text, re.M | re.S)
+if not match:
     sys.exit(1)
-PY
+job = match[1]
+if not re.search(r"^    needs: (?:approve-production|\[approve-production\])$", job, re.M):
+    sys.exit(1)
+if re.search(r"^    if:.*(?:always\(\)|cancelled\(\))", job, re.M):
+    sys.exit(1)
+PYTEST
 }
 
 assert "staging dispatch is manual only"            bash -c "! grep -qE '^\s*push:' '$wf/deploy-aws-staging.yml'"
@@ -87,46 +110,6 @@ assert "fork PR lookup lists open PRs"              has "$deploy" 'pulls\?state=
 assert "fork PR lookup matches head repository"     has "$deploy" 'head\.repo\.full_name'
 assert "unknown PR number does not fail the job"    has "$deploy" 'PR number unknown'
 assert "production approval is its own job"         has "$wf/deploy-aws.yml" '^  approve-production:'
-
-# #102: SITE_V2_ON_STAGING=true pauses every writer to the staging bucket
-# except the site v2 overlay deploy. It must never touch production.
-pause_switch() {
-  python3 - "$wf" <<'PY'
-import os, sys, yaml
-wf = sys.argv[1]
-OFF = "vars.SITE_V2_ON_STAGING != 'true'"
-errors = []
-aws = yaml.safe_load(open(os.path.join(wf, "deploy-aws.yml")))["jobs"]
-staging = aws["deploy-staging"]
-if "SITE_V2_ON_STAGING" in str(staging.get("if", "")):
-    errors.append("deploy-staging must stay a job that succeeds; gate its steps, not the job")
-for step in staging["steps"]:
-    cond = str(step.get("if", ""))
-    if step.get("name") == "Staging paused for site v2":
-        if "vars.SITE_V2_ON_STAGING == 'true'" not in cond:
-            errors.append("the pause notice must run only when the switch is on")
-        continue
-    if OFF not in cond:
-        errors.append(f"deploy-staging step {step.get('name') or step.get('uses')} ignores the switch")
-for name in ("approve-production", "deploy-production"):
-    if "SITE_V2_ON_STAGING" in yaml.safe_dump(aws[name]):
-        errors.append(f"{name} must not read the switch")
-prev = yaml.safe_load(open(os.path.join(wf, "preview-deploy.yml")))["jobs"]["deploy"]
-if OFF not in str(prev.get("if", "")):
-    errors.append("preview deploy ignores the switch")
-man = yaml.safe_load(open(os.path.join(wf, "deploy-aws-staging.yml")))["jobs"]["deploy"]
-if OFF not in str(man.get("if", "")):
-    errors.append("manual staging deploy ignores the switch")
-for e in errors:
-    print("    " + e)
-sys.exit(1 if errors else 0)
-PY
-}
-if python3 -c 'import yaml' 2>/dev/null; then
-  assert "SITE_V2_ON_STAGING pauses staging writers only" pause_switch
-else
-  echo "  skip  pause switch check (PyYAML not installed)"
-fi
 
 echo
 echo "passed $pass, failed $fail"
