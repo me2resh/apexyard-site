@@ -2402,10 +2402,11 @@ html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
   list-style: none; padding: 0; margin: 2rem 0 0;
   display: grid; grid-template-columns: 1fr; gap: 1rem;
 }
-@media (min-width: 820px) { .testimonials__list { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; } }
+/* One column below 1120px. From 1120px all cards share one row, so no card sits alone (#274). */
+@media (min-width: 1120px) { .testimonials__list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.5rem; } }
 .testimonials__list > li { display: flex; }
 .testimonials__list .testimonial {
   margin: 0; max-width: none; flex: 1; display: flex; flex-direction: column; justify-content: space-between;
   padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
 }
-.testimonials__list .testimonial blockquote { font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
+.testimonials__list .testimonial blockquote { font-size: 1.0625rem; line-height: 1.55; }
