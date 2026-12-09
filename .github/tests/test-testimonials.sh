@@ -35,6 +35,8 @@ with tempfile.TemporaryDirectory() as directory:
     html = page.read_text()
     assert '<ul class="testimonials__list">' in html and html.count('<figure class="testimonial">') == 2
     assert 'Hidden Company' not in html
+    assert 'id="testimonial-quote-1"' in html and 'id="testimonial-quote-2"' in html
+    assert '<button' not in html.split('BEGIN testimonials')[1].split('END testimonials')[0]  # no button without JS: site.js adds it
     assert script.read_bytes() == original_template
     entries[1]['credit'] = 'name'
     write(); run()
@@ -62,5 +64,11 @@ with tempfile.TemporaryDirectory() as directory:
     subprocess.run(['bash', str(root / '.github/scripts/public-tree.sh'), str(fixture), str(fixture / 'published')], check=True)
     assert not (fixture / 'published/data').exists()
     assert (fixture / 'published/index.html').read_text() == page.read_text()
+site = (root / 'site.js').read_text()
+for needle in ("'aria-controls'", "'aria-expanded'", 'Read the full quote from ', 'Show less of the quote from ', 'scrollHeight > c.p.clientHeight + 1', 'document.fonts.ready'):
+    assert needle in site, needle
+css = (root / 'site.css').read_text()
+assert '.js .testimonials__list .testimonial blockquote p.is-clamp' in css and '-webkit-line-clamp: 4' in css
+assert '.testimonial__more:focus-visible' in css
 print('testimonials: drift, shared list template, credit, validation, escaping, empty data and packaging pass')
 PY

@@ -34,7 +34,7 @@ def render(entries):
             raise ValueError(f'{label}: invalid consent_date') from error
         fields = {key: escape(value, quote=True) for key, value in entry.items()}
         credit = ', '.join(fields[key] for key in entry['credit'].split('+'))
-        figures.append(f'<figure class="testimonial"><blockquote><p>{fields["quote"]}</p></blockquote><figcaption>{credit}</figcaption></figure>')
+        figures.append(f'<figure class="testimonial"><blockquote><p id="testimonial-quote-{number}">{fields["quote"]}</p></blockquote><figcaption>{credit}</figcaption></figure>')
     if not figures:
         return ''
     body = figures[0] if len(figures) == 1 else '<ul class="testimonials__list">\n' + '\n'.join(f'<li>{figure}</li>' for figure in figures) + '\n</ul>'

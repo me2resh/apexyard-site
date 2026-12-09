@@ -2410,3 +2410,20 @@ html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
   padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
 }
 .testimonials__list .testimonial blockquote { font-size: 1.0625rem; line-height: 1.55; }
+/* Long quotes clamp to 4 lines, only when site.js runs (#276). Without it the full quote shows. */
+.js .testimonials__list .testimonial blockquote p.is-clamp {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden;
+}
+.testimonial__more {
+  align-self: flex-start; margin: .25rem 0 0; padding: .125rem .625rem; font: inherit; font-weight: 700; line-height: 1.2;
+  color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer;
+}
+.testimonial__more:hover { background: var(--line); }
+.testimonial__more:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.testimonial__more[hidden] { display: none; }
+/* An open card grows alone: the row stops stretching its neighbours. */
+.testimonials__list.has-open { align-items: start; }
+.testimonials__list.has-open > li { align-self: start; }
+@media (prefers-reduced-motion: no-preference) {
+  .testimonial__more { transition: background-color .15s ease; }
+}
