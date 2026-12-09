@@ -71,7 +71,8 @@ for needle in ("'aria-controls'", "'aria-expanded'", 'Read the full quote from '
 handler = site.split("btn.addEventListener('click', function () {")[1].split('});')[0]
 assert 'if (!card.open) measure();' in handler, 'collapse re-measures the quote'
 css = (root / 'site.css').read_text()
-assert '.js .testimonials__list .testimonial blockquote p.is-clamp' in css and '-webkit-line-clamp: 4' in css
+assert '.js .testimonials__list .testimonial blockquote p.is-clamp { max-height: calc(4 * 1.55em); overflow: hidden; }' in css
+assert 'line-clamp' not in css.split('#276')[1].split('An open card grows alone')[0], 'one ellipsis only: no browser line-clamp ellipsis'
 assert '.testimonial__more:focus-visible' in css
 print('testimonials: drift, shared list template, credit, validation, escaping, empty data and packaging pass')
 PY

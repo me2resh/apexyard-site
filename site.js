@@ -682,6 +682,7 @@
       var label = function () {
         btn.setAttribute('aria-label', (card.open ? 'Show less of the quote from ' : 'Read the full quote from ') + who);
         btn.setAttribute('aria-expanded', card.open ? 'true' : 'false');
+        btn.textContent = card.open ? 'less' : '\u2026';
       };
       label();
       btn.addEventListener('click', function () {
@@ -692,7 +693,7 @@
         /* The width may have changed while the card was open. */
         if (!card.open) measure();
       });
-      $('blockquote', fig).insertAdjacentElement('afterend', btn);
+      p.insertAdjacentElement('afterend', btn);
       p.classList.add('is-clamp');
       return card;
     }).filter(Boolean);
