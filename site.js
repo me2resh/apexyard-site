@@ -689,6 +689,8 @@
         p.classList.toggle('is-clamp', !card.open);
         label();
         list.classList.toggle('has-open', cards.some(function (c) { return c && c.open; }));
+        /* The width may have changed while the card was open. */
+        if (!card.open) measure();
       });
       $('blockquote', fig).insertAdjacentElement('afterend', btn);
       p.classList.add('is-clamp');
