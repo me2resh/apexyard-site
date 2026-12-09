@@ -67,6 +67,9 @@ with tempfile.TemporaryDirectory() as directory:
 site = (root / 'site.js').read_text()
 for needle in ("'aria-controls'", "'aria-expanded'", 'Read the full quote from ', 'Show less of the quote from ', 'scrollHeight > c.p.clientHeight + 1', 'document.fonts.ready'):
     assert needle in site, needle
+# A card collapsed after a resize must be measured again (#276 review): its button hides when the quote now fits.
+handler = site.split("btn.addEventListener('click', function () {")[1].split('});')[0]
+assert 'if (!card.open) measure();' in handler, 'collapse re-measures the quote'
 css = (root / 'site.css').read_text()
 assert '.js .testimonials__list .testimonial blockquote p.is-clamp' in css and '-webkit-line-clamp: 4' in css
 assert '.testimonial__more:focus-visible' in css
