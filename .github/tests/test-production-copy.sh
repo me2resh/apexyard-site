@@ -115,6 +115,14 @@ for path in ('/pricing', '/readiness', '/cockpit', '/gate', '/waitlist', '/apexd
 privacy = (prod / 'privacy.html').read_text()
 check('privacy.html: no Waitlist part', 'item-waitlist' not in privacy)
 check('privacy.html: no Call bookings part', 'item-calls' not in privacy)
+emails = re.search(r'<article class="legal__item" aria-labelledby="item-emails">(.*?)</article>', privacy, re.S)
+emails_text = emails.group(1) if emails else ''
+check('privacy.html: the Emails to us part is in production, with no flag', emails is not None)
+check('privacy.html: Emails to us states what, why, basis, period and rights',
+      all(s in emails_text for s in ('<dt>What</dt>', 'your email address, your name if you give it, and your message',
+                                     '<dt>Why</dt><dd>To reply to you.', 'legitimate interests',
+                                     '<dt>How long</dt><dd>12 months after our last contact with you.',
+                                     'access, correction or erasure', 'Information Commissioner')))
 check('privacy.html: meta description names no waitlist or brief',
       not re.search(r'<meta[^>]*description[^>]*(?:waitlist|brief)', privacy, re.I))
 check('privacy.html: the Brief request part stays hidden',
