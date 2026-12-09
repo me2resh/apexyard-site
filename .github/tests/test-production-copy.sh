@@ -34,7 +34,7 @@ ALL_FEATURES=build,buildpage,gate,readiness,pricing,cockpit,upcoming
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-build_tree() { # <features> <out>
+build_tree() { # <out> <features>
   bash "$root/.github/scripts/apply-features.sh" "$root" "$1.featured" "$2" >/dev/null &&
     bash "$root/.github/scripts/public-tree.sh" "$1.featured" "$1" previews.html staging-only.js install >/dev/null
 }
@@ -123,6 +123,8 @@ check('privacy.html: Emails to us states what, why, basis, period and rights',
                                      '<dt>Why</dt><dd>To reply to you.', 'legitimate interests',
                                      '<dt>How long</dt><dd>12 months after our last contact with you.',
                                      'access, correction or erasure', 'Information Commissioner')))
+check('privacy.html: Emails to us names no link that production lacks', 'Book a call' not in emails_text)
+check('privacy.html: Last updated is 9 December 2026', 'Last updated: 9 December 2026.' in privacy)
 check('privacy.html: meta description names no waitlist or brief',
       not re.search(r'<meta[^>]*description[^>]*(?:waitlist|brief)', privacy, re.I))
 check('privacy.html: the Brief request part stays hidden',
