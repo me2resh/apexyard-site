@@ -72,6 +72,7 @@ handler = site.split("btn.addEventListener('click', function () {")[1].split('})
 assert 'if (!card.open) measure();' in handler, 'collapse re-measures the quote'
 css = (root / 'site.css').read_text()
 assert '.js .testimonials__list .testimonial blockquote p.is-clamp { max-height: calc(4 * 1.55em); overflow: hidden; }' in css
+assert '.js .testimonials__list .testimonial blockquote { position: relative; max-width: 68ch; }' in css, 'the dots sit at the text edge, not the card edge'
 assert 'line-clamp' not in css.split('#276')[1].split('An open card grows alone')[0], 'one ellipsis only: no browser line-clamp ellipsis'
 assert '.testimonial__more:focus-visible' in css
 print('testimonials: drift, shared list template, credit, validation, escaping, empty data and packaging pass')
