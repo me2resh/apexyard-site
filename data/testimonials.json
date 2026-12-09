@@ -12,5 +12,13 @@
     "title": "Director of Engineering",
     "credit": "name+title",
     "consent_date": "2026-12-08"
+  },
+  {
+    "quote": "We use ApexYard for non-stop building and to rationalize our token consumption. It has reinvented our whole SDLC, and we really like the engine.",
+    "name": "Mohamed Gaber",
+    "title": "CEO",
+    "company": "Velents",
+    "credit": "name+title+company",
+    "consent_date": "2026-12-08"
   }
 ]
