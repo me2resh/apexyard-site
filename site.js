@@ -662,6 +662,53 @@
     paint();
   }
 
+  /* #276: clamp long testimonial quotes to 4 lines and add an ellipsis button.
+     Without this script the full quote shows and no button exists. */
+  (function () {
+    var list = $('.testimonials__list');
+    if (!list) return;
+    var cards = $$('.testimonial', list).map(function (fig) {
+      var p = $('blockquote p', fig);
+      var cap = $('figcaption', fig);
+      if (!p || !p.id || !cap) return null;
+      var who = cap.textContent.split(',')[0].trim();
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'testimonial__more';
+      btn.textContent = '\u2026';
+      btn.hidden = true;
+      btn.setAttribute('aria-controls', p.id);
+      var card = { p: p, btn: btn, open: false };
+      var label = function () {
+        btn.setAttribute('aria-label', (card.open ? 'Show less of the quote from ' : 'Read the full quote from ') + who);
+        btn.setAttribute('aria-expanded', card.open ? 'true' : 'false');
+        btn.textContent = card.open ? 'less' : '\u2026';
+      };
+      label();
+      btn.addEventListener('click', function () {
+        card.open = !card.open;
+        p.classList.toggle('is-clamp', !card.open);
+        label();
+        list.classList.toggle('has-open', cards.some(function (c) { return c && c.open; }));
+        /* The width may have changed while the card was open. */
+        if (!card.open) measure();
+      });
+      p.insertAdjacentElement('afterend', btn);
+      p.classList.add('is-clamp');
+      return card;
+    }).filter(Boolean);
+    var measure = function () {
+      cards.forEach(function (c) {
+        if (c.open) return;
+        c.btn.hidden = !(c.p.scrollHeight > c.p.clientHeight + 1);
+      });
+    };
+    measure();
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(list);
+    else window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  })();
+
   /* #208: expose the pure scroll-progress rule for node tests. No-op in the
      browser, where `module` is undefined. */
   if (typeof module !== 'undefined' && module.exports) {

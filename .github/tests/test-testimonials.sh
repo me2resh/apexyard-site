@@ -35,6 +35,8 @@ with tempfile.TemporaryDirectory() as directory:
     html = page.read_text()
     assert '<ul class="testimonials__list">' in html and html.count('<figure class="testimonial">') == 2
     assert 'Hidden Company' not in html
+    assert 'id="testimonial-quote-1"' in html and 'id="testimonial-quote-2"' in html
+    assert '<button' not in html.split('BEGIN testimonials')[1].split('END testimonials')[0]  # no button without JS: site.js adds it
     assert script.read_bytes() == original_template
     entries[1]['credit'] = 'name'
     write(); run()
@@ -62,5 +64,16 @@ with tempfile.TemporaryDirectory() as directory:
     subprocess.run(['bash', str(root / '.github/scripts/public-tree.sh'), str(fixture), str(fixture / 'published')], check=True)
     assert not (fixture / 'published/data').exists()
     assert (fixture / 'published/index.html').read_text() == page.read_text()
+site = (root / 'site.js').read_text()
+for needle in ("'aria-controls'", "'aria-expanded'", 'Read the full quote from ', 'Show less of the quote from ', 'scrollHeight > c.p.clientHeight + 1', 'document.fonts.ready'):
+    assert needle in site, needle
+# A card collapsed after a resize must be measured again (#276 review): its button hides when the quote now fits.
+handler = site.split("btn.addEventListener('click', function () {")[1].split('});')[0]
+assert 'if (!card.open) measure();' in handler, 'collapse re-measures the quote'
+css = (root / 'site.css').read_text()
+assert '.js .testimonials__list .testimonial blockquote p.is-clamp { max-height: calc(4 * 1.55em); overflow: hidden; }' in css
+assert '.js .testimonials__list .testimonial blockquote { position: relative; max-width: 68ch; }' in css, 'the dots sit at the text edge, not the card edge'
+assert 'line-clamp' not in css.split('#276')[1].split('An open card grows alone')[0], 'one ellipsis only: no browser line-clamp ellipsis'
+assert '.testimonial__more:focus-visible' in css
 print('testimonials: drift, shared list template, credit, validation, escaping, empty data and packaging pass')
 PY

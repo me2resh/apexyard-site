@@ -75,7 +75,7 @@ APEXYARD_REPO=/path/to/apexyard REF=v5.10.0 .github/scripts/verify-counts.sh
 
 ## Gotchas
 
-- One host: S3 and CloudFront serve both staging and production. There is no Netlify deploy. Clean URLs, response headers and the distributions live in the infrastructure repository, not here.
+- One host: S3 and CloudFront serve both staging and production. Clean URLs, response headers and the distributions live in the infrastructure repository, not here.
 - `main` has no GitHub branch protection. Do not push directly to `main`. Open a PR.
 - The pages use inline CSS, inline gtag and inline animation JS. A future Content-Security-Policy must allow `'unsafe-inline'` for script and style, or the pages must move that code to files first.
 - No coverage threshold. Shell tests passing does not mean HTML/JS is covered.

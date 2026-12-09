@@ -2402,10 +2402,32 @@ html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
   list-style: none; padding: 0; margin: 2rem 0 0;
   display: grid; grid-template-columns: 1fr; gap: 1rem;
 }
-@media (min-width: 820px) { .testimonials__list { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; } }
+/* One column below 1120px. From 1120px all cards share one row, so no card sits alone (#274). */
+@media (min-width: 1120px) { .testimonials__list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.5rem; } }
 .testimonials__list > li { display: flex; }
 .testimonials__list .testimonial {
   margin: 0; max-width: none; flex: 1; display: flex; flex-direction: column; justify-content: space-between;
   padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
 }
-.testimonials__list .testimonial blockquote { font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
+.testimonials__list .testimonial blockquote { font-size: 1.0625rem; line-height: 1.55; }
+/* Long quotes clamp to 4 lines, only when site.js runs (#276). Without it the full quote shows.
+   The clip has no browser ellipsis: the "\2026" button sits at the end of line 4 instead. */
+.js .testimonials__list .testimonial blockquote { position: relative; max-width: 68ch; }
+.js .testimonials__list .testimonial blockquote p.is-clamp { max-height: calc(4 * 1.55em); overflow: hidden; }
+.testimonial__more {
+  display: block; min-width: 2.75rem; min-height: 1.55em; margin: 0; padding: 0 .25rem; font: inherit; font-weight: 700; line-height: 1.55;
+  color: var(--ink); background: none; border: 0; border-radius: 4px; cursor: pointer; text-align: right;
+}
+/* Closed: the dots cover the end of line 4, with a fade so no letter is cut in half. */
+.testimonial__more[aria-expanded="false"] {
+  position: absolute; right: 0; bottom: 0; padding-left: 2.25rem;
+  background: linear-gradient(to right, transparent, var(--surface) 2rem);
+}
+/* Open: a short "less" under the full quote. */
+.testimonial__more[aria-expanded="true"] { margin-top: .25rem; text-align: left; font-weight: 600; color: var(--ink-2); }
+.testimonial__more:hover { text-decoration: underline; }
+.testimonial__more:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.testimonial__more[hidden] { display: none; }
+/* An open card grows alone: the row stops stretching its neighbours. */
+.testimonials__list.has-open { align-items: start; }
+.testimonials__list.has-open > li { align-self: start; }
