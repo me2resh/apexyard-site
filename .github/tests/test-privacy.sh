@@ -315,11 +315,16 @@ calls_entry_reworded() {
 }
 assert "privacy.html has the call bookings entry, with no demo" calls_entry_reworded
 assert "privacy.html has no item-demo anchor" file_lacks "$page" 'item-demo'
-assert "the call bookings article is labelled by its heading" file_has "$page" '<article class="legal__item" aria-labelledby="item-calls">'
-meta_names_brief() {
-  [ "$(grep -cF 'waitlist and brief requests' "$page")" -eq 3 ] && ! grep -Fq 'demo requests' "$page"
+# #268: production has no booking buttons, so the item carries the flags of
+# the booking pages and the production build drops it.
+assert "the call bookings article is labelled by its heading and flagged" file_has "$page" '<article class="legal__item" aria-labelledby="item-calls" data-feature="pricing readiness">'
+# #268: the three meta descriptions name only the data flows that
+# production has. Production has no waitlist and no brief form.
+meta_names_production() {
+  [ "$(grep -cF 'analytics after consent, server logs, retention and your rights.' "$page")" -eq 3 ] &&
+    ! grep -Fq 'demo requests' "$page" && ! grep -Fq 'waitlist and brief requests' "$page"
 }
-assert "the three meta descriptions name brief requests, not demo requests" meta_names_brief
+assert "the three meta descriptions name only production data flows" meta_names_production
 
 # --- #236 step 12: server logs (CloudFront access logs), for every visitor ---
 logs_entry() { awk '/id="item-logs"/,/<\/article>/' "$page"; }
