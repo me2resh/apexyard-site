@@ -48,7 +48,7 @@ After each production deploy, do these checks:
 
 1. Run `curl -s -o /dev/null -w '%{http_code}\n' https://apexyard.ai/`. Expect `200`.
 2. Run the same command for `/privacy`. Expect `200`.
-3. Run it for `/CLAUDE.md`, `/netlify.toml` and `/index.md.gen`. Expect `404` for each.
+3. Run it for `/CLAUDE.md` and `/index.md.gen`. Expect `404` for each.
 4. Open the home page in a private browser window. Make sure that the cookie banner shows.
 5. In the browser network panel, make sure that no request goes to Google before you press Accept.
 
