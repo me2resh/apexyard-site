@@ -133,7 +133,7 @@ Do not read the rule files whole. Apply the rules that match the change.
 - Shell suites use temporary folders, fake data, command stubs, and explicit pass or fail results.
 - JavaScript behavior tests use Node assertions and small DOM stubs.
 - Docs tests use `node:test` and `node:assert/strict`.
-- Write site-owned docs in ASD-STE100. Run `npm run lint:strict` in `docs-site/` after content sync.
+- Write site-owned docs in ASD-STE100. CI runs `npm run lint` in `docs-site/` in report-only mode (through `.github/scripts/build-docs.sh`). `npm run lint:strict` fails on findings, but CI does not run it.
 
 ## Known traps
 
@@ -169,7 +169,7 @@ Do not read the rule files whole. Apply the rules that match the change.
 
 - Change this section and `docs/harness-map/` in the same PR as the code that they describe.
 - Run `/harness-map refresh` when a map file is past its `stale_after` date.
-- Last verified: 2026-12-10 at dfeaf424.
+- Last verified: 2026-12-10 at 4ec8f7f2.
 
 <!-- harness-map:reference Commands	omit -->
 <!-- harness-map:end -->
