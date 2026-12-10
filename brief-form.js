@@ -17,7 +17,7 @@
     invalid: 'Enter a valid email address.',
     retry: 'We could not send the brief. Try again in a moment.',
     sending: 'Sending.',
-    done: 'Check your inbox'
+    done: 'Thank you. We will email you the brief.'
   };
 
   function endpointOf(cfg) {
