@@ -82,3 +82,97 @@ APEXYARD_REPO=/path/to/apexyard REF=v5.10.0 .github/scripts/verify-counts.sh
 - `og/package.json` is gitignored. OG render dependencies are throwaway.
 - Production AWS deploy waits on the GitHub `production` environment, through the `approve-production` job (no AWS access). Jobs that assume the AWS role must not declare `environment:`: the shared role trusts the `main` branch only. Staging deploys from `main` only (`deploy-aws.yml`, or a manual `deploy-aws-staging.yml` run from `main`).
 - PR previews (AgDR-0002, supersedes AgDR-0001): `preview-build.yml` (`pull_request`, no AWS, no secrets) uploads an artifact. `preview-deploy.yml` (`workflow_run`, default branch) validates it and syncs it to the staging bucket root (same behaviour as the old single-job preview). Never check out PR code in a job that has AWS credentials. One fixed concurrency group serves every preview.
+
+<!-- harness-map:begin -->
+<!-- Written by /harness-map. Run /harness-map refresh to update the text between the markers. People own the text outside the markers. -->
+
+## What this repo is
+
+This repo holds the public ApexYard marketing and documentation site. Root pages use static HTML, CSS, and JavaScript. A separate Astro Starlight package builds `/docs` from a pinned framework release.
+
+## Rules before you build
+
+1. Search the code for an existing helper, config reader or test fixture before you add one.
+2. Reuse existing code before you add new code. The concern index in `docs/harness-map/architecture.md` shows where each concern lives.
+Use grep to search the rule files by rule id, area or keyword: `docs/harness-map/architecture.md` and `docs/harness-map/decision-rules.md`.
+Do not read the rule files whole. Apply the rules that match the change.
+
+## Commands
+
+These commands come from the CI configuration. "unknown" means that the script found no such step in the CI configuration.
+
+- Build: `.github/scripts/build-docs.sh "$RUNNER_TEMP/site"` (source: `.github/workflows/docs-check.yml`)
+- Test: `.github/tests/test-docs-features.sh` (source: `.github/workflows/docs-check.yml`)
+- Test: `.github/scripts/*.sh .github/tests/*.sh .githooks/*-private-terms .githooks/private-terms-lib.sh og/render.sh` (source: `.github/workflows/shell-tests.yml`)
+- Lint: `shellcheck -x --source-path=SCRIPTDIR` (source: `.github/workflows/shell-tests.yml`)
+
+## Layout
+
+- Root HTML files hold product pages, comparison pages, guides, the game, and error pages.
+- Root JavaScript and CSS files provide page behavior and styles.
+- Root `*.md.gen`, `llms*.txt`, and `skill.md` provide agent content.
+- `docs-site/` holds the docs package, content map, components, styles, build scripts, and Node tests.
+- `docs/` holds decision records, the runbook, keyword guidance, reviews, screenshots, and release plans.
+- `.github/workflows/` holds checks, preview jobs, and deploy jobs.
+- `.github/scripts/` holds content generators, filters, validation, and publish helpers.
+- `.github/tests/` holds shell test suites and a CSS check helper.
+- `.github/chrome/` holds shared header and footer sources and layout exemptions.
+- `.github/evidence/` holds FAQ and comparison claim sources.
+- `.githooks/` holds local private-term guards.
+- `.claude/skills/verify/` holds the verification runner and browser sweep.
+- `data/` holds testimonial data.
+- `apexdock/` holds download pages, onboarding pages, and assets.
+- `brand/`, `fonts/`, `img/`, and `reports/` hold public assets.
+- `og/` holds social images, HTML templates, and render helpers.
+
+## Conventions
+
+- Use hand-authored HTML, CSS, and vanilla JavaScript for root pages.
+- Root scripts use browser globals and small functions. Some expose CommonJS exports for tests.
+- The root has no package manifest, application server, or database.
+- The docs package uses ES modules, Astro components, and a TypeScript content configuration.
+- Dependencies in `docs-site/package.json` use exact versions. Node must be at least 22.23.4.
+- Keep the docs sub-build separate from root page code.
+- Run ShellCheck with `-x --source-path=SCRIPTDIR` for shell changes.
+- No ESLint setup or coverage threshold is documented. TypeScript strict-mode policy: unknown.
+- Shell suites use temporary folders, fake data, command stubs, and explicit pass or fail results.
+- JavaScript behavior tests use Node assertions and small DOM stubs.
+- Docs tests use `node:test` and `node:assert/strict`.
+- Write site-owned docs in ASD-STE100. Run `npm run lint:strict` in `docs-site/` after content sync.
+
+## Known traps
+
+- Older documents describe removed behavior. Read current workflows and later decision updates.
+- `AGENTS.md` predates the docs package and some deploy changes. Its root-only stack description is incomplete.
+- Do not add a root build step to run the docs build.
+- Docs builds fetch a pinned release and install npm packages. They need network access unless sources and dependencies are available locally.
+- `APEXYARD_REPO` selects a local framework clone. Generated docs stay in ignored paths.
+- Root feature filtering treats an empty list as all off. Docs sync treats an unset list as all on.
+- Current feature names are `build`, `buildpage`, `gate`, `readiness`, `pricing`, `cockpit`, and `upcoming`.
+- Feature attributes use ANY matching. Comment regions also support `feature-all` and `feature-off`.
+- Keep feature markers outside inline scripts. Unknown names and malformed markers fail filtering.
+- Docs need feature filtering before search and navigation generation. Filtering root HTML alone is insufficient.
+- Publish through `public-tree.sh`. New public folders need an allowlist change. Never publish the checkout directly.
+- Source `docs/` holds repo documents. Built `/docs` is a separate upload.
+- Regenerate shared headers and footers with `shared-chrome.py`. Its check mode rejects drift.
+- Render testimonial data into committed HTML with `render-testimonials.py`. Do not render it during deploy.
+- Do not publish testimonial data or consent records. Respect each entry's credit level.
+- Preview deploys validate artifacts and reject fork deploys. Never run artifact code with deploy credentials.
+- Production approval is a separate job. Keep main-branch deploy jobs free of `environment:`.
+- Keep the private overlay in its one staging job. Never upload its output as an artifact or print its values.
+- `/install` needs plain text at the `install.html` key. Update `install` and its checksum record together. Production excludes it.
+- `/architecture` uses a meta refresh and canonical link. It has no repo-defined HTTP redirect.
+- Preserve the unified Markdown processor during Astro upgrades. Update compatible dependency pins together.
+- Count checks miss unfamiliar nouns and do not check department counts. Release checks require the optional network mode.
+- Root pages contain inline code. A future content security policy needs compatible directives or code extraction.
+- Load analytics only after consent. Keep public fonts self-hosted. Do not put email fields in analytics events.
+- Keep static sign-in labels and targets in step with `signinOpen`.
+- Add video-host privacy text before setting a creator video identifier.
+- Tests do not provide full browser coverage. The docs feature test skips when dependencies are absent.
+
+## Keep this map current
+
+- Change this section and `docs/harness-map/` in the same PR as the code that they describe.
+- Run `/harness-map refresh` when a map file is past its `stale_after` date.
+- Last verified: 2026-12-10 at c9e0a05a.
+<!-- harness-map:end -->
