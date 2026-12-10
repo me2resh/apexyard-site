@@ -270,4 +270,4 @@ Coverage below names the specific guard. A guard does not establish full browser
 
 ## Last verified
 
-Last verified: 2026-12-10 at c9e0a05a.
+Last verified: 2026-12-10 at dfeaf424.

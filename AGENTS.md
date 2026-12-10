@@ -97,15 +97,6 @@ This repo holds the public ApexYard marketing and documentation site. Root pages
 Use grep to search the rule files by rule id, area or keyword: `docs/harness-map/architecture.md` and `docs/harness-map/decision-rules.md`.
 Do not read the rule files whole. Apply the rules that match the change.
 
-## Commands
-
-These commands come from the CI configuration. "unknown" means that the script found no such step in the CI configuration.
-
-- Build: `.github/scripts/build-docs.sh "$RUNNER_TEMP/site"` (source: `.github/workflows/docs-check.yml`)
-- Test: `.github/tests/test-docs-features.sh` (source: `.github/workflows/docs-check.yml`)
-- Test: `.github/scripts/*.sh .github/tests/*.sh .githooks/*-private-terms .githooks/private-terms-lib.sh og/render.sh` (source: `.github/workflows/shell-tests.yml`)
-- Lint: `shellcheck -x --source-path=SCRIPTDIR` (source: `.github/workflows/shell-tests.yml`)
-
 ## Layout
 
 - Root HTML files hold product pages, comparison pages, guides, the game, and error pages.
@@ -127,6 +118,10 @@ These commands come from the CI configuration. "unknown" means that the script f
 
 ## Conventions
 
+- Run the checks that CI runs, from the repo root (from `.github/workflows/shell-tests.yml` and `docs-check.yml`):
+  - Lint: `shellcheck -x --source-path=SCRIPTDIR .github/scripts/*.sh .github/tests/*.sh .githooks/*-private-terms .githooks/private-terms-lib.sh og/render.sh`.
+  - Test: run each `.github/tests/test-*.sh` with `bash`.
+  - Docs build and test: `.github/scripts/build-docs.sh <out-dir>`, then `.github/tests/test-docs-features.sh`.
 - Use hand-authored HTML, CSS, and vanilla JavaScript for root pages.
 - Root scripts use browser globals and small functions. Some expose CommonJS exports for tests.
 - The root has no package manifest, application server, or database.
@@ -174,5 +169,7 @@ These commands come from the CI configuration. "unknown" means that the script f
 
 - Change this section and `docs/harness-map/` in the same PR as the code that they describe.
 - Run `/harness-map refresh` when a map file is past its `stale_after` date.
-- Last verified: 2026-12-10 at c9e0a05a.
+- Last verified: 2026-12-10 at dfeaf424.
+
+<!-- harness-map:reference Commands	omit -->
 <!-- harness-map:end -->
