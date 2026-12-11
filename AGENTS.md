@@ -43,7 +43,7 @@ APEXYARD_REPO=/path/to/apexyard REF=v5.10.0 .github/scripts/verify-counts.sh
 
 ## Project layout
 
-- `*.html` — public pages (`index`, `architecture`, `skills`, `how-it-works`, `game`, `404`)
+- `*.html` — public pages (`index`, `architecture`, `skills`, `how-it-works`, `404`)
 - `*.md.gen` — markdown alternates served as `/foo.md`
 - `llms.txt`, `llms-full.txt`, `skill.md` — agent-facing manifests
 - `.github/workflows/` — link-check, shell-tests, AWS staging and production deploy
@@ -99,7 +99,7 @@ Do not read the rule files whole. Apply the rules that match the change.
 
 ## Layout
 
-- Root HTML files hold product pages, comparison pages, guides, the game, and error pages.
+- Root HTML files hold product pages, comparison pages, guides, and error pages.
 - Root JavaScript and CSS files provide page behavior and styles.
 - Root `*.md.gen`, `llms*.txt`, and `skill.md` provide agent content.
 - `docs-site/` holds the docs package, content map, components, styles, build scripts, and Node tests.

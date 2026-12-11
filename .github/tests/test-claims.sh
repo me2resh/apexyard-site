@@ -51,8 +51,6 @@ TOKEN = re.compile(r"<!--\{\{HAND_LABEL\}\}-->(.*?)<!--/\{\{HAND_LABEL\}\}-->", 
 used = set()
 for path in sorted(glob.glob(os.path.join(root, "*.html"))):
     rel = os.path.basename(path)
-    if rel == "game.html":
-        continue
     text = open(path, encoding="utf-8").read()
     keys = re.findall(r'\bdata-claim\s*=\s*[\"\']([^\"\']+)[\"\']', text)
     for key in keys:
@@ -112,7 +110,7 @@ def public_texts():
     names += [os.path.join(root, n) for n in ("llms.txt", "llms-full.txt", "skill.md",
                                              "creator-brief.md", "docs-site/content-map.mjs")]
     for path in names:
-        if os.path.basename(path) == "game.html" or not os.path.isfile(path):
+        if not os.path.isfile(path):
             continue
         yield path
 

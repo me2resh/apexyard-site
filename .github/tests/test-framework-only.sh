@@ -60,7 +60,7 @@ for label, tree in (('free', free), ('all flags', full)):
     pages = [p for p in tree.rglob('*.html') if p.relative_to(tree).parts[0] not in ('docs', 'apexdock')]
     old = [p.name for p in pages if 'zero dependencies' in p.read_text() or 'legacy-legal' in p.read_text()]
     check('no page holds the old footer (' + label + '): ' + ','.join(old), not old)
-    bad = [p.name + ':' + str(p.read_text().count('<footer')) for p in pages if p.read_text().count('<footer') != 1 and p.name not in ('game.html', 'architecture.html')]
+    bad = [p.name + ':' + str(p.read_text().count('<footer')) for p in pages if p.read_text().count('<footer') != 1 and p.name not in ('architecture.html',)]
     check('every page has exactly one footer (' + label + '): ' + ','.join(bad), not bad)
 sys_exit = 1 if check.bad else 0
 print('framework-only: %d problem(s)' % check.bad)

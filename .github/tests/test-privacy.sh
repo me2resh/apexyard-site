@@ -256,7 +256,7 @@ inline_consent_identical() {
     elif [ "$(inline_consent "$f")" != "$canon" ]; then hits="$hits $(basename "$f")(differs)"
     fi
   done
-  [ "$n" -ge 4 ] || { echo "    only $n inline consent scripts"; return 1; }
+  [ "$n" -ge 3 ] || { echo "    only $n inline consent scripts"; return 1; }
   [ -z "$hits" ] || { echo "    problem in:$hits"; return 1; }
 }
 assert "inline consent scripts are identical and set ga-disable on Decline" inline_consent_identical
