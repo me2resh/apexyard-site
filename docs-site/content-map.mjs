@@ -235,7 +235,7 @@ const learn = [
             '',
             '- **Registry** (`apexyard.projects.yaml`): lists every managed project.',
             '- **Hooks** (`.claude/hooks/`): 72 shell gates. They include the merge gate, ticket-first, the secrets scan, AgDR for architecture, the migration gate, the red-CI block, branch and pull request title checks, and leak protection.',
-            '- **Rules** (`.claude/rules/`): 22 modular guides.',
+            '- **Rules** (`.claude/rules/`): 23 modular guides.',
             '- **Onboarding** (`onboarding.yaml`): company name, mission, team and tech stack.',
             '',
             '### Layer 2: Capability',

@@ -81,7 +81,7 @@ A phrase is only matched where it follows the number immediately, so the site's 
 
 ```
 $ sed -i 's/23 rule files/23 core rules/' architecture.html && APEXYARD_REPO=… REF=v5.4.0 .github/scripts/verify-counts.sh
-UNVERIFIED [rules]            architecture.html:659  "22 core rules" — no listed phrase matches
+UNVERIFIED [rules]            architecture.html:659  "23 core rules" — no listed phrase matches
 OK (with gaps): 60 count claim(s) checked and agreeing with v5.4.0,
                 but 1 unverified claim(s) above matched no listed phrase.
 ```
