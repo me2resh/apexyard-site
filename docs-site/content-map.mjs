@@ -123,7 +123,22 @@ const learn = [
         slug: 'quickstart/what-is-apexyard',
         title: 'What ApexYard is',
         description: 'Your agents use one set of rules while they work. The gate uses the same rules before a merge.',
-        parts: [{ source: 'README.md', sections: ['At a glance', 'What makes it different', 'What is inside'] }],
+        parts: [
+          {
+            // README.md at v6.1.0 puts its intro above the first heading, so a section part cannot read it.
+            // Keep this text the same as that intro when the pin moves.
+            text: [
+              'ApexYard gives your agents a team\'s process: tickets, plans, reviews, and your rules. Then it checks every pull request, and merge stays closed until a named person approves the exact commit.',
+              '',
+              '- **Before the code:** a ticket, a plan, and the rules guide the agent.',
+              '- **After the code:** an independent review runs, and merge stays closed until a named person approves the exact commit.',
+              '- **When something slips through:** the miss becomes a rule. Next time the rule guides the agent and the gate checks for it.',
+              '',
+              'The framework runs in your repo as plain Markdown and shell. You create your own ops repo from it, register your projects in one registry, and work across the portfolio from that ops repo. Claude Code is the default driver. Other coding tools can use the same rules through a small adapter.',
+            ].join('\n'),
+          },
+          { source: 'README.md', sections: ['What makes it different', 'What is inside'] },
+        ],
       },
       {
         slug: 'quickstart/governance-for-ai-coding-agents',
