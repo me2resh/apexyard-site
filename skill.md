@@ -32,16 +32,16 @@ slash commands grouped by what you are trying to do:
   `/compliance-check`, `/analytics-audit`, `/seo-audit`, `/geo-audit`,
   `/performance-audit`, `/monitoring-audit`, `/docs-audit`,
   `/mutation-test`)
-- **Move work forward** (`/start-ticket`, `/approve-merge`,
+- **Plan and track work** (`/start-ticket`, `/approve-merge`,
   `/approve-design`, `/decide`, `/idea`, `/validate-idea`, `/write-spec`,
   `/plan-initiative`, `/orbit`, `/feature`, `/bug`, `/task`, `/spike`,
   `/spike-close`, `/migration`, `/investigation`, `/tickets-batch`)
-- **See everything at once** (`/projects`, `/inbox`, `/status`, `/tasks`,
+- **See the portfolio** (`/projects`, `/inbox`, `/status`, `/tasks`,
   `/roadmap`, `/stakeholder-update`, `/agdr`)
 - **Onboard new code** (`/preflight`, `/setup`, `/handover`, `/scaffold`,
   `/extract-features`, `/feature-diagram`, `/process`, `/c4`, `/dfd`,
   `/tech-vision`, `/journey`, `/codify-rule`)
-- **Run things** (`/update`, `/split-portfolio`, `/release`, `/debug`,
+- **Run framework operations** (`/update`, `/split-portfolio`, `/release`, `/debug`,
   `/pdf`, `/fan-out`)
 
 The release line also adds `/approve-architecture`, `/challenge`, `/design-review`,

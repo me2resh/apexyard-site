@@ -1,6 +1,6 @@
 # ApexYard
 
-> Your agents write the code. Your process decides what merges.
+> Your own process decides which code written by your agents is merged.
 > ApexYard gives your agents a team's process. Then it checks every pull request against that process.
 
 <!-- feature-all:gate readiness -->ApexYard has three products and a shared layer.

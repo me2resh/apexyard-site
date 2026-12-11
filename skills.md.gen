@@ -1,18 +1,18 @@
 # ApexYard Skills
 
-> 69 slash commands grouped by what you are trying to do — not by what is under the hood. Drop into your Claude Code session inside an apexyard fork.
+> 69 slash commands grouped by what you are trying to do — not by what is under the hood. Run them in a Claude Code session inside your fork.
 
-## In plain English
+## Summary
 
-These are the commands you use inside an ApexYard fork. They are grouped by the outcome you need: check quality, move work forward, see the portfolio, onboard code, or run framework operations.
+These are the commands you use inside an ApexYard fork. They are grouped by the outcome you need: check quality, plan and track work, see the portfolio, onboard code, or run framework operations.
 
 ## What ApexYard is
 
-ApexYard ships 69 slash commands grouped under outcome headings — Keep quality high, Move work forward, See everything at once, Onboard new code, Run things.
+ApexYard ships 69 slash commands grouped under outcome headings — Keep quality high, Plan and track work, See the portfolio, Onboard new code, Run framework operations.
 
 ## What ApexYard does
 
-<!-- feature:gate -->Each `/<name>` is a structured workflow with safety rails. Checks run at the point where they matter. For example, `/approve-merge` writes a record that the merge gate verifies before the merge runs. Every skill is defined in `.claude/skills/<name>/SKILL.md`.<!-- /feature:gate -->
+<!-- feature:gate -->Each `/<name>` is a structured workflow with built-in checks. Checks run at the point where they matter. For example, `/approve-merge` writes a record that the merge gate verifies before the merge runs. Every skill is defined in `.claude/skills/<name>/SKILL.md`.<!-- /feature:gate -->
 
 ## What you need to start
 
@@ -42,12 +42,12 @@ The skills that catch mistakes before they reach customers — reviews, audits, 
 - `/docs-audit` — Diataxis docs audit (tutorials, how-to, reference, explanation).
 - `/mutation-test` — mutation-testing sensor; milestone cadence, exit-3 graceful-degrade.
 
-## Move work forward
+## Plan and track work
 
-Capture an idea, file a ticket, record a decision, approve a merge — everything that turns half-formed thoughts into shipped software.
+Capture an idea, file a ticket, record a decision and approve a merge: the skills that take work from an early idea to released software.
 
 - `/start-ticket <N> | <owner>/<repo>#<N>` — Declare an active ticket for this session so the ticket-first hook lets code edits through.
-- `/approve-merge <pr>` — Record per-PR CEO approval and merge in one turn. Only on an explicit per-PR "approved" — never on umbrella "go".
+- `/approve-merge <pr>` — Record per-PR CEO approval and merge in one turn. Only on an explicit per-PR "approved" — never on a general "go".
 - `/approve-design <pr>` — Record per-PR design-review approval for UI PRs.
 <!-- feature:gate -->- `/approve-architecture <pr>` — Record per-PR architecture-review approval so a design-artifact PR clears the architecture merge gate.<!-- /feature:gate -->
 - `/decide` — Make a technical decision and record it permanently — what you considered, what you picked, why. Required before architecture changes.
@@ -70,7 +70,7 @@ Capture an idea, file a ticket, record a decision, approve a merge — everythin
 - `/investigation` — Create an investigation ticket + live-doc for sustained root-cause work.
 - `/tickets-batch` — Bulk-file 5–20 structured tickets in one flow (shared-context Qs once, 3-Q micro-interview per ticket).
 
-## See everything at once
+## See the portfolio
 
 When you have more than one product going at the same time, the question that costs you the most is "what is waiting on me right now?"
 
@@ -87,9 +87,9 @@ When you have more than one product going at the same time, the question that co
 Fresh fork, new project handed to you, codebase you want to understand. These skills get you oriented fast — generating diagrams, feature inventories, process flows from real code instead of from memory.
 
 - `/preflight` — Check the local ApexYard environment before setup or when hooks fail. The check is read-only. It lists each FAIL and WARN row with one fix. Outside Claude Code, run `apexyard doctor`.
-- `/setup [--reset]` — First-run framework bootstrap for a new ApexYard fork. Three exchanges and the fork is configured.
+- `/setup [--reset]` — First-run framework bootstrap for a new ApexYard fork. It takes three exchanges. The skill then configures the fork.
 - `/handover <name> [path-or-url]` — Onboard an external repo into ApexYard management. Reads the target, synthesises a structured handover assessment, scores harnessability across 5 codebase dimensions.
-- `/scaffold <name> [PRD path]` — Interview the owner, sized to the project's scale, and write a validated scaffold spec. The skill then generates the project floor from that spec.
+- `/scaffold <name> [PRD path]` — Interview the owner, sized to the project's scale, and write a validated scaffold spec. The skill then generates the project scaffold from that spec.
 - `/onboard` — Guided first-run onboarding — a capability tour, the handover-vs-new-project branch, and a guided first win via a real filed ticket. The front door for a brand-new fork.
 - `/tutorial` — Replay the capability tour and full glossary any time — roles, skills, and gates plus every core term, independent of `/setup` or `/handover`.
 - `/c4` — Generate architecture diagrams (Level 1 system context + Level 2 container detail) from a project's codebase.
@@ -103,7 +103,7 @@ Fresh fork, new project handed to you, codebase you want to understand. These sk
 
 ## Added in the v5.5 release line
 
-These commands are part of the current 69-skill framework surface:
+These commands are part of the current set of 69 skills:
 
 - `/approve-architecture` — record approval for an architecture review.
 - `/challenge` — challenge a plan or decision before implementation.
@@ -118,9 +118,9 @@ These commands are part of the current 69-skill framework surface:
 - `/tutorial` — create a guided walkthrough for a workflow.
 - `/walking-skeleton` — define the smallest end-to-end path through a feature.
 
-## Run things
+## Run framework operations
 
-Sync the framework, parallelise independent work, cut a release, debug something hairy, share a PDF with a non-technical stakeholder.
+Sync the framework, parallelise independent work, cut a release, debug an issue whose cause is not obvious, share a PDF with a non-technical stakeholder.
 
 - `/update [--dry-run] [--rebase]` — Sync the ApexYard fork with upstream. Previews pending commits, creates a sync branch, merges or rebases, walks per-file conflicts.
 - `/split-portfolio [--verify] [--dry-run]` — Migrate from single-fork to split-portfolio mode (public framework + private portfolio).

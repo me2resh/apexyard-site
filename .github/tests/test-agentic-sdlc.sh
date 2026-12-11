@@ -16,7 +16,7 @@ fail_msg() { printf 'FAIL  %s\n' "$1"; fail=1; }
 page="$root/agentic-sdlc.html"
 md="$root/agentic-sdlc.md.gen"
 
-if [ -f "$page" ] && grep -Fq '<h1 id="page-h">Same life cycle. Different hands.</h1>' "$page"; then
+if [ -f "$page" ] && grep -Fq '<h1 id="page-h">The software life cycle with AI agents</h1>' "$page"; then
   pass "page exists with the H1"
 else
   fail_msg "page missing or H1 changed"

@@ -14,7 +14,7 @@ ApexYard adds review, guardrails and process to each change your agents make.
 
 Install the CLI. Run `/setup` in your project. The walkthrough below is a narrative; the install steps live on the [home page](https://apexyard.ai/index.md).
 
-## The shape of a day with ApexYard
+## One working day with ApexYard
 
 You are building software with an AI coding assistant. You may work alone or with contractors. You need a repeatable way to review changes, prepare releases, and keep decisions available after the work is complete.
 
@@ -32,7 +32,7 @@ You can start with one view instead of searching across several repositories and
 
 You choose the highest-priority item and continue the work in the coding assistant.
 
-## Mid-morning — the AI writes, the framework reviews
+## Mid-morning — the framework reviews the AI's code
 
 You describe the change. The AI writes the code. ApexYard records the ticket that authorises the edit.
 
@@ -70,9 +70,9 @@ You run the check again. The report now shows the release criteria as complete.
 
 > **What is new here:** release checks surface gaps before deployment instead of after users report them.
 
-## End of day — nothing gets lost
+## End of day — the record of the day's work
 
-You finish the day. The framework records the work that matters.
+You finish the day. The framework keeps a record of the work.
 
 Technical decisions are stored with their reasons. Reviews, launch checks, approvals, and contractor changes remain part of the project history.
 
@@ -84,15 +84,15 @@ At the end of the week, you request a stakeholder update. It summarises recorded
 
 ## What you do not have to do
 
-You do not have to remember to run a code review. You do not have to remember to check security. You do not have to remember to plan a rollback before a database change. You do not have to remember to record the reason for a decision.
+You do not have to remember to run a code review, check security, plan a rollback before a database change or record the reason for a decision.
 
 The framework runs the controls. You make product decisions, set priorities, and accept trade-offs. The engineering process that surrounds every change happens whether you remember it or not.
 
-That is the point. You get the engineering rigor without becoming an engineer. Your team — if you have one — stays small and stays fast. Your work ships under the same kind of process a 30-person team would have. And nothing gets lost.
+You get a rigorous engineering process without becoming an engineer. Your team, if you have one, can stay small and work quickly. Your work is released under the same kind of process that a 30-person team has, and the framework keeps the records.
 
-## Start your first day
+## How to start
 
-Install the CLI. Run `/setup` in your project. Start your first day.
+Install the CLI, then run `/setup` in your project.
 
 <!-- feature:gate -->Start free with the open-source framework. Add the Gate when your team needs proof of each approval.<!-- /feature:gate -->
 

@@ -58,10 +58,10 @@ assert "the key uses the primary key style" file_has "$js" "a.className = 'key k
 assert "site.css styles the small key" file_has "$root/site.css" '.key--sm { min-height: 2.75rem;'
 
 # --- The section: cover, list, promise ---
-assert "the title is unchanged" has 'Make the case to your team</h2>'
+assert "the title is unchanged" has 'The ApexYard brief for your team</h2>'
 assert "the lede is unchanged" has '<p class="section__lede">Get the ApexYard brief by email. Read it, then share it.</p>'
 assert "the cover has its alt text" \
-  has 'alt="Page 1 of the ApexYard brief: AI can build quickly. Shipping safely needs a system."'
+  has 'alt="Page 1 of the ApexYard brief. The heading says that AI agents can write code quickly and that releasing it safely needs a defined process."'
 assert "the cover has its caption" has '<figcaption>PDF &middot; 3 pages &middot; December 2026</figcaption>'
 cover_files() {
   local w e
