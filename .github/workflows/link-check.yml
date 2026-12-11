@@ -42,8 +42,6 @@ jobs:
           # uploads the second. They are not local files, so they're
           # excluded. me2resh.com (author's blog, up; CI-flaky 301) is excluded.
           # Verified locally: 97 OK / 0 errors / 64 excluded.
-          # #268: apexscript.com asks for a login (HTTP 401) until its public
-          # launch. Remove its exclude when the site is public.
           args: >-
             --no-progress
             --verbose
@@ -54,7 +52,6 @@ jobs:
             --exclude "/(skills|architecture|how-it-works|pricing|docs|privacy)(\.md)?$"
             --exclude "/(index|architecture|skills|how-it-works)\.md$"
             --exclude "https?://(www\.)?me2resh\.com"
-            --exclude "^https://apexscript\.com/?$"
             "*.html"
             "*.md"
           fail: true

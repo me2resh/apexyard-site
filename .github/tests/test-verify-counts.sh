@@ -217,6 +217,21 @@ commit_site "$site"
 res=$(run_case "$site"); rc="${res%%|*}"; out="${res#*|}"
 if [ "$rc" = 1 ]; then ok "a stale count elsewhere under docs/ is still caught"; else bad "a stale count elsewhere under docs/ is still caught" "got $rc: $out"; fi
 
+# --- case 6c: dated review records under docs/reviews/ are not site claims --
+# A review record states the counts of its own date. The scan must skip it. The
+# unsafe half: a stale count in a live page must still fail.
+site=$(new_site site-reviews)
+mkdir -p "$site/docs/reviews"
+printf '<p>2 slash commands</p>\n' > "$site/index.html"
+printf -- '- Current counts: 49 hooks, 7 slash commands.\n' > "$site/docs/reviews/GH-1-x.md"
+commit_site "$site"
+res=$(run_case "$site"); rc="${res%%|*}"; out="${res#*|}"
+if [ "$rc" = 0 ]; then ok "stale counts in docs/reviews/ do not fail the run"; else bad "stale counts in docs/reviews/ do not fail the run" "got $rc: $out"; fi
+printf '<p>7 slash commands</p>\n' > "$site/index.html"
+commit_site "$site"
+res=$(run_case "$site"); rc="${res%%|*}"; out="${res#*|}"
+if [ "$rc" = 1 ]; then ok "a stale count on a live page is still caught"; else bad "a stale count on a live page is still caught" "got $rc: $out"; fi
+
 # --- case 7: cannot derive -> refuse (exit 2), never guess ------------------
 site=$(new_site site-clean2)
 printf '<p>2 slash commands</p>\n' > "$site/index.html"

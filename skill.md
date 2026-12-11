@@ -24,32 +24,33 @@ organisation. <!-- feature:readiness -->Three<!-- /feature:readiness --><!-- fea
 
 Persistent decision-log across every managed project; strict merge gates
 (code-reviewer agent + per-PR CEO approval); evidence-grounded review records;
-cross-harness quality regression; split issue and review tracker hosts; and 69
+cross-harness quality regression; split issue and review tracker hosts; and 76
 slash commands, grouped by the task you want to do:
 
 - **Keep quality high** (`/code-review`, `/security-review`, `/audit-deps`,
   `/launch-check`, `/threat-model`, `/accessibility-audit`,
   `/compliance-check`, `/analytics-audit`, `/seo-audit`, `/geo-audit`,
   `/performance-audit`, `/monitoring-audit`, `/docs-audit`,
-  `/mutation-test`)
+  `/mutation-test`, `/explain-pr`, `/works-check`)
 - **Plan and track work** (`/start-ticket`, `/approve-merge`,
   `/approve-design`, `/decide`, `/idea`, `/validate-idea`, `/write-spec`,
   `/plan-initiative`, `/orbit`, `/feature`, `/bug`, `/task`, `/spike`,
-  `/spike-close`, `/migration`, `/investigation`, `/tickets-batch`)
+  `/migration`, `/investigation`, `/tech-design`, `/drive-to-green`,
+  `/approve-window`, `/convoy`)
 - **See the portfolio** (`/projects`, `/inbox`, `/status`, `/tasks`,
-  `/roadmap`, `/stakeholder-update`, `/agdr`)
+  `/roadmap`, `/stakeholder-update`, `/agdr`, `/pr-status`)
 - **Onboard new code** (`/preflight`, `/setup`, `/handover`, `/scaffold`,
   `/extract-features`, `/feature-diagram`, `/process`, `/c4`, `/dfd`,
-  `/tech-vision`, `/journey`, `/codify-rule`)
+  `/tech-vision`, `/journey`, `/codify-rule`, `/harness-map`)
 - **Run framework operations** (`/update`, `/split-portfolio`, `/release`, `/debug`,
-  `/pdf`, `/fan-out`)
+  `/pdf`, `/fan-out`, `/verify`, `/bulk-reader`)
 
 The release line also adds `/approve-architecture`, `/challenge`, `/design-review`,
-`/design-sync`, `/eval-agents`, `/onboard`, `/prototype`, `/prototype-close`,
+`/design-sync`, `/eval-agents`, `/onboard`, `/prototype`,
 `/release-sync`, `/report-apexyard-bug`, `/request-apexyard-feature`,
 `/tutorial`, and `/walking-skeleton`.
 
-66 shell hooks enforce SDLC rules mechanically — ticket-first, <!-- feature:gate -->migration
+72 shell hooks enforce SDLC rules mechanically — ticket-first, <!-- feature:gate -->migration
 gate, two-marker merge gate, red-CI block, <!-- /feature:gate -->secrets scanning, branch / PR
 title validation, decision-record-required-for-architecture, upstream-drift
 banner, leak protection. 20 role definitions activate on triggers (label,
