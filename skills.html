@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="me2resh">
 <meta name="copyright" content="&copy; 2026 ApexYard &#183; MIT">
-<meta name="description" content="ApexYard ships 69 active slash commands across audits, tickets, architecture, decisions, portfolio, and framework ops. Drop into any Claude Code session.">
+<meta name="description" content="ApexYard ships 69 active slash commands across audits, tickets, architecture, decisions, portfolio, and framework ops. Run them in a Claude Code session inside your fork.">
 <link rel="canonical" href="https://apexyard.ai/skills">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -34,7 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://apexyard.ai/skills">
 <meta name="twitter:title" content="Skills: 69 active slash commands | ApexYard">
-<meta name="twitter:description" content="The full ApexYard slash-command surface  -  69 active skills, what each one does, and how to invoke it.">
+<meta name="twitter:description" content="All 69 active ApexYard skills: what each one does and how to invoke it.">
 <meta name="twitter:image" content="https://apexyard.ai/og/skills.png">
 
 <!-- Structured data: BreadcrumbList -->
@@ -575,28 +575,28 @@ main {
       </div>
       <h1>Skills</h1>
       <p class="tagline" style="border-left: 3px solid var(--accent); padding-left: 1rem; margin-bottom: 1rem; background: var(--paper-2); padding: 0.75rem 1rem; font-weight: 500;">
-        <strong>In plain English:</strong> these are the commands you use inside an ApexYard fork. They are grouped by the outcome you need: check quality, move work forward, see the portfolio, onboard code, or run framework operations.
+        <strong>Summary:</strong> these are the commands you use inside an ApexYard fork. They are grouped by the outcome you need: check quality, plan and track work, see the portfolio, onboard code, or run framework operations.
       </p>
       <p class="tagline" id="ai-lead">
         <strong>What ApexYard is</strong> ApexYard ships 69 slash commands grouped by outcome.
-<!-- feature-all:gate -->        <strong>What ApexYard does</strong> Each <code>/&lt;name&gt;</code> is a structured workflow with safety rails. For example, <code>/approve-merge</code> writes a record that the merge gate verifies before the merge runs.
+<!-- feature-all:gate -->        <strong>What ApexYard does</strong> Each <code>/&lt;name&gt;</code> is a structured workflow with built-in checks. For example, <code>/approve-merge</code> writes a record that the merge gate verifies before the merge runs.
 <!-- /feature-all:gate -->
-<!-- feature-off:gate -->        <strong>What ApexYard does</strong> Each <code>/&lt;name&gt;</code> is a structured workflow with safety rails. For example, <code>/approve-merge</code> writes a record that the merge checkpoint verifies before the merge runs.
+<!-- feature-off:gate -->        <strong>What ApexYard does</strong> Each <code>/&lt;name&gt;</code> is a structured workflow with built-in checks. For example, <code>/approve-merge</code> writes a record that the merge checkpoint verifies before the merge runs.
 <!-- /feature-off:gate -->
         <strong>What you need to start</strong> Run <code>/setup</code> in a fork, then use the command that matches your next task. Every skill is defined in <code>.claude/skills/&lt;name&gt;/SKILL.md</code>.
       </p>
       <p class="meta">
-        New here? Start with <a href="#onboard"><code>/setup</code></a> on a fresh fork, then
+        To start, run <a href="#onboard"><code>/setup</code></a> on a new fork, then
         <a href="#move"><code>/feature</code></a> or <a href="#move"><code>/idea</code></a> to capture work,
-        then <a href="#quality"><code>/code-review</code></a> + <a href="#move"><code>/approve-merge</code></a>
+        then <a href="#quality"><code>/code-review</code></a> and <a href="#move"><code>/approve-merge</code></a>
         when a PR is ready to ship.
       </p>
       <nav class="toc" aria-label="Sections">
         <a href="#quality">keep quality high</a>
-        <a href="#move">move work forward</a>
-        <a href="#see">see everything at once</a>
+        <a href="#move">plan and track work</a>
+        <a href="#see">see the portfolio</a>
         <a href="#onboard">onboard new code</a>
-        <a href="#run">run things</a>
+        <a href="#run">run framework operations</a>
       </nav>
     </div>
   </section>
@@ -609,7 +609,7 @@ main {
   <section class="section skills-sec sec t-deep" id="quality" data-side="l">
 <div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <h2>Keep quality high</h2>
-    <p class="section__intro">The skills that catch mistakes before they reach customers  -  reviews, audits, security checks. Run <code>/launch-check</code> at milestone boundaries for the full sweep; the individual audits below are the deep-dive companions.</p>
+    <p class="section__intro">The skills that catch mistakes before they reach customers  -  reviews, audits, security checks. Run <code>/launch-check</code> at milestone boundaries for the full audit; each individual audit below covers one area in more depth.</p>
 
     <article class="skill">
       <header class="skill__head">
@@ -640,9 +640,9 @@ main {
         <code class="skill__name">/launch-check</code>
         <code class="skill__args">[project-path]</code>
       </header>
-<!-- feature-all:readiness -->      <p class="skill__desc">Production readiness audit  -  multi-dimension sweep (security, accessibility, compliance, analytics, SEO, performance, monitoring, docs) with a scored go / conditional-go / no-go verdict. Use at milestone boundaries, not on every PR.</p>
+<!-- feature-all:readiness -->      <p class="skill__desc">Production readiness audit  -  a check across several areas (security, accessibility, compliance, analytics, SEO, performance, monitoring, docs) with a scored go / conditional-go / no-go verdict. Use at milestone boundaries, not on every PR.</p>
 <!-- /feature-all:readiness -->
-<!-- feature-off:readiness -->      <p class="skill__desc">Production preparation audit  -  multi-dimension sweep (security, accessibility, compliance, analytics, SEO, performance, monitoring, docs) with a scored go / conditional-go / no-go verdict. Use at milestone boundaries, not on every PR.</p>
+<!-- feature-off:readiness -->      <p class="skill__desc">Production preparation audit  -  a check across several areas (security, accessibility, compliance, analytics, SEO, performance, monitoring, docs) with a scored go / conditional-go / no-go verdict. Use at milestone boundaries, not on every PR.</p>
 <!-- /feature-off:readiness -->
     </article>
 
@@ -651,7 +651,7 @@ main {
         <code class="skill__name">/threat-model</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">Threat-modelling exercise across six attack categories  -  spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. Surfaces where your system is exposed before someone finds out the hard way.</p>
+      <p class="skill__desc">Threat-modelling exercise across six attack categories  -  spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. Identifies where your system is exposed before it leads to an incident.</p>
     </article>
 
     <article class="skill">
@@ -659,7 +659,7 @@ main {
         <code class="skill__name">/accessibility-audit</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">Comprehensive WCAG 2.1 AA accessibility audit  -  perceivable, operable, understandable, and robust criteria across the codebase.</p>
+      <p class="skill__desc">WCAG 2.1 AA accessibility audit  -  perceivable, operable, understandable, and robust criteria across the codebase.</p>
     </article>
 
     <article class="skill">
@@ -738,8 +738,8 @@ main {
 
   <section class="section skills-sec sec t-dark" id="move" data-side="r">
 <div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
-    <h2>Move work forward</h2>
-    <p class="section__intro">Capture an idea, file a ticket, record a decision, approve a merge  -  everything that turns half-formed thoughts into shipped software.</p>
+    <h2>Plan and track work</h2>
+    <p class="section__intro">Capture an idea, file a ticket, record a decision and approve a merge: the skills that take work from an early idea to released software.</p>
 
     <article class="skill">
       <header class="skill__head">
@@ -754,7 +754,7 @@ main {
         <code class="skill__name">/approve-merge</code>
         <code class="skill__args">&lt;pr-number&gt; [--no-merge]</code>
       </header>
-      <p class="skill__desc">Record per-PR CEO approval and merge the PR in a single turn. ONLY invoke on an explicit user message that names the PR and says "approved" / "merge" / "ship it"  -  never on an umbrella "go" / "continue". The marker is structured (<code>sha=</code>, <code>approved_by=user</code>, <code>skill_version=2</code>) so a raw <code>echo</code> bypass is mechanically rejected.</p>
+      <p class="skill__desc">Record per-PR CEO approval and merge the PR in a single turn. ONLY invoke on an explicit user message that names the PR and says "approved" / "merge" / "ship it"  -  never on a general "go" / "continue". The marker is structured (<code>sha=</code>, <code>approved_by=user</code>, <code>skill_version=2</code>) so a raw <code>echo</code> bypass is mechanically rejected.</p>
     </article>
 
     <article class="skill">
@@ -773,7 +773,7 @@ main {
         <code class="skill__name">/decide</code>
         <code class="skill__args">&lt;what you are deciding&gt;</code>
       </header>
-      <p class="skill__desc">Make a technical decision with structured reasoning and record it permanently  -  what you considered, what you picked, and why. Use when choosing between libraries, frameworks, implementation approaches, or architectural patterns; the record means the next person (or future you) does not have to re-litigate the call.</p>
+      <p class="skill__desc">Make a technical decision with structured reasoning and record it permanently  -  what you considered, what you picked, and why. Use when choosing between libraries, frameworks, implementation approaches, or architectural patterns; the record means the next person, or you at a later date, does not have to debate the decision again.</p>
     </article>
 
     <article class="skill">
@@ -789,9 +789,9 @@ main {
         <code class="skill__name">/validate-idea</code>
         <code class="skill__args">&lt;IDEA-NNN | project-name | free-form description&gt;</code>
       </header>
-<!-- feature-all:gate -->      <p class="skill__desc">Lightweight 5-question idea validation. Sits between <code>/idea</code> and <code>/write-spec</code> as a 10-minute gate that catches "this is not worth speccing" without heavyweight strategy ceremony.</p>
+<!-- feature-all:gate -->      <p class="skill__desc">Lightweight 5-question idea validation. Sits between <code>/idea</code> and <code>/write-spec</code> as a 10-minute gate that catches "this is not worth speccing" without a long strategy process.</p>
 <!-- /feature-all:gate -->
-<!-- feature-off:gate -->      <p class="skill__desc">Lightweight 5-question idea validation. Sits between <code>/idea</code> and <code>/write-spec</code> as a 10-minute checkpoint that catches "this is not worth speccing" without heavyweight strategy ceremony.</p>
+<!-- feature-off:gate -->      <p class="skill__desc">Lightweight 5-question idea validation. Sits between <code>/idea</code> and <code>/write-spec</code> as a 10-minute checkpoint that catches "this is not worth speccing" without a long strategy process.</p>
 <!-- /feature-off:gate -->
     </article>
 
@@ -859,7 +859,7 @@ main {
         <code class="skill__name">/investigation</code>
         <code class="skill__args">&lt;short title&gt;</code>
       </header>
-      <p class="skill__desc">Create a structured investigation ticket + live-doc for sustained root-cause work  -  incident retros, bug archaeology, regression hunts, performance mysteries, competitive analyses. Distinct from <code>/spike</code> (forward-looking hypothesis with a budget) and <code>/bug</code> (immediate-fix). Closes when every follow-up action lands, not on PR merge.</p>
+      <p class="skill__desc">Create a structured investigation ticket + live-doc for sustained root-cause work  -  incident retrospectives, tracing a bug's history, finding the cause of a regression, unexplained performance problems, competitive analyses. Distinct from <code>/spike</code> (forward-looking hypothesis with a budget) and <code>/bug</code> (immediate-fix). It stays open until every follow-up action is complete. Merging the pull request does not close it.</p>
     </article>
 
     <article class="skill">
@@ -875,7 +875,7 @@ main {
         <code class="skill__name">/plan-initiative</code>
         <code class="skill__args">[&lt;initiative-name&gt;]</code>
       </header>
-      <p class="skill__desc">Decompose a quarter-shape initiative into milestones and tasks with dependency-aware sequencing. Walks you from initiative-level goal through a per-milestone Socratic interview, computes a topo-sorted recommended sequence, and optionally files each milestone as a feature-shape ticket with <code>blocks</code> / <code>blocked by</code> cross-refs already wired.</p>
+      <p class="skill__desc">Decompose a quarter-shape initiative into milestones and tasks with dependency-aware sequencing. Asks for the initiative-level goal, runs a Socratic interview for each milestone, computes a topo-sorted recommended sequence, and optionally files each milestone as a feature-shape ticket with its <code>blocks</code> / <code>blocked by</code> cross-references already set.</p>
     </article>
 
     <article class="skill">
@@ -889,7 +889,7 @@ main {
 
   <section class="section skills-sec sec t-panel" id="see" data-side="l">
 <div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
-    <h2>See everything at once</h2>
+    <h2>See the portfolio</h2>
     <p class="section__intro">When you manage more than one project, these skills show what needs your attention without requiring a separate search in every repository.</p>
 
     <article class="skill">
@@ -899,7 +899,7 @@ main {
 
     <article class="skill">
       <header class="skill__head"><code class="skill__name">/inbox</code></header>
-      <p class="skill__desc">List items that need your attention across managed projects: pull requests, assigned issues, comments, and blockers. Use it to triage the day.</p>
+      <p class="skill__desc">List items that need your attention across managed projects: pull requests, assigned issues, comments, and blockers. Use it to decide which items to handle first each day.</p>
     </article>
 
     <article class="skill">
@@ -952,7 +952,7 @@ main {
         <code class="skill__name">/setup</code>
         <code class="skill__args">[--reset]</code>
       </header>
-      <p class="skill__desc">First-run framework bootstrap for a new ApexYard fork. Three exchanges  -  describe your stack, accept defaults, customize  -  and the fork is configured. Re-run anytime to update.</p>
+      <p class="skill__desc">First-run framework bootstrap for a new ApexYard fork. It takes three exchanges: you describe your stack, accept the defaults and customise. The skill then configures the fork. Run it again at any time to update.</p>
     </article>
 
     <article class="skill">
@@ -968,7 +968,7 @@ main {
         <code class="skill__name">/scaffold</code>
         <code class="skill__args">&lt;name&gt; [PRD path]</code>
       </header>
-      <p class="skill__desc">Interview the owner, sized to the project's scale, and write a validated scaffold spec. The skill then generates the project floor from that spec. The interview asks for the host first.</p>
+      <p class="skill__desc">Interview the owner, sized to the project's scale, and write a validated scaffold spec. The skill then generates the project scaffold from that spec. The interview asks for the host first.</p>
     </article>
 
     <article class="skill">
@@ -1024,7 +1024,7 @@ main {
         <code class="skill__name">/feature-diagram</code>
         <code class="skill__args">&lt;feature-slug&gt;</code>
       </header>
-      <p class="skill__desc">Per-feature Mermaid flowchart showing the routes, models, jobs, and screens that participate in one feature. Consumes the inventory from <code>/extract-features</code>  -  different lens (per-feature slice) on the same codebase as <code>/c4</code> (system topology) and <code>/dfd</code> (data flows).</p>
+      <p class="skill__desc">Per-feature Mermaid flowchart showing the routes, models, jobs, and screens that participate in one feature. Uses the inventory from <code>/extract-features</code>. It gives a per-feature view of the same codebase that <code>/c4</code> shows as system topology and <code>/dfd</code> shows as data flows.</p>
     </article>
 
     <article class="skill">
@@ -1041,8 +1041,8 @@ main {
 
   <section class="section skills-sec sec t-dark" id="run" data-side="l">
 <div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
-    <h2>Run things</h2>
-    <p class="section__intro">Sync the framework when there is an update, parallelise independent work, cut a release, debug something hairy, share a PDF with a non-technical stakeholder.</p>
+    <h2>Run framework operations</h2>
+    <p class="section__intro">Sync the framework when there is an update, parallelise independent work, cut a release, debug an issue whose cause is not obvious, share a PDF with a non-technical stakeholder.</p>
 
     <article class="skill">
       <header class="skill__head">
@@ -1096,7 +1096,7 @@ main {
   <section class="cta-close sec t-panel" aria-label="Closing call to action" data-side="r">
 <div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <div class="cta-close__inner">
-      <p class="cta-close__lede"><strong>Try these in your own fork.</strong><br>Three quickstart steps and every skill above is ready to use in your next Claude Code session.</p>
+      <p class="cta-close__lede"><strong>Try these in your own fork.</strong><br>After the three quickstart steps, every skill above is ready to use in your next Claude Code session.</p>
       <div class="cta-close__actions">
         <a class="cta-close__btn cta-close__btn--primary" href="/#quickstart">Quickstart: install and <code>/setup</code> &rarr;</a>
         <a class="cta-close__btn" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">View on GitHub &#8599;</a>
@@ -1108,7 +1108,7 @@ main {
   <section class="section skills-sec sec t-deep" id="recent" data-side="l">
 <div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <h2>Added in the v5.5 release line</h2>
-    <p class="section__intro">These commands are part of the current 69-skill framework surface.</p>
+    <p class="section__intro">These commands are part of the current set of 69 skills.</p>
 
 <!-- feature-all:gate -->    <article class="skill"><header class="skill__head"><code class="skill__name">/approve-architecture</code><code class="skill__args">&lt;pr-number&gt;</code></header><p class="skill__desc">Record approval for an architecture review before the merge gate can proceed.</p></article>
 <!-- /feature-all:gate -->

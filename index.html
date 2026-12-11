@@ -111,8 +111,8 @@
   <section class="hero hero--crew is-playing" id="hero" data-run="clean" aria-labelledby="hero-title">
     <div class="wrap hero-crew">
       <div class="hero-crew__copy">
-        <p class="hero-crew__ask">An agent wrote it. Who approved it?</p>
-        <h1 id="hero-title"><span class="hero-crew__line">Your agents build.</span> <span class="hero-crew__line"><!-- feature:gate -->The gate decides what ships.<!-- /feature:gate --><!-- feature-off:gate -->Your rules guide every change.<!-- /feature-off:gate --></span></h1>
+        <p class="hero-crew__ask">Named approval for agent-written code</p>
+        <h1 id="hero-title"><span class="hero-crew__line"><!-- feature:gate -->The gate decides which changes from your agents are merged<!-- /feature:gate --><!-- feature-off:gate -->Your team's rules guide every change your agents make<!-- /feature-off:gate --></span></h1>
         <p class="hero__sub hero-crew__lede">Use AI coding agents with a controlled engineering process.</p>
         <p class="hero-crew__record">Each merge needs a passing check and the approval of a person your team names.</p>
         <div class="hero__actions">
@@ -273,7 +273,7 @@
     </div>
     <div class="wrap hero-crew__fine">
       <p class="hero__hint" data-feature="pricing"><!--{{PLAN_HINT}}--><!--/{{PLAN_HINT}}--></p>
-      <p class="hero__works">Agent agnostic. Works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.</p>
+      <p class="hero__works">ApexYard works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.</p>
       <!-- #236: the marks come from simple-icons (see README). The sentence above names each tool, so the row is hidden from assistive technology. Codex shows the official OpenAI Blossom as an unmodified image (#242). omp has no mark, so the row shows its name only. -->
       <ul class="harness" aria-hidden="true">
         <li><span class="harness__mark harness__mark--claudecode"></span>Claude Code</li>
@@ -290,8 +290,8 @@
   <section data-feature="gate readiness" class="section one-rule sec t-deep" id="product" aria-labelledby="one-rule-title" data-side="l">
 <div class="rail" aria-hidden="true"></div>
     <div class="wrap" id="how-it-works">
-      <h2 class="section__title" id="one-rule-title"><span class="stn" aria-hidden="true"></span>One process, three places</h2>
-<!-- feature-all:build gate readiness -->      <p class="section__lede" data-feature="build gate readiness">Keel is your team's rules and context. Build, the Gate and Readiness all work from it. A miss comes back as a new rule.</p><!-- /feature-all:build gate readiness -->
+      <h2 class="section__title" id="one-rule-title"><span class="stn" aria-hidden="true"></span>How your rules are used</h2>
+<!-- feature-all:build gate readiness -->      <p class="section__lede" data-feature="build gate readiness">Keel is your team's rules and context. Build, the Gate and Readiness all work from it. A miss found in review becomes a new rule.</p><!-- /feature-all:build gate readiness -->
       <figure class="keel keel--flow" data-keel="flow" aria-labelledby="home-keel-cap">
         <div class="kf" aria-hidden="true">
           <div data-feature="build" class="kf__node kf__node--build" data-node="build">
@@ -337,7 +337,7 @@
 <!-- feature-all:build gate readiness -->        <figcaption class="visually-hidden" id="home-keel-cap">Build, the Gate and Readiness sit in one row, joined by arrows. Keel sits below the Gate. A change goes from Build to the Gate. The Gate stops it. Review feedback goes down to Keel. The miss becomes a new rule in Keel after human approval. Approved rules go back to Build for the next change. The next change passes the Gate. Readiness measures each repository against the same rules.</figcaption><!-- /feature-all:build gate readiness -->
       </figure>
       <p class="one-rule__links" data-feature="build gate readiness"><a data-feature="buildpage" href="/build">About Build</a> <a data-feature="gate" href="/gate">About Gate</a> <a data-feature="readiness" href="/readiness">About Readiness</a></p>
-      <p class="one-rule__base">Underneath: Keel, one evidence store and one dashboard.</p>
+      <p class="one-rule__base">The products share Keel, one evidence store and one dashboard.</p>
     </div>
   </section>
 
@@ -384,7 +384,7 @@
     <div class="wrap oss" id="install">
       <div class="oss__text">
         <h2 class="section__title oss__title" id="oss-title" data-feature="build"><span class="stn" aria-hidden="true"></span><picture class="oss__avatar"><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="32px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="32px" width="32" height="32" alt="" aria-hidden="true" loading="lazy" decoding="async"></picture>Install ApexYard</h2>
-        <p class="section__lede">Open source. MIT. Free to use.</p>
+        <p class="section__lede">ApexYard is open source under the MIT licence and free to use.</p>
         <p class="oss__paid" data-feature="gate readiness pricing">The hosted parts are paid. Every rule, hook and review agent is a plain file you can read, change or remove.</p>
       </div>
       <div id="quickstart" class="install">
@@ -426,7 +426,7 @@
           <div class="faq__meta"><span class="faq__who"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hakim-48.avif 48w, /img/crew/av-hakim-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-hakim-48.webp 48w, /img/crew/av-hakim-96.webp 96w" sizes="28px"><img src="/img/crew/av-hakim-96.png" srcset="/img/crew/av-hakim-48.png 48w, /img/crew/av-hakim-96.png 96w" sizes="28px" width="28" height="28" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag">YOUR CODE</span></span><span class="faq__pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never goes to ApexYard</span></div>
           <h3 class="faq__qtext">What can it see, and what leaves my machine?</h3>
           <p class="faq__atext">It runs inside your coding agent, on your machine, and only in the repositories you bring in. It reaches GitHub or GitLab with your own login. It sends nothing to ApexYard while it runs. Your agent still talks to its own model provider, as it does today.</p>
-          <p class="faq__more"><a href="/docs/quickstart/architecture">See where each part lives<span aria-hidden="true"> &rarr;</span></a></p>
+          <p class="faq__more"><a href="/docs/quickstart/architecture">See where each part runs<span aria-hidden="true"> &rarr;</span></a></p>
         </article>
       </div>
       <div class="faq__list" data-faq>
@@ -452,7 +452,7 @@
         <div class="faq__item">
           <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-4" aria-expanded="true" aria-controls="faq-a-4"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hakim-48.avif 48w, /img/crew/av-hakim-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hakim-48.webp 48w, /img/crew/av-hakim-96.webp 96w" sizes="32px"><img src="/img/crew/av-hakim-96.png" srcset="/img/crew/av-hakim-48.png 48w, /img/crew/av-hakim-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">HOOKS</span> <span class="faq__qtext">What stops an agent from skipping a step?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="faq__a" id="faq-a-4">
-            <p class="faq__atext">Shell hooks run before the agent's commands and file edits. No ticket, no code change. No review and no named approval, no merge. The hooks stop a secret in a commit before it lands. The hooks catch honest mistakes. They do not replace your access controls.</p>
+            <p class="faq__atext">Shell hooks run before the agent's commands and file edits. The hooks block a code change that has no ticket. They block a merge until the change has a review and a named approval. They block a commit that contains a secret. The hooks catch honest mistakes. They do not replace your access controls.</p>
           </div>
         </div>
         <div class="faq__item">
@@ -464,7 +464,7 @@
         <div class="faq__item">
           <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-5" aria-expanded="true" aria-controls="faq-a-5"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-founder-48.avif 48w, /img/crew/av-founder-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-founder-48.webp 48w, /img/crew/av-founder-96.webp 96w" sizes="32px"><img src="/img/crew/av-founder-96.png" srcset="/img/crew/av-founder-48.png 48w, /img/crew/av-founder-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">MERGE</span> <span class="faq__qtext">Who decides what merges?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="faq__a" id="faq-a-5">
-            <p class="faq__atext">You do. Rex reviews every pull request, and the merge stays closed until a person you name approves the exact commit that passes.</p>
+            <p class="faq__atext">You do. Rex reviews every pull request, and the merge stays blocked until a person you name approves the exact commit that passes.</p>
           </div>
         </div>
         <div class="faq__item">
@@ -494,14 +494,14 @@
         <div class="faq__item">
           <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-8" aria-expanded="true" aria-controls="faq-a-8"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="32px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">THE IDEA</span> <span class="faq__qtext">What is the Agent SDLC?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="faq__a" id="faq-a-8">
-            <p class="faq__atext">The software life cycle you know, with agents doing the steps and you making the calls that matter. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.</p>
+            <p class="faq__atext">It is the software life cycle you know, with agents doing the steps and you making the important decisions. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.</p>
             <p class="faq__more"><a href="/agentic-sdlc">See each step, before and after agents<span aria-hidden="true"> &rarr;</span></a></p>
           </div>
         </div>
       </div>
       <div class="faq__ask t-dark">
         <div class="faq__ask-text">
-          <h3>Still not sure? Ask your own agent.</h3>
+          <h3>Ask your own agent to check your repository</h3>
           <ul class="harness harness--ask" aria-hidden="true"><li><span class="harness__mark harness__mark--claudecode"></span>Claude Code</li><li><img class="harness__logo harness__logo--light" src="/img/harness/openai-blossom-black.svg" alt=""><img class="harness__logo harness__logo--dark" src="/img/harness/openai-blossom-white.svg" alt="">Codex</li><li><span class="harness__mark harness__mark--cursor"></span>Cursor</li></ul>
           <p>Paste this into Claude Code, Codex or Cursor, inside the repository you want to check. Your agent reads the text of this site and looks at your code. Your code stays with your agent.</p>
         </div>
@@ -562,7 +562,7 @@
       "name": "What stops an agent from skipping a step?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Shell hooks run before the agent's commands and file edits. No ticket, no code change. No review and no named approval, no merge. The hooks stop a secret in a commit before it lands. The hooks catch honest mistakes. They do not replace your access controls."
+        "text": "Shell hooks run before the agent's commands and file edits. The hooks block a code change that has no ticket. They block a merge until the change has a review and a named approval. They block a commit that contains a secret. The hooks catch honest mistakes. They do not replace your access controls."
       }
     },
     {
@@ -578,7 +578,7 @@
       "name": "Who decides what merges?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You do. Rex reviews every pull request, and the merge stays closed until a person you name approves the exact commit that passes."
+        "text": "You do. Rex reviews every pull request, and the merge stays blocked until a person you name approves the exact commit that passes."
       }
     },
     {
@@ -618,7 +618,7 @@
       "name": "What is the Agent SDLC?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The software life cycle you know, with agents doing the steps and you making the calls that matter. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval."
+        "text": "It is the software life cycle you know, with agents doing the steps and you making the important decisions. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval."
       }
     }
   ]
@@ -631,11 +631,11 @@
   <section class="section sec t-panel brief" id="make-the-case" aria-labelledby="brief-title" data-side="r" data-brief hidden>
 <div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <div class="wrap">
-      <h2 class="section__title" id="brief-title"><span class="stn" aria-hidden="true"></span>Make the case to your team</h2>
+      <h2 class="section__title" id="brief-title"><span class="stn" aria-hidden="true"></span>The ApexYard brief for your team</h2>
       <p class="section__lede">Get the ApexYard brief by email. Read it, then share it.</p>
       <div class="brief__grid">
         <figure class="brief__cover">
-          <picture><source type="image/avif" srcset="/img/brief/brief-cover-236.avif 236w, /img/brief/brief-cover-472.avif 472w" sizes="(max-width: 639px) 160px, 236px"><source type="image/webp" srcset="/img/brief/brief-cover-236.webp 236w, /img/brief/brief-cover-472.webp 472w" sizes="(max-width: 639px) 160px, 236px"><img src="/img/brief/brief-cover-236.png" srcset="/img/brief/brief-cover-236.png 236w, /img/brief/brief-cover-472.png 472w" sizes="(max-width: 639px) 160px, 236px" width="236" height="334" alt="Page 1 of the ApexYard brief: AI can build quickly. Shipping safely needs a system." loading="lazy" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="/img/brief/brief-cover-236.avif 236w, /img/brief/brief-cover-472.avif 472w" sizes="(max-width: 639px) 160px, 236px"><source type="image/webp" srcset="/img/brief/brief-cover-236.webp 236w, /img/brief/brief-cover-472.webp 472w" sizes="(max-width: 639px) 160px, 236px"><img src="/img/brief/brief-cover-236.png" srcset="/img/brief/brief-cover-236.png 236w, /img/brief/brief-cover-472.png 472w" sizes="(max-width: 639px) 160px, 236px" width="236" height="334" alt="Page 1 of the ApexYard brief. The heading says that AI agents can write code quickly and that releasing it safely needs a defined process." loading="lazy" decoding="async"></picture>
           <figcaption>PDF &middot; 3 pages &middot; December 2026</figcaption>
         </figure>
         <div class="brief__what">

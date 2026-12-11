@@ -46,7 +46,7 @@
           return;
         }
         return navigator.clipboard.writeText(md).then(function () {
-          flashLabel(btn, "Copied!", 1500);
+          flashLabel(btn, "Copied", 1500);
         });
       })
       .catch(function (err) {
