@@ -20,7 +20,7 @@ fonts_exist() {
   local f missing=0
   while read -r f; do
     [ -f "$root$f" ] || { echo "    missing $f"; missing=1; }
-  done < <(grep -ohE "/fonts/[A-Za-z0-9_.-]+\.woff2" "$root/site.css" "$root/product.css" "$root/docs-site/src/styles/docs.css" "$root/game.html" "$root"/apexdock/index.html "$root"/apexdock/onboarding/index.html | sort -u)
+  done < <(grep -ohE "/fonts/[A-Za-z0-9_.-]+\.woff2" "$root/site.css" "$root/product.css" "$root/docs-site/src/styles/docs.css" "$root"/apexdock/index.html "$root"/apexdock/onboarding/index.html | sort -u)
   return "$missing"
 }
 assert "every font file named in a stylesheet exists" fonts_exist

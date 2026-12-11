@@ -69,10 +69,7 @@ PAID = re.compile(
     r'\b(?:Startup|Team|Enterprise|Pro) plan\b|\bBook an assessment\b|'
     r'\breadiness call\b|(?<!handover )(?<!handover-)\bassessments?\b',
     re.I)
-# game.html is a teaching game. Its puzzles use dollar sums and a monthly
-# token bill as examples. They are not prices of ApexYard, so the price check
-# skips that page. The other checks still scan it.
-PRICE_EXEMPT = {'game.html'}
+PRICE_EXEMPT = set()
 
 def text_files(tree):
     for p in sorted(tree.rglob('*')):

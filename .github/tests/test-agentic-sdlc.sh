@@ -126,11 +126,6 @@ if grep -F '.sdlc-pick[aria-pressed="true"] .sdlc-num' "$page" | grep -Fq 'opaci
 else
   pass "the selected phase number has full opacity"
 fi
-if grep -Eq 'maximum-scale|user-scalable' "$root/game.html"; then
-  fail_msg "game.html still blocks zoom (A3)"
-else
-  pass "game.html lets the visitor zoom"
-fi
 if grep -Fq '<meta name="robots" content="noindex">' "$root/how-it-works.html" && ! grep -Fq 'apexyard.ai/how-it-works<' "$root/sitemap.xml"; then
   pass "how-it-works is noindex and out of the sitemap"
 else

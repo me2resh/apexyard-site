@@ -318,7 +318,6 @@ assert "build.html holds /scaffold" grep -Fq '/scaffold' "$root/build.html"
 banned_free() {
   local f hits=""
   for f in "$root"/*.html; do
-    [ "$(basename "$f")" = "game.html" ] && continue
     if grep -Eiq -- 'for[[:space:]]+free\b' "$f"; then
       hits="$hits $(basename "$f"):for free"
     fi
@@ -331,7 +330,7 @@ banned_free() {
   done
   [ -z "$hits" ] || { echo "    found in:$hits"; return 1; }
 }
-assert "no root html (except game) holds banned free/sign-off copy" banned_free
+assert "no root html holds banned free/sign-off copy" banned_free
 
 assert "pricing.html holds id=plans" grep -Fq 'id="plans"' "$root/pricing.html"
 two_tables() {

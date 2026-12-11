@@ -119,11 +119,6 @@ assert "three theme rules show the white file" blossom_three_inline_block
 assert "the dark ask card always shows the white Blossom" has "$root/site.css" ':root:root .harness--ask .harness__logo--dark { display: inline-block; }'
 assert "README carries the OpenAI trademark credit" has "$root/README.md" "The OpenAI Blossom is a trademark of OpenAI, used as provided in OpenAI's logo pack."
 
-# The game page footer is a flex row. It must wrap so the extra footer
-# links do not overflow a narrow phone screen (#244).
-game_footer_wraps() { grep -A3 '^  footer{' "$root/game.html" | grep -q 'flex-wrap:wrap'; }
-assert "the game page footer wraps on narrow screens" game_footer_wraps
-
 # The shared footer names comparison topics under one group heading (#256).
 footer_compare_labels() {
   python3 -I - "$root/index.html" <<'PY'
