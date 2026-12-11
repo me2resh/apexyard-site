@@ -25,20 +25,22 @@ ApexYard gives your agents a team's process. Then it checks every pull request a
 <!-- feature:readiness -->| Readiness | Measures each repository. |<!-- /feature:readiness -->
 <!-- feature:gate readiness pricing -->| Keel | Your team's rules and context, read by every agent. |<!-- /feature:gate readiness pricing -->
 
-## How your rules are used
+<!-- feature:gate readiness -->## How your rules are used
 
-You write a rule one time. Then the rule works in three places:
+<!-- feature-all:gate readiness -->Keel is your team's rules and context. Build, the Gate and Readiness all work from it. A miss found in review becomes a new rule.
+<!-- /feature-all:gate readiness -->
+<!-- feature-off:gate readiness -->Keel holds your team's rules and context.
+<!-- feature:build -->Build guides your agents with those rules.<!-- /feature:build -->
+<!-- feature:gate -->Gate checks pull requests against them.<!-- /feature:gate -->
+<!-- feature:readiness -->Readiness measures repositories against them.<!-- /feature:readiness -->
+<!-- /feature-off:gate readiness -->
 
-<!-- feature:build -->1. Build guides your agent with the rule.<!-- /feature:build -->
-<!-- feature:gate -->2. Gate checks each pull request against the rule.<!-- /feature:gate -->
-<!-- feature:readiness -->3. Readiness measures the whole repository against the rule.<!-- /feature:readiness -->
-
-A miss becomes a new rule. Then the loop starts again.
-
-Example: the rule says "Every API endpoint checks who is calling." Your team adds it to its handbook and marks it blocking.
-<!-- feature:build -->Build: before an agent writes code, it loads your rules. It writes each new endpoint with an auth check.<!-- /feature:build -->
-<!-- feature:gate -->Gate: Rex, the review agent, checks each pull request against the rule. A blocking rule that fails stops the merge.<!-- /feature:gate -->
-<!-- feature:readiness -->Readiness: the readiness audit fails when a user-facing app has no authentication.<!-- /feature:readiness -->
+1. **Keel**: Every API endpoint checks who is calling. A rule your team adds to its handbook, marked blocking.
+<!-- feature:build -->2. **Build**: Before an agent writes code, it loads your rules. It writes each new endpoint with an auth check.<!-- /feature:build -->
+<!-- feature:gate -->3. **Gate**: Rex, the review agent, checks each pull request against the rule. A blocking rule that fails stops the merge.<!-- /feature:gate -->
+<!-- feature:readiness -->4. **Readiness**: The readiness audit fails when a user-facing app has no authentication. On me2resh/ddd-sam-example, the report's top action is: add authentication to all patient appointment APIs.<!-- /feature:readiness -->
+5. **A miss becomes a rule**: When a person finds a miss in review, /codify-rule turns the comment into a draft rule. You approve it before it is saved.
+<!-- /feature:gate readiness -->
 
 ## Works with
 
