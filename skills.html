@@ -575,7 +575,7 @@ main {
       </div>
       <h1>Skills</h1>
       <p class="tagline" style="border-left: 3px solid var(--accent); padding-left: 1rem; margin-bottom: 1rem; background: var(--paper-2); padding: 0.75rem 1rem; font-weight: 500;">
-        <strong>Summary:</strong> these are the commands you use inside an ApexYard fork. They are grouped by the outcome you need: check quality, plan and track work, see the portfolio, onboard code, or run framework operations.
+        <strong>Summary:</strong> these are the commands you use inside an ApexYard fork. They are grouped by the outcome you need: check quality, plan and track work, see the portfolio, take over an existing codebase, or run framework operations.
       </p>
       <p class="tagline" id="ai-lead">
         <strong>What ApexYard is</strong> ApexYard ships 69 slash commands grouped by outcome.
@@ -609,7 +609,7 @@ main {
   <section class="section skills-sec sec t-deep" id="quality" data-side="l">
 <div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <h2>Keep quality high</h2>
-    <p class="section__intro">The skills that catch mistakes before they reach customers  -  reviews, audits, security checks. Run <code>/launch-check</code> at milestone boundaries for the full audit; each individual audit below covers one area in more depth.</p>
+    <p class="section__intro">These skills find mistakes before customers receive the software: reviews, audits and security checks. Run <code>/launch-check</code> at milestone boundaries for the full audit; each individual audit below covers one area in more depth.</p>
 
     <article class="skill">
       <header class="skill__head">
@@ -632,7 +632,7 @@ main {
         <code class="skill__name">/audit-deps</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">Audit dependencies for vulnerabilities, outdated packages, and license compliance.</p>
+      <p class="skill__desc">Audit dependencies for vulnerabilities, outdated packages, and licence compliance.</p>
     </article>
 
     <article class="skill">
@@ -640,9 +640,9 @@ main {
         <code class="skill__name">/launch-check</code>
         <code class="skill__args">[project-path]</code>
       </header>
-<!-- feature-all:readiness -->      <p class="skill__desc">Production readiness audit  -  a check across several areas (security, accessibility, compliance, analytics, SEO, performance, monitoring, docs) with a scored go / conditional-go / no-go verdict. Use at milestone boundaries, not on every PR.</p>
+<!-- feature-all:readiness -->      <p class="skill__desc">Production readiness audit  -  a check across several areas (security, accessibility, compliance, analytics, SEO, performance, monitoring, docs) with a scored go / conditional-go / no-go verdict. Use it at milestone boundaries rather than on every PR.</p>
 <!-- /feature-all:readiness -->
-<!-- feature-off:readiness -->      <p class="skill__desc">Production preparation audit  -  a check across several areas (security, accessibility, compliance, analytics, SEO, performance, monitoring, docs) with a scored go / conditional-go / no-go verdict. Use at milestone boundaries, not on every PR.</p>
+<!-- feature-off:readiness -->      <p class="skill__desc">Production preparation audit  -  a check across several areas (security, accessibility, compliance, analytics, SEO, performance, monitoring, docs) with a scored go / conditional-go / no-go verdict. Use it at milestone boundaries rather than on every PR.</p>
 <!-- /feature-off:readiness -->
     </article>
 
@@ -651,7 +651,7 @@ main {
         <code class="skill__name">/threat-model</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">Threat-modelling exercise across six attack categories  -  spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. Identifies where your system is exposed before it leads to an incident.</p>
+      <p class="skill__desc">Threat-modelling exercise across six attack categories  -  spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. Identifies where your system is exposed before that exposure leads to an incident.</p>
     </article>
 
     <article class="skill">
@@ -694,9 +694,9 @@ main {
         <code class="skill__name">/performance-audit</code>
         <code class="skill__args">[project-path]</code>
       </header>
-<!-- feature-all:readiness -->      <p class="skill__desc">Performance analysis  -  bundle size, image optimization, lazy loading, code splitting, caching, Core Web Vitals readiness.</p>
+<!-- feature-all:readiness -->      <p class="skill__desc">Performance analysis  -  bundle size, image optimisation, lazy loading, code splitting, caching, Core Web Vitals readiness.</p>
 <!-- /feature-all:readiness -->
-<!-- feature-off:readiness -->      <p class="skill__desc">Performance analysis  -  bundle size, image optimization, lazy loading, code splitting, caching, Core Web Vitals preparation.</p>
+<!-- feature-off:readiness -->      <p class="skill__desc">Performance analysis  -  bundle size, image optimisation, lazy loading, code splitting, caching, Core Web Vitals preparation.</p>
 <!-- /feature-off:readiness -->
     </article>
 
@@ -724,7 +724,7 @@ main {
         <code class="skill__name">/geo-audit</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">GEO + AEO audit  -  checks <code>llms.txt</code>, <code>AGENTS.md</code>, AI-crawler robots directives, and JSON-LD citation grounding so your site is discoverable by LLMs and coding agents. Sibling to <code>/seo-audit</code>; <code>/launch-check</code> fans out to both at milestone boundaries.</p>
+      <p class="skill__desc">GEO + AEO audit  -  checks <code>llms.txt</code>, <code>AGENTS.md</code>, AI-crawler robots directives, and JSON-LD citation grounding so your site is discoverable by LLMs and coding agents. It is the counterpart of <code>/seo-audit</code>, and <code>/launch-check</code> runs both at milestone boundaries.</p>
     </article>
 
     <article class="skill">
@@ -732,7 +732,7 @@ main {
         <code class="skill__name">/mutation-test</code>
         <code class="skill__args">[project-path]</code>
       </header>
-      <p class="skill__desc">Mutation testing sensor  -  language-dispatched (Stryker / MutPy / go-mutesting / mutant) that injects small code changes and checks whether your tests catch them. Milestone cadence (not per-PR), exit-3 graceful-degrade if no mutation tool is installed for the language.</p>
+      <p class="skill__desc">Mutation testing that uses the matching tool for each language (Stryker / MutPy / go-mutesting / mutant). It injects small code changes and checks whether your tests detect them. Run it at milestones rather than on every PR. If no mutation tool is installed for the language, it degrades gracefully and exits with code 3.</p>
     </article>
   </section>
 
@@ -746,7 +746,7 @@ main {
         <code class="skill__name">/start-ticket</code>
         <code class="skill__args">&lt;issue-number&gt; | &lt;owner/repo&gt;#&lt;number&gt;</code>
       </header>
-      <p class="skill__desc">Declare an active ticket for this session so the ticket-first hook lets code edits through. Run this at the start of any coding work.</p>
+      <p class="skill__desc">Declare an active ticket for this session so that the ticket-first hook allows code edits. Run this at the start of any coding work.</p>
     </article>
 
     <article class="skill">
@@ -754,7 +754,7 @@ main {
         <code class="skill__name">/approve-merge</code>
         <code class="skill__args">&lt;pr-number&gt; [--no-merge]</code>
       </header>
-      <p class="skill__desc">Record per-PR CEO approval and merge the PR in a single turn. ONLY invoke on an explicit user message that names the PR and says "approved" / "merge" / "ship it"  -  never on a general "go" / "continue". The marker is structured (<code>sha=</code>, <code>approved_by=user</code>, <code>skill_version=2</code>) so a raw <code>echo</code> bypass is mechanically rejected.</p>
+      <p class="skill__desc">Record per-PR CEO approval and merge the PR in a single turn. Invoke it only on an explicit user message that names the PR and says "approved" / "merge" / "ship it"  -  never on a general "go" / "continue". The marker is structured (<code>sha=</code>, <code>approved_by=user</code>, <code>skill_version=2</code>) so a raw <code>echo</code> bypass is mechanically rejected.</p>
     </article>
 
     <article class="skill">
@@ -762,9 +762,9 @@ main {
         <code class="skill__name">/approve-design</code>
         <code class="skill__args">&lt;pr-number&gt;</code>
       </header>
-<!-- feature-all:gate -->      <p class="skill__desc">Record per-PR design-review approval so the design-review merge gate lets the PR through. Same per-PR-naming discipline as <code>/approve-merge</code>.</p>
+<!-- feature-all:gate -->      <p class="skill__desc">Record per-PR design-review approval so that the PR passes the design-review merge gate. Same per-PR-naming discipline as <code>/approve-merge</code>.</p>
 <!-- /feature-all:gate -->
-<!-- feature-off:gate -->      <p class="skill__desc">Record per-PR design-review approval so the design-review merge checkpoint lets the PR through. Same per-PR-naming discipline as <code>/approve-merge</code>.</p>
+<!-- feature-off:gate -->      <p class="skill__desc">Record per-PR design-review approval so that the PR passes the design-review merge checkpoint. Same per-PR-naming discipline as <code>/approve-merge</code>.</p>
 <!-- /feature-off:gate -->
     </article>
 
@@ -781,7 +781,7 @@ main {
         <code class="skill__name">/idea</code>
         <code class="skill__args">&lt;short title of the idea&gt;</code>
       </header>
-      <p class="skill__desc">Submit a new product idea, feature concept, or internal tool proposal to the ideas backlog. Use when capturing a new product concept that hasn't been triaged yet.</p>
+      <p class="skill__desc">Submit a new product idea, feature concept, or internal tool proposal to the ideas backlog. Use when capturing a new product concept that has not been triaged yet.</p>
     </article>
 
     <article class="skill">
@@ -789,9 +789,9 @@ main {
         <code class="skill__name">/validate-idea</code>
         <code class="skill__args">&lt;IDEA-NNN | project-name | free-form description&gt;</code>
       </header>
-<!-- feature-all:gate -->      <p class="skill__desc">Lightweight 5-question idea validation. Sits between <code>/idea</code> and <code>/write-spec</code> as a 10-minute gate that catches "this is not worth speccing" without a long strategy process.</p>
+<!-- feature-all:gate -->      <p class="skill__desc">Lightweight 5-question idea validation. It comes between <code>/idea</code> and <code>/write-spec</code> as a 10-minute gate that identifies ideas where the answer is "this is not worth speccing", without a long strategy process.</p>
 <!-- /feature-all:gate -->
-<!-- feature-off:gate -->      <p class="skill__desc">Lightweight 5-question idea validation. Sits between <code>/idea</code> and <code>/write-spec</code> as a 10-minute checkpoint that catches "this is not worth speccing" without a long strategy process.</p>
+<!-- feature-off:gate -->      <p class="skill__desc">Lightweight 5-question idea validation. It comes between <code>/idea</code> and <code>/write-spec</code> as a 10-minute checkpoint that identifies ideas that are not worth speccing, without a long strategy process.</p>
 <!-- /feature-off:gate -->
     </article>
 
@@ -816,7 +816,7 @@ main {
         <code class="skill__name">/bug</code>
         <code class="skill__args">&lt;short description of the bug&gt;</code>
       </header>
-      <p class="skill__desc">Create a structured bug report with Given/When/Then scenario, repro steps, and severity. Use when reporting a bug or unexpected behavior.</p>
+      <p class="skill__desc">Create a structured bug report with Given/When/Then scenario, repro steps, and severity. Use when reporting a bug or unexpected behaviour.</p>
     </article>
 
     <article class="skill">
@@ -851,7 +851,7 @@ main {
         <code class="skill__name">/migration</code>
         <code class="skill__args">[&lt;project&gt;]</code>
       </header>
-      <p class="skill__desc">Create a structured database-migration ticket and its matching decision record (rollback plan, downtime estimate, who's affected) in one guided flow. Use BEFORE touching any migration files  -  the framework blocks edits otherwise.</p>
+      <p class="skill__desc">Create a structured database-migration ticket and its matching decision record (rollback plan, downtime estimate, who is affected) in one guided flow. Use it before you edit any migration file; the framework blocks edits otherwise.</p>
     </article>
 
     <article class="skill">
@@ -859,7 +859,7 @@ main {
         <code class="skill__name">/investigation</code>
         <code class="skill__args">&lt;short title&gt;</code>
       </header>
-      <p class="skill__desc">Create a structured investigation ticket + live-doc for sustained root-cause work  -  incident retrospectives, tracing a bug's history, finding the cause of a regression, unexplained performance problems, competitive analyses. Distinct from <code>/spike</code> (forward-looking hypothesis with a budget) and <code>/bug</code> (immediate-fix). It stays open until every follow-up action is complete. Merging the pull request does not close it.</p>
+      <p class="skill__desc">Create a structured investigation ticket + live-doc for sustained root-cause work  -  running incident retrospectives, tracing a bug's history, finding the cause of a regression, investigating unexplained performance problems and writing competitive analyses. Distinct from <code>/spike</code> (forward-looking hypothesis with a budget) and <code>/bug</code> (immediate-fix). It stays open until every follow-up action is complete. Merging the pull request does not close it.</p>
     </article>
 
     <article class="skill">
@@ -867,7 +867,7 @@ main {
         <code class="skill__name">/tickets-batch</code>
         <code class="skill__args">[&lt;optional bulk description&gt;]</code>
       </header>
-      <p class="skill__desc">File 5-20 structured GitHub Issues in one flow. Asks shared-context questions ONCE for the whole batch, then runs a 3-question micro-interview per ticket. Output conforms to <code>.ticket.required_sections</code> by construction.</p>
+      <p class="skill__desc">File 5-20 structured GitHub Issues in one flow. Asks the shared-context questions once for the whole batch, then runs a 3-question micro-interview per ticket. Output conforms to <code>.ticket.required_sections</code> by construction.</p>
     </article>
 
     <article class="skill">
@@ -904,7 +904,7 @@ main {
 
     <article class="skill">
       <header class="skill__head"><code class="skill__name">/status</code></header>
-      <p class="skill__desc">Snapshot of the current project  -  git state, open PRs with CI, recent merges, in-progress issue. Multi-project aware. Use to orient yourself in a fresh session.</p>
+      <p class="skill__desc">Snapshot of the current project  -  git state, open PRs with CI, recent merges, in-progress issue. Multi-project aware. Use it in a new session to see the current state of the project.</p>
     </article>
 
     <article class="skill">
@@ -933,14 +933,14 @@ main {
         <code class="skill__name">/agdr</code>
         <code class="skill__args">browse | search &lt;term&gt; | show &lt;id&gt; | stats</code>
       </header>
-      <p class="skill__desc">Searchable, categorised library of every technical decision ever recorded across your portfolio. Answers "have we decided this before?" without grepping every project.</p>
+      <p class="skill__desc">Searchable, categorised library of every technical decision ever recorded across your portfolio. Answers "have we decided this before?" without searching every project.</p>
     </article>
   </section>
 
   <section class="section skills-sec sec t-deep" id="onboard" data-side="r">
 <div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <h2>Onboard new code</h2>
-    <p class="section__intro">Use these skills when you start with a fresh fork, inherit a project, or need to understand a codebase. They generate artifacts from the repository rather than from memory.</p>
+    <p class="section__intro">Use these skills when you start with a new fork, take over an existing project, or need to understand a codebase. They generate artifacts from the repository rather than from memory.</p>
 
     <article class="skill">
       <header class="skill__head"><code class="skill__name">/preflight</code></header>
@@ -968,7 +968,7 @@ main {
         <code class="skill__name">/scaffold</code>
         <code class="skill__args">&lt;name&gt; [PRD path]</code>
       </header>
-      <p class="skill__desc">Interview the owner, sized to the project's scale, and write a validated scaffold spec. The skill then generates the project scaffold from that spec. The interview asks for the host first.</p>
+      <p class="skill__desc">Run an owner interview sized to the project's scale, and write a validated scaffold spec. The skill then generates the project scaffold from that spec. The interview asks for the host first.</p>
     </article>
 
     <article class="skill">
@@ -976,7 +976,7 @@ main {
         <code class="skill__name">/c4</code>
         <code class="skill__args">[project-name] [--level=1|2|both] [--force]</code>
       </header>
-      <p class="skill__desc">Generate architecture diagrams (Level 1 system context + Level 2 container detail) for a project by reading its codebase. Detects external actors, deployable containers, and writes filled-in Mermaid diagrams using the apexyard templates.</p>
+      <p class="skill__desc">Generate architecture diagrams (Level 1 system context + Level 2 container detail) for a project by reading its codebase. It detects external actors and deployable containers, and writes filled-in Mermaid diagrams using the apexyard templates.</p>
     </article>
 
     <article class="skill">
@@ -992,7 +992,7 @@ main {
         <code class="skill__name">/process</code>
         <code class="skill__args">&lt;process-slug&gt; [--from-endpoint METHOD /path] [--from-machine ClassName] [--scope dir/]</code>
       </header>
-      <p class="skill__desc">Extract the business process actually implemented by your code  -  state machines, queue chains, cron jobs, API choreography  -  interview only on the gaps, then emit a standard business-process diagram file that opens in any process modeller.</p>
+      <p class="skill__desc">Extract the business process that your code implements  -  state machines, queue chains, cron jobs, API choreography  -  interview only on the gaps, then emit a standard business-process diagram file that opens in any process modeller.</p>
     </article>
 
     <article class="skill">
@@ -1016,7 +1016,7 @@ main {
         <code class="skill__name">/journey</code>
         <code class="skill__args">&lt;feature-slug&gt; [--from-prd &lt;path&gt;]</code>
       </header>
-      <p class="skill__desc">Generate a single self-contained HTML user-journey map  -  boxes-and-arrows graph with a clickable modal per page. Sits between PRD and tech-design as a "preview before build" artifact, surfacing flow-level logic gaps before any implementation begins.</p>
+      <p class="skill__desc">Generate a single self-contained HTML user-journey map  -  boxes-and-arrows graph with a clickable modal per page. It comes between PRD and tech-design as a "preview before build" artifact, and it identifies flow-level logic gaps before any implementation begins.</p>
     </article>
 
     <article class="skill">
@@ -1032,9 +1032,9 @@ main {
         <code class="skill__name">/codify-rule</code>
         <code class="skill__args">[&lt;pr-comment-url&gt;]</code>
       </header>
-<!-- feature-all:gate -->      <p class="skill__desc">Turn a human review comment that catches a Rex-miss into a draft handbook entry so the same miss does not happen again. Y/N gate, source-PR footer for traceability, auto-routes by file:line context to the right handbook bucket (architecture / general / language / domain).</p>
+<!-- feature-all:gate -->      <p class="skill__desc">Turn a human review comment about a problem that Rex missed into a draft handbook entry, so that Rex does not miss the same problem again. It has a Y/N gate, adds a source-PR footer for traceability, and uses the file:line context to route the entry automatically to the right handbook category (architecture / general / language / domain).</p>
 <!-- /feature-all:gate -->
-<!-- feature-off:gate -->      <p class="skill__desc">Turn a human review comment that catches a Rex-miss into a draft handbook entry so the same miss does not happen again. Y/N checkpoint, source-PR footer for traceability, auto-routes by file:line context to the right handbook bucket (architecture / general / language / domain).</p>
+<!-- feature-off:gate -->      <p class="skill__desc">Turn a human review comment about a problem that Rex missed into a draft handbook entry, so that Rex does not miss the same problem again. It has a Y/N checkpoint, adds a source-PR footer for traceability, and uses the file:line context to route the entry automatically to the right handbook category (architecture / general / language / domain).</p>
 <!-- /feature-off:gate -->
     </article>
   </section>
@@ -1042,14 +1042,14 @@ main {
   <section class="section skills-sec sec t-dark" id="run" data-side="l">
 <div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <h2>Run framework operations</h2>
-    <p class="section__intro">Sync the framework when there is an update, parallelise independent work, cut a release, debug an issue whose cause is not obvious, share a PDF with a non-technical stakeholder.</p>
+    <p class="section__intro">Use these skills to sync the framework when there is an update, parallelise independent work, cut a release, debug an issue whose cause is not obvious and share a PDF with a non-technical stakeholder.</p>
 
     <article class="skill">
       <header class="skill__head">
         <code class="skill__name">/update</code>
         <code class="skill__args">[--dry-run] [--rebase]</code>
       </header>
-      <p class="skill__desc">Sync the ApexYard fork with upstream. Previews pending commits, creates a sync branch (direct push to main is blocked), merges or rebases, walks per-file conflicts, leaves the branch ready to push as a PR.</p>
+      <p class="skill__desc">Sync the ApexYard fork with upstream. It previews pending commits, creates a sync branch (direct push to main is blocked), merges or rebases, presents the conflicts one file at a time and leaves the branch ready to push as a PR.</p>
     </article>
 
     <article class="skill">
@@ -1073,7 +1073,7 @@ main {
         <code class="skill__name">/debug</code>
         <code class="skill__args">[symptom summary]</code>
       </header>
-      <p class="skill__desc">Structured hypothesis-driven debugging for issues whose cause is not immediately obvious. Forces architecture-first reading and evidence-before-fix to prevent ad-hoc patching loops. Invoke when a bug has resisted one or more na&#239;ve fix attempts.</p>
+      <p class="skill__desc">Structured hypothesis-driven debugging for issues whose cause is not immediately obvious. Forces architecture-first reading and evidence-before-fix to prevent ad-hoc patching loops. Invoke it when one or more na&#239;ve attempts to fix a bug have failed.</p>
     </article>
 
     <article class="skill">
@@ -1089,7 +1089,7 @@ main {
         <code class="skill__name">/pdf</code>
         <code class="skill__args">&lt;input-path&gt;</code>
       </header>
-      <p class="skill__desc">Convert any framework-generated document (markdown, HTML, BPMN) to PDF for sharing with stakeholders, board members, or auditors. Destination-prompted at export time (per-project, ApexYard view, custom path, or next-to-source). Dispatches across pandoc / md-to-pdf / wkhtmltopdf / bpmn-to-image; graceful-degrades when no converter is installed.</p>
+      <p class="skill__desc">Convert any framework-generated document (markdown, HTML, BPMN) to PDF for sharing with stakeholders, board members, or auditors. It asks for the destination at export time (per-project, ApexYard view, custom path, or next-to-source). It uses one of pandoc / md-to-pdf / wkhtmltopdf / bpmn-to-image, and degrades gracefully when no converter is installed.</p>
     </article>
   </section>
 
@@ -1116,8 +1116,8 @@ main {
 <!-- /feature-off:gate -->
     <article class="skill"><header class="skill__head"><code class="skill__name">/challenge</code><code class="skill__args">&lt;plan-or-decision&gt;</code></header><p class="skill__desc">Challenge a plan or decision before implementation and record the resulting questions.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/design-review</code><code class="skill__args">&lt;pr-number&gt;</code></header><p class="skill__desc">Review a user-facing design against its brief, acceptance criteria, and available evidence.</p></article>
-    <article class="skill"><header class="skill__head"><code class="skill__name">/design-sync</code><code class="skill__args">&lt;project&gt;</code></header><p class="skill__desc">Align design decisions with the implementation record before work moves forward.</p></article>
-    <article class="skill"><header class="skill__head"><code class="skill__name">/eval-agents</code><code class="skill__args">[suite]</code></header><p class="skill__desc">Evaluate agent behavior against a focused fixture set and preserve the evidence.</p></article>
+    <article class="skill"><header class="skill__head"><code class="skill__name">/design-sync</code><code class="skill__args">&lt;project&gt;</code></header><p class="skill__desc">Align design decisions with the implementation record before work continues.</p></article>
+    <article class="skill"><header class="skill__head"><code class="skill__name">/eval-agents</code><code class="skill__args">[suite]</code></header><p class="skill__desc">Evaluate agent behaviour against a focused fixture set and preserve the evidence.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/onboard</code><code class="skill__args">&lt;repo&gt;</code></header><p class="skill__desc">Route legacy onboarding requests to the current setup and handover flows.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/prototype</code><code class="skill__args">&lt;hypothesis&gt;</code></header><p class="skill__desc">Start a time-boxed prototype with a clear hypothesis and exit condition.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/prototype-close</code><code class="skill__args">--promote | --discard</code></header><p class="skill__desc">Close a prototype and record whether it becomes planned work or a discarded experiment.</p></article>
@@ -1138,7 +1138,7 @@ main {
 <div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
   <div class="consent__inner">
     <p class="consent__msg">
-      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
+      This site uses Google Analytics to count visits. There is no advertising and no cross-site tracking.
       <a href="/privacy">Privacy</a>.
     </p>
     <div class="consent__actions">

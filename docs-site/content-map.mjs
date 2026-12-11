@@ -143,7 +143,7 @@ const learn = [
       {
         slug: 'quickstart/governance-for-ai-coding-agents',
         title: 'Governance for AI coding agents',
-        description: 'For engineering leaders: what ApexYard enforces on AI coding agents, where the audit trail lives, and what a person approves before a merge.',
+        description: 'For engineering leaders: what ApexYard enforces on AI coding agents, where to find the audit trail, and what a person approves before a merge.',
         parts: [{
           text: [
             'ApexYard is an open-source framework that sets rules for AI coding agents. It runs inside the coding agent, on your machine. This page is for engineering leaders. It states what the framework enforces, where the records live, and what a person approves.',
@@ -159,14 +159,14 @@ const learn = [
             '| Commit | The staged change holds a secret. |',
             '| Push | The target is `main` or another protected branch. The branch name does not follow `{type}/{TICKET-ID}-{description}`. |',
             '| Open a pull request | The title does not follow `type(TICKET): description`, or the ticket does not exist. |',
-            '| Merge | Rex has not approved the head commit. A person you name has not approved the same commit. CI is red or still running. |',
+            '| Merge | Rex has not approved the head commit. A person you name has not approved the same commit. The CI checks have failed or are still running. |',
             '| Change the settings | The change turns hooks off. |',
             '',
             'The merge checks, the ticket check, the protected file check, the write limits of the review agents and the settings check fail closed. If one of them crashes or times out, it blocks the action. Other checks, such as the secret scan, let the action run when they crash. See [Hooks fail closed](/docs/security/hooks-fail-closed).',
             '',
             'Claude Code runs the hooks with no extra install. Codex, OpenCode and Pi run the same hooks through a small adapter, and Cursor loads them in the IDE. omp runs through the Pi adapter. Each tool has limits. See [Agent tools](/docs/roles-and-agents/agent-tools).',
             '',
-            'The hooks catch honest mistakes. They do not replace your access controls. Keep branch protection on in GitHub or GitLab. See [What you can and cannot bypass](/docs/security/bypass).',
+            'The hooks protect against accidental mistakes. They do not replace your access controls. Keep branch protection on in GitHub or GitLab. See [What you can and cannot bypass](/docs/security/bypass).',
             '',
             '## Where the records live',
             '',
@@ -207,7 +207,7 @@ const learn = [
       {
         slug: 'quickstart/architecture',
         title: 'Architecture',
-        description: 'The five layers of the framework, where each part lives, and how the portfolio model works.',
+        description: 'The five layers of the framework, where each part belongs, and how the portfolio model works.',
         featureOff: 'gate readiness pricing cockpit',
         parts: [{
           text: [
@@ -672,7 +672,7 @@ const learn = [
             '- A push from a branch with a name that does not follow `{type}/{TICKET-ID}-{description}`.',
             '- A pull request with a title that does not follow `type(TICKET): description`.',
             '- A merge without a Rex approval and a named human approval of the head commit.',
-            '- A merge while CI is red or still running.',
+            '- A merge while the CI checks have failed or are still running.',
             '',
             'See the [hook index](/docs/reference/hooks/hook-index) for each script.',
             '',
@@ -686,7 +686,7 @@ const learn = [
             '',
             '## Limits',
             '',
-            'The hooks catch honest mistakes. They do not replace your access controls. A person with shell access can still run a command outside the agent. Keep branch protection on in GitHub or GitLab. See [What you can and cannot bypass](/docs/security/bypass).',
+            'The hooks protect against accidental mistakes. They do not replace your access controls. A person with shell access can still run a command outside the agent. Keep branch protection on in GitHub or GitLab. See [What you can and cannot bypass](/docs/security/bypass).',
             '',
             '## Next steps',
             '',

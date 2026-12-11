@@ -49,7 +49,7 @@ if "Questions before your first merge" not in norm(sec.split("</h2>")[0]):
     errors.append("heading text changed")
 if not re.search(r'id="faq-title"[^>]*>.*?/img/crew/av-hadi-', sec.split("</h2>")[0], re.S):
     errors.append("the heading lacks Hadi's avatar")
-if "The two every team asks come first." not in norm(sec):
+if "The two questions that every team asks are shown first." not in norm(sec):
     errors.append("sub-line missing")
 
 # Fixed answers.

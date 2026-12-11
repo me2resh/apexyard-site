@@ -24,14 +24,14 @@
 <!-- feature:readiness -->- [Readiness](https://apexyard.ai/readiness): the audit of each repository<!-- /feature:readiness -->
 <!-- feature:build --><!-- feature:cockpit -->- [Cockpit](https://apexyard.ai/cockpit): a preview of the desktop app for Build, what works today, the known limits and how to get it<!-- /feature:cockpit --><!-- /feature:build -->
 <!-- feature:pricing -->- [Pricing](https://apexyard.ai/pricing): the plans for each product<!-- /feature:pricing -->
-- [Docs](https://apexyard.ai/docs): install guide, daily loop, gates, hooks and rules
-- [Governance for AI coding agents](https://apexyard.ai/docs/quickstart/governance-for-ai-coding-agents): for engineering leaders, what ApexYard enforces, where the audit trail lives and what a person approves (markdown: https://apexyard.ai/docs/quickstart/governance-for-ai-coding-agents.md)
+- [Docs](https://apexyard.ai/docs): install guide, daily workflow, gates, hooks and rules
+- [Governance for AI coding agents](https://apexyard.ai/docs/quickstart/governance-for-ai-coding-agents): for engineering leaders, what ApexYard enforces, where to find the audit trail and what a person approves (markdown: https://apexyard.ai/docs/quickstart/governance-for-ai-coding-agents.md)
 - [Claude Code hooks: what ApexYard adds](https://apexyard.ai/docs/roles-and-agents/claude-code-hooks): for developers, the hook events ApexYard uses and what each check blocks (markdown: https://apexyard.ai/docs/roles-and-agents/claude-code-hooks.md)
-- [Architecture](https://apexyard.ai/docs/quickstart/architecture): what runs locally, what is hosted, the data flow and the GitHub App permissions
+<!-- feature:gate readiness pricing cockpit -->- [Architecture](https://apexyard.ai/docs/quickstart/architecture): what runs locally, what is hosted, the data flow and the GitHub App permissions<!-- /feature:gate readiness pricing cockpit --><!-- feature-off:gate --><!-- feature-off:readiness --><!-- feature-off:pricing --><!-- feature-off:cockpit -->- [Architecture](https://apexyard.ai/docs/quickstart/architecture): the five layers of the framework, where each part belongs, and how the portfolio model works<!-- /feature-off:cockpit --><!-- /feature-off:pricing --><!-- /feature-off:readiness --><!-- /feature-off:gate -->
 - [Skills](https://apexyard.ai/skills): the slash commands, grouped by outcome
 - [Agent SDLC](https://apexyard.ai/agentic-sdlc): each phase of the software life cycle, before and after agents do the work (markdown: https://apexyard.ai/agentic-sdlc.md)
 
-- [ApexYard and AI code review tools](https://apexyard.ai/vs-ai-code-review): code feedback and the recorded path to merge (markdown: https://apexyard.ai/vs-ai-code-review.md)
+- [ApexYard and AI code review tools](https://apexyard.ai/vs-ai-code-review): code feedback and the recorded steps before merge (markdown: https://apexyard.ai/vs-ai-code-review.md)
 - [How it compares: branch protection and code-owner files](https://apexyard.ai/vs-branch-protection): workflow, merge controls and using them together (markdown: https://apexyard.ai/vs-branch-protection.md)
 
 ## For agents
