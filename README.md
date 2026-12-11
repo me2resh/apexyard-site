@@ -6,7 +6,7 @@ The ApexYard marketing and docs site — static HTML on AWS S3 and CloudFront at
 
 ## What's here
 
-Hand-authored HTML pages (`index.html`, `architecture.html`, `skills.html`, `how-it-works.html`, `game.html`) plus Markdown alternates (`.md.gen` files) served as clean `/foo.md` routes for AI agents and tooling that prefer low-token plain text over full HTML. Supporting assets: `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`.
+Hand-authored HTML pages (`index.html`, `architecture.html`, `skills.html`, `how-it-works.html`) plus Markdown alternates (`.md.gen` files) served as clean `/foo.md` routes for AI agents and tooling that prefer low-token plain text over full HTML. Supporting assets: `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`.
 
 ## How it deploys
 
@@ -17,7 +17,7 @@ GitHub Actions sync the repo root to S3 and then clear the CloudFront cache. The
 
 Each deploy copies only the public files into its upload folder with `.github/scripts/public-tree.sh` (an allowlist). Repo tooling such as `.claude/`, `.githooks/`, `CLAUDE.md` and the raw `*.md.gen` files stays off the site. `AGENTS.md` is public. `.github/tests/test-public-tree.sh` checks the list.
 
-Each deploy uploads every `.md.gen` file at its clean `.md` key with the `text/markdown` type. A CloudFront Function serves extensionless paths such as `/game` from the matching `.html` file. The CloudFront distributions, the function and any response headers live in the infrastructure repository, not here.
+Each deploy uploads every `.md.gen` file at its clean `.md` key with the `text/markdown` type. A CloudFront Function serves extensionless paths such as `/skills` from the matching `.html` file. The CloudFront distributions, the function and any response headers live in the infrastructure repository, not here.
 
 ## Manually maintained content
 
@@ -212,7 +212,6 @@ subject to the existing feature flags. `site.css` owns the responsive layout.
 HTML page, reads `.github/chrome/exemptions.json`, and proves that a changed
 footer fails with the page name. The exemptions are:
 
-- `game.html`: the full-screen game keeps its game controls and compact footer.
 - `apexdock/index.html`: the download page keeps its ApexDock navigation and footer.
 - `apexdock/onboarding/index.html`: onboarding keeps its task navigation.
 - `docs-site/**`: the separate docs build owns its navigation and footer.

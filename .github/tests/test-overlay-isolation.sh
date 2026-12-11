@@ -129,8 +129,7 @@ else
 fi
 
 # Public files: tokens only in the wrapped form, from the documented set,
-# and no price-shaped text. game.html is a game with prices in its puzzles;
-# it holds no token and is not part of the pricing surface.
+# and no price-shaped text.
 public_checks() {
   python3 - "$root" <<'PY'
 import glob, os, re, sys
@@ -220,13 +219,12 @@ for path in sorted(set(files)):
     stripped = WRAPPED.sub("", text)
     for m in ANY.finditer(stripped):
         errors.append(f"{rel}: token {m.group(1)} is not in the wrapped form")
-    if rel != "game.html":
-        for start, _end in price_spans(stripped):
-            line_text = stripped[stripped.rfind("\n", 0, start) + 1:].split("\n", 1)[0]
-            if any(rel == f and a in line_text for f, a in THIRD_PARTY):
-                continue
-            line = stripped.count("\n", 0, start) + 1
-            errors.append(f"{rel}:{line}: price-shaped text")
+    for start, _end in price_spans(stripped):
+        line_text = stripped[stripped.rfind("\n", 0, start) + 1:].split("\n", 1)[0]
+        if any(rel == f and a in line_text for f, a in THIRD_PARTY):
+            continue
+        line = stripped.count("\n", 0, start) + 1
+        errors.append(f"{rel}:{line}: price-shaped text")
     # Fallbacks may hold the all-zero dummy forms only, and each headline
     # price fallback reads "Price on request" (#194).
     for m in WRAPPED.finditer(text):

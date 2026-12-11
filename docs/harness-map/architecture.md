@@ -205,7 +205,6 @@ Coverage below names the specific guard. A guard does not establish full browser
 | Docs upload route layout | `docs-site/scripts/check-layout.mjs` is a check script |
 | Root page browser loads and scroll sweep | `.claude/skills/verify/sweep.js`, through `verify.sh` |
 | External link validity | `.github/workflows/link-check.yml` runs lychee |
-| Game puzzle behavior | unknown; shared copy, layout, and feature guards cover some page properties |
 | Copy for AI fetch and clipboard behavior | unknown |
 | ApexDock download and onboarding flow | unknown; public asset and shared privacy guards cover some page properties |
 
