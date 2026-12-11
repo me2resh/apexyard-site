@@ -1,0 +1,197 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "agentic-sdlc.html"
+        ],
+        "createdAt": "2026-12-11T06:11:22.826Z",
+        "reason": "section top padding renders 92px or more from calc(var(--join-h) + var(--pad)); the scan cannot resolve calc(var())"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "build.html"
+        ],
+        "createdAt": "2026-12-11T06:11:22.856Z",
+        "reason": "section top padding renders 92px or more from calc(var(--join-h) + var(--pad)); the scan cannot resolve calc(var())"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "cockpit.html"
+        ],
+        "createdAt": "2026-12-11T06:11:22.886Z",
+        "reason": "section top padding renders 92px or more from calc(var(--join-h) + var(--pad)); the scan cannot resolve calc(var())"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "creators.html"
+        ],
+        "createdAt": "2026-12-11T06:11:22.913Z",
+        "reason": "section top padding renders 92px or more from calc(var(--join-h) + var(--pad)); the scan cannot resolve calc(var())"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "gate.html"
+        ],
+        "createdAt": "2026-12-11T06:11:22.941Z",
+        "reason": "section top padding renders 92px or more from calc(var(--join-h) + var(--pad)); the scan cannot resolve calc(var())"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "how-it-works.html"
+        ],
+        "createdAt": "2026-12-11T06:11:22.969Z",
+        "reason": "section top padding renders 92px or more from calc(var(--join-h) + var(--pad)); the scan cannot resolve calc(var())"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T06:11:22.996Z",
+        "reason": "the .gc-hadi avatars are hidden at rest (opacity 0) and revealed by the gate-card animation (gc-hadi-in, gc-hadi-step)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T06:11:23.030Z",
+        "reason": ".faq__a left indent renders 203px desktop, 60px at 390px from calc(); .install pre pads inside its border (14px or more); .faq__q and .faq__a rows pad inside the list border (14px or more); section top padding renders 92px or more from calc(var(--join-h) + var(--pad)); the scan cannot resolve calc(var())"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T06:11:23.058Z",
+        "reason": "footer column labels, not section headings (owner decision 11 Dec 2026)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "previews.html"
+        ],
+        "createdAt": "2026-12-11T06:11:23.085Z",
+        "reason": "section top padding renders 92px or more from calc(var(--join-h) + var(--pad)); the scan cannot resolve calc(var())"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "previews.html"
+        ],
+        "createdAt": "2026-12-11T06:11:23.112Z",
+        "reason": "footer column labels, not section headings (owner decision 11 Dec 2026)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "pricing.html"
+        ],
+        "createdAt": "2026-12-11T06:11:23.142Z",
+        "reason": "pricing table cells pad 14px or more inside the scroll border; section top padding renders 92px or more from calc(var(--join-h) + var(--pad)); the scan cannot resolve calc(var())"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "privacy.html"
+        ],
+        "createdAt": "2026-12-11T06:11:23.175Z",
+        "reason": ".legal h2 is clamp(1.625rem, 2.6vw, 2.125rem), rendered 26px to 34px; the scan cannot read clamp() and reports 16.5px"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "readiness.html"
+        ],
+        "createdAt": "2026-12-11T06:11:23.219Z",
+        "reason": "section top padding renders 92px or more from calc(var(--join-h) + var(--pad)); the scan cannot resolve calc(var())"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "readiness.html"
+        ],
+        "createdAt": "2026-12-11T06:11:23.248Z",
+        "reason": "footer column labels and the sample report labels (.report__label, .report__bar h2), not section headings (owner decision 11 Dec 2026)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "skills.html"
+        ],
+        "createdAt": "2026-12-11T06:11:23.277Z",
+        "reason": "section side padding renders 26px or more from max() and calc(); section top padding renders 92px or more from calc(var(--join-h) + var(--pad)); the scan cannot resolve calc(var())"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "vs-agent-frameworks.html"
+        ],
+        "createdAt": "2026-12-11T06:11:23.305Z",
+        "reason": "section top padding renders 92px or more from calc(var(--join-h) + var(--pad)); the scan cannot resolve calc(var())"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "vs-ai-code-review.html"
+        ],
+        "createdAt": "2026-12-11T06:11:23.334Z",
+        "reason": ".compare cells render 16px side padding at desktop, first column 12px at 390px; section top padding renders 92px or more from calc(var(--join-h) + var(--pad)); the scan cannot resolve calc(var())"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "vs-branch-protection.html"
+        ],
+        "createdAt": "2026-12-11T06:11:23.363Z",
+        "reason": ".compare cells render 16px side padding at desktop, first column 12px at 390px; section top padding renders 92px or more from calc(var(--join-h) + var(--pad)); the scan cannot resolve calc(var())"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "vs-branch-protection.html"
+        ],
+        "createdAt": "2026-12-11T06:11:23.390Z",
+        "reason": "footer column labels, not section headings (owner decision 11 Dec 2026)"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T06:43:04.399Z",
+        "reason": "decorative floor light under the animated hero robots, kept as on staging (owner decision 11 Dec 2026)"
+      }
+    ]
+  }
+}
