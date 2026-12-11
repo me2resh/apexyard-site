@@ -15,9 +15,9 @@
 export const SOURCE = {
   repo: 'me2resh/apexyard',
   url: 'https://github.com/me2resh/apexyard',
-  tag: 'v5.10.1',
+  tag: 'v6.1.0',
   // The commit the tag points to. The sync step stops when the tag moves.
-  commit: 'fa6911078bb3c91af457290cd2c7e8bd91843746',
+  commit: '3fcea212c12cb132778f8602022c815a690919f1',
   // Edit links point at the default development branch.
   editBranch: 'dev',
 };
@@ -123,12 +123,27 @@ const learn = [
         slug: 'quickstart/what-is-apexyard',
         title: 'What ApexYard is',
         description: 'Your agents use one set of rules while they work. The gate uses the same rules before a merge.',
-        parts: [{ source: 'README.md', sections: ['AI can build quickly. Shipping safely needs a system.', 'What makes it different', "What's inside"] }],
+        parts: [
+          {
+            // README.md at v6.1.0 puts its intro above the first heading, so a section part cannot read it.
+            // Keep this text the same as that intro when the pin moves.
+            text: [
+              'ApexYard gives your agents a team\'s process: tickets, plans, reviews, and your rules. Then it checks every pull request, and merge stays closed until a named person approves the exact commit.',
+              '',
+              '- **Before the code:** a ticket, a plan, and the rules guide the agent.',
+              '- **After the code:** an independent review runs, and merge stays closed until a named person approves the exact commit.',
+              '- **When something slips through:** the miss becomes a rule. Next time the rule guides the agent and the gate checks for it.',
+              '',
+              'The framework runs in your repo as plain Markdown and shell. You create your own ops repo from it, register your projects in one registry, and work across the portfolio from that ops repo. Claude Code is the default driver. Other coding tools can use the same rules through a small adapter.',
+            ].join('\n'),
+          },
+          { source: 'README.md', sections: ['What makes it different', 'What is inside'] },
+        ],
       },
       {
         slug: 'quickstart/governance-for-ai-coding-agents',
         title: 'Governance for AI coding agents',
-        description: 'For engineering leaders: what ApexYard enforces on AI coding agents, where the audit trail lives, and what a person approves before a merge.',
+        description: 'For engineering leaders: what ApexYard enforces on AI coding agents, where to find the audit trail, and what a person approves before a merge.',
         parts: [{
           text: [
             'ApexYard is an open-source framework that sets rules for AI coding agents. It runs inside the coding agent, on your machine. This page is for engineering leaders. It states what the framework enforces, where the records live, and what a person approves.',
@@ -144,14 +159,14 @@ const learn = [
             '| Commit | The staged change holds a secret. |',
             '| Push | The target is `main` or another protected branch. The branch name does not follow `{type}/{TICKET-ID}-{description}`. |',
             '| Open a pull request | The title does not follow `type(TICKET): description`, or the ticket does not exist. |',
-            '| Merge | Rex has not approved the head commit. A person you name has not approved the same commit. CI is red or still running. |',
+            '| Merge | Rex has not approved the head commit. A person you name has not approved the same commit. The CI checks have failed or are still running. |',
             '| Change the settings | The change turns hooks off. |',
             '',
             'The merge checks, the ticket check, the protected file check, the write limits of the review agents and the settings check fail closed. If one of them crashes or times out, it blocks the action. Other checks, such as the secret scan, let the action run when they crash. See [Hooks fail closed](/docs/security/hooks-fail-closed).',
             '',
             'Claude Code runs the hooks with no extra install. Codex, OpenCode and Pi run the same hooks through a small adapter, and Cursor loads them in the IDE. omp runs through the Pi adapter. Each tool has limits. See [Agent tools](/docs/roles-and-agents/agent-tools).',
             '',
-            'The hooks catch honest mistakes. They do not replace your access controls. Keep branch protection on in GitHub or GitLab. See [What you can and cannot bypass](/docs/security/bypass).',
+            'The hooks block mistakes made in good faith. They do not replace your access controls. Keep branch protection on in GitHub or GitLab. See [What you can and cannot bypass](/docs/security/bypass).',
             '',
             '## Where the records live',
             '',
@@ -192,7 +207,7 @@ const learn = [
       {
         slug: 'quickstart/architecture',
         title: 'Architecture',
-        description: 'The five layers of the framework, where each part lives, and how the portfolio model works.',
+        description: 'The five layers of the framework, where each part belongs, and how the portfolio model works.',
         featureOff: 'gate readiness pricing cockpit',
         parts: [{
           text: [
@@ -219,16 +234,16 @@ const learn = [
             'This layer declares what is true and what is enforced.',
             '',
             '- **Registry** (`apexyard.projects.yaml`): lists every managed project.',
-            '- **Hooks** (`.claude/hooks/`): 66 shell gates. They include the merge gate, ticket-first, the secrets scan, AgDR for architecture, the migration gate, the red-CI block, branch and pull request title checks, and leak protection.',
-            '- **Rules** (`.claude/rules/`): 22 modular guides.',
+            '- **Hooks** (`.claude/hooks/`): 72 shell gates. They include the merge gate, ticket-first, the secrets scan, AgDR for architecture, the migration gate, the red-CI block, branch and pull request title checks, and leak protection.',
+            '- **Rules** (`.claude/rules/`): 23 modular guides.',
             '- **Onboarding** (`onboarding.yaml`): company name, mission, team and tech stack.',
             '',
             '### Layer 2: Capability',
             '',
             'This layer holds what the agent can do.',
             '',
-            '- **Skills** (`.claude/skills/`): 69 slash commands. Examples are `/feature`, `/handover`, `/c4`, `/threat-model`, `/process`, `/dfd`, `/journey`, `/update` and `/release`.',
-            '- **Agents** (`.claude/agents/`): 23 agents. Three are utility agents: Rex for code review, Hakim for security audit and Munir for dependencies. The others match the departments: engineering, product, design, security and data.',
+            '- **Skills** (`.claude/skills/`): 76 slash commands. Examples are `/feature`, `/handover`, `/c4`, `/threat-model`, `/process`, `/dfd`, `/journey`, `/update` and `/release`.',
+            '- **Agents** (`.claude/agents/`): 16 agents. Four are utility agents: Sami for bulk reads, Rex for code review, Munir for dependencies and Naqid for challenge. The others match the departments: engineering, architecture, product, design, security and data.',
             '',
             '### Layer 3: Framework defaults',
             '',
@@ -478,7 +493,7 @@ const learn = [
         title: 'Your first governed PR',
         description: 'Start work on a ticket. Let the roles and gates guide it to a merge.',
         parts: [
-          { source: 'README.md', sections: ['6. Start working'] },
+          { source: 'README.md', sections: ['Run a skill from the terminal'] },
           { source: 'docs/getting-started.md', sections: ['Step 4: Start Using It'] },
         ],
       },
@@ -596,7 +611,7 @@ const learn = [
         title: 'Reviewer agents',
         description: 'Rex, Hakim, Tariq and Naqid, and the department agents.',
         parts: [
-          { source: 'docs/whats-inside.md', sections: ['The 23 sub-agents'] },
+          { source: 'docs/whats-inside.md', sections: ['The 16 sub-agents'] },
           { source: 'workflows/code-review.md', sections: ['Approval Requirements'] },
         ],
       },
@@ -657,7 +672,7 @@ const learn = [
             '- A push from a branch with a name that does not follow `{type}/{TICKET-ID}-{description}`.',
             '- A pull request with a title that does not follow `type(TICKET): description`.',
             '- A merge without a Rex approval and a named human approval of the head commit.',
-            '- A merge while CI is red or still running.',
+            '- A merge while the CI checks have failed or are still running.',
             '',
             'See the [hook index](/docs/reference/hooks/hook-index) for each script.',
             '',
@@ -671,7 +686,7 @@ const learn = [
             '',
             '## Limits',
             '',
-            'The hooks catch honest mistakes. They do not replace your access controls. A person with shell access can still run a command outside the agent. Keep branch protection on in GitHub or GitLab. See [What you can and cannot bypass](/docs/security/bypass).',
+            'The hooks block mistakes made in good faith. They do not replace your access controls. A person with shell access can still run a command outside the agent. Keep branch protection on in GitHub or GitLab. See [What you can and cannot bypass](/docs/security/bypass).',
             '',
             '## Next steps',
             '',
@@ -830,7 +845,7 @@ const learn = [
         slug: 'portfolio/multi-project',
         title: 'Multi-project setup',
         description: 'Fork once. Manage every project from that fork.',
-        parts: [{ source: 'docs/multi-project.md', sections: ['Two setup modes — pick the one that matches your privacy needs', 'TL;DR — single-fork mode (default)', 'Why fork instead of clone?', 'Setup — six steps, about five minutes'] }],
+        parts: [{ source: 'docs/multi-project.md', sections: ['Two setup modes: pick the one that matches your privacy needs', 'TL;DR: single-fork mode (default)', 'Why fork instead of clone?', 'Setup: six steps, about five minutes'] }],
       },
       {
         slug: 'portfolio/registry',
@@ -845,7 +860,7 @@ const learn = [
         slug: 'portfolio/split-portfolio',
         title: 'Split portfolio',
         description: 'Keep the framework public and your portfolio data private.',
-        parts: [{ source: 'docs/multi-project.md', sections: ['Split-portfolio mode — public framework + private portfolio'] }],
+        parts: [{ source: 'docs/multi-project.md', sections: ['Split-portfolio mode: public framework + private portfolio'] }],
       },
     ],
   },
@@ -859,7 +874,7 @@ const learn = [
         slug: 'updating/update',
         title: 'Update your fork',
         description: 'Run /update to sync your fork with a new release.',
-        parts: [{ source: 'docs/upgrading.md', sections: ['TL;DR', 'The version anchor', 'Common scenarios', "When `/update` isn't enough — re-forking & keeping your data"] }],
+        parts: [{ source: 'docs/upgrading.md', sections: ['TL;DR', 'The version anchor', 'Common scenarios', 'When `/update` is not enough: re-forking & keeping your data'] }],
       },
       {
         slug: 'updating/migrations',
@@ -1161,7 +1176,7 @@ const reference = [
         description: 'Run environment checks from the terminal. Run a status briefing from the terminal.',
         parts: [
           { source: 'bin/apexyard', heredoc: 'usage', heading: 'Usage' },
-          { source: 'docs/multi-project.md', sections: ['`apexyard status` — the CLI briefing'] },
+          { source: 'docs/multi-project.md', sections: ['`apexyard status`: the CLI briefing'] },
         ],
       },
     ],
@@ -1231,6 +1246,7 @@ export const DENY_ALLOW = {
   'readiness/top-actions': 'Shows the /launch-check example output, which names a pricing page of the audited product.',
   'reference/skills/seo-audit': 'Names a pricing page of the audited product as an example page to check.',
   'reference/roles/product-product-analyst': 'Lists competitor pricing as a market-research topic.',
+  'reference/roles/product-product-manager': 'Lists competitor pricing as a market-research topic.',
   'reference/skills/setup': 'Names the GitHub paid plan that allows private forks.',
   'reference/rules/evidence-grounding': 'Lists prices as an example of state that can change.',
 };

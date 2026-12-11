@@ -20,7 +20,7 @@ fonts_exist() {
   local f missing=0
   while read -r f; do
     [ -f "$root$f" ] || { echo "    missing $f"; missing=1; }
-  done < <(grep -ohE "/fonts/[A-Za-z0-9_.-]+\.woff2" "$root/site.css" "$root/product.css" "$root/docs-site/src/styles/docs.css" "$root/game.html" "$root"/apexdock/index.html "$root"/apexdock/onboarding/index.html | sort -u)
+  done < <(grep -ohE "/fonts/[A-Za-z0-9_.-]+\.woff2" "$root/site.css" "$root/product.css" "$root/docs-site/src/styles/docs.css" "$root"/apexdock/index.html "$root"/apexdock/onboarding/index.html | sort -u)
   return "$missing"
 }
 assert "every font file named in a stylesheet exists" fonts_exist
@@ -39,8 +39,8 @@ hero_tmp=$(mktemp -d)
 trap 'rm -rf "$hero_tmp"' EXIT
 "$root/.github/scripts/apply-features.sh" "$root" "$hero_tmp/all-on" build,gate,readiness,pricing,cockpit
 headline_text() { grep -o '<h1 id="hero-title">.*</h1>' "$hero_tmp/all-on/index.html" | sed -e 's/<[^>]*>//g'; }
-assert "home headline" test "$(headline_text)" = 'Your agents build. The gate decides what ships.'
-assert "home headline is two sentence lines" test "$(grep -o 'class="hero-crew__line"' "$root/index.html" | wc -l | tr -d ' ')" = 2
+assert "home headline" test "$(headline_text)" = 'The gate decides which changes from your agents are merged'
+assert "home headline is one sentence line" test "$(grep -o 'class="hero-crew__line"' "$root/index.html" | wc -l | tr -d ' ')" = 1
 assert "hero image is preloaded as AVIF" grep -Eq '<link rel="preload" as="image" type="image/avif"[^>]*crew-base-1152\.avif' "$root/index.html"
 assert "gate card holds two examples of five rows, each with a merged footer" bash -c "[ \$(grep -c '<li class=\"gc-row' '$root/index.html') -eq 10 ] && grep -Fq 'c873b9c' '$root/index.html' && grep -Fq '8d0df1b' '$root/index.html'"
 no_replay_link() { ! grep -Eq 'gc-replay|data-replay|>Replay<' "$root/index.html" "$root/crew-hero.js" "$root/site.css"; }
@@ -197,7 +197,7 @@ assert "the row evidence has a visible focus ring" grep -Fq '.gc-more:focus-visi
 assert "evidence links stay above the row's click area" bash -c "sed -n '/^\.gc-fact {/p' '$css' | grep -Fq 'z-index: 2'"
 
 # ---- #160: the buyer's question ----
-assert "the buyer's question leads the hero" bash -c "sed -n '/<div class=\"hero-crew__copy\">/,/<h1/p' '$home' | grep -Fq 'An agent wrote it. Who approved it?'"
+assert "the buyer's question leads the hero" bash -c "sed -n '/<div class=\"hero-crew__copy\">/,/<h1/p' '$home' | grep -Fq 'Named approval for agent-written code'"
 assert "the supporting lines stay as they were" bash -c "grep -Fq 'Use AI coding agents with a controlled engineering process.' '$home' && grep -Fq 'Each merge needs a passing check and the approval of a person your team names.' '$home'"
 hero_html() { sed -n '/id="hero"/,/<\/section>/p' "$home"; }
 no_price() { ! hero_html | grep -Eq '(\$|\xC2\xA3|\xE2\x82\xAC)[0-9]'; }

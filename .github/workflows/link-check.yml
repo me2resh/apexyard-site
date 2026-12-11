@@ -37,13 +37,11 @@ jobs:
           # clean; a non-zero exit fails the job so broken links block merge.
           # --root-dir resolves the site's root-relative links (/favicon.ico,
           # /#quickstart, …) against the repo root. The clean-URL routes
-          # (/game → game.html, /foo.md → foo.md.gen) exist only after the
+          # (/skills → skills.html, /foo.md → foo.md.gen) exist only after the
           # deploy: a CloudFront Function serves the first, and the deploy
           # uploads the second. They are not local files, so they're
           # excluded. me2resh.com (author's blog, up; CI-flaky 301) is excluded.
           # Verified locally: 97 OK / 0 errors / 64 excluded.
-          # #268: apexscript.com asks for a login (HTTP 401) until its public
-          # launch. Remove its exclude when the site is public.
           args: >-
             --no-progress
             --verbose
@@ -51,10 +49,9 @@ jobs:
             --max-retries 3
             --retry-wait-time 2
             --root-dir "${{ github.workspace }}"
-            --exclude "/(game|skills|architecture|how-it-works|pricing|docs|privacy)(\.md)?$"
-            --exclude "/(index|architecture|skills|how-it-works|game)\.md$"
+            --exclude "/(skills|architecture|how-it-works|pricing|docs|privacy)(\.md)?$"
+            --exclude "/(index|architecture|skills|how-it-works)\.md$"
             --exclude "https?://(www\.)?me2resh\.com"
-            --exclude "^https://apexscript\.com/?$"
             "*.html"
             "*.md"
           fail: true

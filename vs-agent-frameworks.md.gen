@@ -2,11 +2,11 @@
 
 ApexYard is a framework that gives coding agents a software development process with tickets, plans, reviews and human merge approval.
 
-An agent framework is a set of building blocks for running agents.
+An agent framework is a set of components for running agents.
 
 An agent orchestrator is a system that coordinates agent tasks and handoffs.
 
-## At a glance
+## Comparison table
 
 | Focus | Agent frameworks and orchestrators | ApexYard |
 |---|---|---|
@@ -16,7 +16,7 @@ An agent orchestrator is a system that coordinates agent tasks and handoffs.
 | Merge decision | A workflow can include human checkpoints. | Require a named human to approve the exact commit (head SHA) before merge. |
 | Records | Outputs and run records depend on the workflow. | Keep the ticket, the review findings and the approval record. |
 
-## Where each fits
+## When to use each
 
 Use an agent framework to define agent behaviour and an orchestrator to coordinate tasks and handoffs. Their execution flow can include reviews, records and human checkpoints when you design it that way.
 
@@ -26,7 +26,7 @@ Use ApexYard for the software development process around that work: a ticket fir
 
 Keep agent execution and work governance connected. Check the documented adapter support and its limits for your coding agent. Use the framework or orchestrator to run the work within the ApexYard process: ticket, plan, implementation, independent review and human approval of the head SHA before merge.
 
-The local approval record is a backstop, not a security boundary. Server-side branch protection provides the hard control.
+The local approval record is an additional check and is not a security boundary. Server-side branch protection enforces the merge conditions.
 
 Return to the [ApexYard home page](/) for the product overview.
 
@@ -34,7 +34,7 @@ Return to the [ApexYard home page](/) for the product overview.
 
 ### What is the difference between ApexYard and an agent framework?
 
-An agent framework supplies building blocks for running agents. ApexYard supplies a software development process: a ticket, a plan, independent review and a named human approving the exact commit before merge.
+An agent framework supplies components for running agents. ApexYard supplies a software development process: a ticket, a plan, independent review and a named human approving the exact commit before merge.
 
 ### Does an orchestrator replace human merge approval?
 

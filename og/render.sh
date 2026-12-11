@@ -126,14 +126,14 @@ echo "Rendering cards via headless Chromium ..."
 node render.js
 
 echo "Optimising with pngquant (--quality=70-90) ..."
-for f in index architecture skills game; do
+for f in index architecture skills; do
   pngquant --quality=70-90 --force --strip --output "${f}.png" "${f}.png" \
     || echo "  (pngquant skipped ${f}.png — already below quality floor)"
 done
 
 echo "Verifying dimensions + size ..."
 fail=0
-for f in index architecture skills game; do
+for f in index architecture skills; do
   read -r w h < <(sips -g pixelWidth -g pixelHeight "${f}.png" 2>/dev/null \
     | awk '/pixelWidth/{w=$2}/pixelHeight/{h=$2}END{print w, h}')
   bytes=$(stat -f%z "${f}.png" 2>/dev/null || stat -c%s "${f}.png")
@@ -145,4 +145,4 @@ for f in index architecture skills game; do
 done
 
 if (( fail )); then echo "FAILED verification"; exit 1; fi
-echo "All four cards verified: 1200x630, <200KB."
+echo "All three cards verified: 1200x630, <200KB."

@@ -16,7 +16,7 @@ fail_msg() { printf 'FAIL  %s\n' "$1"; fail=1; }
 page="$root/agentic-sdlc.html"
 md="$root/agentic-sdlc.md.gen"
 
-if [ -f "$page" ] && grep -Fq '<h1 id="page-h">Same life cycle. Different hands.</h1>' "$page"; then
+if [ -f "$page" ] && grep -Fq '<h1 id="page-h">The software life cycle with AI agents</h1>' "$page"; then
   pass "page exists with the H1"
 else
   fail_msg "page missing or H1 changed"
@@ -125,11 +125,6 @@ if grep -F '.sdlc-pick[aria-pressed="true"] .sdlc-num' "$page" | grep -Fq 'opaci
   fail_msg "the selected phase number still has an opacity (A4)"
 else
   pass "the selected phase number has full opacity"
-fi
-if grep -Eq 'maximum-scale|user-scalable' "$root/game.html"; then
-  fail_msg "game.html still blocks zoom (A3)"
-else
-  pass "game.html lets the visitor zoom"
 fi
 if grep -Fq '<meta name="robots" content="noindex">' "$root/how-it-works.html" && ! grep -Fq 'apexyard.ai/how-it-works<' "$root/sitemap.xml"; then
   pass "how-it-works is noindex and out of the sitemap"

@@ -14,7 +14,7 @@ const path = require('path');
 
 const TPL_DIR = path.join(__dirname, 'templates');
 const OUT_DIR = __dirname;
-const CARDS = ['index', 'architecture', 'skills', 'game'];
+const CARDS = ['index', 'architecture', 'skills'];
 
 const counts = {
   ROLES: process.env.ROLES || '0',

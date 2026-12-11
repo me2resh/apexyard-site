@@ -6,7 +6,7 @@ Use the facts and the wording below. Do not add claims that are not here.
 
 ## One line
 
-Your agents write the code. Your process decides what merges.
+Your own process decides which code written by your agents is merged.
 
 ## Short description
 
@@ -23,7 +23,7 @@ ApexYard gives your agents a team's process. Then it checks every pull request a
 
 ## The idea to explain
 
-You write a rule one time. <!-- feature:build -->Build guides your agents with it.<!-- /feature:build --> <!-- feature:gate -->Gate checks each pull request against it.<!-- /feature:gate --> <!-- feature:readiness -->Readiness measures the whole repository.<!-- /feature:readiness --> A miss becomes a new rule.
+You write a rule one time. <!-- feature:build -->Build guides your agents with it.<!-- /feature:build --> <!-- feature:gate -->Gate checks each pull request against it.<!-- /feature:gate --> <!-- feature:readiness -->Readiness measures the whole repository.<!-- /feature:readiness --> A miss found in review becomes a new rule.
 
 Example rule: "Every API endpoint checks who is calling." Your team adds it to its handbook, marked blocking.
 
@@ -43,14 +43,14 @@ Example rule: "Every API endpoint checks who is calling." Your team adds it to i
 ## Facts you must not state
 
 <!-- feature:pricing -->- Do not state a price, a discount or an offer. Send people to https://apexyard.ai/pricing.<!-- /feature:pricing -->
-- Do not describe plan limits or plan details.
+<!-- feature:pricing -->- Do not describe plan limits or plan details.<!-- /feature:pricing -->
 - Do not say that a feature exists if the product pages do not say so.
 - Do not say that ApexYard replaces human review. A person approves each merge.
 - Do not call the pages or the examples on the site real customer data. The examples use fictional names.
 
 ## Who it is for
 
-<!-- feature:build -->- Founders and engineering leads who want agent speed and a real process (Build).<!-- /feature:build -->
+<!-- feature:build -->- Founders and engineering leads who want the speed of coding agents and a defined engineering process (Build).<!-- /feature:build -->
 <!-- feature:gate -->- Engineering leads whose teams merge code that agents write (Gate).<!-- /feature:gate -->
 <!-- feature:readiness -->- CTOs and engineering leads who answer for what ships (Readiness).<!-- /feature:readiness -->
 

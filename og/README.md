@@ -1,15 +1,14 @@
 # Open Graph images
 
-Four 1200×630 share-preview PNGs referenced from the `<meta property="og:image">` and `<meta name="twitter:image">` tags in `{index,architecture,skills,game}.html`. Served at `https://apexyard.ai/og/<page>.png`.
+Three 1200×630 share-preview PNGs referenced from the `<meta property="og:image">` and `<meta name="twitter:image">` tags in `{index,architecture,skills}.html`. Served at `https://apexyard.ai/og/<page>.png`.
 
 | File | Page it backs | Purpose |
 |------|---------------|---------|
 | `index.png` | `index.html` | Hero banner — product name + tagline + the live component-count footer |
 | `architecture.png` | `architecture.html` | What runs where |
 | `skills.png` | `skills.html` | Skills-focused — a sample of slash commands + the skill count |
-| `game.png` | `game.html` ("You vs. the LLM") | The game intro — 11 topic chips + CTA |
 
-All four are 1200×630, kept under 200 KB (LinkedIn + Slack truncate large images).
+All three are 1200×630, kept under 200 KB (LinkedIn + Slack truncate large images).
 
 ## Scriptable regeneration (no hand-work)
 
@@ -55,7 +54,7 @@ Canonical source: the apexyard design-system `tokens.css` `[data-theme="light"]`
 | faint | `#9aa4b4` | quietest text |
 | **accent** | `#2f6df6` | the canonical Swiss Graphite electric blue |
 | accent-soft | `rgba(47,109,246,0.10)` | soft-accent chip fills |
-| ok / warn / danger / violet | `#2f9e5e` / `#f5a524` / `#e5484d` / `#283593` | status dots on the game chips |
+| ok / warn / danger / violet | `#2f9e5e` / `#f5a524` / `#e5484d` / `#283593` | status dots |
 
 **Type** (Google Fonts webfonts, embedded via `@import` in `_base.css`; system fallbacks if offline):
 

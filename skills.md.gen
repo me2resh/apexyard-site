@@ -1,18 +1,18 @@
 # ApexYard Skills
 
-> 69 slash commands grouped by what you are trying to do — not by what is under the hood. Drop into your Claude Code session inside an apexyard fork.
+> 76 slash commands, grouped by the task you want to do. Run them in a Claude Code session inside your fork.
 
-## In plain English
+## Summary
 
-These are the commands you use inside an ApexYard fork. They are grouped by the outcome you need: check quality, move work forward, see the portfolio, onboard code, or run framework operations.
+These are the commands you use inside an ApexYard fork. They are grouped by the outcome you need: check quality, plan and track work, see the portfolio, take over an existing codebase, or run framework operations.
 
 ## What ApexYard is
 
-ApexYard ships 69 slash commands grouped under outcome headings — Keep quality high, Move work forward, See everything at once, Onboard new code, Run things.
+ApexYard ships 76 slash commands grouped under outcome headings — Keep quality high, Plan and track work, See the portfolio, Onboard new code, Run framework operations.
 
 ## What ApexYard does
 
-<!-- feature:gate -->Each `/<name>` is a structured workflow with safety rails. Checks run at the point where they matter. For example, `/approve-merge` writes a record that the merge gate verifies before the merge runs. Every skill is defined in `.claude/skills/<name>/SKILL.md`.<!-- /feature:gate -->
+<!-- feature:gate -->Each `/<name>` is a structured workflow with built-in checks. Checks run at the point where they matter. For example, `/approve-merge` writes a record that the merge gate verifies before the merge runs. Every skill is defined in `.claude/skills/<name>/SKILL.md`.<!-- /feature:gate --><!-- feature-off:gate -->Each `/<name>` is a structured workflow with built-in checks. For example, `/approve-merge` writes a record that the merge checkpoint verifies before the merge runs. Every skill is defined in `.claude/skills/<name>/SKILL.md`.<!-- /feature-off:gate -->
 
 ## What you need to start
 
@@ -22,13 +22,13 @@ Start with `/setup` in a fresh fork. Use `/feature` or `/idea` to capture work. 
 
 ## Keep quality high
 
-The skills that catch mistakes before they reach customers — reviews, audits, security checks.
+These skills find mistakes before customers receive the software: reviews, audits and security checks.
 
 - `/code-review <pr>` — ask Rex to review a pull request against the repository rules.
 - `/security-review <pr>` — invoke the Security Reviewer agent (Hakim) on a PR.
-<!-- feature:build -->- `/design-review <pr>` — review a technical design / migration decision-record / feature spec for architectural soundness before Build; invokes the Solution Architect agent (Tariq), the non-code analog of `/code-review`.<!-- /feature:build -->
+<!-- feature:build -->- `/design-review <pr>` — review a technical design / migration decision-record / feature spec for architectural soundness before Build; invokes the Solution Architect agent (Tariq), the non-code analogue of `/code-review`.<!-- /feature:build -->
 <!-- feature:gate -->- `/challenge <idea | feature | decision | plan>` — invoke The Contrarian (Naqid) to steelman then challenge a premise; advisory only, never blocks a gate.<!-- /feature:gate -->
-- `/eval-agents <rex | hakim | tariq>` — score a review agent against a labelled PR corpus; headline metric is approve-precision, not a prose rubric.
+- `/eval-agents <rex | hakim | tariq>` — score a review agent against a labelled PR corpus; the main metric is approve-precision rather than a prose rubric.
 - `/audit-deps` — audit dependencies for vulnerabilities, outdated packages, licences.
 <!-- feature:readiness -->- `/launch-check` — production readiness audit across the dimensions that matter at a release boundary.<!-- /feature:readiness -->
 - `/threat-model` — threat modelling across 6 attack categories (spoofing, tampering, repudiation, disclosure, denial of service, elevation of privilege).
@@ -37,17 +37,19 @@ The skills that catch mistakes before they reach customers — reviews, audits, 
 - `/analytics-audit` — SDK config, event naming, funnel completeness.
 - `/seo-audit` — meta tags, sitemap, robots.txt, OG, structured data.
 - `/geo-audit` — AI/LLM discoverability — `llms.txt`, `AGENTS.md`, AI-crawler robots, JSON-LD citation grounding.
-- `/performance-audit` — bundle size, image opt, lazy load, code split, Core Web Vitals.
+- `/performance-audit` — bundle size, image optimisation, lazy loading, code splitting, Core Web Vitals.
 - `/monitoring-audit` — logging, error tracking, health endpoints, alerting, runbooks.
 - `/docs-audit` — Diataxis docs audit (tutorials, how-to, reference, explanation).
-- `/mutation-test` — mutation-testing sensor; milestone cadence, exit-3 graceful-degrade.
+- `/mutation-test` — Mutation testing that uses the matching tool for each language (Stryker / MutPy / go-mutesting / mutant). It injects small code changes and checks whether your tests detect them. Run it at milestones rather than on every PR. If no mutation tool is installed for the language, it degrades gracefully and exits with code 3.
+- `/explain-pr <pr> [--quiz]` — walk through a PR: what changed, why, the risks and the agent decisions. It only reads.
+- `/works-check <pr>` — check a running web or Linux desktop web view PR at its exact head commit and post a works verdict.
 
-## Move work forward
+## Plan and track work
 
-Capture an idea, file a ticket, record a decision, approve a merge — everything that turns half-formed thoughts into shipped software.
+Capture an idea, file a ticket, record a decision and approve a merge: the skills that take work from an early idea to released software.
 
-- `/start-ticket <N> | <owner>/<repo>#<N>` — Declare an active ticket for this session so the ticket-first hook lets code edits through.
-- `/approve-merge <pr>` — Record per-PR CEO approval and merge in one turn. Only on an explicit per-PR "approved" — never on umbrella "go".
+- `/start-ticket <N> | <owner>/<repo>#<N>` — Declare an active ticket for this session so that the ticket-first hook allows code edits.
+- `/approve-merge <pr>` — Record per-PR CEO approval and merge in one turn. Only on an explicit per-PR "approved" — never on a general "go".
 - `/approve-design <pr>` — Record per-PR design-review approval for UI PRs.
 <!-- feature:gate -->- `/approve-architecture <pr>` — Record per-PR architecture-review approval so a design-artifact PR clears the architecture merge gate.<!-- /feature:gate -->
 - `/decide` — Make a technical decision and record it permanently — what you considered, what you picked, why. Required before architecture changes.
@@ -62,35 +64,37 @@ Capture an idea, file a ticket, record a decision, approve a merge — everythin
 - `/report-apexyard-bug` — Report a bug in the apexyard framework *itself* (hook misfire, skill gap, rule bug), filed upstream. Distinct from `/bug`, which files into your own project.
 - `/task` — Create a structured technical task ticket (driver, scope, ACs) for tech debt, infra, refactoring.
 - `/spike` — Create a hypothesis-driven, time-boxed spike ticket. Exempt from decision-record + coverage gates.
-<!-- feature:gate -->- `/spike-close --promote | --discard` — Disposition gate for spikes — promote files a fresh `[Feature]`; discard writes a memo.<!-- /feature:gate -->
-- `/prototype` — Create a throwaway UX/demo prototype ticket — the "what should it look and feel like?" sibling of `/spike`. Same exemptions.
-<!-- feature:gate -->- `/prototype-close --promote | --discard` — Disposition gate for prototypes — the mirror of `/spike-close`.<!-- /feature:gate -->
-- `/walking-skeleton` — Scaffold a `[Feature]` for the thinnest end-to-end slice through every layer. Unlike a spike it is *kept* and grown — full SDLC, no exemptions.
+- `/prototype` — Create a throwaway UX/demo prototype ticket — the counterpart of `/spike` for the question "what should it look and feel like?". It has the same exemptions.
+- `/walking-skeleton` — Scaffold a `[Feature]` for the thinnest end-to-end slice through every layer. Unlike a spike, it is *kept* and extended, and the full SDLC applies to it with no exemptions.
 <!-- feature:gate -->- `/migration` — Create a labelled migration ticket + matching decision record (rollback, downtime, consumers, observability). Required by the migration gate.<!-- /feature:gate -->
 - `/investigation` — Create an investigation ticket + live-doc for sustained root-cause work.
-- `/tickets-batch` — Bulk-file 5–20 structured tickets in one flow (shared-context Qs once, 3-Q micro-interview per ticket).
+- `/tech-design <ticket | PR>` — guide the design of a large change from the project standards.
+- `/drive-to-green <pr>` — drive one PR through CI, review, fixes and a delta review. It stops before human approval.
+- `/approve-window <owner/repo> | end | report` — open, end or report a time-boxed human approval window for unattended merges.
+- `/convoy <owner/repo> <pr> ...` — test each merge state of up to 4 approved PRs in one CI round, then merge them in order.
 
-## See everything at once
+## See the portfolio
 
-When you have more than one product going at the same time, the question that costs you the most is "what is waiting on me right now?"
+When you work on more than one product at the same time, the task that takes the most effort is finding out which items are waiting for you now.
 
 - `/projects` — List all managed projects with status, branch, open PRs, open issue counts.
 - `/inbox` — Items that need your attention across the portfolio: pull requests, assigned issues, comments, and blockers.
 - `/status [--briefing | -b]` — Per-project git + CI snapshot; `--briefing` for the 4-line compact form.
 - `/tasks` — Aggregated, scored, sorted task list across the portfolio with direct URLs.
 - `/roadmap [add | remove | reorder | show] [item]` — Update, create, or reprioritise the product roadmap. Renders a markdown table per milestone.
-- `/stakeholder-update weekly | monthly | launch` — Generate a stakeholder update from real activity (recent PRs, closed issues, decisions, roadmap) — not from what you remember.
+- `/stakeholder-update weekly | monthly | launch` — Generate a stakeholder update from project activity (recent PRs, closed issues, decisions, roadmap) instead of from memory.
 - `/agdr browse | search | show | stats` — Searchable library of every technical decision ever recorded across your portfolio. Answers "have we decided this before?".
+- `/pr-status <owner>/<repo>#<N>` — show the state of one PR: approval records, CI checks, QA evidence and the next missing action. It only reads.
 
 ## Onboard new code
 
-Fresh fork, new project handed to you, codebase you want to understand. These skills get you oriented fast — generating diagrams, feature inventories, process flows from real code instead of from memory.
+Use these skills when you start with a new fork, take over an existing project, or need to understand a codebase. They help you understand the code quickly: they generate diagrams, feature inventories and process flows from the code instead of from memory.
 
 - `/preflight` — Check the local ApexYard environment before setup or when hooks fail. The check is read-only. It lists each FAIL and WARN row with one fix. Outside Claude Code, run `apexyard doctor`.
-- `/setup [--reset]` — First-run framework bootstrap for a new ApexYard fork. Three exchanges and the fork is configured.
+- `/setup [--reset]` — First-run framework bootstrap for a new ApexYard fork. It takes three exchanges. The skill then configures the fork.
 - `/handover <name> [path-or-url]` — Onboard an external repo into ApexYard management. Reads the target, synthesises a structured handover assessment, scores harnessability across 5 codebase dimensions.
-- `/scaffold <name> [PRD path]` — Interview the owner, sized to the project's scale, and write a validated scaffold spec. The skill then generates the project floor from that spec.
-- `/onboard` — Guided first-run onboarding — a capability tour, the handover-vs-new-project branch, and a guided first win via a real filed ticket. The front door for a brand-new fork.
+- `/scaffold <name> [PRD path]` — Run an owner interview sized to the project's scale, and write a validated scaffold spec. The skill then generates the project scaffold from that spec.
+- `/onboard` — Guided first-run onboarding: a capability tour, a choice between a handover and a new project, and a guided first task that ends with a filed ticket. It is the first step for a new fork.
 - `/tutorial` — Replay the capability tour and full glossary any time — roles, skills, and gates plus every core term, independent of `/setup` or `/handover`.
 - `/c4` — Generate architecture diagrams (Level 1 system context + Level 2 container detail) from a project's codebase.
 - `/dfd` — Extract a data-flow diagram with trust boundaries + data classifications (Mermaid + optional Threat Dragon JSON). Source of truth for `/threat-model`.
@@ -99,36 +103,39 @@ Fresh fork, new project handed to you, codebase you want to understand. These sk
 - `/feature-diagram` — Per-feature flowchart of routes / models / jobs / screens involved.
 - `/tech-vision` — Interactive author for the architecture vision template (target / gap / migration / anti-scope).
 - `/journey` — Self-contained HTML user-journey map (boxes/arrows with per-page modals) — preview between PRD and tech-design.
-- `/codify-rule` — Turn a human (or Copilot) review comment that catches a Rex-miss into a draft handbook entry.
+- `/codify-rule` — Turn a human review comment about a problem that Rex missed into a draft handbook entry, so that Rex does not miss the same problem again. It has a Y/N checkpoint, adds a source-PR footer for traceability, and uses the file:line context to route the entry automatically to the right handbook category (architecture / general / language / domain).
+- `/harness-map scan | map | refresh` — write and refresh the short repo map that agents read before they change code.
 
 ## Added in the v5.5 release line
 
-These commands are part of the current 69-skill framework surface:
+These commands are part of the current set of 76 skills:
 
 - `/approve-architecture` — record approval for an architecture review.
 - `/challenge` — challenge a plan or decision before implementation.
 - `/design-review` — review a user-facing design against its brief and evidence.
 - `/design-sync` — align design decisions with the implementation record.
-- `/eval-agents` — evaluate agent behavior against a focused fixture set.
+- `/eval-agents` — Evaluate agent behaviour against a focused fixture set.
 - `/onboard` — route legacy onboarding requests to the current setup flows.
-- `/prototype` and `/prototype-close` — run and close a time-boxed prototype.
+- `/prototype` — run a time-boxed prototype.
 - `/release-sync` — bring a released `main` state back into `dev`.
 - `/report-apexyard-bug` — report a framework bug with a structured evidence record.
 - `/request-apexyard-feature` — propose a framework feature with acceptance criteria.
 - `/tutorial` — create a guided walkthrough for a workflow.
 - `/walking-skeleton` — define the smallest end-to-end path through a feature.
 
-## Run things
+## Run framework operations
 
-Sync the framework, parallelise independent work, cut a release, debug something hairy, share a PDF with a non-technical stakeholder.
+Use these skills to sync the framework when there is an update, parallelise independent work, cut a release, debug an issue whose cause is not obvious and share a PDF with a non-technical stakeholder.
 
-- `/update [--dry-run] [--rebase]` — Sync the ApexYard fork with upstream. Previews pending commits, creates a sync branch, merges or rebases, walks per-file conflicts.
+- `/update [--dry-run] [--rebase]` — Sync the ApexYard fork with upstream. It previews pending commits, creates a sync branch (direct push to main is blocked), merges or rebases, presents the conflicts one file at a time and leaves the branch ready to push as a PR.
 - `/split-portfolio [--verify] [--dry-run]` — Migrate from single-fork to split-portfolio mode (public framework + private portfolio).
 - `/release [version]` — Cut a new apexyard release (framework-only). Diffs dev vs main, picks a semver bump, generates CHANGELOG, opens release PR.
 - `/release-sync <version>` — Sync main back to dev after a squash-merge release, so future release PRs do not accumulate merge conflicts (framework-only).
 - `/design-sync [component]` — Sync a local component library to a claude.ai/design design-system project incrementally, one component at a time. Drives the DesignSync tool.
-- `/debug` — Hypothesis-driven debugging — architecture-first reading + evidence-before-fix. For bugs that resisted naïve fix attempts.
+- `/debug` — Hypothesis-driven debugging — architecture-first reading + evidence-before-fix. Invoke it when one or more naïve attempts to fix a bug have failed.
 - `/pdf` — Convert markdown / HTML / process-diagram to PDF (pandoc / md-to-pdf / wkhtmltopdf / bpmn-to-image).
+- `/verify` — run the ApexYard hook regression tests and a skill smoke test before a framework PR.
+- `/bulk-reader <files> <question>` — delegate large read-only summaries to a reader agent. It works only when the `bulk_read` setting is on.
 - `/fan-out <task1, task2, ...>` — Spawn N parallel Agent calls in a single assistant message, optionally with worktree isolation.
 
 ## Links

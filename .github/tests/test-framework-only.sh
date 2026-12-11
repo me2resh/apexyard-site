@@ -25,7 +25,7 @@ check.bad = 0
 check('main button says Install ApexYard', 'Install ApexYard' in text and 'Install Build' not in text)
 check('home page never says Build as a product (free flag)', not re.search(r'\bBuild\b', text))
 check('home page never says Build as a product (all flags: install heading)', 'Install Build' not in text_all)
-check('Free to use replaces Always free', 'Open source. MIT. Free to use.' in text and 'Always free' not in text)
+check('Free to use replaces Always free', 'ApexYard is open source under the MIT licence and free to use.' in text and 'Always free' not in text)
 # Build page behind its own flag
 check('Build page is not published with the free flag', not (free / 'build.html').exists())
 check('Build page is published with the buildpage flag', (full / 'build.html').exists())
@@ -60,7 +60,7 @@ for label, tree in (('free', free), ('all flags', full)):
     pages = [p for p in tree.rglob('*.html') if p.relative_to(tree).parts[0] not in ('docs', 'apexdock')]
     old = [p.name for p in pages if 'zero dependencies' in p.read_text() or 'legacy-legal' in p.read_text()]
     check('no page holds the old footer (' + label + '): ' + ','.join(old), not old)
-    bad = [p.name + ':' + str(p.read_text().count('<footer')) for p in pages if p.read_text().count('<footer') != 1 and p.name not in ('game.html', 'architecture.html')]
+    bad = [p.name + ':' + str(p.read_text().count('<footer')) for p in pages if p.read_text().count('<footer') != 1 and p.name not in ('architecture.html',)]
     check('every page has exactly one footer (' + label + '): ' + ','.join(bad), not bad)
 sys_exit = 1 if check.bad else 0
 print('framework-only: %d problem(s)' % check.bad)

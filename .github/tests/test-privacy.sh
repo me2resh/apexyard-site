@@ -256,7 +256,7 @@ inline_consent_identical() {
     elif [ "$(inline_consent "$f")" != "$canon" ]; then hits="$hits $(basename "$f")(differs)"
     fi
   done
-  [ "$n" -ge 4 ] || { echo "    only $n inline consent scripts"; return 1; }
+  [ "$n" -ge 3 ] || { echo "    only $n inline consent scripts"; return 1; }
   [ -z "$hits" ] || { echo "    problem in:$hits"; return 1; }
 }
 assert "inline consent scripts are identical and set ga-disable on Decline" inline_consent_identical
@@ -301,6 +301,20 @@ brief_entry_complete() {
     [[ "$e" != *'nothing else'* ]]
 }
 assert "privacy.html has the brief request entry, with its lawful basis" brief_entry_complete
+
+# --- #280: the hand-sent brief email (owner-approved wording, 10 Dec 2026) ---
+brief_entry_names_hand_sent_email() {
+  local e
+  e=$(brief_entry)
+  [[ "$e" == *'We send you one email with the link. For a short time after launch, a person at ApexScript Ltd sends this email from our company mailbox. Our email provider then also processes your email address.'* ]]
+}
+assert "privacy.html brief entry names the hand-sent email and the email provider" brief_entry_names_hand_sent_email
+email_provider_recipient() {
+  local r
+  r=$(recipients)
+  [[ "$r" == *'<li data-brief-item hidden><strong>Our email provider</strong>, which holds our company mailbox, while a person at ApexScript Ltd sends the brief email by hand.</li>'* ]]
+}
+assert "privacy.html lists the email provider as a recipient, hidden with the brief form" email_provider_recipient
 
 # --- #221: the call bookings entry, after "Book a demo" was removed (#230) ---
 calls_entry() { awk '/id="item-calls"/,/<\/article>/' "$page"; }

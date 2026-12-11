@@ -19,6 +19,7 @@
 @media (max-width: 480px) {
   .comparison th, .comparison td { padding: .65rem .4rem; font-size: .8rem; }
   .comparison thead th { font-size: .85rem; }
+  .comparison tr > :first-child { padding-inline: .75rem; }
 }
 </style>
 <script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -138,10 +139,10 @@
   </section>
   <section class="section sec t-deep" aria-labelledby="fits-title">
     <div class="wrap comparison-copy">
-      <h2 class="section__title" id="fits-title">Where each fits</h2>
-      <p>Branch protection fits the merge boundary: it enforces the conditions a repository configures. Code-owner files fit ownership review: they route changes to the people responsible for the affected paths. Requiring owner approval depends on the merge rules.</p>
-      <p>ApexYard fits work before and around that boundary. A ticket and a plan guide the agent, a separate reviewer agent checks the change, and a named human approves the specific pull request at its head SHA. The framework keeps evidence of the work and its approvals.</p>
-      <p>The comparison covers the framework workflow. Local approval records are not a security boundary: anyone who can write them can forge them. Verified carry-over can preserve an approval after a clean base merge; changes outside that verified case require fresh approval.</p>
+      <h2 class="section__title" id="fits-title">When to use each</h2>
+      <p>Branch protection applies at the point of merge: it enforces the conditions that a repository configures. Code-owner files are for ownership review: they route changes to the people responsible for the affected paths. Requiring owner approval depends on the merge rules.</p>
+      <p>ApexYard covers the work before the merge and the approval at the merge. A ticket and a plan guide the agent, a separate reviewer agent checks the change, and a named human approves the specific pull request at its head SHA. The framework keeps evidence of the work and its approvals.</p>
+      <p>The comparison covers the framework workflow. Local approval records are not a security boundary: anyone who can write them can forge them. Verified carry-over can preserve an approval after a clean base merge; changes outside that verified case require a new approval.</p>
     </div>
   </section>
   <section class="section sec" aria-labelledby="together-title">

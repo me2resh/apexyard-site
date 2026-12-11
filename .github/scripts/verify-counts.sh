@@ -89,7 +89,7 @@ nouns_skills='active slash commands?|slash commands?|active skills?|skills'
 nouns_hooks='mechanical enforcement scripts|shell hooks?|shell gates|small scripts|enforcement scripts|hooks'
 nouns_agents='specialised (sub-)?agents?|specialised reviewer agents?|sub-agents?|agents'
 nouns_roles='role definitions?|roles'
-nouns_rules='modular rule files|modular self-discipline guides|rule files|rules'
+nouns_rules='modular rule files|modular self-discipline guides|modular guides|rule files|rules'
 
 # --- things that look like counts but are not -------------------------------
 # Two lists below: one scoped to a matched PHRASE, one to a whole LINE. Every
@@ -187,6 +187,12 @@ is_excluded() {
   # Only this one directory is excluded. A count elsewhere under docs/ is still
   # checked.
   [[ "$file" == docs/orbit/* ]] && return 0
+
+  # docs/reviews/ holds dated review records. A record states the counts that
+  # were true on its review date, for example "Current counts: 20 roles, 69
+  # skills". That is history, not a live claim, and the deploy does not publish
+  # it as a page. Only this one directory is excluded, like docs/orbit/.
+  [[ "$file" == docs/reviews/* ]] && return 0
 
   return 1
 }

@@ -58,10 +58,10 @@ assert "the key uses the primary key style" file_has "$js" "a.className = 'key k
 assert "site.css styles the small key" file_has "$root/site.css" '.key--sm { min-height: 2.75rem;'
 
 # --- The section: cover, list, promise ---
-assert "the title is unchanged" has 'Make the case to your team</h2>'
-assert "the lede is unchanged" has '<p class="section__lede">Get the ApexYard brief by email. Read it, then share it.</p>'
+assert "the title is unchanged" has 'The ApexYard brief for your team</h2>'
+assert "the lede is unchanged" has '<p class="section__lede">We email you the ApexYard brief to read and share.</p>'
 assert "the cover has its alt text" \
-  has 'alt="Page 1 of the ApexYard brief: AI can build quickly. Shipping safely needs a system."'
+  has 'alt="Page 1 of the ApexYard brief. The heading says that AI agents can write code quickly and that releasing it safely needs a defined process."'
 assert "the cover has its caption" has '<figcaption>PDF &middot; 3 pages &middot; December 2026</figcaption>'
 cover_files() {
   local w e
@@ -96,8 +96,8 @@ assert "the list has the five items in order, each with a hidden check icon and 
 promise_under_button() {
   local f
   f=$(awk '/<form class="brief__form"/,/<\/form>/' "$page")
-  [[ "$f" == *'data-brief-submit>Send me the brief</button></p>'*'<p class="brief__promise">You get one email with the link. It works for 12 months. If you do not open it, we may send one reminder. Every email has an unsubscribe link. <a href="/privacy#item-brief">Privacy</a></p>'* ]] &&
-    [[ "${f#*data-brief-submit>Send me the brief</button></p>}" == *'brief__promise'* ]]
+  [[ "$f" == *'data-brief-submit>Email me the brief</button></p>'*'<p class="brief__promise">You get one email with the link. It works for 12 months. If you do not open it, we may send one reminder. Every email has an unsubscribe link. <a href="/privacy#item-brief">Privacy</a></p>'* ]] &&
+    [[ "${f#*data-brief-submit>Email me the brief</button></p>}" == *'brief__promise'* ]]
 }
 assert "the promise line sits under the button and links to the privacy brief entry" promise_under_button
 assert "privacy.html has the item-brief anchor" file_has "$root/privacy.html" '<h3 id="item-brief">'
@@ -238,7 +238,7 @@ async function run(cfg, status, value, website, doFetch) {
   assert.deepStrictEqual(JSON.parse(seen.o.body), { email: 'a@b.co', page: '/', website: '' });
   assert.strictEqual(seen.o.headers['Content-Type'], 'application/json');
   assert.strictEqual(r.els['#brief-done'].hidden, false); assert.strictEqual(r.els['[data-brief-help]'].hidden, true);
-  assert.strictEqual(r.els['#brief-status'].textContent, 'Check your inbox');
+  assert.strictEqual(r.els['#brief-status'].textContent, 'Thank you. We will email you the brief.');
   r = await run({ briefEndpoint: 'https://go.apexyard.ai/brief', topBarLink: 'https://apexyard.ai/rollout' }, 429, 'a@b.co', '', ok(429));
   assert.strictEqual(r.els['#brief-done'].hidden, false); assert.strictEqual(r.els['[data-brief-help]'].hidden, false);
   assert.strictEqual(r.els['[data-brief-help-link]'].attrs.href, 'https://apexyard.ai/rollout');
