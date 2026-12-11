@@ -1,17 +1,17 @@
-# The Agent SDLC: same life cycle, different hands
+# The Agent SDLC: the software life cycle with AI agents
 
-> In plain English: the phases of software do not change when agents write the code. Plan, design, build, review, test, deploy, operate. What changes is who does each step, how fast it happens, and how each <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> works. This is the [Agent SDLC](https://agentsdlc.ai), also called the AI SDLC.
+> Summary: the phases of software do not change when agents write the code. The phases are plan, design, build, review, test, deploy and operate. What changes is who does each step, how fast it happens, and how each <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> works. This is the [Agent SDLC](https://agentsdlc.ai), also called the AI SDLC.
 
-## One workflow, translated
+## The seven phases, compared
 
-Seven phases. Each phase shows the SDLC you know (people do each step) and the Agent SDLC (agents do the work, you decide). A <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> means: no pass, no next step.
+Seven phases. Each phase shows the SDLC you know (people do each step) and the Agent SDLC (agents do the work, you decide). A <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> means: the next step starts only after the check passes.
 
 ### 1. Plan
 
-The agent writes the first draft. You still own the why.
+The agent writes the first draft. You still decide what to build and why.
 
 - The SDLC you know (Product manager): Writes the requirements and the tickets. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Acceptance criteria agreed.
-- The Agent SDLC: Mariam drafts the spec and the tickets. You agree the outcome. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: No ticket, no code. You decide.
+- The Agent SDLC: Mariam drafts the spec and the tickets. You agree the outcome. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: No code change without a ticket. You decide.
 
 **Before**
 
@@ -54,7 +54,7 @@ Commands: /c4 · /agdr · /approve-architecture · /design-review
 
 ### 3. <!-- feature-all:build -->Build<!-- /feature-all:build --><!-- feature-off:build -->build<!-- /feature-off:build -->
 
-Days become an hour. So the checks have to run themselves.
+Building takes an hour instead of days, so the checks must run automatically.
 
 - The SDLC you know (Developers): Write the code over days. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Tests pass locally.
 - The Agent SDLC: Hadi writes the code and the tests in an hour, from your handbooks. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Hooks block unsafe actions.
@@ -77,7 +77,7 @@ Commands: /scaffold · handbooks · golden templates
 
 ### 4. Review
 
-Every change gets a reviewer, even at agent speed.
+Every change is reviewed, however quickly the agents write code.
 
 - The SDLC you know (A colleague): Reads the pull request when there is time. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: One approval.
 - The Agent SDLC: Rex reviews every change. Hakim reviews each change that touches security. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: No merge without review.
@@ -100,7 +100,7 @@ Commands: /code-review · /security-review
 
 ### 5. Test
 
-A person still signs, but only for the exact commit that passes.
+A person still gives approval, and it applies only to the exact commit that passes.
 
 - The SDLC you know (QA and CI): Test it against the requirements. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Green build.
 - The Agent SDLC: The checks run. You approve the exact commit. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Named approval. You decide.
@@ -126,7 +126,7 @@ Commands: /approve-merge
 The release checklist becomes a verdict anyone can run again.
 
 - The SDLC you know (Release manager): Ships it after a checklist. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Release sign-off.
-- The Agent SDLC: /launch-check gives a verdict across ten areas. You say go. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: <!-- feature-all:readiness -->Readiness verdict<!-- /feature-all:readiness --><!-- feature-off:readiness -->Launch verdict<!-- /feature-off:readiness -->. You decide.
+- The Agent SDLC: /launch-check gives a verdict across ten areas. You decide whether to release. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: <!-- feature-all:readiness -->Readiness verdict<!-- /feature-all:readiness --><!-- feature-off:readiness -->Launch verdict<!-- /feature-off:readiness -->. You decide.
 
 **Before**
 
@@ -172,12 +172,12 @@ Commands: /bug · /investigation · /codify-rule
 ### Speed
 
 - Before: <!-- feature-all:build -->Build takes days<!-- /feature-all:build --><!-- feature-off:build -->Building takes days<!-- /feature-off:build -->, so a review meeting can keep up.
-- Now: <!-- feature-all:build -->Build takes an hour<!-- /feature-all:build --><!-- feature-off:build -->Building takes an hour<!-- /feature-off:build -->. Review becomes the bottleneck unless the checks run themselves.
+- Now: <!-- feature-all:build -->Build takes an hour<!-- /feature-all:build --><!-- feature-off:build -->Building takes an hour<!-- /feature-off:build -->. Review becomes the bottleneck unless the checks run automatically.
 
-### Hands
+### Roles
 
-- Before: People do the work and make the calls.
-- Now: Agents do the work. You keep the calls that matter: the outcome, the design, each merge, each release.
+- Before: People do the work and make the decisions.
+- Now: Agents do the work. You still make the decisions on the outcome, the design, each merge and each release.
 
 ### Gates
 
@@ -186,12 +186,12 @@ Commands: /bug · /investigation · /codify-rule
 
 ### Records
 
-- Before: The why lives in chat and in people’s heads.
+- Before: The reasons for decisions are in chat messages and in people’s memory.
 - Now: Every step leaves a file in the repository: the ticket, the decision record, the review, the verdict.
 
 ## Run this cycle in your own repository
 
-ApexYard runs this cycle in your own repository. Open source. MIT. Free to use. It works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.
+ApexYard runs this cycle in your own repository. ApexYard is open source under the MIT licence and free to use. It works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.
 
 - [Install ApexYard](https://apexyard.ai/#install)
 - [Star on GitHub](https://github.com/me2resh/apexyard)

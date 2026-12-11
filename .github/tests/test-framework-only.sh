@@ -25,7 +25,7 @@ check.bad = 0
 check('main button says Install ApexYard', 'Install ApexYard' in text and 'Install Build' not in text)
 check('home page never says Build as a product (free flag)', not re.search(r'\bBuild\b', text))
 check('home page never says Build as a product (all flags: install heading)', 'Install Build' not in text_all)
-check('Free to use replaces Always free', 'Open source. MIT. Free to use.' in text and 'Always free' not in text)
+check('Free to use replaces Always free', 'ApexYard is open source under the MIT licence and free to use.' in text and 'Always free' not in text)
 # Build page behind its own flag
 check('Build page is not published with the free flag', not (free / 'build.html').exists())
 check('Build page is published with the buildpage flag', (full / 'build.html').exists())

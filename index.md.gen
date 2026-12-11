@@ -2,18 +2,18 @@
 
 > ApexYard gives your agents a team's process, then checks every pull request against it. The framework is open source (MIT).
 
-<!-- feature-all:gate -->## Your agents build. The gate decides what ships.
+<!-- feature-all:gate -->## The gate decides which changes from your agents are merged
 <!-- /feature-all:gate -->
-<!-- feature-off:gate --><!-- feature:build -->## Your agents build. Your rules guide every change.<!-- /feature:build -->
+<!-- feature-off:gate --><!-- feature:build -->## Your team's rules guide every change your agents make<!-- /feature:build -->
 <!-- /feature-off:gate -->
 
 ApexYard gives your agents a team's process, then checks every pull request against it.
 
-Agent agnostic. Works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.
+ApexYard works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.
 
-<!-- feature:gate readiness -->## One process, three places
+<!-- feature:gate readiness -->## How your rules are used
 
-<!-- feature-all:gate readiness -->Keel is your team's rules and context. Build, the Gate and Readiness all work from it. A miss comes back as a new rule.
+<!-- feature-all:gate readiness -->Keel is your team's rules and context. Build, the Gate and Readiness all work from it. A miss found in review becomes a new rule.
 <!-- /feature-all:gate readiness -->
 <!-- feature-off:gate readiness -->Keel holds your team's rules and context.
 <!-- feature:build -->Build guides your agents with those rules.<!-- /feature:build -->
@@ -31,7 +31,7 @@ Agent agnostic. Works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.
 <!-- feature:gate -->- About Gate: <https://apexyard.ai/gate><!-- /feature:gate -->
 <!-- feature:readiness -->- About Readiness: <https://apexyard.ai/readiness><!-- /feature:readiness -->
 
-Underneath: Keel, one evidence store and one dashboard.
+The products share Keel, one evidence store and one dashboard.
 <!-- /feature:gate readiness -->
 
 20 roles, 69 skills, 23 agents and 66 hooks.
@@ -40,7 +40,7 @@ Underneath: Keel, one evidence store and one dashboard.
 
 <!-- feature:build -->## Install ApexYard<!-- /feature:build -->
 
-Open source. MIT. Free to use.
+ApexYard is open source under the MIT licence and free to use.
 
 <!-- feature:gate readiness pricing -->The hosted parts are paid. <!-- /feature:gate readiness pricing -->Every rule, hook and review agent is a plain file you can read, change or remove.
 
@@ -83,7 +83,7 @@ Yes. `/handover` brings in each repository you already have. It scores how ready
 
 ### What stops an agent from skipping a step?
 
-Shell hooks run before the agent's commands and file edits. No ticket, no code change. No review and no named approval, no merge. The hooks stop a secret in a commit before it lands. The hooks catch honest mistakes. They do not replace your access controls.
+Shell hooks run before the agent's commands and file edits. The hooks block a code change that has no ticket. They block a merge until the change has a review and a named approval. They block a commit that contains a secret. The hooks catch honest mistakes. They do not replace your access controls.
 
 ### How do I stop an AI agent merging code without review?
 
@@ -91,7 +91,7 @@ With ApexYard, a hook checks each merge command before it runs. It blocks the me
 
 ### Who decides what merges?
 
-You do. Rex reviews every pull request, and the merge stays closed until a person you name approves the exact commit that passes.
+You do. Rex reviews every pull request, and the merge stays blocked until a person you name approves the exact commit that passes.
 
 ### Does it keep an audit trail?
 
@@ -111,7 +111,7 @@ A review tool reads a pull request after the code exists. ApexYard starts before
 
 ### What is the Agent SDLC?
 
-The software life cycle you know, with agents doing the steps and you making the calls that matter. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.
+It is the software life cycle you know, with agents doing the steps and you making the important decisions. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.
 <!-- /feature:build -->
 
 ## More
