@@ -4,7 +4,7 @@
 
 ## What ApexYard is
 
-<!-- feature:readiness -->ApexYard supports a daily workflow. You review work, respond to findings, check release readiness, and record the result.<!-- /feature:readiness -->
+<!-- feature:readiness -->ApexYard supports a daily workflow. You review work, respond to findings, check release readiness, and record the result.<!-- /feature:readiness --><!-- feature-off:readiness -->ApexYard supports a daily workflow. You review work, respond to findings, run the release checks, and record the result.<!-- /feature-off:readiness -->
 
 ## What ApexYard does
 
@@ -12,7 +12,7 @@ ApexYard adds review, guardrails and process to each change your agents make.
 
 ## What you need to start
 
-Install the CLI. Run `/setup` in your project. The walkthrough below is a narrative; the install steps live on the [home page](https://apexyard.ai/index.md).
+Install the CLI. Run `/setup` in your project. The walkthrough below is a narrative; the install steps are on the [home page](https://apexyard.ai/index.md).
 
 ## One working day with ApexYard
 
@@ -42,9 +42,9 @@ The review can identify a missing edge-case test, a data exposure in an error lo
 
 You resolve each finding. The AI adds the test, you correct the logging issue, and you record the authentication decision. The review is then submitted again.
 
-> **What is new here:** the review is part of the merge path. It does not depend on a customer finding the problem after release.
+> **What is new here:** the review is a step in the merge process. It does not depend on a customer finding the problem after release.
 
-## Lunch — a contractor finishes their piece
+## Lunch — a contractor finishes their part of the work
 
 A contractor finishes work on another project. A new pull request appears in the portfolio inbox.
 
@@ -58,7 +58,7 @@ The review runs again against the new commit. When the findings are resolved, yo
 
 ## Afternoon — getting ready to launch
 
-<!-- feature:readiness -->The billing change is ready for release. Before customers see it, you run a launch-readiness check.<!-- /feature:readiness -->
+<!-- feature:readiness -->The billing change is ready for release. Before customers see it, you run a launch-readiness check.<!-- /feature:readiness --><!-- feature-off:readiness -->The billing change is ready for release. Before customers see it, you run a launch-preparation check.<!-- /feature-off:readiness -->
 
 The check produces a structured report for security, accessibility, performance, privacy, monitoring, documentation, and other configured dimensions.
 
@@ -68,7 +68,7 @@ You publish the privacy policy, add error monitoring, and correct the button con
 
 You run the check again. The report now shows the release criteria as complete.
 
-> **What is new here:** release checks surface gaps before deployment instead of after users report them.
+> **What is new here:** release checks find missing items before deployment instead of after users report them.
 
 ## End of day — the record of the day's work
 
@@ -86,7 +86,7 @@ At the end of the week, you request a stakeholder update. It summarises recorded
 
 You do not have to remember to run a code review, check security, plan a rollback before a database change or record the reason for a decision.
 
-The framework runs the controls. You make product decisions, set priorities, and accept trade-offs. The engineering process that surrounds every change happens whether you remember it or not.
+The framework runs the controls. You make product decisions, set priorities, and accept trade-offs. The engineering process runs for every change, whether or not you remember to run it.
 
 You get a rigorous engineering process without becoming an engineer. Your team, if you have one, can stay small and work quickly. Your work is released under the same kind of process that a 30-person team has, and the framework keeps the records.
 

@@ -43,14 +43,14 @@ Example rule: "Every API endpoint checks who is calling." Your team adds it to i
 ## Facts you must not state
 
 <!-- feature:pricing -->- Do not state a price, a discount or an offer. Send people to https://apexyard.ai/pricing.<!-- /feature:pricing -->
-- Do not describe plan limits or plan details.
+<!-- feature:pricing -->- Do not describe plan limits or plan details.<!-- /feature:pricing -->
 - Do not say that a feature exists if the product pages do not say so.
 - Do not say that ApexYard replaces human review. A person approves each merge.
 - Do not call the pages or the examples on the site real customer data. The examples use fictional names.
 
 ## Who it is for
 
-<!-- feature:build -->- Founders and engineering leads who want agent speed and a real process (Build).<!-- /feature:build -->
+<!-- feature:build -->- Founders and engineering leads who want the speed of coding agents and a defined engineering process (Build).<!-- /feature:build -->
 <!-- feature:gate -->- Engineering leads whose teams merge code that agents write (Gate).<!-- /feature:gate -->
 <!-- feature:readiness -->- CTOs and engineering leads who answer for what ships (Readiness).<!-- /feature:readiness -->
 

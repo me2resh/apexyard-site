@@ -16,7 +16,7 @@ An agent orchestrator is a system that coordinates agent tasks and handoffs.
 | Merge decision | A workflow can include human checkpoints. | Require a named human to approve the exact commit (head SHA) before merge. |
 | Records | Outputs and run records depend on the workflow. | Keep the ticket, the review findings and the approval record. |
 
-## Where each fits
+## When to use each
 
 Use an agent framework to define agent behaviour and an orchestrator to coordinate tasks and handoffs. Their execution flow can include reviews, records and human checkpoints when you design it that way.
 

@@ -262,7 +262,7 @@
         <div class="sdlc-grid">
           <div class="sdlc-lane sdlc-lane--old"><p class="sdlc-lane__t">The SDLC you know</p><p class="sdlc-lane__s">people do each step</p></div>
           <div class="sdlc-lane sdlc-lane--mid"><p class="sdlc-lane__s sdlc-lane__s--mono">becomes</p></div>
-          <div class="sdlc-lane sdlc-lane--new"><p class="sdlc-lane__t">The Agent SDLC</p><p class="sdlc-lane__s">agents do the work, you decide</p></div>
+          <div class="sdlc-lane sdlc-lane--new"><p class="sdlc-lane__t">The Agent SDLC</p><p class="sdlc-lane__s">agents do the work and you decide</p></div>
       <div class="sdlc-ph is-on" style="--i:0">
         <button type="button" class="sdlc-pick" aria-pressed="true" aria-controls="sdlc-detail" data-pick="0"><span class="sdlc-num">1</span>plan</button>
         <div class="sdlc-old">
@@ -323,7 +323,7 @@
         <div class="sdlc-new">
           <p class="sdlc-tag">The Agent SDLC</p>
           <div class="sdlc-faces"><span class="sdlc-face"><picture><source type="image/avif" srcset="/img/crew/av-rex-48.avif 48w, /img/crew/av-rex-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-rex-48.webp 48w, /img/crew/av-rex-96.webp 96w" sizes="28px"><img src="/img/crew/av-rex-96.png" srcset="/img/crew/av-rex-48.png 48w, /img/crew/av-rex-96.png 96w" sizes="28px" width="28" height="28" alt="Rex, the review agent" loading="lazy" decoding="async"></picture></span><span class="sdlc-face"><picture><source type="image/avif" srcset="/img/crew/av-hakim-48.avif 48w, /img/crew/av-hakim-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-hakim-48.webp 48w, /img/crew/av-hakim-96.webp 96w" sizes="28px"><img src="/img/crew/av-hakim-96.png" srcset="/img/crew/av-hakim-48.png 48w, /img/crew/av-hakim-96.png 96w" sizes="28px" width="28" height="28" alt="Hakim, the security agent" loading="lazy" decoding="async"></picture></span></div>
-          <p class="sdlc-txt">Rex reviews every change. Hakim reviews each change that touches security.</p>
+          <p class="sdlc-txt">Rex reviews every change. Hakim reviews each change that affects security.</p>
           <p class="sdlc-chk sdlc-chk--new"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>No merge without review</span></p>
         </div>
       </div>
@@ -371,7 +371,7 @@
         <div class="sdlc-new">
           <p class="sdlc-tag">The Agent SDLC</p>
           <div class="sdlc-faces"><span class="sdlc-face"><picture><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="28px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="28px" width="28" height="28" alt="Hadi, the main thread" loading="lazy" decoding="async"></picture></span><span class="sdlc-chip">you decide</span></div>
-          <p class="sdlc-txt">Problems become tickets. A miss becomes a rule you approve.</p>
+          <p class="sdlc-txt">Each problem is filed as a ticket. For each problem that a review missed, a new rule is added after you approve it.</p>
           <p class="sdlc-chk sdlc-chk--new"><svg class="sdlc-dia" aria-hidden="true" width="10" height="10" viewBox="0 0 14 14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="currentColor"/></svg><span>Back to Plan</span></p>
         </div>
       </div>
@@ -414,7 +414,7 @@
       <div class="sdlc-shifts__grid">
         <div class="sdlc-shift">
           <h3>Speed</h3>
-          <p><span class="sdlc-kicker">BEFORE </span><!-- feature-all:build -->Build takes days<!-- /feature-all:build --><!-- feature-off:build -->Building takes days<!-- /feature-off:build -->, so a review meeting can keep up.</p>
+          <p><span class="sdlc-kicker">BEFORE </span><!-- feature-all:build -->Build takes days<!-- /feature-all:build --><!-- feature-off:build -->Building takes days<!-- /feature-off:build -->, so a review meeting has time to cover each change.</p>
           <p class="sdlc-shift__now"><span class="sdlc-kicker sdlc-kicker--now">NOW </span><!-- feature-all:build -->Build takes an hour<!-- /feature-all:build --><!-- feature-off:build -->Building takes an hour<!-- /feature-off:build -->. Review becomes the bottleneck unless the checks run automatically.</p>
         </div>
         <div class="sdlc-shift">
@@ -423,9 +423,9 @@
           <p class="sdlc-shift__now"><span class="sdlc-kicker sdlc-kicker--now">NOW </span>Agents do the work. You still make the decisions on the outcome, the design, each merge and each release.</p>
         </div>
         <div class="sdlc-shift">
-          <h3>Gates</h3>
+          <h3><!-- feature-all:gate -->Gates<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoints<!-- /feature-off:gate --></h3>
           <p><span class="sdlc-kicker">BEFORE </span>Meetings and checklists that people remember.</p>
-          <p class="sdlc-shift__now"><span class="sdlc-kicker sdlc-kicker--now">NOW </span>Hooks run on every agent action, not only when someone remembers. They block a change that skips a step.</p>
+          <p class="sdlc-shift__now"><span class="sdlc-kicker sdlc-kicker--now">NOW </span>Hooks run automatically on every agent action, so nobody has to remember to run them. They block a change that skips a step.</p>
         </div>
         <div class="sdlc-shift">
           <h3>Records</h3>
@@ -454,7 +454,7 @@
 <div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
   <div class="consent__inner">
     <p class="consent__msg">
-      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
+      This site uses Google Analytics to count visits. There is no advertising and no cross-site tracking.
       <a href="/privacy">Privacy</a>.
     </p>
     <div class="consent__actions">
@@ -557,7 +557,7 @@
  },
  {
   "name": "design",
-  "shift": "Decisions get written down every time, not only when someone remembers.",
+  "shift": "Every decision is recorded, so the record does not depend on someone remembering to write it.",
   "before": [
    [
     "Who does it",
@@ -661,7 +661,7 @@
   "now": [
    [
     "Who does it",
-    "Rex on every pull request. Hakim on each one that touches auth, secrets or user data."
+    "Rex on every pull request. Hakim on each one that involves auth, secrets or user data."
    ],
    [
     "Who decides",
@@ -721,7 +721,7 @@
  },
  {
   "name": "deploy",
-  "shift": "The release checklist becomes a verdict anyone can run again.",
+  "shift": "The release checklist is replaced by a check that gives a verdict and that anyone can run again.",
   "before": [
    [
     "Who does it",
@@ -796,7 +796,7 @@
    ],
    [
     "What stays on record",
-    "Bugs as tickets, lessons as rules."
+    "Bug tickets, and the rules written from lessons learned."
    ]
   ],
   "cmds": "/bug · /investigation · /codify-rule"

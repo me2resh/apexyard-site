@@ -59,19 +59,19 @@ npx create-apexyard
 <!-- feature:build -->
 ## Questions before your first merge
 
-The two every team asks come first.
+The two questions that every team asks are shown first.
 
 ### What does it cost?
 
-Nothing. ApexYard is open source under the MIT licence. There is no ApexYard account, no card and no call. Every rule, hook and review agent is a plain file in your own repository.
+Nothing. ApexYard is open source under the MIT licence. ApexYard has no user accounts, and you do not need to enter card details or book a call. Every rule, hook and review agent is a plain file in your own repository.
 
 ### What can it see, and what leaves my machine?
 
-It runs inside your coding agent, on your machine, and only in the repositories you bring in. It reaches GitHub or GitLab with your own login. It sends nothing to ApexYard while it runs. Your agent still talks to its own model provider, as it does today.
+It runs inside your coding agent, on your machine, and only in the repositories you add to ApexYard. It connects to GitHub or GitLab with your own login. It sends nothing to ApexYard while it runs. Your agent still communicates with its own model provider, as it does today.
 
 ### Which coding agents does it work with?
 
-Claude Code runs the hooks natively. Codex, OpenCode and Pi run the same hooks through a small adapter, and Cursor loads them in the IDE. In each of these tools, the same rule stops an agent turn that breaks it. omp runs through the Pi adapter and is tested with a local scripted model only. Every tool reads the same rule files, so there is no second copy to drift.
+Claude Code runs the hooks natively. Codex, OpenCode and Pi run the same hooks through a small adapter, and Cursor loads them in the IDE. In each of these tools, the same rule stops an agent turn that breaks it. omp runs through the Pi adapter and is tested with a local scripted model only. Every tool reads the same rule files, so there is no second copy that can differ from them.
 
 ### How do I start?
 
@@ -79,15 +79,15 @@ Run the install command above. It uses the GitHub CLI (`gh`) to create your priv
 
 ### Can I use it with the repositories I already have?
 
-Yes. `/handover` brings in each repository you already have. It scores how ready the code is for agents on five points: type safety, module boundaries, framework conventions, test coverage and lint. It adds the project docs and registers the repository, so one place shows the state of all of them.
+Yes. `/handover` adds each repository you already have to ApexYard. It scores how ready the code is for agents on five points: type safety, module boundaries, framework conventions, test coverage and lint. It adds the project docs and registers the repository, so one place shows the state of all of them.
 
 ### What stops an agent from skipping a step?
 
-Shell hooks run before the agent's commands and file edits. The hooks block a code change that has no ticket. They block a merge until the change has a review and a named approval. They block a commit that contains a secret. The hooks catch honest mistakes. They do not replace your access controls.
+Shell hooks run before the agent's commands and file edits. The hooks block a code change that has no ticket. They block a merge until the change has a review and a named approval. They block a commit that contains a secret. The hooks block mistakes made in good faith. They do not replace your access controls.
 
 ### How do I stop an AI agent merging code without review?
 
-With ApexYard, a hook checks each merge command before it runs. It blocks the merge until Rex, the review agent, approves the pull request and a person you name approves the same commit. A new commit after either approval needs both again. The hook also blocks a merge while CI is red or still running. Keep branch protection on in GitHub or GitLab for people and other tools.
+With ApexYard, a hook checks each merge command before it runs. It blocks the merge until Rex, the review agent, approves the pull request and a person you name approves the same commit. A new commit after either approval needs both again. The hook also blocks a merge while the CI checks have failed or are still running. Keep branch protection on in GitHub or GitLab for people and other tools.
 
 ### Who decides what merges?
 
@@ -95,7 +95,7 @@ You do. Rex reviews every pull request, and the merge stays blocked until a pers
 
 ### Does it keep an audit trail?
 
-Yes, in the places your team already keeps. Each branch name and pull request title names its ticket. Rex posts each review on the pull request and names the commit it reviewed. Agents record each material technical choice as a decision record in `docs/agdr/`. Most audit skills save a dated record of each run.
+Yes, in the places where your team already keeps its records. Each branch name and pull request title names its ticket. Rex posts each review on the pull request and names the commit it reviewed. Agents record each material technical choice as a decision record in `docs/agdr/`. Most audit skills save a dated record of each run.
 
 ### Can we change the rules?
 
@@ -107,7 +107,7 @@ Any repository your agent can work in. The rules do not depend on the language. 
 
 ### How is this different from an AI code review tool?
 
-A review tool reads a pull request after the code exists. ApexYard starts before the code. Your agents work from your rules, and a hook blocks a code change that has no ticket. Rex then reviews each pull request against your handbooks. A person you name approves the exact commit before it merges. The tickets, the decision records and the reviews stay in your own repositories and pull requests.
+A review tool reads a pull request after the code exists. ApexYard starts before the code is written. Your agents work from your rules, and a hook blocks a code change that has no ticket. Rex then reviews each pull request against your handbooks. A person you name approves the exact commit before it merges. The tickets, the decision records and the reviews stay in your own repositories and pull requests.
 
 ### What is the Agent SDLC?
 

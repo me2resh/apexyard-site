@@ -6,7 +6,7 @@
 # Checks, for the production flags, for all flags and for no flags:
 #   - no line that continues a list item follows a blank line or a heading;
 #   - no paragraph starts with a lower-case word (a cut sentence);
-#   - the word before "load-bearing outcomes" equals the number of items in
+#   - the word before "main outcomes" equals the number of items in
 #     that list;
 #   - no heading is empty.
 
@@ -39,7 +39,7 @@ for i, line in enumerate(lines):
         if not rest or rest[0].startswith('## '):
             errors.append(f'line {i + 1}: empty section {line}')
 text = '\n'.join(lines)
-m = re.search(r'(\w+) load-bearing outcomes:\n\n((?:(?:- |  ).*\n)+)', text)
+m = re.search(r'(\w+) main outcomes:\n\n((?:(?:- |  ).*\n)+)', text)
 words = {'One': 1, 'Two': 2, 'Three': 3, 'Four': 4}
 if not m:
     errors.append('no outcome list')

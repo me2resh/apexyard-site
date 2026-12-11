@@ -59,7 +59,7 @@ assert "site.css styles the small key" file_has "$root/site.css" '.key--sm { min
 
 # --- The section: cover, list, promise ---
 assert "the title is unchanged" has 'The ApexYard brief for your team</h2>'
-assert "the lede is unchanged" has '<p class="section__lede">Get the ApexYard brief by email. Read it, then share it.</p>'
+assert "the lede is unchanged" has '<p class="section__lede">We email you the ApexYard brief to read and share.</p>'
 assert "the cover has its alt text" \
   has 'alt="Page 1 of the ApexYard brief. The heading says that AI agents can write code quickly and that releasing it safely needs a defined process."'
 assert "the cover has its caption" has '<figcaption>PDF &middot; 3 pages &middot; December 2026</figcaption>'

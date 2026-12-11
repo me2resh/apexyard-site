@@ -8,7 +8,7 @@ ref	v6.1.0
 How do I stop an AI agent merging code without review?	a hook checks each merge command before it runs.	.claude/hooks/block-unreviewed-merge.sh	PreToolUse hook on `gh pr merge`
 How do I stop an AI agent merging code without review?	It blocks the merge until Rex, the review agent, approves the pull request and a person you name approves the same commit.	.claude/hooks/block-unreviewed-merge.sh	Both markers must exist, and both SHAs must match the live HEAD
 How do I stop an AI agent merging code without review?	A new commit after either approval needs both again.	.claude/hooks/block-unreviewed-merge.sh	commits pushed after approval invalidate both
-How do I stop an AI agent merging code without review?	The hook also blocks a merge while CI is red or still running.	.claude/hooks/block-merge-on-red-ci.sh	the CI conclusion the forge reports
+How do I stop an AI agent merging code without review?	The hook also blocks a merge while the CI checks have failed or are still running.	.claude/hooks/block-merge-on-red-ci.sh	the CI conclusion the forge reports
 Does it keep an audit trail?	Each branch name and pull request title names its ticket.	.claude/hooks/validate-branch-name.sh	Format: {type}/{TICKET-ID}-{description}
 Does it keep an audit trail?	Each branch name and pull request title names its ticket.	.claude/hooks/validate-pr-create.sh	PR title matches format: type(TICKET): description
 Does it keep an audit trail?	Rex posts each review on the pull request and names the commit it reviewed.	.claude/agents/code-reviewer.md	MUST include the commit SHA in the body
