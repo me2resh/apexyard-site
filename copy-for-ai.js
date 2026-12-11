@@ -42,18 +42,18 @@
           // Fallback: open the .md alternate in a new tab so the user
           // can manually copy. Honest about the limitation.
           window.open(url, "_blank", "noopener");
-          flashLabel(btn, "Opened .md (copy from tab)", 2500);
+          flashLabel(btn, "Copy the Markdown from the new tab", 2500);
           return;
         }
         return navigator.clipboard.writeText(md).then(function () {
-          flashLabel(btn, "Copied!", 1500);
+          flashLabel(btn, "Copied", 1500);
         });
       })
       .catch(function (err) {
         console.error("[copy-for-ai] fetch or clipboard failed", err);
         // Fallback: open the .md alternate so the user can copy manually.
         window.open(url, "_blank", "noopener");
-        flashLabel(btn, "Opened .md (copy from tab)", 2500);
+        flashLabel(btn, "Copy the Markdown from the new tab", 2500);
       });
   }
 

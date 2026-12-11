@@ -28,21 +28,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Check links in HTML + Markdown
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           # Root HTML pages + Markdown alternates. --no-progress keeps CI logs
           # clean; a non-zero exit fails the job so broken links block merge.
           # --root-dir resolves the site's root-relative links (/favicon.ico,
-          # /#quickstart, …) against the repo root. The Netlify clean-URL +
-          # rewrite routes (/game → game.html, /foo.md → foo.md.gen) don't
-          # exist as local files, so they're excluded — Netlify's own
-          # deploy-preview + redirect-rules checks validate that internal
-          # routing. me2resh.com (author's blog, up; CI-flaky 301) is excluded.
-          # ico.org.uk returns 403 to automated clients and 200 in a browser
-          # (same exclusion as staging, #154).
+          # /#quickstart, …) against the repo root. The clean-URL routes
+          # (/skills → skills.html, /foo.md → foo.md.gen) exist only after the
+          # deploy: a CloudFront Function serves the first, and the deploy
+          # uploads the second. They are not local files, so they're
+          # excluded. me2resh.com (author's blog, up; CI-flaky 301) is excluded.
           # Verified locally: 97 OK / 0 errors / 64 excluded.
           args: >-
             --no-progress
@@ -51,10 +49,9 @@ jobs:
             --max-retries 3
             --retry-wait-time 2
             --root-dir "${{ github.workspace }}"
-            --exclude "/(game|skills|architecture|how-it-works|privacy)(\.md)?$"
-            --exclude "/(index|architecture|skills|how-it-works|game)\.md$"
+            --exclude "/(skills|architecture|how-it-works|pricing|docs|privacy)(\.md)?$"
+            --exclude "/(index|architecture|skills|how-it-works)\.md$"
             --exclude "https?://(www\.)?me2resh\.com"
-            --exclude "^https://ico\.org\.uk/?$"
             "*.html"
             "*.md"
           fail: true

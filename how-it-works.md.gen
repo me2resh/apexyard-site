@@ -4,17 +4,17 @@
 
 ## What ApexYard is
 
-ApexYard supports a daily workflow. You review work, respond to findings, check release readiness, and record the result.
+<!-- feature:readiness -->ApexYard supports a daily workflow. You review work, respond to findings, check release readiness, and record the result.<!-- /feature:readiness --><!-- feature-off:readiness -->ApexYard supports a daily workflow. You review work, respond to findings, run the release checks, and record the result.<!-- /feature-off:readiness -->
 
 ## What ApexYard does
 
-ApexYard adds review, guardrails, and process to each change made with Claude Code.
+ApexYard adds review, guardrails and process to each change your agents make.
 
 ## What you need to start
 
-Fork apexyard, run `/setup`, register your projects. The walkthrough below is a narrative; the install steps live on the [home page](https://apexyard.ai/index.md).
+Install the CLI. Run `/setup` in your project. The walkthrough below is a narrative; the install steps are on the [home page](https://apexyard.ai/index.md).
 
-## The shape of a day with ApexYard
+## One working day with ApexYard
 
 You are building software with an AI coding assistant. You may work alone or with contractors. You need a repeatable way to review changes, prepare releases, and keep decisions available after the work is complete.
 
@@ -32,7 +32,7 @@ You can start with one view instead of searching across several repositories and
 
 You choose the highest-priority item and continue the work in the coding assistant.
 
-## Mid-morning — the AI writes, the framework reviews
+## Mid-morning — the framework reviews the AI's code
 
 You describe the change. The AI writes the code. ApexYard records the ticket that authorises the edit.
 
@@ -42,9 +42,9 @@ The review can identify a missing edge-case test, a data exposure in an error lo
 
 You resolve each finding. The AI adds the test, you correct the logging issue, and you record the authentication decision. The review is then submitted again.
 
-> **What is new here:** the review is part of the merge path. It does not depend on a customer finding the problem after release.
+> **What is new here:** the review is a step in the merge process. It does not depend on a customer finding the problem after release.
 
-## Lunch — a contractor finishes their piece
+## Lunch — a contractor finishes their part of the work
 
 A contractor finishes work on another project. A new pull request appears in the portfolio inbox.
 
@@ -58,7 +58,7 @@ The review runs again against the new commit. When the findings are resolved, yo
 
 ## Afternoon — getting ready to launch
 
-The billing change is ready for release. Before customers see it, you run a launch-readiness check.
+<!-- feature:readiness -->The billing change is ready for release. Before customers see it, you run a launch-readiness check.<!-- /feature:readiness --><!-- feature-off:readiness -->The billing change is ready for release. Before customers see it, you run a launch-preparation check.<!-- /feature-off:readiness -->
 
 The check produces a structured report for security, accessibility, performance, privacy, monitoring, documentation, and other configured dimensions.
 
@@ -68,11 +68,11 @@ You publish the privacy policy, add error monitoring, and correct the button con
 
 You run the check again. The report now shows the release criteria as complete.
 
-> **What is new here:** release checks surface gaps before deployment instead of after users report them.
+> **What is new here:** release checks find missing items before deployment instead of after users report them.
 
-## End of day — nothing gets lost
+## End of day — the record of the day's work
 
-You finish the day. The framework has recorded the work that matters.
+You finish the day. The framework keeps a record of the work.
 
 Technical decisions are stored with their reasons. Reviews, launch checks, approvals, and contractor changes remain part of the project history.
 
@@ -84,22 +84,22 @@ At the end of the week, you request a stakeholder update. It summarises recorded
 
 ## What you do not have to do
 
-You do not have to remember to run a code review. You do not have to remember to check security. You do not have to remember to plan a rollback before a database change. You do not have to remember to record the reason for a decision.
+You do not have to remember to run a code review, check security, plan a rollback before a database change or record the reason for a decision.
 
-The framework runs the controls. You make product decisions, set priorities, and accept trade-offs. The engineering process that surrounds every change happens whether you remember it or not.
+The framework runs the controls. You make product decisions, set priorities, and accept trade-offs. The engineering process runs for every change, whether or not you remember to run it.
 
-That is the point. You get the engineering rigor without becoming an engineer. Your team — if you have one — stays small and stays fast. Your work ships under the same kind of process a 30-person team would have. And nothing gets lost.
+You get a rigorous engineering process without becoming an engineer. Your team, if you have one, can stay small and work quickly. Your work is released under the same kind of process that a 30-person team has, and the framework keeps the records.
 
-## Start your first day
+## How to start
 
-Fork apexyard. Run `/setup`. Start your first day.
+Install the CLI, then run `/setup` in your project.
 
-Free and open source. Plain markdown and shell. No SaaS, no monthly fee, no vendor lock-in. Fork it, edit anything to match how you work, and ship with a repeatable process.
+<!-- feature:gate -->Start free with the open-source framework. Add the Gate when your team needs proof of each approval.<!-- /feature:gate -->
 
 ## Links
 
 - Home: <https://apexyard.ai/index.md>
-- Architecture: <https://apexyard.ai/architecture.md>
+- Architecture: <https://apexyard.ai/docs/quickstart/architecture>
 - Skills: <https://apexyard.ai/skills.md>
 - GitHub: <https://github.com/me2resh/apexyard>
 - Setup guide: <https://github.com/me2resh/apexyard/blob/main/docs/multi-project.md>

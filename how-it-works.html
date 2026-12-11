@@ -1,18 +1,21 @@
 <!doctype html>
 <!--
-  ApexYard · © 2026 me2resh
-  apexyard.ai · github.com/me2resh/apexyard · MIT
+  ApexYard &#183; &copy; 2026 me2resh
+  apexyard.ai &#183; github.com/me2resh/apexyard &#183; MIT
   Multi-project SDLC framework for Claude Code.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ApexYard — what a day with it actually looks like</title>
+<title>A day with ApexYard</title>
+<!-- #236 (S3): no page links this walkthrough and the sitemap leaves it out. -->
+<meta name="robots" content="noindex">
 <meta name="author" content="me2resh">
-<meta name="copyright" content="© 2026 ApexYard · MIT">
-<meta name="description" content="A walkthrough of one realistic day using ApexYard — for non-technical founders. No terminal output, no jargon. Open your inbox, work the morning, ship by evening.">
+<meta name="copyright" content="&copy; 2026 ApexYard &#183; MIT">
+<meta name="description" content="A walkthrough of one realistic day using ApexYard, for an engineering lead. It covers the inbox, code review, a contractor's work, launch preparation and the day's records.">
 <link rel="canonical" href="https://apexyard.ai/how-it-works">
+<link rel="alternate" type="text/markdown" href="/how-it-works.md">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -24,16 +27,16 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ApexYard">
 <meta property="og:url" content="https://apexyard.ai/how-it-works">
-<meta property="og:title" content="ApexYard — what a day with it actually looks like">
-<meta property="og:description" content="A walkthrough of one realistic day using ApexYard — for non-technical founders. No jargon, no terminal output. Open your inbox in the morning, ship by evening.">
+<meta property="og:title" content="A day with ApexYard">
+<meta property="og:description" content="A walkthrough of one realistic day using ApexYard, for an engineering lead. It covers the inbox, code review, a contractor's work, launch preparation and the day's records.">
 <meta property="og:image" content="https://apexyard.ai/og/index.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://apexyard.ai/how-it-works">
-<meta name="twitter:title" content="ApexYard — what a day with it actually looks like">
-<meta name="twitter:description" content="A walkthrough of one realistic day using ApexYard — for non-technical founders. No jargon.">
+<meta name="twitter:title" content="A day with ApexYard">
+<meta name="twitter:description" content="A walkthrough of one realistic day using ApexYard, for an engineering lead. It covers the inbox, code review, a contractor's work, launch preparation and the day's records.">
 <meta name="twitter:image" content="https://apexyard.ai/og/index.png">
 
 <!-- Structured data: BreadcrumbList -->
@@ -62,8 +65,8 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "url": "https://apexyard.ai/how-it-works",
-  "name": "ApexYard — what a day with it actually looks like",
-  "description": "A walkthrough of one realistic day using ApexYard, written for a non-technical founder.",
+  "name": "A day with ApexYard",
+  "description": "A walkthrough of one realistic day using ApexYard, written for an engineering lead.",
   "datePublished": "2026-05-23",
   "dateModified": "2026-09-14",
   "copyrightYear": "2026",
@@ -79,22 +82,13 @@
 }
 </script>
 
-<!-- Self-hosted fonts (#258), the same files as staging (OFL 1.1, licences in /fonts).
-     No page loads a font from a public font host. -->
-<style>
-@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('/fonts/archivo-latin.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-700-normal.woff2') format('woff2'); }
-</style>
-
 <style>
 /* ============================================================
-   ApexYard — how-it-works page
+   ApexYard  -  how-it-works page
    Mirrors site/index.html design tokens (Swiss Graphite
-   — IBM Plex Mono + Archivo, cool light canvas, single blue
+    -  IBM Plex Mono + Archivo, cool light canvas, single blue
    accent). Heavier on prose; lighter on visual chrome. The
-   page tells one narrative — a day with ApexYard — in plain
+   page tells one narrative  -  a day with ApexYard  -  in plain
    English, for a non-technical founder.
    ============================================================ */
 
@@ -175,7 +169,7 @@ a:hover { color: var(--accent); }
 .uline { border-bottom: 1px solid currentColor; padding-bottom: 1px; }
 
 /* ============================================================
-   shared titlebar — identical shape + nav set on every page
+   shared titlebar  -  identical shape + nav set on every page
    ============================================================ */
 .titlebar {
   position: sticky;
@@ -211,13 +205,13 @@ a:hover { color: var(--accent); }
 .titlebar__right {
   /* #9: shrink-and-scroll on narrow screens so the nav never forces the page
      wider than the viewport (the .always links defeated the old mobile hide).
-     No-op on desktop — nothing overflows, so nothing scrolls. */
+     No-op on desktop  -  nothing overflows, so nothing scrolls. */
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none; display: flex; gap: 1.25rem; align-items: center; font-size: 12px; }
 .titlebar__right::-webkit-scrollbar { display: none; }
-/* #9 follow-up: hamburger on mobile (progressive enhancement — nav-toggle.js
+/* #9 follow-up: hamburger on mobile (progressive enhancement  -  nav-toggle.js
    adds .nav-enhanced; with JS off the nav stays the scroll strip above). */
 .nav-toggle { display: none; }
 .nav-toggle > span { display: block; width: 18px; height: 2px; background: var(--ink); transition: transform 0.2s, opacity 0.2s; }
@@ -257,7 +251,7 @@ a:hover { color: var(--accent); }
 }
 
 /* ============================================================
-   page header — shared shape with architecture.html / skills.html
+   page header  -  shared shape with architecture.html / skills.html
    ============================================================ */
 .page-header {
   border-bottom: 1px solid var(--rule);
@@ -295,7 +289,7 @@ a:hover { color: var(--accent); }
 
 /* GEO-content block visually hidden from sighted users but kept in the DOM for AI
    crawlers + screen readers. The block exists to satisfy /geo-audit G12 (first-500-tokens
-   structured lead — what-is / what-can / needed-to-start). On this page (how-it-works) the
+   structured lead  -  what-is / what-can / needed-to-start). On this page (how-it-works) the
    block visibly duplicates the tagline ("a walkthrough of one realistic day"), so we drop
    it from the human render but preserve the markup for citation grounding. Per #393 finding #4. */
 .ai-lead-hidden {
@@ -348,7 +342,7 @@ a:hover { color: var(--accent); }
 }
 
 /* ============================================================
-   day section — the heart of the page
+   day section  -  the heart of the page
    one large narrative block per time-of-day chapter
    ============================================================ */
 
@@ -461,7 +455,7 @@ main { background: var(--paper); }
 .outro-panel p:last-child { margin-bottom: 0; }
 
 /* ============================================================
-   final CTA — matches the index final block
+   final CTA  -  matches the index final block
    ============================================================ */
 .final {
   padding: clamp(4rem, 8vw, 7rem) 0;
@@ -549,7 +543,7 @@ main { background: var(--paper); }
 }
 .page-footer a { color: var(--ink-soft); border-bottom: 1px dotted currentColor; padding-bottom: 1px; }
 .page-footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-/* begin: consent-css — keep in sync across all site/*.html pages (#399) */
+/* begin: consent-css  -  keep in sync across all site/*.html pages (#399) */
 .consent {
   position: fixed;
   bottom: 0;
@@ -601,9 +595,9 @@ main { background: var(--paper); }
 /* end: consent-css */
 </style>
 
-<!-- begin: gtag — keep in sync across all site/*.html pages (#399) -->
-<!-- Google tag (gtag.js) loads only after the visitor presses Accept (#154, #258).
-     Before consent, the page sends no request to Google. Same loader as staging. -->
+<!-- begin: gtag  -  keep in sync across all site/*.html pages (#399) -->
+<!-- Google tag (gtag.js) loads only after the visitor presses Accept (#154).
+     Before consent, the page sends no request to Google. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -628,41 +622,34 @@ main { background: var(--paper); }
   } catch (e) {}
 </script>
 <!-- end: gtag -->
+<script>document.documentElement.classList.add("js")</script>
+<script src="/site.js" defer></script>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 
 <a href="#main" class="skip">Skip to content</a>
 
-<header class="titlebar">
-  <div class="titlebar__inner">
-    <div class="titlebar__left">
-      <span class="titlebar__dots" aria-hidden="true">
-        <span class="titlebar__dot"></span>
-        <span class="titlebar__dot"></span>
-        <span class="titlebar__dot is-warn"></span>
-      </span>
-      <span class="titlebar__path">~/<a href="/"><b>apexyard</b></a> <span class="dim">· how it works</span></span>
-    </div>
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
-    <nav class="titlebar__right" id="primary-nav" aria-label="Primary">
-      <a href="/how-it-works" class="is-current always">how it works</a>
-      <a href="/#quickstart" class="is-cta always">quickstart</a>
-      <a href="/architecture" class="always">architecture</a>
-      <a href="/skills" class="always">skills</a>
-      <a href="/game" class="always">play the game</a>
-      <a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">changelog →</a>
-      <a href="https://github.com/me2resh/apexyard" class="is-cta" target="_blank" rel="noopener">github →</a>
-    </nav>
+<!-- BEGIN shared:header -->
+<header class="hdr">
+  <div class="hdr__bar">
+    <a href="/" class="brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc">Agent SDLC</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
+    <div class="hdr__keys">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle hidden>Theme</button></div>
   </div>
 </header>
+<!-- END shared:header -->
 
 <main id="main">
 
-  <section class="page-header">
+  <section class="page-header sec t-panel" data-side="r">
+<div class="rail" aria-hidden="true"></div>
     <div class="page-header__inner">
       <div class="page-header__eyebrow">
         <span class="pill">apexyard / how it works</span>
-        <span>one realistic day, in plain English</span>
+        <span>one realistic day</span>
         <button class="copy-for-ai" data-md-url="/how-it-works.md" type="button" style="margin-left:auto;font-size:0.75rem;padding:0.25rem 0.6rem;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;cursor:pointer;font-family:inherit;">Copy as Markdown for AI</button>
       </div>
       <h1>How it works</h1>
@@ -670,19 +657,23 @@ main { background: var(--paper); }
         This page describes one day with ApexYard. It uses plain language and no terminal output. It shows what the tool does and when you use it.
       </p>
       <p class="tagline ai-lead-hidden" id="ai-lead" aria-hidden="false">
-        <strong>What ApexYard is</strong> ApexYard supports a daily workflow. You review work, respond to findings, check release readiness, and record the result.
-        <strong>What ApexYard does</strong> ApexYard adds review, guardrails, and process to each change made with Claude Code.
-        <strong>What you need to start</strong> Fork apexyard, run <code>/setup</code>, register your projects. The page below is a narrative; see <a href="/#quickstart" class="uline">quickstart</a> for the install steps.
+<!-- feature-all:readiness -->        <strong>What ApexYard is</strong> ApexYard supports a daily workflow. You review work, respond to findings, check release readiness, and record the result.
+<!-- /feature-all:readiness -->
+<!-- feature-off:readiness -->        <strong>What ApexYard is</strong> ApexYard supports a daily workflow. You review work, respond to findings, check release preparation, and record the result.
+<!-- /feature-off:readiness -->
+        <strong>What ApexYard does</strong> ApexYard adds review, guardrails and process to each change your agents make.
+        <strong>What you need to start</strong> Install the CLI. Run <code>/setup</code> in your project. The page below is a narrative; see <a href="/#quickstart" class="uline">quickstart</a> for the install steps.
       </p>
       <p class="meta">
-        See also: <a href="/">overview</a> · <a href="/skills">skills</a> · <a href="/architecture">architecture</a>
+        See also: <a href="/">overview</a> &#183; <a href="/skills">skills</a> &#183; <a href="/docs/quickstart/architecture">architecture</a>
       </p>
     </div>
   </section>
 
-  <section class="intro-panel">
+  <section class="intro-panel sec t-deep" data-side="l">
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <div class="intro-panel__inner">
-      <h2>The shape of a day with ApexYard</h2>
+      <h2>One working day with ApexYard</h2>
       <p>
         You are building software with an AI coding assistant. You may work alone or with contractors. You need a repeatable way to review changes, prepare releases, and keep decisions available after the work is complete.
       </p>
@@ -722,7 +713,7 @@ main { background: var(--paper); }
     <div class="day__inner">
       <div class="day__time">
         Mid-morning
-        <h2>The AI writes — the framework reviews</h2>
+        <h2>The framework reviews the AI's code</h2>
       </div>
       <div class="day__body">
         <p class="lede">
@@ -738,7 +729,7 @@ main { background: var(--paper); }
           You resolve each finding. The AI adds the test, you correct the logging issue, and you record the authentication decision. The review is then submitted again.
         </p>
         <div class="aside">
-          <strong>What is new here:</strong> the review is part of the merge path. It does not depend on a customer finding the problem after release.
+          <strong>What is new here:</strong> the review is a step in the merge process. It does not depend on a customer finding the problem after release.
         </div>
       </div>
     </div>
@@ -748,7 +739,7 @@ main { background: var(--paper); }
     <div class="day__inner">
       <div class="day__time">
         Lunch
-        <h2>A contractor finishes their piece</h2>
+        <h2>A contractor finishes their part of the work</h2>
       </div>
       <div class="day__body">
         <p class="lede">
@@ -778,7 +769,10 @@ main { background: var(--paper); }
       </div>
       <div class="day__body">
         <p class="lede">
-          The billing change is ready for release. Before customers see it, you run a launch-readiness check.
+<!-- feature-all:readiness -->          The billing change is ready for release. Before customers see it, you run a launch-readiness check.
+<!-- /feature-all:readiness -->
+<!-- feature-off:readiness -->          The billing change is ready for release. Before customers see it, you run a launch-preparation check.
+<!-- /feature-off:readiness -->
         </p>
         <p>
           The check produces a structured report for security, accessibility, performance, privacy, monitoring, documentation, and other configured dimensions.
@@ -793,7 +787,7 @@ main { background: var(--paper); }
           You run the check again. The report now shows the release criteria as complete.
         </p>
         <div class="aside">
-          <strong>What is new here:</strong> release checks surface gaps before deployment instead of after users report them.
+          <strong>What is new here:</strong> release checks find missing items before deployment instead of after users report them.
         </div>
       </div>
     </div>
@@ -803,11 +797,11 @@ main { background: var(--paper); }
     <div class="day__inner">
       <div class="day__time">
         End of day
-        <h2>Nothing gets lost</h2>
+        <h2>The record of the day's work</h2>
       </div>
       <div class="day__body">
         <p class="lede">
-          You finish the day. The framework has recorded the work that matters.
+          You finish the day. The framework keeps a record of the work.
         </p>
         <p>
           Technical decisions are stored with their reasons. Reviews, launch checks, approvals, and contractor changes remain part of the project history.
@@ -825,62 +819,43 @@ main { background: var(--paper); }
     </div>
   </article>
 
-  <section class="final">
+  <section class="final sec t-dark" data-side="r">
+<div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <div class="final__inner">
       <div>
-        <h2>Fork apexyard.<br>Run <span class="acc">/setup</span>.<br>Start your first day.</h2>
-        <p>
-          Free and open source. Plain markdown and shell. No SaaS, no monthly fee, no vendor lock-in. Fork it, edit anything to match how you work, and ship with a repeatable process.
+        <h2>Install the CLI, then run <span class="acc">/setup</span> in your project</h2>
+        <p data-feature="gate">
+          Start free with the open-source framework. Add the Gate when your team needs proof of each approval.
         </p>
       </div>
       <div class="final__actions">
         <a href="https://github.com/me2resh/apexyard" class="final__btn" target="_blank" rel="noopener">
-          <span>fork on github</span>
-          <span class="arrow">→</span>
+          <span>view on github</span>
+          <span class="arrow">&rarr;</span>
         </a>
         <a href="/#quickstart" class="final__btn">
           <span>see the technical quickstart</span>
-          <span class="arrow">→</span>
+          <span class="arrow">&rarr;</span>
         </a>
         <a href="/" class="final__btn">
           <span>back to overview</span>
-          <span class="arrow">↑</span>
+          <span class="arrow">&#8593;</span>
         </a>
       </div>
     </div>
   </section>
 
 </main>
-
-<footer class="page-footer" role="contentinfo">
-  <div class="page-footer__inner">
-    <div class="page-footer__brand">apexyard.ai — fork the framework, register your repos, ship.</div>
-    <nav class="page-footer__nav" aria-label="Footer">
-      <a href="/how-it-works">how it works</a>
-      <a href="/#quickstart">quickstart</a>
-      <a href="/architecture">architecture</a>
-      <a href="/skills">skills</a>
-      <a href="/game">play the game</a>
-      <a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">changelog ↗</a>
-      <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">github ↗</a>
-      <a href="/privacy">privacy</a>
-    </nav>
-    <div class="page-footer__meta">© 2026 <a href="https://me2resh.com" target="_blank" rel="noopener">me2resh</a> · ApexYard · open source · plain markdown · zero dependencies</div>
-  </div>
-</footer>
-
-<!-- begin: consent — keep in sync across all site/*.html pages (#399) -->
+<!-- begin: consent  -  keep in sync across all site/*.html pages (#399) -->
 <!-- ============================================================
      COOKIE CONSENT BANNER
-     Hidden if a prior choice is stored. Accept loads the Google tag
-     (window.ayLoadAnalytics). Decline stops a loaded tag. A
-     [data-consent-reopen] button clears the choice and shows the
-     banner again. Same contract as staging's product.js (#154, #258).
+     Hidden if a prior choice is stored. On Accept, loads the
+     Google tag (window.ayLoadAnalytics in the gtag block, #154).
      ============================================================ -->
 <div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
   <div class="consent__inner">
     <p class="consent__msg">
-      This site uses Google Analytics to count visits. No ads, no cross-site tracking.
+      This site uses Google Analytics to count visits. There is no advertising and no cross-site tracking.
       <a href="/privacy">Privacy</a>.
     </p>
     <div class="consent__actions">
@@ -892,65 +867,112 @@ main { background: var(--paper); }
 <script>
 (function () {
   var KEY = 'ay-consent';
-  var GA_OFF = 'ga-disable-G-G3EMR3CB02';
   var el = document.getElementById('consent');
   if (!el) return;
-  function analyticsOn() {
-    return window.ayAnalyticsLoaded === true && typeof window.gtag === 'function';
-  }
   var stored = null;
   try { stored = localStorage.getItem(KEY); } catch (e) {}
+  // #236 (WCAG 2.4.11): while the banner shows, the page keeps a focused
+  // element above it. Space for the banner plus 16px. The body padding lets
+  // the last links at the foot of the page scroll above the banner too.
+  function pad() {
+    document.documentElement.style.scrollPaddingBottom = el.hidden ? '' : (el.offsetHeight + 16) + 'px';
+    document.body.style.paddingBottom = el.hidden ? '' : el.offsetHeight + 'px';
+    // A page that scrolls inside its own box (game.html) reads --consent-h.
+    document.documentElement.style.setProperty('--consent-h', el.hidden ? '0px' : el.offsetHeight + 'px');
+  }
   if (stored !== 'granted' && stored !== 'denied') {
     el.hidden = false;
   }
+  pad();
+  window.addEventListener('resize', pad);
+  window.addEventListener('load', pad);
   function record(choice) {
     if (el.hidden) return;
     try { localStorage.setItem(KEY, choice); } catch (e) {}
+    // ga-disable stops a loaded tag from sending anything after Decline (#154).
     if (choice === 'granted') {
-      window[GA_OFF] = false;
-      if (analyticsOn()) {
-        window.gtag('consent', 'update', { 'analytics_storage': 'granted' });
+      window['ga-disable-G-G3EMR3CB02'] = false;
+      if (window.ayAnalyticsLoaded) {
+        gtag('consent', 'update', { 'analytics_storage': 'granted' });
       } else if (typeof window.ayLoadAnalytics === 'function') {
         window.ayLoadAnalytics();
       }
     } else if (choice === 'denied') {
-      // A loaded tag cannot be unloaded. Stop it and turn analytics storage off.
-      window[GA_OFF] = true;
-      if (analyticsOn()) window.gtag('consent', 'update', { 'analytics_storage': 'denied' });
+      window['ga-disable-G-G3EMR3CB02'] = true;
+      if (window.ayAnalyticsLoaded) {
+        gtag('consent', 'update', { 'analytics_storage': 'denied' });
+      }
     }
     el.hidden = true;
+    pad();
   }
   el.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-consent]');
     if (!btn) return;
     record(btn.getAttribute('data-consent'));
   });
-  // Escape dismisses the banner as "denied". A keyboard user can then
-  // close the fixed banner without a mouse.
+  // Escape dismisses the banner as "denied" - keyboard users without
+  // a mouse shouldn't be stuck with a fixed-bottom banner they cannot
+  // dismiss. "Denied" is the non-consenting default per Consent Mode v2.
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !el.hidden) {
       record('denied');
     }
   });
-  // Change your cookie choice: withdrawing is as easy as giving consent.
-  document.querySelectorAll('[data-consent-reopen]').forEach(function (btn) {
-    btn.hidden = false;
-    btn.addEventListener('click', function () {
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      window[GA_OFF] = true;
-      if (analyticsOn()) {
-        window.gtag('consent', 'update', { 'analytics_storage': 'denied' });
-      }
-      el.hidden = false;
-      var first = el.querySelector('[data-consent]');
-      if (first) first.focus();
-    });
-  });
 })();
 </script>
 <!-- end: consent -->
 
+<!-- BEGIN shared:footer -->
+<footer class="site-footer ftr t-dark">
+  <div class="wrap site-footer__inner ftr__in">
+    <nav class="ftr__nav" aria-label="Footer">
+      <section data-feature="buildpage gate readiness pricing" aria-labelledby="footer-group-0">
+        <h2 id="footer-group-0">Product</h2>
+        <ul>
+          <li data-feature="buildpage"><a href="/build">Build</a></li>
+          <li data-feature="gate"><a href="/gate">Gate</a></li>
+          <li data-feature="readiness"><a href="/readiness">Readiness</a></li>
+          <li data-feature="pricing"><a href="/pricing">Pricing</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-1">
+        <h2 id="footer-group-1">How it compares</h2>
+        <ul>
+          <li><a href="/vs-ai-code-review">AI code review</a></li>
+          <li><a href="/vs-branch-protection">Branch protection</a></li>
+          <li><a href="/vs-agent-frameworks">Agent frameworks</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-2">
+        <h2 id="footer-group-2">Learn</h2>
+        <ul>
+          <li><a href="/agentic-sdlc">Agent SDLC</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/docs/quickstart/architecture">Architecture</a></li>
+          <li><a href="/skills">Skills</a></li>
+          <li><a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">Changelog ↗</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-3">
+        <h2 id="footer-group-3">Open standards</h2>
+        <ul>
+          <li><a href="https://agentsdlc.ai" target="_blank" rel="noopener">agentsdlc.ai ↗</a></li>
+          <li><a href="https://orbitspec.dev" target="_blank" rel="noopener">orbitspec.dev ↗</a></li>
+          <li><a href="https://agdr.dev" target="_blank" rel="noopener">agdr.dev ↗</a></li>
+        </ul>
+      </section>
+    </nav>
+    <div class="ftr__legal">
+      <p><a href="/creators">Creators</a> &middot; <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">GitHub ↗</a> &middot; <a href="https://apexscript.com" target="_blank" rel="noopener">What ApexScript offers ↗</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/llms.txt">Page list for agents (llms.txt)</a></p>
+      <p>&copy; 2026 <a class="nw" href="https://me2resh.com" target="_blank" rel="noopener">me2resh<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">ApexScript Ltd</span><span data-owner-fact="company-number" hidden><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">Company number: <span data-owner-value></span></span></span><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">MIT licence</span></p>
+    </div>
+  </div>
+</footer>
+<!-- END shared:footer -->
+
 <script src="/copy-for-ai.js" defer></script>
 <script src="/nav-toggle.js" defer></script>
+<script src="/product.js" defer></script>
 </body>
 </html>

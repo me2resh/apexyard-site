@@ -10,9 +10,16 @@ name: Deploy PR preview to staging
 # writes to the production bucket. The PR number is used for logs and the
 # summary only.
 #
+# AWS access: the job assumes the scoped apexyard-site-preview-deployer role
+# (#240, AgDR-0019). It can write the staging bucket and distribution only,
+# so preview content can never reach production. The role trusts this
+# workflow file on the `main` branch subject only. A workflow_run job runs
+# from the default branch, so it presents that subject. The
+# AWS_PREVIEW_DEPLOY_ROLE_ARN repository variable holds the ARN.
+#
 # Do not add a `ref` to the checkout below. Do not run any file from the
 # artifact. Do not add `environment:` to the job: a job that declares an
-# environment cannot assume the shared deploy role, which trusts the `main`
+# environment cannot assume the preview role, which trusts the `main`
 # branch subject only.
 #
 # A workflow_run workflow only runs from the default branch, so this file has
@@ -32,15 +39,16 @@ permissions:
 env:
   BUCKET: apexyard-site-staging
   SITE_DOMAIN: staging.apexyard.ai
-  ROLE_ARN: arn:aws:iam::340541183783:role/github-actions-deployer
+  ROLE_ARN: ${{ vars.AWS_PREVIEW_DEPLOY_ROLE_ARN }}
 
 jobs:
   deploy:
     name: publish PR preview
+    # #236 (TM-T3): a pull request from a fork never reaches the AWS role.
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'pull_request' &&
-      vars.SITE_V2_ON_STAGING != 'true'
+      github.event.workflow_run.head_repository.full_name == 'me2resh/apexyard-site'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # One fixed group for every preview: two previews must never sync the
@@ -51,7 +59,7 @@ jobs:
     steps:
       # Trusted code only: the default branch, for the helper scripts.
       - name: Check out default branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
@@ -87,7 +95,7 @@ jobs:
           fi
 
       - name: Download preview artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: preview-site
           path: artifact
@@ -97,8 +105,19 @@ jobs:
       - name: Validate artifact (untrusted input)
         run: .github/scripts/validate-preview-artifact.sh artifact
 
+      # #236: copy only the public files of the artifact. Repo tooling and
+      # *.md.gen stay off. The script comes from the default branch.
+      - name: Keep only the public site files
+        run: |
+          .github/scripts/public-tree.sh artifact "$RUNNER_TEMP/preview-public"
+          rm -rf artifact
+          mv "$RUNNER_TEMP/preview-public" artifact
+
+      - name: Check the scoped deploy role (#240)
+        run: .github/scripts/check-deploy-role.sh AWS_PREVIEW_DEPLOY_ROLE_ARN apexyard-site-preview-deployer
+
       - name: Configure AWS credentials (OIDC)
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
         with:
           role-to-assume: ${{ env.ROLE_ARN }}
           aws-region: eu-west-1
@@ -122,14 +141,18 @@ jobs:
             --exclude "og/README.md" \
             --exclude "README.md" \
             --exclude ".gitignore" \
-            --exclude ".lycheeignore"
+            --exclude ".lycheeignore" \
+            --exclude "install" \
+            --exclude "install.html" \
+            --exclude "install.source"
 
-      - name: Publish markdown alternates to staging
+      # #236: public-tree.sh writes each *.md.gen at its clean .md name.
+      - name: Publish markdown files to staging
         run: |
           shopt -s nullglob
-          for f in artifact/*.md.gen; do
+          for f in artifact/*.md; do
             [ -f "$f" ] && [ ! -L "$f" ] || continue
-            key="$(basename "${f%.gen}")"
+            key="$(basename "$f")"
             echo "publish ${f} -> s3://${BUCKET}/${key}"
             aws s3 cp "$f" "s3://${BUCKET}/${key}" \
               --content-type "text/markdown; charset=utf-8"

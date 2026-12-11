@@ -9,9 +9,11 @@
 #   - the consent banner on every page links /privacy, not an outside policy;
 #   - no page loads a font from a public font host;
 #   - privacy.html exists, has its canonical URL, the cookie choice button
-#     and a sitemap entry;
+#     and a sitemap entry; the production build of privacy.html has no
+#     Waitlist part (#268);
 #   - the footer of each content page links /privacy;
-#   - the home page sends a tracking event only after the tag loads;
+#   - the home page sends a tracking event only after the tag loads: the
+#     shared track() guard in product.js checks the loaded tag (#268);
 #   - every published page, subfolders included, loads no public font and
 #     no static Google tag.
 
@@ -28,6 +30,7 @@ assert() { local n="$1"; shift; if "$@"; then ok "$n"; else bad "$n"; fi; }
 has()    { grep -qF -- "$2" "$root/$1"; }
 hasnt()  { ! grep -qF -- "$2" "$root/$1"; }
 hasnt_re() { ! grep -qE -- "$2" "$root/$1"; }
+hasnt_file() { ! grep -qF -- "$2" "$1"; }
 
 for f in "$root"/*.html; do
   page=$(basename "$f")
@@ -47,8 +50,19 @@ done
 assert "privacy.html exists" test -f "$root/privacy.html"
 assert "privacy.html: canonical /privacy" has privacy.html '<link rel="canonical" href="https://apexyard.ai/privacy">'
 assert "privacy.html: cookie choice button" has privacy.html 'data-consent-reopen'
-assert "privacy.html: no Waitlist part" hasnt privacy.html 'item-waitlist'
-assert "privacy.html: owner facts with no value stay hidden" has privacy.html '.legal [hidden] { display: none; }'
+# #268: staging keeps the Waitlist part behind the gate feature. The
+# production build (SITE_FEATURES_PRODUCTION=build) must not publish it.
+prod=$(mktemp -d)
+if bash "$root/.github/scripts/apply-features.sh" "$root" "$prod/site" build >/dev/null; then
+  assert "privacy.html (production build): no Waitlist part" hasnt_file "$prod/site/privacy.html" 'item-waitlist'
+else
+  bad "the production build of the site runs"
+fi
+rm -rf "$prod"
+# #268: privacy.html no longer has its own style block. site.css, which the
+# page loads, hides every [hidden] element, owner facts included.
+assert "privacy.html: loads site.css" has privacy.html '<link rel="stylesheet" href="/site.css">'
+assert "site.css: owner facts with no value stay hidden" has site.css '[hidden] { display: none !important; }'
 assert "sitemap lists /privacy" has sitemap.xml '<loc>https://apexyard.ai/privacy</loc>'
 
 for page in index.html how-it-works.html skills.html architecture.html 404.html privacy.html; do
@@ -77,7 +91,11 @@ done < <(find "$pub/site" -name '*.html' -type f)
 assert "the scan covers the apexdock pages" grep -q apexdock <<<"$(find "$pub/site" -name '*.html')"
 assert "the scan covers more than the top-level pages" test "$pages" -gt 7
 
-assert "index.html: events wait for the loaded tag" has index.html "if (window.ayAnalyticsLoaded === true && typeof gtag === 'function') {"
+# #268: index.html sends its events through track() in product.js. The
+# guard there sends an event only after the tag loads.
+assert "index.html: loads product.js" has index.html '<script src="/product.js" defer></script>'
+assert "index.html: sends no event outside the guard" hasnt index.html "gtag('event'"
+assert "product.js: events wait for the loaded tag" has product.js "return window.ayAnalyticsLoaded === true && typeof window.gtag === 'function';"
 
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

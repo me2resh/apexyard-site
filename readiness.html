@@ -1,0 +1,358 @@
+<!doctype html>
+<!--
+  ApexYard, &copy; 2026 me2resh
+  apexyard.ai, github.com/me2resh/apexyard, MIT licence
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readiness: know what is safe to ship | ApexYard</title>
+<meta name="author" content="me2resh">
+<meta name="description" content="ApexYard Readiness audits a repository area by area and gives a go or no-go, the gaps and the top actions.">
+<link data-feature="readiness" rel="canonical" href="https://apexyard.ai/readiness">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#EEF1F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1B2E" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ApexYard">
+<meta property="og:url" content="https://apexyard.ai/readiness">
+<meta property="og:title" content="Readiness: know what is safe to ship | ApexYard">
+<meta property="og:description" content="ApexYard Readiness audits a repository area by area and gives a go or no-go, the gaps and the top actions.">
+<meta property="og:image" content="https://apexyard.ai/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://apexyard.ai/readiness">
+<meta name="twitter:title" content="Readiness: know what is safe to ship | ApexYard">
+<meta name="twitter:description" content="ApexYard Readiness audits a repository area by area and gives a go or no-go, the gaps and the top actions.">
+<meta name="twitter:image" content="https://apexyard.ai/og/index.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ApexYard Readiness",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "url": "https://apexyard.ai/readiness",
+  "description": "ApexYard Readiness audits a repository area by area and gives a go or no-go, the gaps and the top actions.",
+  "publisher": { "@type": "Organization", "name": "ApexScript Ltd", "url": "https://apexyard.ai/" }
+}
+</script>
+<script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/product.css">
+<link rel="stylesheet" href="/site.css">
+
+<!-- begin: gtag  -  keep in sync across all site/*.html pages (#399) -->
+<!-- Google tag (gtag.js) loads only after the visitor presses Accept (#154).
+     Before consent, the page sends no request to Google. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.ayLoadAnalytics = function () {
+    if (window.ayAnalyticsLoaded) return;
+    window.ayAnalyticsLoaded = true;
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-G3EMR3CB02');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-G3EMR3CB02';
+    document.head.appendChild(s);
+  };
+  try {
+    if (localStorage.getItem('ay-consent') === 'granted') window.ayLoadAnalytics();
+  } catch (e) {}
+</script>
+<!-- end: gtag -->
+<script>document.documentElement.classList.add("js")</script>
+<script src="/site.js" defer></script>
+</head>
+<body data-feature="readiness">
+
+<a href="#main" class="skip">Skip to content</a>
+
+<!-- BEGIN shared:header -->
+<header class="hdr">
+  <div class="hdr__bar">
+    <a href="/" class="brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness" aria-current="page">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc">Agent SDLC</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
+    <div class="hdr__keys">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle hidden>Theme</button></div>
+  </div>
+</header>
+<!-- END shared:header -->
+
+<main id="main">
+
+  <section class="product-head" aria-labelledby="product-title">
+    <div class="wrap">
+      <p class="product-head__name">Readiness</p>
+      <h1 id="product-title">Know whether each repository is ready for production, area by area.</h1>
+      <p class="product-head__who">For CTOs and engineering leads who answer for what ships.</p>
+      <p class="product-head__cta"><a class="btn btn--primary mailto-cta" href="#" data-u="hello" data-d="apexscript.com" data-s="Book a readiness call">Book a readiness call</a></p>
+
+      <!-- A real readiness audit of a public sample app. Every verdict, count
+           and action below comes from the sample report PDF
+           (/reports/sample-readiness-report.pdf, #159). Keep the two in step.
+           Add no score and no other number. -->
+      <figure class="report" aria-labelledby="report-title">
+        <div class="mock report__card">
+          <h2 class="mock__bar report__bar" id="report-title"><span class="mock__title">Readiness report</span> <span class="mock__meta">me2resh/ddd-sam-example</span></h2>
+          <div class="mock__body report__body">
+            <div class="report__verdict">
+              <p class="report__label">Overall verdict</p>
+              <p class="report__go"><span class="report__go-mark" aria-hidden="true"></span>No-go</p>
+            </div>
+            <div class="report__areas">
+              <table class="report__table">
+                <caption class="visually-hidden">The verdict and the number of gaps by severity in each of the ten areas</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" rowspan="2" class="report__area-head">Area</th>
+                    <th scope="col" rowspan="2">Verdict</th>
+                    <th scope="colgroup" colspan="4" class="report__sev-group">Gaps by severity</th>
+                  </tr>
+                  <tr>
+                    <th scope="col" class="report__num"><span class="report__long">Critical</span><span class="report__short" aria-hidden="true">Crit</span></th>
+                    <th scope="col" class="report__num">High</th>
+                    <th scope="col" class="report__num"><span class="report__long">Medium</span><span class="report__short" aria-hidden="true">Med</span></th>
+                    <th scope="col" class="report__num">Low</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Security</th><td><span class="verdict verdict--fail">Fail</span></td><td class="report__num is-crit">2</td><td class="report__num">1</td><td class="report__num">4</td><td class="report__num">2</td></tr>
+                  <tr><th scope="row">Accessibility</th><td><span class="verdict verdict--warn">Warn</span></td><td class="report__num is-zero">0</td><td class="report__num is-zero">0</td><td class="report__num">1</td><td class="report__num">2</td></tr>
+                  <tr><th scope="row">Compliance</th><td><span class="verdict verdict--fail">Fail</span></td><td class="report__num is-zero">0</td><td class="report__num">1</td><td class="report__num">3</td><td class="report__num is-zero">0</td></tr>
+                  <tr><th scope="row">Analytics</th><td><span class="verdict verdict--fail">Fail</span></td><td class="report__num is-zero">0</td><td class="report__num">1</td><td class="report__num is-zero">0</td><td class="report__num is-zero">0</td></tr>
+                  <tr><th scope="row">Search</th><td><span class="verdict verdict--warn">Warn</span></td><td class="report__num is-zero">0</td><td class="report__num is-zero">0</td><td class="report__num">1</td><td class="report__num">2</td></tr>
+                  <tr><th scope="row">AI search</th><td><span class="verdict verdict--warn">Warn</span></td><td class="report__num is-zero">0</td><td class="report__num is-zero">0</td><td class="report__num is-zero">0</td><td class="report__num">2</td></tr>
+                  <tr><th scope="row">Performance</th><td><span class="verdict verdict--pass">Pass</span></td><td class="report__num is-zero">0</td><td class="report__num is-zero">0</td><td class="report__num is-zero">0</td><td class="report__num is-zero">0</td></tr>
+                  <tr><th scope="row">Monitoring</th><td><span class="verdict verdict--fail">Fail</span></td><td class="report__num is-zero">0</td><td class="report__num">2</td><td class="report__num">2</td><td class="report__num">1</td></tr>
+                  <tr><th scope="row">Documentation</th><td><span class="verdict verdict--warn">Warn</span></td><td class="report__num is-zero">0</td><td class="report__num is-zero">0</td><td class="report__num">2</td><td class="report__num">3</td></tr>
+                  <tr><th scope="row">Behaviour quality</th><td><span class="verdict verdict--warn">Warn</span></td><td class="report__num is-zero">0</td><td class="report__num is-zero">0</td><td class="report__num">1</td><td class="report__num">1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="report__actions">
+              <h3 class="report__label">Top actions</h3>
+              <ol class="report__list">
+                <li>Add authentication to all patient appointment APIs and to the frontend.</li>
+                <li>Update the dependencies that have critical vulnerabilities, starting with protobufjs.</li>
+                <li>Add a health endpoint and an error tracking service to each API.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <p class="report__sample"><a href="/reports/sample-readiness-report.pdf" data-sample-report>Read the full sample report (PDF)</a>. It lists each gap with the file and the line that show it. <a href="/docs/readiness/report-template">See the report template</a>.</p>
+        <figcaption class="mock__caption report__caption">A real readiness report on a public sample app. Repository: <a href="https://github.com/me2resh/ddd-sam-example">me2resh/ddd-sam-example</a>. The audit ran on commit <a href="https://github.com/me2resh/ddd-sam-example/commit/36c3ed0f379a0880f877160c88983653a0e1cb49"><code>36c3ed0</code></a> on <time datetime="2026-11-10">10 November 2026</time>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--flush sec t-deep" aria-labelledby="ready-points" data-side="l">
+<div class="rail" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="visually-hidden" id="ready-points">What Readiness does</h2>
+      <div class="features">
+        <article class="feature feature--text">
+          <div class="feature__text">
+            <h3>Ten areas in one audit</h3>
+            <p>We run the readiness audit on your repository. You get a go or no-go, the gaps in each area and the top actions. It covers security, accessibility, compliance, analytics, search, AI search, performance, monitoring, documentation and behaviour quality.</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="feature__text">
+            <h3><span data-claim="readiness_score">A readiness score for every repository</span> <span class="state state--planned" data-cap="readiness_score">Planned for 4 Dec 2026</span></h3>
+            <p>Each repository gets a score from its latest audit. <span data-claim="readiness_weekly">The audit runs on a schedule that you set.</span> <span class="state state--planned" data-cap="readiness_weekly">Planned for 1 Mar 2027</span></p>
+          </div>
+          <figure class="feature__media">
+            <div class="mock" aria-hidden="true">
+              <div class="mock__bar"><span class="mock__title">Readiness</span><span class="mock__meta">example-co</span></div>
+              <div class="mock__body">
+                <div class="mock-score__head">
+                  <p class="mock-score__repo">example-co/payments-api</p>
+                  <p class="mock-score__value">70<span>/100</span></p>
+                </div>
+                <svg class="mock-score__trend" viewBox="0 0 320 100" focusable="false">
+                  <path class="mock-score__grid" d="M10 20H310M10 50H310M10 80H310"/>
+                  <polyline class="mock-score__line" points="10,60 52.9,60 95.7,50 138.6,40 181.4,40 224.3,40 267.1,30 310,20"/>
+                  <circle class="mock-score__dot" cx="310" cy="20" r="4"/>
+                  <text class="mock-score__axis" x="10" y="97">8 weeks ago</text>
+                  <text class="mock-score__axis" x="310" y="97" text-anchor="end">This week</text>
+                </svg>
+                <ul class="mock-score__areas">
+                  <li><span>Documentation</span><span class="mock-meter mock-meter--90"></span><b>90</b></li>
+                  <li><span>Security</span><span class="mock-meter mock-meter--80"></span><b>80</b></li>
+                  <li><span>Accessibility</span><span class="mock-meter mock-meter--60"></span><b>60</b></li>
+                  <li><span>Monitoring</span><span class="mock-meter mock-meter--50"></span><b>50</b></li>
+                </ul>
+              </div>
+            </div>
+            <figcaption class="mock__caption"><span class="mock__tag">Example</span>A scheduled readiness score with sample data. The trend line is not built yet.<span class="visually-hidden"> The fictional repository example-co/payments-api scores a sample 70 out of 100. The score rose over eight weeks. Sample area scores: documentation 90, security 80, accessibility 60, monitoring 50.</span></figcaption>
+          </figure>
+        </article>
+        <article class="feature">
+          <div class="feature__text">
+            <h3><span data-claim="readiness_ci">Runs in your own CI</span> <span class="state state--planned" data-cap="readiness_ci">Planned</span></h3>
+            <p>The audit runs in your CI with your own model key. Only scores and findings reach the dashboard.</p>
+          </div>
+          <figure class="feature__media">
+            <div class="mock" aria-hidden="true">
+              <div class="mock__bar"><span class="mock__title">readiness-audit</span><span class="mock__meta">example-co/payments-api, main</span></div>
+              <div class="mock__body">
+                <ol class="mock-ci">
+                  <li><span>Check out the repository</span><span>5 s</span></li>
+                  <li><span>Run the audit with your model key</span><span>3 min</span></li>
+                  <li><span>Send scores and findings to ApexYard</span><span>5 s</span></li>
+                </ol>
+                <p class="mock-ci__note">The source code stays in your CI.</p>
+              </div>
+            </div>
+            <figcaption class="mock__caption"><span class="mock__tag">Example</span>A CI run with sample data.<span class="visually-hidden"> The readiness audit runs in the CI of the fictional repository example-co/payments-api. Three steps pass: check out the repository, run the audit with your model key, and send scores and findings to ApexYard.</span></figcaption>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint sec t-dark" aria-labelledby="connects-title" data-side="r">
+<div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+    <div class="wrap connects">
+      <h2 class="section__title" id="connects-title"><span class="stn" aria-hidden="true"></span>How it connects</h2>
+      <p class="section__lede">Measures each repository against <a href="/#product">Keel</a>, and turns repeated gaps into new rules.</p>
+      <p class="section__lede" data-feature="build">Turn a finding into a rule, and your agents pick it up on their next ticket in <a data-feature="buildpage" href="/build">Build</a>.</p>
+      <p class="connects__gate" data-feature="gate">A score tells you what is wrong. <a data-feature="gate" href="/gate">The Gate</a> stops it happening again.</p>
+      <figure class="keel" data-keel data-keel-highlight="readiness" aria-labelledby="readiness-keel-cap">
+        <div class="keel__board">
+          <svg class="keel__svg" viewBox="0 0 400 320" aria-hidden="true" focusable="false">
+            <defs>
+              <marker id="readiness-keel-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+              </marker>
+            </defs>
+            <path class="keel__link" data-path="feed-build" d="M 155 145 L 100 76"/>
+            <path class="keel__link" data-path="feed-gate" d="M 245 145 L 300 76"/>
+            <path class="keel__link" data-path="measure" d="M 200 195 L 200 250"/>
+            <path class="keel__flow" data-path="change" d="M 134 52 L 266 52" marker-end="url(#readiness-keel-arrow)"/>
+            <path class="keel__flow keel__flow--miss" data-path="miss" d="M 321 76 C 355 130, 300 195, 240 170" marker-end="url(#readiness-keel-arrow)"/>
+            <g class="keel__node keel__node--keel" data-node="keel">
+              <rect x="120" y="125" width="160" height="70" rx="8" ry="8"/>
+              <text class="keel__label" x="200" y="155" text-anchor="middle">Keel</text>
+              <text class="keel__sub" x="200" y="175" text-anchor="middle">your rules</text>
+            </g>
+            <g data-feature="build" class="keel__node" data-node="build">
+              <rect x="24" y="28" width="110" height="48" rx="6" ry="6"/>
+              <text data-feature="build" class="keel__label" x="79" y="58" text-anchor="middle">Build</text>
+            </g>
+            <g data-feature="gate" class="keel__node" data-node="gate">
+              <rect x="266" y="28" width="110" height="48" rx="6" ry="6"/>
+              <text data-feature="gate" class="keel__label" x="321" y="58" text-anchor="middle">Gate</text>
+              <text class="keel__flag keel__flag--block" x="360" y="42" text-anchor="middle">X</text>
+              <text class="keel__flag keel__flag--pass" x="360" y="42" text-anchor="middle">OK</text>
+            </g>
+            <g data-feature="readiness" class="keel__node" data-node="readiness">
+              <rect x="130" y="250" width="140" height="48" rx="6" ry="6"/>
+              <text data-feature="readiness" class="keel__label" x="200" y="280" text-anchor="middle">Readiness</text>
+            </g>
+            <circle class="keel__dot" r="7" cx="79" cy="52"/>
+          </svg>
+        </div>
+        <ol class="keel__steps">
+          <li class="keel__step keel__step--rule" data-step="rule"><p class="keel__name">Keel</p><p class="keel__rule">Every API endpoint checks who is calling.</p><p class="keel__text">A rule your team adds to its handbook, marked blocking.</p></li>
+          <li data-feature="build" class="keel__step" data-step="build"><p class="keel__name">Build</p><p class="keel__text">Before an agent writes code, it loads your rules. It writes each new endpoint with an auth check.</p></li>
+          <li data-feature="gate" class="keel__step" data-step="gate"><p class="keel__name">Gate</p><p class="keel__text">Rex, the review agent, checks each pull request against the rule. A blocking rule that fails stops the merge.</p></li>
+          <li data-feature="readiness" class="keel__step" data-step="readiness"><p class="keel__name">Readiness</p><p class="keel__text">The readiness audit fails when a user-facing app has no authentication. On me2resh/ddd-sam-example, the report's top action is: add authentication to all patient appointment APIs.</p></li>
+          <li class="keel__step" data-step="miss"><p class="keel__name">A miss becomes a rule</p><p class="keel__text">When a person finds a miss in review, /codify-rule turns the comment into a draft rule. You approve it before it is saved.</p></li>
+        </ol>
+        <p class="keel__tools"><button type="button" class="keel__pause" aria-pressed="false" hidden>Pause animation</button></p>
+<!-- feature-all:build gate readiness -->        <figcaption class="visually-hidden" id="readiness-keel-cap">Keel is in the centre, with Build, Gate and Readiness around it. A change goes from Build to the Gate. The Gate stops it. The miss becomes a new rule in Keel. The next change passes the Gate. Readiness measures each repository against the same rules.</figcaption><!-- /feature-all:build gate readiness -->
+      </figure>
+    </div>
+  </section>
+
+  <section data-feature="pricing" class="section sec t-panel" aria-labelledby="plans-title" data-side="l">
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+    <div class="wrap plans-pointer">
+      <h2 data-feature="pricing" class="section__title" id="plans-title"><span class="stn" aria-hidden="true"></span>Plans</h2>
+      <p class="section__lede" data-feature="build gate">Build is free and open source. Every paid plan includes Build, Gate and Readiness. Plans differ by repositories, seats and evidence retention.</p>
+      <p class="plans__cta"><a data-feature="pricing" class="plans__link" href="/pricing">See plans and pricing</a></p>
+    </div>
+  </section>
+
+</main>
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. There is no advertising and no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
+
+<!-- BEGIN shared:footer -->
+<footer class="site-footer ftr t-dark">
+  <div class="wrap site-footer__inner ftr__in">
+    <nav class="ftr__nav" aria-label="Footer">
+      <section data-feature="buildpage gate readiness pricing" aria-labelledby="footer-group-0">
+        <h2 id="footer-group-0">Product</h2>
+        <ul>
+          <li data-feature="buildpage"><a href="/build">Build</a></li>
+          <li data-feature="gate"><a href="/gate">Gate</a></li>
+          <li data-feature="readiness"><a href="/readiness" aria-current="page">Readiness</a></li>
+          <li data-feature="pricing"><a href="/pricing">Pricing</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-1">
+        <h2 id="footer-group-1">How it compares</h2>
+        <ul>
+          <li><a href="/vs-ai-code-review">AI code review</a></li>
+          <li><a href="/vs-branch-protection">Branch protection</a></li>
+          <li><a href="/vs-agent-frameworks">Agent frameworks</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-2">
+        <h2 id="footer-group-2">Learn</h2>
+        <ul>
+          <li><a href="/agentic-sdlc">Agent SDLC</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/docs/quickstart/architecture">Architecture</a></li>
+          <li><a href="/skills">Skills</a></li>
+          <li><a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">Changelog ↗</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-3">
+        <h2 id="footer-group-3">Open standards</h2>
+        <ul>
+          <li><a href="https://agentsdlc.ai" target="_blank" rel="noopener">agentsdlc.ai ↗</a></li>
+          <li><a href="https://orbitspec.dev" target="_blank" rel="noopener">orbitspec.dev ↗</a></li>
+          <li><a href="https://agdr.dev" target="_blank" rel="noopener">agdr.dev ↗</a></li>
+        </ul>
+      </section>
+    </nav>
+    <div class="ftr__legal">
+      <p><a href="/creators">Creators</a> &middot; <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">GitHub ↗</a> &middot; <a href="https://apexscript.com" target="_blank" rel="noopener">What ApexScript offers ↗</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/llms.txt">Page list for agents (llms.txt)</a></p>
+      <p>&copy; 2026 <a class="nw" href="https://me2resh.com" target="_blank" rel="noopener">me2resh<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">ApexScript Ltd</span><span data-owner-fact="company-number" hidden><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">Company number: <span data-owner-value></span></span></span><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">MIT licence</span></p>
+    </div>
+  </div>
+</footer>
+<!-- END shared:footer -->
+
+<script src="/claims.js" defer></script>
+<script src="/product.js" defer></script>
+<script src="/keel-loop.js" defer></script>
+</body>
+</html>

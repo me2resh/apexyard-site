@@ -1,0 +1,346 @@
+<!doctype html>
+<!--
+  ApexYard, &copy; 2026 me2resh
+  apexyard.ai, github.com/me2resh/apexyard, MIT licence
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build: your agents work as an engineering team | ApexYard</title>
+<meta name="author" content="me2resh">
+<meta name="description" content="ApexYard Build gives your coding agents a team's process: spec, plan, tickets and reviewer roles, on your own machine.">
+<link data-feature="build" rel="canonical" href="https://apexyard.ai/build">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#EEF1F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1B2E" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ApexYard">
+<meta property="og:url" content="https://apexyard.ai/build">
+<meta property="og:title" content="Build: your agents work as an engineering team | ApexYard">
+<meta property="og:description" content="ApexYard Build gives your coding agents a team's process: spec, plan, tickets and reviewer roles, on your own machine.">
+<meta property="og:image" content="https://apexyard.ai/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://apexyard.ai/build">
+<meta name="twitter:title" content="Build: your agents work as an engineering team | ApexYard">
+<meta name="twitter:description" content="ApexYard Build gives your coding agents a team's process: spec, plan, tickets and reviewer roles, on your own machine.">
+<meta name="twitter:image" content="https://apexyard.ai/og/index.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ApexYard Build",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS, Linux",
+  "url": "https://apexyard.ai/build",
+  "description": "ApexYard Build gives your coding agents a team's process: spec, plan, tickets and reviewer roles, on your own machine.",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "publisher": { "@type": "Organization", "name": "ApexScript Ltd", "url": "https://apexyard.ai/" }
+}
+</script>
+<script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/product.css">
+<link rel="stylesheet" href="/site.css">
+
+<!-- begin: gtag  -  keep in sync across all site/*.html pages (#399) -->
+<!-- Google tag (gtag.js) loads only after the visitor presses Accept (#154).
+     Before consent, the page sends no request to Google. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.ayLoadAnalytics = function () {
+    if (window.ayAnalyticsLoaded) return;
+    window.ayAnalyticsLoaded = true;
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-G3EMR3CB02');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-G3EMR3CB02';
+    document.head.appendChild(s);
+  };
+  try {
+    if (localStorage.getItem('ay-consent') === 'granted') window.ayLoadAnalytics();
+  } catch (e) {}
+</script>
+<!-- end: gtag -->
+<script>document.documentElement.classList.add("js")</script>
+<script src="/site.js" defer></script>
+</head>
+<body data-feature="buildpage">
+
+<a href="#main" class="skip">Skip to content</a>
+
+<!-- BEGIN shared:header -->
+<header class="hdr">
+  <div class="hdr__bar">
+    <a href="/" class="brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build" aria-current="page">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc">Agent SDLC</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
+    <div class="hdr__keys">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle hidden>Theme</button></div>
+  </div>
+</header>
+<!-- END shared:header -->
+
+<main id="main">
+
+  <section class="product-head" aria-labelledby="product-title">
+    <div class="wrap">
+      <p class="product-head__name">Build</p>
+      <h1 id="product-title">Your agents plan before they code, and every change is reviewed before it leaves your machine.</h1>
+      <p class="product-head__who">For founders and engineering leads who want agent speed without losing the process.</p>
+      <p class="product-head__cta"><a class="btn btn--primary" href="/#quickstart">Install Build</a></p>
+      <p class="product-head__free">Open source. MIT. Always free. <span class="state state--now" data-cap="available-now">Available now</span> The hosted parts are paid.</p>
+    </div>
+  </section>
+
+  <section class="section section--flush sec t-deep" aria-labelledby="build-points" data-side="l">
+<div class="rail" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="visually-hidden" id="build-points">What Build does</h2>
+      <div class="features">
+<div class="crew-intro">
+        <picture><source type="image/avif" srcset="/img/crew/pt-mariam-160.avif 160w, /img/crew/pt-mariam-320.avif 320w" sizes="96px"><source type="image/webp" srcset="/img/crew/pt-mariam-160.webp 160w, /img/crew/pt-mariam-320.webp 320w" sizes="96px"><img src="/img/crew/pt-mariam-320.png" srcset="/img/crew/pt-mariam-160.png 160w, /img/crew/pt-mariam-320.png 320w" sizes="96px" width="96" height="96" alt="Mariam, the planning agent. She owns the plan check." loading="lazy" decoding="async"></picture>
+        <div class="crew-intro__text"><p class="crew-intro__role">Plans and tickets</p><p class="crew-intro__name">Mariam</p><p class="crew-intro__line">Mariam plans the work. Each change starts from a ticket and a plan step.</p></div>
+      </div>
+        <article class="feature">
+          <div class="feature__text">
+            <h3>From idea to tickets before any code</h3>
+            <p>Agents turn an idea into a spec, a plan and small tickets. Every step leaves a record: the ticket, the decision record, the review and the pull request. A person signs off where your team chooses. By default, that is the merge.</p>
+          </div>
+          <figure class="feature__media">
+            <img src="/img/placeholder-build-flow.svg" width="1200" height="800" alt="Illustration of the flow from idea to spec, plan, tickets and code">
+          </figure>
+        </article>
+<div class="crew-intro">
+        <picture><source type="image/avif" srcset="/img/crew/pt-tariq-160.avif 160w, /img/crew/pt-tariq-320.avif 320w" sizes="96px"><source type="image/webp" srcset="/img/crew/pt-tariq-160.webp 160w, /img/crew/pt-tariq-320.webp 320w" sizes="96px"><img src="/img/crew/pt-tariq-320.png" srcset="/img/crew/pt-tariq-160.png 160w, /img/crew/pt-tariq-320.png 320w" sizes="96px" width="96" height="96" alt="Tariq, the design agent. He owns the design check." loading="lazy" decoding="async"></picture>
+        <div class="crew-intro__text"><p class="crew-intro__role">Design</p><p class="crew-intro__name">Tariq</p><p class="crew-intro__line">Tariq gives the architecture review on heavy changes.</p></div>
+      </div>
+        <article class="feature">
+          <div class="feature__text">
+            <h3>Reviewers sized to the change</h3>
+            <p>The reviewers depend on the size of the change. A person approves the merge at every size.</p>
+            <ul class="sizes">
+              <li><strong>Lean</strong> Docs, comments and config text. Rex, the review agent, gives a quick review.</li>
+              <li><strong>Standard</strong> Ordinary code changes. Rex gives one full review.</li>
+              <li><strong>Heavy</strong> Auth, secrets, migrations, designs and large changes. Rex reviews. Security and architecture reviews also run when the changed paths match.</li>
+            </ul>
+          </div>
+          <figure class="feature__media">
+            <div class="mock" aria-hidden="true">
+              <div class="mock__bar"><span class="mock__title">Review plan</span><span class="mock__meta">pull request #214</span></div>
+              <div class="mock__body">
+                <ul class="mock-sizes">
+                  <li><span class="mock-sizes__label">Lean</span><span class="mock-chip">Rex (quick)</span><span class="mock-chip">You</span></li>
+                  <li><span class="mock-sizes__label">Standard</span><span class="mock-chip">Rex</span><span class="mock-chip">You</span></li>
+                  <li><span class="mock-sizes__label">Heavy</span><span class="mock-chip">Rex</span><span class="mock-chip">Security</span><span class="mock-chip">Architecture</span><span class="mock-chip">You</span></li>
+                </ul>
+              </div>
+            </div>
+            <figcaption class="mock__caption"><span class="mock__tag">Example</span>Who reviews a change at each size.</figcaption>
+          </figure>
+        </article>
+        <article class="feature">
+          <div class="feature__text">
+            <h3>Adopt what you have, or start new</h3>
+            <p>Hand over a repository you already have:</p>
+            <ol class="steps-list">
+              <li>Run <code>/handover</code> with a project name and the path or URL of the repository.</li>
+              <li>It clones the repository into the workspace folder of your private ops repository.</li>
+              <li>It reads the code, finds the stack and scores how ready the code is for agents, in five areas.</li>
+              <li>It writes a handover assessment: the current state, the risks and a plan.</li>
+              <li>You choose the documents to make, such as architecture diagrams and an AGENTS.md file.</li>
+              <li>It adds the project to your registry and offers to file the next steps as tickets.</li>
+            </ol>
+            <p>Or start a new product: run <code>/scaffold</code>. It asks a short interview and makes the project floor.</p>
+          </div>
+          <figure class="feature__media">
+            <div class="mock mock--term" aria-hidden="true">
+              <div class="mock__bar"><span class="mock__title">Terminal</span></div>
+              <pre>$ brew install me2resh/tap/apexyard
+$ apexyard init
+$ cd example-co-ops
+&gt; /handover payments-api https://github.com/example-co/payments-api</pre>
+            </div>
+            <figcaption class="mock__caption"><span class="mock__tag">Example</span>Install, then hand over an existing repository.</figcaption>
+          </figure>
+        </article>
+        <article class="feature">
+          <div class="feature__text">
+            <h3>Runs on your machine</h3>
+            <p data-feature="cockpit">The framework and the command line run where your developers already work. <span data-claim="cockpit_app">The Cockpit desktop app shows the same steps in a window, for people who prefer not to use a terminal.</span> <span class="state state--preview" data-cap="cockpit_app">Preview</span> <a data-feature="cockpit" href="/cockpit">See what works today</a>.</p>
+          </div>
+          <figure data-feature="cockpit" class="feature__media">
+            <div class="mock" aria-hidden="true">
+              <div class="mock__bar"><span class="mock-window__dots"><span></span><span></span><span></span></span><span class="mock__title">Cockpit</span><span class="mock__meta">example-co</span></div>
+              <div class="mock-cockpit">
+                <div class="mock-cockpit__side">
+                  <b>Projects</b>
+                  <span>payments-api</span>
+                  <span>web-shop</span>
+                  <span>mobile-app</span>
+                </div>
+                <div class="mock-cockpit__main">
+                  <p class="mock-cockpit__ticket">Ticket 42: Add refund limits</p>
+                  <ul class="mock-cockpit__steps">
+                    <li><span>Spec</span><span>Approved</span></li>
+                    <li><span>Plan</span><span>Approved</span></li>
+                    <li><span>Code</span><span>In progress</span></li>
+                    <li><span>Review</span><span>Waiting</span></li>
+                  </ul>
+                  <span class="mock-cockpit__next">Run the next step</span>
+                </div>
+              </div>
+            </div>
+            <figcaption class="mock__caption"><span class="mock__tag">Example</span>A Cockpit window with sample data.<span class="visually-hidden"> The fictional organisation example-co has three projects. Ticket 42, Add refund limits, has an approved spec and plan. The code is in progress and the review is waiting.</span></figcaption>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint sec t-dark" aria-labelledby="connects-title" data-side="r">
+<div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+    <div class="wrap connects">
+      <h2 class="section__title" id="connects-title"><span class="stn" aria-hidden="true"></span>How it connects</h2>
+      <p class="section__lede">Your agents read <a href="/#product">Keel</a>, your team's rules and context, while they write.</p>
+      <p class="section__lede" data-feature="gate">The ticket, decision record and review your agents produce here are what the <a data-feature="gate" href="/gate">Gate</a> checks on GitHub.</p>
+      <figure class="keel" data-keel data-keel-highlight="build" aria-labelledby="build-keel-cap">
+        <div class="keel__board">
+          <svg class="keel__svg" viewBox="0 0 400 320" aria-hidden="true" focusable="false">
+            <defs>
+              <marker id="build-keel-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+              </marker>
+            </defs>
+            <path class="keel__link" data-path="feed-build" d="M 155 145 L 100 76"/>
+            <path data-feature="gate" class="keel__link" data-path="feed-gate" d="M 245 145 L 300 76"/>
+            <path class="keel__link" data-path="measure" d="M 200 195 L 200 250"/>
+            <path class="keel__flow" data-path="change" d="M 134 52 L 266 52" marker-end="url(#build-keel-arrow)"/>
+            <path class="keel__flow keel__flow--miss" data-path="miss" d="M 321 76 C 355 130, 300 195, 240 170" marker-end="url(#build-keel-arrow)"/>
+            <g class="keel__node keel__node--keel" data-node="keel">
+              <rect x="120" y="125" width="160" height="70" rx="8" ry="8"/>
+              <text class="keel__label" x="200" y="155" text-anchor="middle">Keel</text>
+              <text class="keel__sub" x="200" y="175" text-anchor="middle">your rules</text>
+            </g>
+            <g data-feature="build" class="keel__node" data-node="build">
+              <rect x="24" y="28" width="110" height="48" rx="6" ry="6"/>
+              <text data-feature="build" class="keel__label" x="79" y="58" text-anchor="middle">Build</text>
+            </g>
+            <g data-feature="gate" class="keel__node" data-node="gate">
+              <rect x="266" y="28" width="110" height="48" rx="6" ry="6"/>
+              <text data-feature="gate" class="keel__label" x="321" y="58" text-anchor="middle">Gate</text>
+              <text class="keel__flag keel__flag--block" x="360" y="42" text-anchor="middle">X</text>
+              <text class="keel__flag keel__flag--pass" x="360" y="42" text-anchor="middle">OK</text>
+            </g>
+            <g data-feature="readiness" class="keel__node" data-node="readiness">
+              <rect x="130" y="250" width="140" height="48" rx="6" ry="6"/>
+              <text data-feature="readiness" class="keel__label" x="200" y="280" text-anchor="middle">Readiness</text>
+            </g>
+            <circle class="keel__dot" r="7" cx="79" cy="52"/>
+          </svg>
+        </div>
+        <ol class="keel__steps">
+          <li class="keel__step keel__step--rule" data-step="rule"><p class="keel__name">Keel</p><p class="keel__rule">Every API endpoint checks who is calling.</p><p class="keel__text">A rule your team adds to its handbook, marked blocking.</p></li>
+          <li data-feature="build" class="keel__step" data-step="build"><p class="keel__name">Build</p><p class="keel__text">Before an agent writes code, it loads your rules. It writes each new endpoint with an auth check.</p></li>
+          <li data-feature="gate" class="keel__step" data-step="gate"><p class="keel__name">Gate</p><p class="keel__text">Rex, the review agent, checks each pull request against the rule. A blocking rule that fails stops the merge.</p></li>
+          <li data-feature="readiness" class="keel__step" data-step="readiness"><p class="keel__name">Readiness</p><p class="keel__text">The readiness audit fails when a user-facing app has no authentication. On me2resh/ddd-sam-example, the report's top action is: add authentication to all patient appointment APIs.</p></li>
+          <li class="keel__step" data-step="miss"><p class="keel__name">A miss becomes a rule</p><p class="keel__text">When a person finds a miss in review, /codify-rule turns the comment into a draft rule. You approve it before it is saved.</p></li>
+        </ol>
+        <p class="keel__tools"><button type="button" class="keel__pause" aria-pressed="false" hidden>Pause animation</button></p>
+<!-- feature-all:gate readiness -->        <figcaption class="visually-hidden" id="build-keel-cap">Keel is in the centre, with Build, Gate and Readiness around it. A change goes from Build to the Gate. The Gate stops it. The miss becomes a new rule in Keel. The next change passes the Gate. Readiness measures each repository against the same rules.</figcaption>
+<!-- /feature-all:gate readiness -->
+<!-- feature-off:gate readiness -->        <figcaption class="visually-hidden" id="build-keel-cap">Keel holds the rules. <span data-feature="build">Build guides your agents.</span> <span data-feature="gate">Gate checks pull requests.</span> <span data-feature="readiness">Readiness measures repositories.</span></figcaption>
+<!-- /feature-off:gate readiness -->
+      </figure>
+    </div>
+  </section>
+
+  <section data-feature="pricing" class="section sec t-panel" aria-labelledby="plans-title" data-side="l">
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+    <div class="wrap plans-pointer">
+      <h2 data-feature="pricing" class="section__title" id="plans-title"><span class="stn" aria-hidden="true"></span>Plans</h2>
+      <p class="section__lede"><span data-feature="build">Build is free and open source.</span> <!-- feature-all:gate readiness -->Every paid plan includes Build, Gate and Readiness.<!-- /feature-all:gate readiness --> Plans differ by repositories, seats and evidence retention.</p>
+      <p class="plans__cta"><a data-feature="pricing" class="plans__link" href="/pricing">See plans and pricing</a></p>
+    </div>
+  </section>
+
+</main>
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. There is no advertising and no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
+
+<!-- BEGIN shared:footer -->
+<footer class="site-footer ftr t-dark">
+  <div class="wrap site-footer__inner ftr__in">
+    <nav class="ftr__nav" aria-label="Footer">
+      <section data-feature="buildpage gate readiness pricing" aria-labelledby="footer-group-0">
+        <h2 id="footer-group-0">Product</h2>
+        <ul>
+          <li data-feature="buildpage"><a href="/build" aria-current="page">Build</a></li>
+          <li data-feature="gate"><a href="/gate">Gate</a></li>
+          <li data-feature="readiness"><a href="/readiness">Readiness</a></li>
+          <li data-feature="pricing"><a href="/pricing">Pricing</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-1">
+        <h2 id="footer-group-1">How it compares</h2>
+        <ul>
+          <li><a href="/vs-ai-code-review">AI code review</a></li>
+          <li><a href="/vs-branch-protection">Branch protection</a></li>
+          <li><a href="/vs-agent-frameworks">Agent frameworks</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-2">
+        <h2 id="footer-group-2">Learn</h2>
+        <ul>
+          <li><a href="/agentic-sdlc">Agent SDLC</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/docs/quickstart/architecture">Architecture</a></li>
+          <li><a href="/skills">Skills</a></li>
+          <li><a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">Changelog ↗</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-3">
+        <h2 id="footer-group-3">Open standards</h2>
+        <ul>
+          <li><a href="https://agentsdlc.ai" target="_blank" rel="noopener">agentsdlc.ai ↗</a></li>
+          <li><a href="https://orbitspec.dev" target="_blank" rel="noopener">orbitspec.dev ↗</a></li>
+          <li><a href="https://agdr.dev" target="_blank" rel="noopener">agdr.dev ↗</a></li>
+        </ul>
+      </section>
+    </nav>
+    <div class="ftr__legal">
+      <p><a href="/creators">Creators</a> &middot; <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">GitHub ↗</a> &middot; <a href="https://apexscript.com" target="_blank" rel="noopener">What ApexScript offers ↗</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/llms.txt">Page list for agents (llms.txt)</a></p>
+      <p>&copy; 2026 <a class="nw" href="https://me2resh.com" target="_blank" rel="noopener">me2resh<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">ApexScript Ltd</span><span data-owner-fact="company-number" hidden><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">Company number: <span data-owner-value></span></span></span><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">MIT licence</span></p>
+    </div>
+  </div>
+</footer>
+<!-- END shared:footer -->
+
+<script src="/claims.js" defer></script>
+<script src="/product.js" defer></script>
+<script src="/keel-loop.js" defer></script>
+</body>
+</html>

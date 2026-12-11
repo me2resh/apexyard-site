@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A founder walkthrough: install the tools, set up the framework, and take one idea through spec, decisions, a plan and tickets.">
 <title>ApexYard — Founder Onboarding</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ApexYard">
+<meta property="og:url" content="https://apexyard.ai/apexdock/onboarding">
+<meta property="og:title" content="ApexYard — Founder Onboarding">
+<meta property="og:description" content="A founder walkthrough: install the tools, set up the framework, and take one idea through spec, decisions, a plan and tickets.">
+<meta property="og:image" content="https://apexyard.ai/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <style>
 /* Self-hosted fonts, OFL 1.1, see /fonts */
 @font-face{font-family:Archivo;font-style:normal;font-weight:600 900;font-stretch:100% 125%;font-display:swap;src:url('/fonts/archivo-latin.woff2') format('woff2');}
@@ -14,6 +23,7 @@
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/ibm-plex-mono-latin-700-normal.woff2') format('woff2');}
+
   :root{
     --accent:#2F6DF6; --accent-dk:#5B8CFF; --ink:#14181F; --canvas:#F7F9FC;
     --muted:#5b6472; --border:#e3e8ef; --card:#fff; --code-bg:#0f1115; --code-ink:#e7ebf2;
@@ -59,9 +69,10 @@
   .step h3 .s{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;align-items:center;justify-content:center;margin-left:-37px;margin-right:11px;vertical-align:1px}
   footer{margin-top:60px;padding-top:26px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
   .mark.xs{width:28px;height:28px;font-size:12px}
+  .hero-crew__tag{display:inline-block;padding:0 .4em;border:2px dashed currentColor;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 </style>
 </head>
-<body>
+<body data-feature="cockpit">
 <div class="wrap">
 
   <header>
@@ -114,15 +125,16 @@ claude            # start Claude Code in the repo</code></pre></div>
 
   <p class="note"><strong>Step 1 — install the CLI.</strong> Run from <b>anywhere</b>. Paste the token at the hidden prompt; we export it as <code>APEXYARD_DEPLOY_TOKEN</code> so the wizard reuses it in Step 2 (no second prompt):</p>
   <div class="cmd"><button class="copy">Copy</button><pre><code>read -rs APEXYARD_DEPLOY_TOKEN; export APEXYARD_DEPLOY_TOKEN; echo
-pipx install "git+https://${APEXYARD_DEPLOY_TOKEN}@github.com/me2resh/apexyard-premium.git"</code></pre></div>
+pipx install "&lt;package URL from your invitation&gt;"</code></pre></div>
+  <p class="note">Access is by invitation.</p>
 
   <p class="note"><strong>Step 2 — run the wizard.</strong> Run from <b>your apexyard fork</b> (it detects your roots from there). The <code>--confirm</code> flag lets you pick the gated (🔒) skills like <code>/roundtable</code> and enables them for you:</p>
   <div class="cmd"><button class="copy">Copy</button><pre><code>cd ~/path/to/your-apexyard-fork
-apexyard-premium setup --confirm</code></pre></div>
+&lt;toolkit-cli&gt; setup --confirm</code></pre></div>
   <p>When it lists components, type the numbers for the set you want — recommended: <b>apexyard-search, aws-diagram, apexyard-admin, apexyard-deploy, apexyard-pdf, apexyard-playbooks, apexyard-loops, roundtable</b>. Then <b>restart Claude Code</b> so the new skills load.</p>
 
   <p class="note"><strong>Missed one?</strong> Install any single skill later from your fork — <code>--confirm</code> enables it if it's gated:</p>
-  <div class="cmd"><button class="copy">Copy</button><pre><code>apexyard-premium install roundtable --confirm</code></pre></div>
+  <div class="cmd"><button class="copy">Copy</button><pre><code>&lt;toolkit-cli&gt; install roundtable --confirm</code></pre></div>
 
   <p class="note"><strong>Where the token comes from:</strong> whoever sent you this guide generated it (GitHub fine-grained PAT, read-only). Ask them to refresh it if it expires — you never need write access to any private repo.</p>
 
@@ -145,13 +157,13 @@ apexyard-premium setup --confirm</code></pre></div>
     <tr><th colspan="2">Grow &amp; launch</th></tr>
     <tr><td><code>growth-pack</code></td><td>A whole Growth/Marketing department — Head of Growth (Layla) + Growth Manager (Bilal) roles that activate on go-to-market work.</td></tr>
     <tr><td><code>/go-to-market</code></td><td>Turn a project's docs into a launch kit: positioning brief, one-pager, messaging set, launch checklist.</td></tr>
-    <tr><td><code>growth-skills</code></td><td>The hands-on growth toolkit: <code>/cro</code>, <code>/copywriting</code>, <code>/pricing</code>, <code>/customer-research</code>, <code>/marketing-psychology</code>, <code>/cold-email</code>.</td></tr>
+<!-- feature:pricing -->    <tr><td><code>growth-skills</code></td><td>The hands-on growth toolkit: <code>/cro</code>, <code>/copywriting</code>, <code>/pricing</code>, <code>/customer-research</code>, <code>/marketing-psychology</code>, <code>/cold-email</code>.</td></tr><!-- /feature:pricing -->
   </table>
 
   <h3>1.4 — Open your dashboard (optional, recommended)</h3>
   <p>A browser view of your portfolio — including a read-only <b>spend</b> view so you can watch token cost as you go (nothing caps you; you just <em>see</em> it). The dashboard is password-protected; a <b>unique password is generated for your install</b> at <code>~/.config/apexyard/admin.env</code> the first time it starts.</p>
-  <p class="note"><strong>Start it.</strong> The dashboard reads your portfolio (projects <em>and</em> skills) from the <code>APEXYARD_OPS_ROOT</code> / <code>APEXYARD_PORTFOLIO_ROOT</code> roots — the setup wizard already saved the correct values to <code>apexyard-premium.env</code>. <b>Source that file</b> so the dashboard finds them (don't hand-type paths — they differ in split-portfolio setups):</p>
-  <div class="cmd"><button class="copy">Copy</button><pre><code>source ~/path/to/your-apexyard-portfolio/apexyard-premium.env
+  <p class="note"><strong>Start it.</strong> The dashboard reads your portfolio (projects <em>and</em> skills) from the <code>APEXYARD_OPS_ROOT</code> / <code>APEXYARD_PORTFOLIO_ROOT</code> roots — the setup wizard already saved the correct values to <code>&lt;toolkit&gt;.env</code>. <b>Source that file</b> so the dashboard finds them (don't hand-type paths — they differ in split-portfolio setups):</p>
+  <div class="cmd"><button class="copy">Copy</button><pre><code>source ~/path/to/your-apexyard-portfolio/&lt;toolkit&gt;.env
 cd "$APEXYARD_PORTFOLIO_ROOT/apps/apexyard-admin"
 npm run dev</code></pre></div>
   <p class="note">Watch the startup line — it should read <code>wrote .env.local (APEXYARD_OPS_ROOT, APEXYARD_PORTFOLIO_ROOT, APEXYARD_ADMIN_PASSWORD)</code>. If it lists <b>only</b> the password, the roots weren't set and the dashboard will show <b>no projects and no skills</b> — re-source the env file and relaunch.</p>
@@ -300,6 +312,13 @@ gh repo create … --private   → the portal's own private repo + register it
   <footer>
     <div class="lockup"><div class="mark xs">AY</div><div style="font-family:Archivo;font-weight:700;font-size:14px;color:var(--ink)">ApexYard</div></div>
     <div>Founder Onboarding</div>
+    <div>ApexScript Ltd.<span data-owner-fact="company-number" hidden> Company number: <span data-owner-value></span>.</span> <a href="/privacy">Privacy</a></div>
+    <nav aria-label="Open standards">
+      <span>Open standards</span>
+      <a href="https://agentsdlc.ai" target="_blank" rel="noopener">agentsdlc.ai</a>
+      <a href="https://orbitspec.dev" target="_blank" rel="noopener">orbitspec.dev</a>
+      <a href="https://agdr.dev" target="_blank" rel="noopener">agdr.dev</a>
+    </nav>
   </footer>
 </div>
 

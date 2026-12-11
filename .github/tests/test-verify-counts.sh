@@ -107,6 +107,23 @@ case "$out" in
   *) bad "names the new surface" "$out" ;;
 esac
 
+# --- case 3b: a proof figure in its own element is checked (#70) ------------
+# The home proof block prints "<strong class="proof__figure">N</strong> skills".
+# The scan must see the number through the closing tag.
+site=$(new_site site-proof)
+printf '<li><strong class="proof__figure">2</strong> skills</li>\n<li><strong class="proof__figure">7</strong> hooks</li>\n' > "$site/index.html"
+commit_site "$site"
+res=$(run_case "$site"); rc="${res%%|*}"; out="${res#*|}"
+if [ "$rc" = 1 ]; then ok "a stale proof figure exits 1"; else bad "a stale proof figure exits 1" "got $rc: $out"; fi
+case "$out" in
+  *"index.html"*"says 7 hooks"*) ok "names the stale proof figure" ;;
+  *) bad "names the stale proof figure" "$out" ;;
+esac
+case "$out" in
+  *"says 2 skills"*) bad "a correct proof figure passes" "$out" ;;
+  *) ok "a correct proof figure passes" ;;
+esac
+
 # --- case 4: the documented not-a-count lines are left alone ----------------
 site=$(new_site site-excluded)
 {
@@ -199,6 +216,21 @@ printf 'Notes: 11 rules.\n' > "$site/docs/notes.md"
 commit_site "$site"
 res=$(run_case "$site"); rc="${res%%|*}"; out="${res#*|}"
 if [ "$rc" = 1 ]; then ok "a stale count elsewhere under docs/ is still caught"; else bad "a stale count elsewhere under docs/ is still caught" "got $rc: $out"; fi
+
+# --- case 6c: dated review records under docs/reviews/ are not site claims --
+# A review record states the counts of its own date. The scan must skip it. The
+# unsafe half: a stale count in a live page must still fail.
+site=$(new_site site-reviews)
+mkdir -p "$site/docs/reviews"
+printf '<p>2 slash commands</p>\n' > "$site/index.html"
+printf -- '- Current counts: 49 hooks, 7 slash commands.\n' > "$site/docs/reviews/GH-1-x.md"
+commit_site "$site"
+res=$(run_case "$site"); rc="${res%%|*}"; out="${res#*|}"
+if [ "$rc" = 0 ]; then ok "stale counts in docs/reviews/ do not fail the run"; else bad "stale counts in docs/reviews/ do not fail the run" "got $rc: $out"; fi
+printf '<p>7 slash commands</p>\n' > "$site/index.html"
+commit_site "$site"
+res=$(run_case "$site"); rc="${res%%|*}"; out="${res#*|}"
+if [ "$rc" = 1 ]; then ok "a stale count on a live page is still caught"; else bad "a stale count on a live page is still caught" "got $rc: $out"; fi
 
 # --- case 7: cannot derive -> refuse (exit 2), never guess ------------------
 site=$(new_site site-clean2)

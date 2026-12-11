@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
 #
-# #258, ported from staging's #236 (TM-I1, G6, G10b). The live deploy
-# publishes only the public site files.
+# #236 (TM-I1, G6, G10b). The deploys publish only the public site files.
 #
 # Checks:
 #   - public-tree.sh keeps the pages, assets, manifests and AGENTS.md;
 #   - it leaves out .claude/, .githooks/, .github/, CLAUDE.md, README.md,
 #     *.md.gen, the internal docs/ folder and the OG render tooling;
 #   - it writes each *.md.gen at its clean .md name;
+#   - it drops the named top-level files (production: previews.html,
+#     staging-only.js, install);
 #   - every local asset that a published page or stylesheet names is in the
 #     tree, so the allowlist does not break a page;
-#   - every bucket sync in deploy-aws.yml syncs a public-tree.sh output.
+#   - every bucket sync in the deploy workflows syncs a public-tree.sh output.
 
 set -uo pipefail
 
@@ -27,17 +28,17 @@ assert() { local n="$1"; shift; if "$@"; then ok "$n"; else bad "$n"; fi; }
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/public-tree.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 
-# The public tree, as deploy-aws.yml builds it for production.
-"$script" "$root" "$tmp/prod" >/dev/null
+# The production flag set, then the public tree, as deploy-aws.yml builds it.
+"$root/.github/scripts/apply-features.sh" "$root" "$tmp/featured" build >/dev/null
+"$script" "$tmp/featured" "$tmp/prod" previews.html staging-only.js install >/dev/null
+"$script" "$tmp/featured" "$tmp/staging" >/dev/null
 
 absent()  { [ ! -e "$1/$2" ]; }
 present() { [ -f "$1/$2" ]; }
 
-tree=prod
-out="$tmp/$tree"
-{
+for tree in prod staging; do
+  out="$tmp/$tree"
   for path in .claude .githooks .github .git CLAUDE.md README.md docs docs-site \
-    netlify.toml _headers _redirects \
     og/render.js og/render.sh og/templates og/README.md install.source \
     .lycheeignore .gitignore og/package.json; do
     assert "$tree: no $path" absent "$out" "$path"
@@ -48,31 +49,35 @@ out="$tmp/$tree"
   assert "$tree: no hidden file or folder" no_hidden "$out"
   no_links() { [ -z "$(find "$1" -type l -print -quit)" ]; }
   assert "$tree: no symbolic link" no_links "$out"
-  for path in index.html privacy.html 404.html how-it-works.html skills.html \
-    architecture.html game.html copy-for-ai.js nav-toggle.js AGENTS.md skill.md \
-    llms.txt llms-full.txt robots.txt sitemap.xml agent-permissions.json \
-    favicon.ico favicon.svg apple-touch-icon.png brand/apexyard-avatar-512.png \
-    og/index.png apexdock/index.html fonts/archivo-latin.woff2 \
-    fonts/ibm-plex-mono-latin-500-normal.woff2 \
-    index.md skills.md architecture.md how-it-works.md; do
+  for path in index.html privacy.html 404.html site.css product.css site.js \
+    product.js AGENTS.md skill.md llms.txt llms-full.txt robots.txt sitemap.xml \
+    creator-brief.md agent-permissions.json favicon.ico favicon.svg \
+    apple-touch-icon.png brand/apexyard-mark.svg og/index.png apexdock/assets/02-not-opened.png \
+    index.md skills.md agentic-sdlc.md how-it-works.md; do
     assert "$tree: keeps $path" present "$out" "$path"
   done
-}
+done
 
 # The clean .md file holds the .md.gen text.
-same_alternate() { cmp -s "$root/index.md.gen" "$tmp/prod/index.md"; }
+same_alternate() { cmp -s "$tmp/featured/index.md.gen" "$tmp/prod/index.md"; }
 assert "index.md holds the index.md.gen text" same_alternate
 
-# Each top-level page of the repo is in the tree.
+# Each top-level page of the filtered site is in the tree.
 every_page() {
   local f name miss=""
-  for f in "$root"/*.html; do
+  for f in "$tmp/featured"/*.html; do
     name=$(basename "$f")
-    [ -f "$tmp/prod/$name" ] || miss="$miss $name"
+    [ -f "$tmp/staging/$name" ] || miss="$miss $name"
   done
   [ -z "$miss" ] || { echo "    missing:$miss"; return 1; }
 }
-assert "prod tree keeps every page" every_page
+assert "staging tree keeps every filtered page" every_page
+
+assert "prod: drops previews.html"   absent "$tmp/prod" previews.html
+assert "prod: drops staging-only.js" absent "$tmp/prod" staging-only.js
+assert "prod: drops install"         absent "$tmp/prod" install
+assert "staging: keeps install"      present "$tmp/staging" install
+assert "staging: keeps previews.html" present "$tmp/staging" previews.html
 
 # A fixture with tooling files that the real repo may add later.
 fx="$tmp/fixture"
@@ -148,7 +153,12 @@ syncs_public() {
   ! grep -vqF "aws s3 sync $dir" <<<"$lines"
 }
 # shellcheck disable=SC2016 # the workflow text holds literal $RUNNER_TEMP
-assert "deploy-aws.yml syncs the public tree" syncs_public "$wf/deploy-aws.yml" '"$RUNNER_TEMP/published"'
+assert "deploy-aws.yml syncs the public tree"         syncs_public "$wf/deploy-aws.yml" '"$RUNNER_TEMP/published"'
+# shellcheck disable=SC2016
+assert "deploy-staging-v2.yml syncs the public tree"  syncs_public "$wf/deploy-staging-v2.yml" '"$RUNNER_TEMP/site"'
+# shellcheck disable=SC2016
+assert "deploy-aws-staging.yml syncs the public tree" syncs_public "$wf/deploy-aws-staging.yml" '"$RUNNER_TEMP/published"'
+assert "preview-deploy.yml syncs the public tree"     syncs_public "$wf/preview-deploy.yml" 'artifact'
 
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

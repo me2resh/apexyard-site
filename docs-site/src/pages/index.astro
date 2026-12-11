@@ -1,0 +1,97 @@
+---
+// Docs home: a grouped index. Learn and Reference are lists, not card grids.
+// Each group row links to its first page. The counts come from nav.json.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { Icon } from '@astrojs/starlight/components';
+import nav from '../generated/nav.json';
+
+// Keel belongs to the paid areas. The docs home names it only when one of them is on (#204).
+const features = 'SITE_FEATURES' in process.env ? process.env.SITE_FEATURES.split(',').map((x) => x.trim()) : ['gate'];
+const paid = features.some((f) => ['gate', 'readiness', 'pricing', 'cockpit'].includes(f));
+const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'ApexYard documentation',
+    description: 'Docs for ApexYard, the open-source guardrails for AI coding agents. Learn the workflow, then look up each skill, hook, rule and setting.',
+    tableOfContents: false,
+    pagefind: false,
+  }}
+>
+  <p class="ay-home__intro">
+    Learn how ApexYard guides your agents and gates each merge. Then look up each skill, hook, rule and setting.
+  </p>
+  {paid && (
+    <p class="ay-home__intro">
+      Keel is your team's rules and context, read by every agent. It holds the rules, handbooks and decisions your agents read. In the framework, these are files in your repository.
+    </p>
+  )}
+
+  {
+    nav.sections.map((section) => (
+      <section class={`ay-index dsec ay-index--${section.id}`} aria-labelledby={section.id}>
+        <div class="ay-index__head dsec__head">
+          <h2 id={section.id}>{section.title}</h2>
+          <p class="ay-index__count">{pages(section.count)}</p>
+        </div>
+        <p class="ay-index__summary">{section.summary}</p>
+        <ul class="ay-index__list dlist not-content">
+          {section.groups.map((group) => (
+            <li class="ay-row" id={group.id}>
+              {/* nav.json is generated JSON, so its icon field is a plain string. content-map.mjs uses only Starlight icon names. */}
+              <Icon name={group.icon as any} class="ay-row__icon" size="1.25rem" />
+              <div class="ay-row__body dr__body">
+                <h3 class="ay-row__title">
+                  <a href={`/docs/${group.pages[0].slug}`}>{group.title}</a>
+                </h3>
+                <p class="ay-row__summary">{group.summary}</p>
+                {section.id === 'learn' && (
+                  <ul class="ay-row__pages">
+                    {group.pages.map((p) => (
+                      <li>
+                        <a href={`/docs/${p.slug}`}>{p.title}</a>
+                        {p.coming && <span class="ay-coming-tag">Coming</span>}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <p class="ay-row__count">{pages(group.pages.length)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <p class="ay-home__more">
+    More on this site: <a href="/docs/quickstart/architecture">the architecture</a> and
+    <a href="/skills">skills for each outcome</a>.
+  </p>
+
+  <script is:inline>
+    // Old links to the previous developer page used anchors on /docs. Send each to its new page.
+    (function () {
+      var map = {
+        '#alternative': '/docs/quickstart/install',
+        '#install': '/docs/quickstart/install',
+        '#install-block': '/docs/quickstart/install',
+        '#quickstart': '/docs/quickstart/install',
+        '#get-started-tabs': '/docs/quickstart/install',
+        '#what-you-get': '/docs/quickstart/what-is-apexyard',
+        '#in-the-box': '/docs/quickstart/what-is-apexyard',
+        '#who-this-is-for': '/docs/quickstart/what-is-apexyard',
+        '#the-loop': '/docs/quickstart/key-concepts',
+        '#the-rules': '/docs/reference/hooks/overview',
+        '#the-gates': '/docs/day-to-day/approvals-and-merge',
+        '#gate-replay': '/docs/day-to-day/approvals-and-merge',
+        '#shell-lifecycle': '/docs/quickstart/first-governed-pr',
+        '#terminal-demo': '/docs/quickstart/first-governed-pr',
+        '#examples': '/docs/quickstart/first-governed-pr',
+      };
+      var to = map[location.hash];
+      if (to) location.replace(to);
+    })();
+  </script>
+</StarlightPage>

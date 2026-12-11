@@ -1,0 +1,233 @@
+<!doctype html>
+<!--
+  ApexYard, &copy; 2026 me2resh
+  apexyard.ai, github.com/me2resh/apexyard, MIT licence
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the waitlist | ApexYard</title>
+<meta name="author" content="me2resh">
+<meta name="description" content="Join the waitlist for the hosted ApexYard Gate. We open it to teams in small groups.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ApexYard">
+<meta property="og:url" content="https://apexyard.ai/waitlist">
+<meta property="og:title" content="Join the waitlist | ApexYard">
+<meta property="og:description" content="Join the waitlist for the hosted ApexYard Gate. We open it to teams in small groups.">
+<meta property="og:image" content="https://apexyard.ai/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link data-feature="gate" rel="canonical" href="https://apexyard.ai/waitlist">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#EEF1F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1B2E" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/product.css">
+<link rel="stylesheet" href="/site.css">
+
+<!-- begin: gtag  -  keep in sync across all site/*.html pages (#399) -->
+<!-- Google tag (gtag.js) loads only after the visitor presses Accept (#154).
+     Before consent, the page sends no request to Google. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.ayLoadAnalytics = function () {
+    if (window.ayAnalyticsLoaded) return;
+    window.ayAnalyticsLoaded = true;
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-G3EMR3CB02');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-G3EMR3CB02';
+    document.head.appendChild(s);
+  };
+  try {
+    if (localStorage.getItem('ay-consent') === 'granted') window.ayLoadAnalytics();
+  } catch (e) {}
+</script>
+<!-- end: gtag -->
+<script>document.documentElement.classList.add("js")</script>
+<script src="/site.js" defer></script>
+</head>
+<body data-feature="gate">
+
+<a href="#main" class="skip">Skip to content</a>
+
+<!-- BEGIN shared:header -->
+<header class="hdr">
+  <div class="hdr__bar">
+    <a href="/" class="brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc">Agent SDLC</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
+    <div class="hdr__keys">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle hidden>Theme</button></div>
+  </div>
+</header>
+<!-- END shared:header -->
+
+<main id="main">
+
+  <section class="waitlist sec t-panel" aria-labelledby="waitlist-title" data-side="r">
+<div class="rail" aria-hidden="true"></div>
+    <div class="wrap waitlist__wrap">
+      <p class="product-head__name" data-feature="gate">Gate</p>
+      <h1 id="waitlist-title" data-feature="gate">Join the waitlist for the hosted Gate.</h1>
+      <p class="product-head__who">We open ApexYard to teams in small groups. Tell us who you are and what you want to govern. We use your answers to choose who comes next.</p>
+
+      <div class="waitlist__done" id="waitlist-done" role="status" tabindex="-1" hidden>
+        <p class="waitlist__done-title">Thanks. We are opening ApexYard to teams in small groups. We will email you.</p>
+      </div>
+
+      <div class="waitlist__done" id="waitlist-fallback" role="status" aria-live="polite" tabindex="-1" hidden></div>
+
+      <form class="waitlist__form" id="waitlist-form" method="post" action="/waitlist" novalidate hidden>
+        <div class="waitlist__errors" id="waitlist-errors" role="alert" tabindex="-1" hidden></div>
+
+        <p class="waitlist__rule">All questions are required, except the one marked optional.</p>
+
+        <div class="field" data-field="email">
+          <label for="wl-email">Work email</label>
+          <input type="email" id="wl-email" name="email" autocomplete="email" inputmode="email" required aria-required="true" aria-describedby="wl-email-err">
+          <p class="field__err" id="wl-email-err" hidden></p>
+        </div>
+
+        <fieldset class="field" data-field="audience" aria-describedby="wl-audience-err">
+          <legend>Who is it for?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="audience" value="solo-developer" required><span>Solo developer</span></label>
+            <label class="choice"><input type="radio" name="audience" value="startup-team" required><span>Startup team</span></label>
+            <label class="choice"><input type="radio" name="audience" value="engineering-lead" required><span>Engineering lead</span></label>
+            <label class="choice"><input type="radio" name="audience" value="cto-or-vp" required><span>CTO or VP</span></label>
+            <label class="choice"><input type="radio" name="audience" value="consultancy" required><span>Consultancy</span></label>
+          </div>
+          <p class="field__err" id="wl-audience-err" hidden></p>
+        </fieldset>
+
+        <fieldset class="field" data-field="govern" aria-describedby="wl-govern-hint wl-govern-err">
+          <legend>What do you want to govern?</legend>
+          <p class="field__hint" id="wl-govern-hint">Choose one or more.</p>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="govern" value="ai-written-pull-requests"><span>AI-written pull requests</span></label>
+            <label class="choice"><input type="checkbox" name="govern" value="review-and-approval"><span>Review and approval</span></label>
+            <label class="choice"><input type="checkbox" name="govern" value="audit-evidence"><span>Audit evidence</span></label>
+<!-- feature:readiness -->            <label class="choice"><input type="checkbox" name="govern" value="readiness-before-launch"><span>Readiness before launch</span></label><!-- /feature:readiness -->
+            <label class="choice"><input type="checkbox" name="govern" value="something-else"><span>Something else</span></label>
+          </div>
+          <p class="field__err" id="wl-govern-err" hidden></p>
+        </fieldset>
+
+        <div class="field" data-field="team_size">
+          <label for="wl-size">Team size</label>
+          <select id="wl-size" name="team_size" required aria-required="true" aria-describedby="wl-size-err">
+            <option value="">Choose a size</option>
+            <option value="1">Only me</option>
+            <option value="2-10">2 to 10 people</option>
+            <option value="11-50">11 to 50 people</option>
+            <option value="51-200">51 to 200 people</option>
+            <option value="200+">More than 200 people</option>
+          </select>
+          <p class="field__err" id="wl-size-err" hidden></p>
+        </div>
+
+        <fieldset class="field" data-field="tools" aria-describedby="wl-tools-hint wl-tools-err">
+          <legend>Which agent tools do you use? <span class="field__opt">(optional)</span></legend>
+          <p class="field__hint" id="wl-tools-hint">Choose any that apply.</p>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="tools" value="claude-code"><span>Claude Code</span></label>
+            <label class="choice"><input type="checkbox" name="tools" value="codex"><span>Codex</span></label>
+            <label class="choice"><input type="checkbox" name="tools" value="cursor"><span>Cursor</span></label>
+            <label class="choice"><input type="checkbox" name="tools" value="copilot"><span>Copilot</span></label>
+            <label class="choice"><input type="checkbox" name="tools" value="opencode"><span>OpenCode</span></label>
+            <label class="choice"><input type="checkbox" name="tools" value="other"><span>Other</span></label>
+            <label class="choice"><input type="checkbox" name="tools" value="none-yet"><span>None yet</span></label>
+          </div>
+          <p class="field__err" id="wl-tools-err" hidden></p>
+        </fieldset>
+
+        <div class="waitlist__submit">
+          <button class="btn btn--primary" type="submit" id="waitlist-submit">Join the waitlist</button>
+        </div>
+
+        <p class="waitlist__privacy">We store your email and these answers to choose who joins next. We do not share them. To delete them, <a href="#" class="mailto-cta" data-u="hello" data-d="apexscript.com" data-s="Delete my waitlist data">email us</a>. Read the <a href="/privacy">privacy notice</a>.</p>
+      </form>
+
+      <p class="waitlist__noscript" id="waitlist-noscript">This form needs JavaScript. Turn on JavaScript to join the waitlist.</p>
+    </div>
+  </section>
+
+</main>
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. There is no advertising and no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
+
+<!-- BEGIN shared:footer -->
+<footer class="site-footer ftr t-dark">
+  <div class="wrap site-footer__inner ftr__in">
+    <nav class="ftr__nav" aria-label="Footer">
+      <section data-feature="buildpage gate readiness pricing" aria-labelledby="footer-group-0">
+        <h2 id="footer-group-0">Product</h2>
+        <ul>
+          <li data-feature="buildpage"><a href="/build">Build</a></li>
+          <li data-feature="gate"><a href="/gate">Gate</a></li>
+          <li data-feature="readiness"><a href="/readiness">Readiness</a></li>
+          <li data-feature="pricing"><a href="/pricing">Pricing</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-1">
+        <h2 id="footer-group-1">How it compares</h2>
+        <ul>
+          <li><a href="/vs-ai-code-review">AI code review</a></li>
+          <li><a href="/vs-branch-protection">Branch protection</a></li>
+          <li><a href="/vs-agent-frameworks">Agent frameworks</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-2">
+        <h2 id="footer-group-2">Learn</h2>
+        <ul>
+          <li><a href="/agentic-sdlc">Agent SDLC</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/docs/quickstart/architecture">Architecture</a></li>
+          <li><a href="/skills">Skills</a></li>
+          <li><a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">Changelog ↗</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-3">
+        <h2 id="footer-group-3">Open standards</h2>
+        <ul>
+          <li><a href="https://agentsdlc.ai" target="_blank" rel="noopener">agentsdlc.ai ↗</a></li>
+          <li><a href="https://orbitspec.dev" target="_blank" rel="noopener">orbitspec.dev ↗</a></li>
+          <li><a href="https://agdr.dev" target="_blank" rel="noopener">agdr.dev ↗</a></li>
+        </ul>
+      </section>
+    </nav>
+    <div class="ftr__legal">
+      <p><a href="/creators">Creators</a> &middot; <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">GitHub ↗</a> &middot; <a href="https://apexscript.com" target="_blank" rel="noopener">What ApexScript offers ↗</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/llms.txt">Page list for agents (llms.txt)</a></p>
+      <p>&copy; 2026 <a class="nw" href="https://me2resh.com" target="_blank" rel="noopener">me2resh<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">ApexScript Ltd</span><span data-owner-fact="company-number" hidden><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">Company number: <span data-owner-value></span></span></span><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">MIT licence</span></p>
+    </div>
+  </div>
+</footer>
+<!-- END shared:footer -->
+
+<script src="/claims.js" defer></script>
+<script src="/product.js" defer></script>
+</body>
+</html>

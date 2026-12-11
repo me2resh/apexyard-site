@@ -1,0 +1,316 @@
+<!doctype html>
+<!--
+  ApexYard, &copy; 2026 me2resh
+  apexyard.ai, github.com/me2resh/apexyard, MIT licence
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate: every merge checked and approved by a person | ApexYard</title>
+<meta name="author" content="me2resh">
+<meta name="description" content="The ApexYard Gate checks each pull request on GitHub for a ticket, a decision record, a review and a named approval.">
+<link data-feature="gate" rel="canonical" href="https://apexyard.ai/gate">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#EEF1F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1B2E" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ApexYard">
+<meta property="og:url" content="https://apexyard.ai/gate">
+<meta property="og:title" content="Gate: every merge checked and approved by a person | ApexYard">
+<meta property="og:description" content="The ApexYard Gate checks each pull request on GitHub for a ticket, a decision record, a review and a named approval.">
+<meta property="og:image" content="https://apexyard.ai/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://apexyard.ai/gate">
+<meta name="twitter:title" content="Gate: every merge checked and approved by a person | ApexYard">
+<meta name="twitter:description" content="The ApexYard Gate checks each pull request on GitHub for a ticket, a decision record, a review and a named approval.">
+<meta name="twitter:image" content="https://apexyard.ai/og/index.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ApexYard Gate",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "url": "https://apexyard.ai/gate",
+  "description": "The ApexYard Gate checks each pull request on GitHub for a ticket, a decision record, a review and a named approval.",
+  "publisher": { "@type": "Organization", "name": "ApexScript Ltd", "url": "https://apexyard.ai/" }
+}
+</script>
+<script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/product.css">
+<link rel="stylesheet" href="/site.css">
+
+<!-- begin: gtag  -  keep in sync across all site/*.html pages (#399) -->
+<!-- Google tag (gtag.js) loads only after the visitor presses Accept (#154).
+     Before consent, the page sends no request to Google. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.ayLoadAnalytics = function () {
+    if (window.ayAnalyticsLoaded) return;
+    window.ayAnalyticsLoaded = true;
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-G3EMR3CB02');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-G3EMR3CB02';
+    document.head.appendChild(s);
+  };
+  try {
+    if (localStorage.getItem('ay-consent') === 'granted') window.ayLoadAnalytics();
+  } catch (e) {}
+</script>
+<!-- end: gtag -->
+<script>document.documentElement.classList.add("js")</script>
+<script src="/site.js" defer></script>
+</head>
+<body data-feature="gate">
+
+<a href="#main" class="skip">Skip to content</a>
+
+<!-- BEGIN shared:header -->
+<header class="hdr">
+  <div class="hdr__bar">
+    <a href="/" class="brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate" aria-current="page">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc">Agent SDLC</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
+    <div class="hdr__keys">
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle hidden>Theme</button></div>
+  </div>
+</header>
+<!-- END shared:header -->
+
+<main id="main">
+
+  <section class="product-head" aria-labelledby="product-title">
+    <div class="wrap">
+      <p class="product-head__name">Gate</p>
+      <h1 id="product-title">Each merge needs a passing check and the approval of a person your team names.</h1>
+      <p class="product-head__who">For engineering leads whose teams merge code that agents write.</p>
+      <p class="product-head__cta"><a data-feature="gate" class="btn btn--primary" href="/waitlist?src=gate-head" data-signin="https://app.apexyard.ai/signin?src=gate-head" data-waitlist="/waitlist?src=gate-head">Join the waitlist</a></p>
+      <p class="product-head__free">The hosted Gate runs by hand for early teams today. <span class="state state--hand" data-cap="gate_all_repos"><!--{{HAND_LABEL}}-->Early teams (by hand)<!--/{{HAND_LABEL}}--></span></p>
+    </div>
+  </section>
+
+  <section class="section section--flush sec t-deep" aria-labelledby="gate-points" data-side="l">
+<div class="rail" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="visually-hidden" id="gate-points">What the Gate does</h2>
+      <div class="features">
+<div class="crew-intro">
+        <picture><source type="image/avif" srcset="/img/crew/pt-rex-160.avif 160w, /img/crew/pt-rex-320.avif 320w" sizes="96px"><source type="image/webp" srcset="/img/crew/pt-rex-160.webp 160w, /img/crew/pt-rex-320.webp 320w" sizes="96px"><img src="/img/crew/pt-rex-320.png" srcset="/img/crew/pt-rex-160.png 160w, /img/crew/pt-rex-320.png 320w" sizes="96px" width="96" height="96" alt="Rex, the review agent. He owns the code review check." loading="lazy" decoding="async"></picture>
+        <div class="crew-intro__text"><p class="crew-intro__role">Review</p><p class="crew-intro__name">Rex</p><p class="crew-intro__line">Rex reviews each pull request. The agent that writes a change never reviews it.</p></div>
+      </div>
+        <article class="feature">
+          <div class="feature__text">
+            <h3><span data-claim="gate_all_repos">Feedback where your team already reviews</span> <span class="state state--hand" data-cap="gate_all_repos"><!--{{HAND_LABEL}}-->Early teams (by hand)<!--/{{HAND_LABEL}}--></span></h3>
+            <p>The result sits in the pull request's checks: what passed, what is missing, and the exact next step.</p>
+          </div>
+          <figure class="feature__media">
+            <img src="/img/check-pr9.webp" width="2800" height="1130" alt="The ApexYard check on a GitHub pull request. It lists a linked ticket as passed, a decision record as failed with a warning, and a review as pending, each with the next step.">
+          </figure>
+        </article>
+<div class="crew-intro">
+        <picture><source type="image/avif" srcset="/img/crew/pt-founder-160.avif 160w, /img/crew/pt-founder-320.avif 320w" sizes="96px"><source type="image/webp" srcset="/img/crew/pt-founder-160.webp 160w, /img/crew/pt-founder-320.webp 320w" sizes="96px"><img src="/img/crew/pt-founder-320.png" srcset="/img/crew/pt-founder-160.png 160w, /img/crew/pt-founder-320.png 320w" sizes="96px" width="96" height="96" alt="The Founder, the person who approves each merge." loading="lazy" decoding="async"></picture>
+        <div class="crew-intro__text"><p class="crew-intro__role">Approval</p><p class="crew-intro__name">The Founder</p><p class="crew-intro__line">The gate needs a person's approval for each merge. An agent cannot approve its own work.</p></div>
+      </div>
+        <article class="feature">
+          <div class="feature__text">
+            <h3>An agent never approves its own work</h3>
+            <p>The agent that writes a change does not review it. A separate review agent with its own persona reviews it, and it can run on a different model. By default, reviewers run on a stronger model than builders. <span data-claim="named_approval">A person your team names approves the merge.</span> <span class="state state--hand" data-cap="named_approval"><!--{{HAND_LABEL}}-->Early teams (by hand)<!--/{{HAND_LABEL}}--></span> The gate needs that approval before the merge. <span class="verified"><strong>Checked on 10 November 2026:</strong> Rex and Hakim run on the top model tier. The builder agents run on the tier below. <a href="https://github.com/me2resh/apexyard/tree/v6.1.0/.claude/agents" target="_blank" rel="noopener">Read the agent files</a>.</span></p>
+          </div>
+          <figure class="feature__media">
+            <img src="/img/placeholder-evidence.svg" width="1200" height="800" loading="lazy" alt="Example evidence record for a merged pull request in a fictional repository. It shows the check result, the review attested by a CI run, the named approver and the merge time, with an Export button.">
+            <figcaption><span class="mock__tag">Example</span>An evidence record with sample data. The export is <span class="state state--planned" data-cap="evidence_export">Planned</span>. A review attested by your CI is <span class="state state--planned" data-cap="ci_attestation">Planned</span>.</figcaption>
+          </figure>
+        </article>
+        <article class="feature">
+          <div class="feature__text">
+            <h3><span data-claim="org_dashboard">Every open change on one screen</span> <span class="state state--hand" data-cap="org_dashboard"><!--{{HAND_LABEL}}-->Early teams (by hand)<!--/{{HAND_LABEL}}--></span></h3>
+            <p>See what each pull request is missing and who is holding it up.</p>
+          </div>
+          <figure class="feature__media">
+            <img src="/img/placeholder-dashboard.svg" width="1600" height="1000" loading="lazy" alt="Example of the ApexYard dashboard for one pull request, with sample data. It shows the check result, each process step and the next step">
+          </figure>
+        </article>
+        <article class="feature">
+          <div class="feature__text">
+            <h3><span data-claim="org_dashboard">The organisation view</span> <span class="state state--hand" data-cap="org_dashboard"><!--{{HAND_LABEL}}-->Early teams (by hand)<!--/{{HAND_LABEL}}--></span></h3>
+            <p>See which pull requests skipped a step, across every repository. <span data-claim="team_trends">Trends by team show where steps get skipped.</span> <span class="state state--planned" data-cap="team_trends">Planned</span></p>
+          </div>
+          <figure class="feature__media">
+            <img src="/img/placeholder-org-dashboard.svg" width="1200" height="800" loading="lazy" alt="Example organisation view for a fictional organisation with four teams and eight repositories. Each team shows its share of passed checks and a trend for the last seven days.">
+            <figcaption><span class="mock__tag">Example</span>An organisation view with sample teams.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint app-access sec t-dark" id="app-access" aria-labelledby="app-access-title" data-side="r">
+<div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+<div class="wrap crew-intro-wrap">
+      <div class="crew-intro">
+        <picture><source type="image/avif" srcset="/img/crew/pt-hakim-160.avif 160w, /img/crew/pt-hakim-320.avif 320w" sizes="96px"><source type="image/webp" srcset="/img/crew/pt-hakim-160.webp 160w, /img/crew/pt-hakim-320.webp 320w" sizes="96px"><img src="/img/crew/pt-hakim-320.png" srcset="/img/crew/pt-hakim-160.png 160w, /img/crew/pt-hakim-320.png 320w" sizes="96px" width="96" height="96" alt="Hakim, the security agent. He owns the security check." loading="lazy" decoding="async"></picture>
+        <div class="crew-intro__text"><p class="crew-intro__role">Security</p><p class="crew-intro__name">Hakim</p><p class="crew-intro__line">Hakim gives the security review when the changed paths match.</p></div>
+      </div>
+    </div>
+    <!-- Security review before switch-on: confirm this permission list and its wording. -->
+    <div class="wrap app-access__inner">
+      <h2 class="section__title" id="app-access-title"><span class="stn" aria-hidden="true"></span>What the GitHub App can see</h2>
+      <div>
+        <p class="section__lede">The App does not fetch the files in your repository, and it has no Contents permission. From each pull request it takes the title, the description and the names of the changed files, never the code.</p>
+        <ul class="app-access__list">
+          <li><strong>Pull requests: read.</strong> Titles, descriptions, reviews and the list of changed files.</li>
+          <li><strong>Checks: write.</strong> To post the ApexYard check on each pull request.</li>
+          <li><strong>Metadata: read.</strong> Repository names, and who can write to each repository.</li>
+          <li><strong>Members: read.</strong> Who belongs to your organisation.</li>
+        </ul>
+        <p class="app-access__checked"><strong>Checked on 10 November 2026</strong> with the GitHub API. The App holds these four permissions and no others. It has no Contents permission.</p>
+        <p class="app-access__control">The check blocks a merge only when you make it required in GitHub. You can remove the App at any time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint sec t-panel" aria-labelledby="connects-title" data-side="l">
+<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+    <div class="wrap connects">
+      <h2 class="section__title" id="connects-title"><span class="stn" aria-hidden="true"></span>How it connects</h2>
+      <p class="section__lede">Checks each pull request against the rules in <a href="/#product">Keel</a>.</p>
+      <p class="section__lede" data-feature="build">The Gate checks the ticket, decision record and review that your agents produce in <a data-feature="buildpage" href="/build">Build</a>.</p>
+      <figure class="keel" data-keel data-keel-highlight="gate" aria-labelledby="gate-keel-cap">
+        <div class="keel__board">
+          <svg class="keel__svg" viewBox="0 0 400 320" aria-hidden="true" focusable="false">
+            <defs>
+              <marker id="gate-keel-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+              </marker>
+            </defs>
+            <path class="keel__link" data-path="feed-build" d="M 155 145 L 100 76"/>
+            <path class="keel__link" data-path="feed-gate" d="M 245 145 L 300 76"/>
+            <path class="keel__link" data-path="measure" d="M 200 195 L 200 250"/>
+            <path class="keel__flow" data-path="change" d="M 134 52 L 266 52" marker-end="url(#gate-keel-arrow)"/>
+            <path class="keel__flow keel__flow--miss" data-path="miss" d="M 321 76 C 355 130, 300 195, 240 170" marker-end="url(#gate-keel-arrow)"/>
+            <g class="keel__node keel__node--keel" data-node="keel">
+              <rect x="120" y="125" width="160" height="70" rx="8" ry="8"/>
+              <text class="keel__label" x="200" y="155" text-anchor="middle">Keel</text>
+              <text class="keel__sub" x="200" y="175" text-anchor="middle">your rules</text>
+            </g>
+            <g data-feature="build" class="keel__node" data-node="build">
+              <rect x="24" y="28" width="110" height="48" rx="6" ry="6"/>
+              <text data-feature="build" class="keel__label" x="79" y="58" text-anchor="middle">Build</text>
+            </g>
+            <g data-feature="gate" class="keel__node" data-node="gate">
+              <rect x="266" y="28" width="110" height="48" rx="6" ry="6"/>
+              <text data-feature="gate" class="keel__label" x="321" y="58" text-anchor="middle">Gate</text>
+              <text class="keel__flag keel__flag--block" x="360" y="42" text-anchor="middle">X</text>
+              <text class="keel__flag keel__flag--pass" x="360" y="42" text-anchor="middle">OK</text>
+            </g>
+            <g data-feature="readiness" class="keel__node" data-node="readiness">
+              <rect x="130" y="250" width="140" height="48" rx="6" ry="6"/>
+              <text data-feature="readiness" class="keel__label" x="200" y="280" text-anchor="middle">Readiness</text>
+            </g>
+            <circle class="keel__dot" r="7" cx="79" cy="52"/>
+          </svg>
+        </div>
+        <ol class="keel__steps">
+          <li class="keel__step keel__step--rule" data-step="rule"><p class="keel__name">Keel</p><p class="keel__rule">Every API endpoint checks who is calling.</p><p class="keel__text">A rule your team adds to its handbook, marked blocking.</p></li>
+          <li data-feature="build" class="keel__step" data-step="build"><p class="keel__name">Build</p><p class="keel__text">Before an agent writes code, it loads your rules. It writes each new endpoint with an auth check.</p></li>
+          <li data-feature="gate" class="keel__step" data-step="gate"><p class="keel__name">Gate</p><p class="keel__text">Rex, the review agent, checks each pull request against the rule. A blocking rule that fails stops the merge.</p></li>
+          <li data-feature="readiness" class="keel__step" data-step="readiness"><p class="keel__name">Readiness</p><p class="keel__text">The readiness audit fails when a user-facing app has no authentication. On me2resh/ddd-sam-example, the report's top action is: add authentication to all patient appointment APIs.</p></li>
+          <li class="keel__step" data-step="miss"><p class="keel__name">A miss becomes a rule</p><p class="keel__text">When a person finds a miss in review, /codify-rule turns the comment into a draft rule. You approve it before it is saved.</p></li>
+        </ol>
+        <p class="keel__tools"><button type="button" class="keel__pause" aria-pressed="false" hidden>Pause animation</button></p>
+<!-- feature-all:build gate readiness -->        <figcaption class="visually-hidden" id="gate-keel-cap">Keel is in the centre, with Build, Gate and Readiness around it. A change goes from Build to the Gate. The Gate stops it. The miss becomes a new rule in Keel. The next change passes the Gate. Readiness measures each repository against the same rules.</figcaption><!-- /feature-all:build gate readiness -->
+      </figure>
+    </div>
+  </section>
+
+  <section data-feature="pricing" class="section sec t-deep" aria-labelledby="plans-title" data-side="r">
+<div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+    <div class="wrap plans-pointer">
+      <h2 data-feature="pricing" class="section__title" id="plans-title"><span class="stn" aria-hidden="true"></span>Plans</h2>
+      <p class="section__lede" data-feature="build readiness">Build is free and open source. Every paid plan includes Build, Gate and Readiness. Plans differ by repositories, seats and evidence retention.</p>
+      <p class="plans__cta"><a data-feature="pricing" class="plans__link" href="/pricing">See plans and pricing</a></p>
+    </div>
+  </section>
+
+</main>
+<div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent__inner">
+    <p class="consent__msg">
+      This site uses Google Analytics to count visits. There is no advertising and no cross-site tracking.
+      <a href="/privacy">Privacy</a>.
+    </p>
+    <div class="consent__actions">
+      <button type="button" class="consent__btn" data-consent="denied">Decline</button>
+      <button type="button" class="consent__btn consent__btn--accept" data-consent="granted">Accept</button>
+    </div>
+  </div>
+</div>
+
+<!-- BEGIN shared:footer -->
+<footer class="site-footer ftr t-dark">
+  <div class="wrap site-footer__inner ftr__in">
+    <nav class="ftr__nav" aria-label="Footer">
+      <section data-feature="buildpage gate readiness pricing" aria-labelledby="footer-group-0">
+        <h2 id="footer-group-0">Product</h2>
+        <ul>
+          <li data-feature="buildpage"><a href="/build">Build</a></li>
+          <li data-feature="gate"><a href="/gate" aria-current="page">Gate</a></li>
+          <li data-feature="readiness"><a href="/readiness">Readiness</a></li>
+          <li data-feature="pricing"><a href="/pricing">Pricing</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-1">
+        <h2 id="footer-group-1">How it compares</h2>
+        <ul>
+          <li><a href="/vs-ai-code-review">AI code review</a></li>
+          <li><a href="/vs-branch-protection">Branch protection</a></li>
+          <li><a href="/vs-agent-frameworks">Agent frameworks</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-2">
+        <h2 id="footer-group-2">Learn</h2>
+        <ul>
+          <li><a href="/agentic-sdlc">Agent SDLC</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/docs/quickstart/architecture">Architecture</a></li>
+          <li><a href="/skills">Skills</a></li>
+          <li><a href="https://github.com/me2resh/apexyard/releases" target="_blank" rel="noopener">Changelog ↗</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="footer-group-3">
+        <h2 id="footer-group-3">Open standards</h2>
+        <ul>
+          <li><a href="https://agentsdlc.ai" target="_blank" rel="noopener">agentsdlc.ai ↗</a></li>
+          <li><a href="https://orbitspec.dev" target="_blank" rel="noopener">orbitspec.dev ↗</a></li>
+          <li><a href="https://agdr.dev" target="_blank" rel="noopener">agdr.dev ↗</a></li>
+        </ul>
+      </section>
+    </nav>
+    <div class="ftr__legal">
+      <p><a href="/creators">Creators</a> &middot; <a href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">GitHub ↗</a> &middot; <a href="https://apexscript.com" target="_blank" rel="noopener">What ApexScript offers ↗</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/llms.txt">Page list for agents (llms.txt)</a></p>
+      <p>&copy; 2026 <a class="nw" href="https://me2resh.com" target="_blank" rel="noopener">me2resh<span class="vh"> (opens in a new tab)</span></a><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">ApexScript Ltd</span><span data-owner-fact="company-number" hidden><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">Company number: <span data-owner-value></span></span></span><span class="ftr__sep" aria-hidden="true"> &middot; </span><span class="nw">MIT licence</span></p>
+    </div>
+  </div>
+</footer>
+<!-- END shared:footer -->
+
+<script src="/claims.js" defer></script>
+<script src="/product.js" defer></script>
+<script src="/keel-loop.js" defer></script>
+</body>
+</html>
