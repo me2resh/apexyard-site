@@ -256,7 +256,7 @@ Plan limits are not set yet. We publish them when the plans open. [Planned for 1
 
 # Docs, architecture and skills
 
-- Docs: https://apexyard.ai/docs. The install guide, the daily workflow, the gates, hooks and rules.
+- Docs: https://apexyard.ai/docs. Install guide, daily workflow, gates, hooks and rules.
 - Governance for AI coding agents: https://apexyard.ai/docs/quickstart/governance-for-ai-coding-agents. For engineering leaders: what ApexYard enforces, where to find the audit trail and what a person approves.
 - Claude Code hooks, what ApexYard adds: https://apexyard.ai/docs/roles-and-agents/claude-code-hooks. For developers: the hook events ApexYard uses, what each check blocks, and what ApexYard adds to plain hooks.
 <!-- feature:gate readiness pricing cockpit -->- Architecture: https://apexyard.ai/docs/quickstart/architecture. What runs on your machine, what is hosted, the data flow and the GitHub App permissions.<!-- /feature:gate readiness pricing cockpit --><!-- feature-off:gate --><!-- feature-off:readiness --><!-- feature-off:pricing --><!-- feature-off:cockpit -->- Architecture: https://apexyard.ai/docs/quickstart/architecture. The five layers of the framework, where each part belongs, and how the portfolio model works.<!-- /feature-off:cockpit --><!-- /feature-off:pricing --><!-- /feature-off:readiness --><!-- /feature-off:gate -->

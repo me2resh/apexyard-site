@@ -4,7 +4,7 @@
 
 ## Summary
 
-These are the commands you use inside an ApexYard fork. They are grouped by the outcome you need: keep quality high, plan and track work, see the portfolio, onboard new code, or run framework operations.
+These are the commands you use inside an ApexYard fork. They are grouped by the outcome you need: check quality, plan and track work, see the portfolio, take over an existing codebase, or run framework operations.
 
 ## What ApexYard is
 
@@ -40,7 +40,7 @@ These skills find mistakes before customers receive the software: reviews, audit
 - `/performance-audit` — bundle size, image optimisation, lazy loading, code splitting, Core Web Vitals.
 - `/monitoring-audit` — logging, error tracking, health endpoints, alerting, runbooks.
 - `/docs-audit` — Diataxis docs audit (tutorials, how-to, reference, explanation).
-- `/mutation-test` — mutation testing, run at milestones; it exits with code 3 if no mutation tool is installed for the language.
+- `/mutation-test` — Mutation testing that uses the matching tool for each language (Stryker / MutPy / go-mutesting / mutant). It injects small code changes and checks whether your tests detect them. Run it at milestones rather than on every PR. If no mutation tool is installed for the language, it degrades gracefully and exits with code 3.
 
 ## Plan and track work
 
@@ -99,7 +99,7 @@ Use these skills when you start with a new fork, take over an existing project, 
 - `/feature-diagram` — Per-feature flowchart of routes / models / jobs / screens involved.
 - `/tech-vision` — Interactive author for the architecture vision template (target / gap / migration / anti-scope).
 - `/journey` — Self-contained HTML user-journey map (boxes/arrows with per-page modals) — preview between PRD and tech-design.
-- `/codify-rule` — Turn a human (or Copilot) review comment about a problem that Rex missed into a draft handbook entry.
+- `/codify-rule` — Turn a human review comment about a problem that Rex missed into a draft handbook entry, so that Rex does not miss the same problem again. It has a Y/N checkpoint, adds a source-PR footer for traceability, and uses the file:line context to route the entry automatically to the right handbook category (architecture / general / language / domain).
 
 ## Added in the v5.5 release line
 
@@ -109,7 +109,7 @@ These commands are part of the current set of 69 skills:
 - `/challenge` — challenge a plan or decision before implementation.
 - `/design-review` — review a user-facing design against its brief and evidence.
 - `/design-sync` — align design decisions with the implementation record.
-- `/eval-agents` — evaluate agent behaviour against a focused fixture set.
+- `/eval-agents` — Evaluate agent behaviour against a focused fixture set.
 - `/onboard` — route legacy onboarding requests to the current setup flows.
 - `/prototype` and `/prototype-close` — run and close a time-boxed prototype.
 - `/release-sync` — bring a released `main` state back into `dev`.
@@ -120,14 +120,14 @@ These commands are part of the current set of 69 skills:
 
 ## Run framework operations
 
-Use these skills to sync the framework, parallelise independent work, cut a release, debug an issue whose cause is not obvious and share a PDF with a non-technical stakeholder.
+Use these skills to sync the framework when there is an update, parallelise independent work, cut a release, debug an issue whose cause is not obvious and share a PDF with a non-technical stakeholder.
 
-- `/update [--dry-run] [--rebase]` — Sync the ApexYard fork with upstream. Previews pending commits, creates a sync branch, merges or rebases and presents the conflicts one file at a time.
+- `/update [--dry-run] [--rebase]` — Sync the ApexYard fork with upstream. It previews pending commits, creates a sync branch (direct push to main is blocked), merges or rebases, presents the conflicts one file at a time and leaves the branch ready to push as a PR.
 - `/split-portfolio [--verify] [--dry-run]` — Migrate from single-fork to split-portfolio mode (public framework + private portfolio).
 - `/release [version]` — Cut a new apexyard release (framework-only). Diffs dev vs main, picks a semver bump, generates CHANGELOG, opens release PR.
 - `/release-sync <version>` — Sync main back to dev after a squash-merge release, so future release PRs do not accumulate merge conflicts (framework-only).
 - `/design-sync [component]` — Sync a local component library to a claude.ai/design design-system project incrementally, one component at a time. Drives the DesignSync tool.
-- `/debug` — Hypothesis-driven debugging — architecture-first reading + evidence-before-fix. For bugs where naïve fix attempts have failed.
+- `/debug` — Hypothesis-driven debugging — architecture-first reading + evidence-before-fix. Invoke it when one or more naïve attempts to fix a bug have failed.
 - `/pdf` — Convert markdown / HTML / process-diagram to PDF (pandoc / md-to-pdf / wkhtmltopdf / bpmn-to-image).
 - `/fan-out <task1, task2, ...>` — Spawn N parallel Agent calls in a single assistant message, optionally with worktree isolation.
 
