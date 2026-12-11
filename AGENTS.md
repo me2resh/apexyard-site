@@ -143,7 +143,7 @@ Do not read the rule files whole. Apply the rules that match the change.
 - Docs builds fetch a pinned release and install npm packages. They need network access unless sources and dependencies are available locally.
 - `APEXYARD_REPO` selects a local framework clone. Generated docs stay in ignored paths.
 - Root feature filtering treats an empty list as all off. Docs sync treats an unset list as all on.
-- Current feature names are `build`, `buildpage`, `gate`, `readiness`, `pricing`, `cockpit`, and `upcoming`.
+- The `KNOWN` set in `.github/scripts/apply-features.sh` lists the current feature names.
 - Feature attributes use ANY matching. Comment regions also support `feature-all` and `feature-off`.
 - Keep feature markers outside inline scripts. Unknown names and malformed markers fail filtering.
 - Docs need feature filtering before search and navigation generation. Filtering root HTML alone is insufficient.
