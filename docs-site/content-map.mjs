@@ -15,9 +15,9 @@
 export const SOURCE = {
   repo: 'me2resh/apexyard',
   url: 'https://github.com/me2resh/apexyard',
-  tag: 'v5.10.1',
+  tag: 'v6.1.0',
   // The commit the tag points to. The sync step stops when the tag moves.
-  commit: 'fa6911078bb3c91af457290cd2c7e8bd91843746',
+  commit: '3fcea212c12cb132778f8602022c815a690919f1',
   // Edit links point at the default development branch.
   editBranch: 'dev',
 };
@@ -123,7 +123,22 @@ const learn = [
         slug: 'quickstart/what-is-apexyard',
         title: 'What ApexYard is',
         description: 'Your agents use one set of rules while they work. The gate uses the same rules before a merge.',
-        parts: [{ source: 'README.md', sections: ['AI can build quickly. Shipping safely needs a system.', 'What makes it different', "What's inside"] }],
+        parts: [
+          {
+            // README.md at v6.1.0 puts its intro above the first heading, so a section part cannot read it.
+            // Keep this text the same as that intro when the pin moves.
+            text: [
+              'ApexYard gives your agents a team\'s process: tickets, plans, reviews, and your rules. Then it checks every pull request, and merge stays closed until a named person approves the exact commit.',
+              '',
+              '- **Before the code:** a ticket, a plan, and the rules guide the agent.',
+              '- **After the code:** an independent review runs, and merge stays closed until a named person approves the exact commit.',
+              '- **When something slips through:** the miss becomes a rule. Next time the rule guides the agent and the gate checks for it.',
+              '',
+              'The framework runs in your repo as plain Markdown and shell. You create your own ops repo from it, register your projects in one registry, and work across the portfolio from that ops repo. Claude Code is the default driver. Other coding tools can use the same rules through a small adapter.',
+            ].join('\n'),
+          },
+          { source: 'README.md', sections: ['What makes it different', 'What is inside'] },
+        ],
       },
       {
         slug: 'quickstart/governance-for-ai-coding-agents',
@@ -478,7 +493,7 @@ const learn = [
         title: 'Your first governed PR',
         description: 'Start work on a ticket. Let the roles and gates guide it to a merge.',
         parts: [
-          { source: 'README.md', sections: ['6. Start working'] },
+          { source: 'README.md', sections: ['Run a skill from the terminal'] },
           { source: 'docs/getting-started.md', sections: ['Step 4: Start Using It'] },
         ],
       },
@@ -596,7 +611,7 @@ const learn = [
         title: 'Reviewer agents',
         description: 'Rex, Hakim, Tariq and Naqid, and the department agents.',
         parts: [
-          { source: 'docs/whats-inside.md', sections: ['The 23 sub-agents'] },
+          { source: 'docs/whats-inside.md', sections: ['The 16 sub-agents'] },
           { source: 'workflows/code-review.md', sections: ['Approval Requirements'] },
         ],
       },
@@ -830,7 +845,7 @@ const learn = [
         slug: 'portfolio/multi-project',
         title: 'Multi-project setup',
         description: 'Fork once. Manage every project from that fork.',
-        parts: [{ source: 'docs/multi-project.md', sections: ['Two setup modes — pick the one that matches your privacy needs', 'TL;DR — single-fork mode (default)', 'Why fork instead of clone?', 'Setup — six steps, about five minutes'] }],
+        parts: [{ source: 'docs/multi-project.md', sections: ['Two setup modes: pick the one that matches your privacy needs', 'TL;DR: single-fork mode (default)', 'Why fork instead of clone?', 'Setup: six steps, about five minutes'] }],
       },
       {
         slug: 'portfolio/registry',
@@ -845,7 +860,7 @@ const learn = [
         slug: 'portfolio/split-portfolio',
         title: 'Split portfolio',
         description: 'Keep the framework public and your portfolio data private.',
-        parts: [{ source: 'docs/multi-project.md', sections: ['Split-portfolio mode — public framework + private portfolio'] }],
+        parts: [{ source: 'docs/multi-project.md', sections: ['Split-portfolio mode: public framework + private portfolio'] }],
       },
     ],
   },
@@ -859,7 +874,7 @@ const learn = [
         slug: 'updating/update',
         title: 'Update your fork',
         description: 'Run /update to sync your fork with a new release.',
-        parts: [{ source: 'docs/upgrading.md', sections: ['TL;DR', 'The version anchor', 'Common scenarios', "When `/update` isn't enough — re-forking & keeping your data"] }],
+        parts: [{ source: 'docs/upgrading.md', sections: ['TL;DR', 'The version anchor', 'Common scenarios', 'When `/update` is not enough: re-forking & keeping your data'] }],
       },
       {
         slug: 'updating/migrations',
@@ -1161,7 +1176,7 @@ const reference = [
         description: 'Run environment checks from the terminal. Run a status briefing from the terminal.',
         parts: [
           { source: 'bin/apexyard', heredoc: 'usage', heading: 'Usage' },
-          { source: 'docs/multi-project.md', sections: ['`apexyard status` — the CLI briefing'] },
+          { source: 'docs/multi-project.md', sections: ['`apexyard status`: the CLI briefing'] },
         ],
       },
     ],
@@ -1231,6 +1246,7 @@ export const DENY_ALLOW = {
   'readiness/top-actions': 'Shows the /launch-check example output, which names a pricing page of the audited product.',
   'reference/skills/seo-audit': 'Names a pricing page of the audited product as an example page to check.',
   'reference/roles/product-product-analyst': 'Lists competitor pricing as a market-research topic.',
+  'reference/roles/product-product-manager': 'Lists competitor pricing as a market-research topic.',
   'reference/skills/setup': 'Names the GitHub paid plan that allows private forks.',
   'reference/rules/evidence-grounding': 'Lists prices as an example of state that can change.',
 };
