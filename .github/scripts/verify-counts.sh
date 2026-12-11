@@ -188,6 +188,12 @@ is_excluded() {
   # checked.
   [[ "$file" == docs/orbit/* ]] && return 0
 
+  # docs/reviews/ holds dated review records. A record states the counts that
+  # were true on its review date, for example "Current counts: 20 roles, 69
+  # skills". That is history, not a live claim, and the deploy does not publish
+  # it as a page. Only this one directory is excluded, like docs/orbit/.
+  [[ "$file" == docs/reviews/* ]] && return 0
+
   return 1
 }
 

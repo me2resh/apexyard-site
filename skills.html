@@ -7,11 +7,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Skills: 69 active slash commands | ApexYard</title>
+<title>Skills: 76 active slash commands | ApexYard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="me2resh">
 <meta name="copyright" content="&copy; 2026 ApexYard &#183; MIT">
-<meta name="description" content="ApexYard ships 69 active slash commands across audits, tickets, architecture, decisions, portfolio, and framework ops. Run them in a Claude Code session inside your fork.">
+<meta name="description" content="ApexYard ships 76 active slash commands across audits, tickets, architecture, decisions, portfolio, and framework ops. Run them in a Claude Code session inside your fork.">
 <link rel="canonical" href="https://apexyard.ai/skills">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -22,8 +22,8 @@
 <meta name="llm:token-count" content="11945">
 <meta name="llm:doc-length" content="47780 chars">
 
-<meta property="og:title" content="Skills: 69 active slash commands | ApexYard">
-<meta property="og:description" content="69 active slash commands available in any apexyard-managed project. Run any of these in a Claude Code session inside your fork.">
+<meta property="og:title" content="Skills: 76 active slash commands | ApexYard">
+<meta property="og:description" content="76 active slash commands available in any apexyard-managed project. Run any of these in a Claude Code session inside your fork.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://apexyard.ai/skills">
 <meta property="og:site_name" content="ApexYard">
@@ -33,8 +33,8 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://apexyard.ai/skills">
-<meta name="twitter:title" content="Skills: 69 active slash commands | ApexYard">
-<meta name="twitter:description" content="All 69 active ApexYard skills: what each one does and how to invoke it.">
+<meta name="twitter:title" content="Skills: 76 active slash commands | ApexYard">
+<meta name="twitter:description" content="All 76 active slash commands: what each one does and how to invoke it.">
 <meta name="twitter:image" content="https://apexyard.ai/og/skills.png">
 
 <!-- Structured data: BreadcrumbList -->
@@ -63,9 +63,9 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "url": "https://apexyard.ai/skills",
-  "name": "Skills: 69 active slash commands | ApexYard",
+  "name": "Skills: 76 active slash commands | ApexYard",
   "headline": "ApexYard Skills",
-  "description": "ApexYard ships 69 active slash commands grouped under outcome headings.",
+  "description": "ApexYard ships 76 active slash commands grouped under outcome headings.",
   "datePublished": "2026-04-09",
   "dateModified": "2026-10-22",
   "copyrightYear": "2026",
@@ -570,7 +570,7 @@ main {
     <div class="page-header__inner">
       <div class="page-header__eyebrow">
         <span class="pill">apexyard / skills</span>
-        <span>69 active slash commands, grouped by outcome</span>
+        <span>76 active slash commands, grouped by outcome</span>
         <button class="copy-for-ai" data-md-url="/skills.md" type="button" style="margin-left:auto;font-size:0.75rem;padding:0.25rem 0.6rem;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;cursor:pointer;font-family:inherit;">Copy as Markdown for AI</button>
       </div>
       <h1>Skills</h1>
@@ -578,7 +578,7 @@ main {
         <strong>Summary:</strong> these are the commands you use inside an ApexYard fork. They are grouped by the outcome you need: check quality, plan and track work, see the portfolio, take over an existing codebase, or run framework operations.
       </p>
       <p class="tagline" id="ai-lead">
-        <strong>What ApexYard is</strong> ApexYard ships 69 slash commands grouped by outcome.
+        <strong>What ApexYard is</strong> ApexYard ships 76 slash commands grouped by outcome.
 <!-- feature-all:gate -->        <strong>What ApexYard does</strong> Each <code>/&lt;name&gt;</code> is a structured workflow with built-in checks. For example, <code>/approve-merge</code> writes a record that the merge gate verifies before the merge runs.
 <!-- /feature-all:gate -->
 <!-- feature-off:gate -->        <strong>What ApexYard does</strong> Each <code>/&lt;name&gt;</code> is a structured workflow with built-in checks. For example, <code>/approve-merge</code> writes a record that the merge checkpoint verifies before the merge runs.
@@ -734,6 +734,22 @@ main {
       </header>
       <p class="skill__desc">Mutation testing that uses the matching tool for each language (Stryker / MutPy / go-mutesting / mutant). It injects small code changes and checks whether your tests detect them. Run it at milestones rather than on every PR. If no mutation tool is installed for the language, it degrades gracefully and exits with code 3.</p>
     </article>
+
+    <article class="skill">
+      <header class="skill__head">
+        <code class="skill__name">/explain-pr</code>
+        <code class="skill__args">&lt;pr-number&gt; [--quiz]</code>
+      </header>
+      <p class="skill__desc">Walk through a PR: what changed, why, the risks and the agent decisions. It only reads. It never writes an approval record and never merges. Add <code>--quiz</code> for a short comprehension quiz.</p>
+    </article>
+
+    <article class="skill">
+      <header class="skill__head">
+        <code class="skill__name">/works-check</code>
+        <code class="skill__args">&lt;pr&gt;</code>
+      </header>
+      <p class="skill__desc">Check a running web or Linux desktop web view PR at its exact head commit. Salim posts a works verdict. This check never grants merge approval.</p>
+    </article>
   </section>
 
   <section class="section skills-sec sec t-dark" id="move" data-side="r">
@@ -835,16 +851,6 @@ main {
       <p class="skill__desc">Create a hypothesis-driven, time-boxed, throw-away spike ticket  -  Hypothesis, Budget, Kill Criteria, Disposition. Spike PRs are exempt from the decision-record + 80% coverage gates; Rex + security auditor still apply.</p>
     </article>
 
-    <article class="skill">
-      <header class="skill__head">
-        <code class="skill__name">/spike-close</code>
-        <code class="skill__args">&lt;ticket&gt; --promote | --discard</code>
-      </header>
-<!-- feature-all:gate -->      <p class="skill__desc">Disposition gate for spikes. <code>--promote</code> files a follow-up <code>[Feature]</code> ticket with cross-references; <code>--discard</code> writes a memo to <code>docs/spike-memos/&lt;slug&gt;.md</code>. Closing without running this gate leaves no record of what was learned.</p>
-<!-- /feature-all:gate -->
-<!-- feature-off:gate -->      <p class="skill__desc">Disposition checkpoint for spikes. <code>--promote</code> files a follow-up <code>[Feature]</code> ticket with cross-references; <code>--discard</code> writes a memo to <code>docs/spike-memos/&lt;slug&gt;.md</code>. Closing without running this checkpoint leaves no record of what was learned.</p>
-<!-- /feature-off:gate -->
-    </article>
 
     <article class="skill">
       <header class="skill__head">
@@ -862,13 +868,6 @@ main {
       <p class="skill__desc">Create a structured investigation ticket + live-doc for sustained root-cause work  -  running incident retrospectives, tracing a bug's history, finding the cause of a regression, investigating unexplained performance problems and writing competitive analyses. Distinct from <code>/spike</code> (forward-looking hypothesis with a budget) and <code>/bug</code> (immediate-fix). It stays open until every follow-up action is complete. Merging the pull request does not close it.</p>
     </article>
 
-    <article class="skill">
-      <header class="skill__head">
-        <code class="skill__name">/tickets-batch</code>
-        <code class="skill__args">[&lt;optional bulk description&gt;]</code>
-      </header>
-      <p class="skill__desc">File 5-20 structured GitHub Issues in one flow. Asks the shared-context questions once for the whole batch, then runs a 3-question micro-interview per ticket. Output conforms to <code>.ticket.required_sections</code> by construction.</p>
-    </article>
 
     <article class="skill">
       <header class="skill__head">
@@ -884,6 +883,38 @@ main {
         <code class="skill__args">&lt;plan | snapshot | reconcile | slice | validate | lint | status | handoff&gt; --project &lt;name&gt;</code>
       </header>
       <p class="skill__desc">Run the opt-in ORBIT planning lifecycle for one managed project. The ORBIT CLI writes and validates the records under the project's <code>docs/orbit/</code> directory. ApexYard governance does not change, and the skill makes no branches, commits, or code changes.</p>
+    </article>
+
+    <article class="skill">
+      <header class="skill__head">
+        <code class="skill__name">/tech-design</code>
+        <code class="skill__args">&lt;ticket #N | owner/repo#N | PR #N&gt;</code>
+      </header>
+      <p class="skill__desc">Guide the design of a large change from the project standards. Send the decisions to <code>/decide</code> and the design to <code>/design-review</code>.</p>
+    </article>
+
+    <article class="skill">
+      <header class="skill__head">
+        <code class="skill__name">/drive-to-green</code>
+        <code class="skill__args">&lt;pr-number&gt; [repo] [--dry-run &lt;state-file&gt;]</code>
+      </header>
+      <p class="skill__desc">Drive one PR through CI, review, fixes and a delta review. It stops before human approval.</p>
+    </article>
+
+    <article class="skill">
+      <header class="skill__head">
+        <code class="skill__name">/approve-window</code>
+        <code class="skill__args">&lt;owner/repo&gt;[,&lt;owner/repo&gt;...] | end [&lt;window-id&gt;] | report [&lt;window-id&gt;]</code>
+      </header>
+      <p class="skill__desc">Open, end or report a time-boxed human approval window for unattended merges. A window covers named repos for at most 12 hours. Only a human runs it.</p>
+    </article>
+
+    <article class="skill">
+      <header class="skill__head">
+        <code class="skill__name">/convoy</code>
+        <code class="skill__args">&lt;owner/repo&gt; &lt;pr&gt; [&lt;pr&gt; ...] | --cleanup &lt;owner/repo&gt;</code>
+      </header>
+      <p class="skill__desc">Test each merge state of up to 4 approved PRs in one CI round. Then merge them in order. Only a human runs it.</p>
     </article>
   </section>
 
@@ -934,6 +965,14 @@ main {
         <code class="skill__args">browse | search &lt;term&gt; | show &lt;id&gt; | stats</code>
       </header>
       <p class="skill__desc">Searchable, categorised library of every technical decision ever recorded across your portfolio. Answers "have we decided this before?" without searching every project.</p>
+    </article>
+
+    <article class="skill">
+      <header class="skill__head">
+        <code class="skill__name">/pr-status</code>
+        <code class="skill__args">&lt;owner&gt;/&lt;repo&gt;#&lt;N&gt; [--json]</code>
+      </header>
+      <p class="skill__desc">Show the state of one PR: approval records, CI checks and rules, QA evidence and the next missing action. It only reads. It never writes records and never merges.</p>
     </article>
   </section>
 
@@ -1037,6 +1076,14 @@ main {
 <!-- feature-off:gate -->      <p class="skill__desc">Turn a human review comment about a problem that Rex missed into a draft handbook entry, so that Rex does not miss the same problem again. It has a Y/N checkpoint, adds a source-PR footer for traceability, and uses the file:line context to route the entry automatically to the right handbook category (architecture / general / language / domain).</p>
 <!-- /feature-off:gate -->
     </article>
+
+    <article class="skill">
+      <header class="skill__head">
+        <code class="skill__name">/harness-map</code>
+        <code class="skill__args">scan [--org &lt;org&gt;] | map &lt;project-or-path&gt; | refresh &lt;project-or-path&gt;</code>
+      </header>
+      <p class="skill__desc">Write and refresh the short repo map that agents read before they change code. Scan a portfolio for missing and stale maps.</p>
+    </article>
   </section>
 
   <section class="section skills-sec sec t-dark" id="run" data-side="l">
@@ -1091,6 +1138,21 @@ main {
       </header>
       <p class="skill__desc">Convert any framework-generated document (markdown, HTML, BPMN) to PDF for sharing with stakeholders, board members, or auditors. It asks for the destination at export time (per-project, ApexYard view, custom path, or next-to-source). It uses one of pandoc / md-to-pdf / wkhtmltopdf / bpmn-to-image, and degrades gracefully when no converter is installed.</p>
     </article>
+
+    <article class="skill">
+      <header class="skill__head">
+        <code class="skill__name">/verify</code>
+      </header>
+      <p class="skill__desc">Run the ApexYard hook regression tests and a skill smoke test before a framework PR.</p>
+    </article>
+
+    <article class="skill">
+      <header class="skill__head">
+        <code class="skill__name">/bulk-reader</code>
+        <code class="skill__args">&lt;files or diff artifact&gt; &lt;question&gt;</code>
+      </header>
+      <p class="skill__desc">Delegate large read-only summaries to a reader agent. It works only when the <code>bulk_read</code> setting is on.</p>
+    </article>
   </section>
 
   <section class="cta-close sec t-panel" aria-label="Closing call to action" data-side="r">
@@ -1108,7 +1170,7 @@ main {
   <section class="section skills-sec sec t-deep" id="recent" data-side="l">
 <div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <h2>Added in the v5.5 release line</h2>
-    <p class="section__intro">These commands are part of the current set of 69 skills.</p>
+    <p class="section__intro">These commands are part of the current set of 76 skills.</p>
 
 <!-- feature-all:gate -->    <article class="skill"><header class="skill__head"><code class="skill__name">/approve-architecture</code><code class="skill__args">&lt;pr-number&gt;</code></header><p class="skill__desc">Record approval for an architecture review before the merge gate can proceed.</p></article>
 <!-- /feature-all:gate -->
@@ -1120,7 +1182,6 @@ main {
     <article class="skill"><header class="skill__head"><code class="skill__name">/eval-agents</code><code class="skill__args">[suite]</code></header><p class="skill__desc">Evaluate agent behaviour against a focused fixture set and preserve the evidence.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/onboard</code><code class="skill__args">&lt;repo&gt;</code></header><p class="skill__desc">Route legacy onboarding requests to the current setup and handover flows.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/prototype</code><code class="skill__args">&lt;hypothesis&gt;</code></header><p class="skill__desc">Start a time-boxed prototype with a clear hypothesis and exit condition.</p></article>
-    <article class="skill"><header class="skill__head"><code class="skill__name">/prototype-close</code><code class="skill__args">--promote | --discard</code></header><p class="skill__desc">Close a prototype and record whether it becomes planned work or a discarded experiment.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/release-sync</code><code class="skill__args">&lt;version&gt;</code></header><p class="skill__desc">Bring a released <code>main</code> state back into <code>dev</code> with preserved ancestry.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/report-apexyard-bug</code><code class="skill__args">&lt;summary&gt;</code></header><p class="skill__desc">Report a framework bug with a structured evidence record.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/request-apexyard-feature</code><code class="skill__args">&lt;summary&gt;</code></header><p class="skill__desc">Propose a framework feature with acceptance criteria and user impact.</p></article>

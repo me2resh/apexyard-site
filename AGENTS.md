@@ -35,7 +35,7 @@ shellcheck -x --source-path=SCRIPTDIR \
   .github/scripts/*.sh .github/tests/*.sh og/render.sh
 
 # verify published primitive counts (needs a local apexyard clone + a release tag)
-APEXYARD_REPO=/path/to/apexyard REF=v5.10.0 .github/scripts/verify-counts.sh
+APEXYARD_REPO=/path/to/apexyard REF=v6.1.0 .github/scripts/verify-counts.sh
 
 # run / dev
 # Serve the repo root locally (python3 -m http.server), or use staging. No `npm run dev`.

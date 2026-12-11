@@ -34,7 +34,7 @@ ApexYard works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.
 The products share Keel, one evidence store and one dashboard.
 <!-- /feature:gate readiness -->
 
-20 roles, 69 skills, 23 agents and 66 hooks.
+20 roles, 76 skills, 16 agents and 72 hooks.
 
 <!-- feature:gate -->Our servers never fetch your code. The GitHub App sees pull request titles, descriptions and changed file names, not the files. See what the GitHub App can see: <https://apexyard.ai/gate#app-access>.<!-- /feature:gate -->
 
