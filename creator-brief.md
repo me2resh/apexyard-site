@@ -23,7 +23,7 @@ ApexYard gives your agents a team's process. Then it checks every pull request a
 
 ## The idea to explain
 
-You write a rule one time. <!-- feature:build -->Build guides your agents with it.<!-- /feature:build --> <!-- feature:gate -->Gate checks each pull request against it.<!-- /feature:gate --> <!-- feature:readiness -->Readiness measures the whole repository.<!-- /feature:readiness --> A miss becomes a new rule.
+You write a rule one time. <!-- feature:build -->Build guides your agents with it.<!-- /feature:build --> <!-- feature:gate -->Gate checks each pull request against it.<!-- /feature:gate --> <!-- feature:readiness -->Readiness measures the whole repository.<!-- /feature:readiness --> A miss found in review becomes a new rule.
 
 Example rule: "Every API endpoint checks who is calling." Your team adds it to its handbook, marked blocking.
 

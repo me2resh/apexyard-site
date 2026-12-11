@@ -25,7 +25,7 @@ organisation. <!-- feature:readiness -->Three<!-- /feature:readiness --><!-- fea
 Persistent decision-log across every managed project; strict merge gates
 (code-reviewer agent + per-PR CEO approval); evidence-grounded review records;
 cross-harness quality regression; split issue and review tracker hosts; and 69
-slash commands grouped by what you are trying to do:
+slash commands, grouped by the task you want to do:
 
 - **Keep quality high** (`/code-review`, `/security-review`, `/audit-deps`,
   `/launch-check`, `/threat-model`, `/accessibility-audit`,
