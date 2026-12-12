@@ -39,7 +39,7 @@ shift 2
 FILES="robots.txt sitemap.xml llms.txt llms-full.txt skill.md creator-brief.md
 AGENTS.md agent-permissions.json favicon.ico favicon.svg apple-touch-icon.png
 install"
-DIRS="fonts img brand apexdock reports"
+DIRS="fonts img brand reports"
 
 [ -d "$src" ] || { echo "public-tree: no source folder: $src" >&2; exit 2; }
 [ ! -e "$out" ] || { echo "public-tree: out-dir already exists; use a new folder" >&2; exit 2; }
