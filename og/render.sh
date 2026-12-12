@@ -146,3 +146,8 @@ done
 
 if (( fail )); then echo "FAILED verification"; exit 1; fi
 echo "All three cards verified: 1200x630, <200KB."
+
+# #298: a new card needs a new URL, or LinkedIn keeps the old preview. Write
+# the content hash of each card into every card URL on the pages.
+echo "Writing the card versions into the pages ..."
+bash ../.github/scripts/og-version.sh

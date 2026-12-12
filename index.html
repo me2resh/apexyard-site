@@ -23,14 +23,14 @@
 <meta property="og:url" content="https://apexyard.ai/">
 <meta property="og:title" content="ApexYard: open-source guardrails for AI coding agents">
 <meta property="og:description" content="Open-source framework for teams that build with Claude Code, Codex and Cursor. Every change needs a ticket, a review and a named approval before it merges.">
-<meta property="og:image" content="https://apexyard.ai/og/index.png">
+<meta property="og:image" content="https://apexyard.ai/og/index.png?v=0e59d51c5dfa">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://apexyard.ai/">
 <meta name="twitter:title" content="ApexYard: open-source guardrails for AI coding agents">
 <meta name="twitter:description" content="Open-source framework for teams that build with Claude Code, Codex and Cursor. Every change needs a ticket, a review and a named approval before it merges.">
-<meta name="twitter:image" content="https://apexyard.ai/og/index.png">
+<meta name="twitter:image" content="https://apexyard.ai/og/index.png?v=0e59d51c5dfa">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,17 +42,16 @@
   "description": "Open-source framework for teams that build with Claude Code, Codex and Cursor. Every change needs a ticket, a review and a named approval before it merges.",
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
-  "publisher": { "@type": "Organization", "name": "ApexScript Ltd", "url": "https://apexyard.ai/", "logo": "https://apexyard.ai/favicon.svg" }
+  "publisher": { "@id": "https://apexscript.com/#organization" }
 }
 </script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://apexscript.com/#organization",
   "name": "ApexScript Ltd",
-  "url": "https://apexyard.ai/",
-  "logo": "https://apexyard.ai/favicon.svg",
-  "brand": { "@type": "Brand", "name": "ApexYard" }
+  "url": "https://apexscript.com/"
 }
 </script>
 <script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -98,7 +97,7 @@
 <header class="hdr">
   <div class="hdr__bar">
     <a href="/" class="brand" aria-label="ApexYard home" aria-current="page"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
-    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc">Agent SDLC</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc">Delivery phases</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
     <div class="hdr__keys">
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle hidden>Theme</button></div>
@@ -120,7 +119,7 @@
           <a class="btn btn--quiet gh-star" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener" data-gh-stars><svg class="gh-star__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.6l1.95 3.95 4.35.63-3.15 3.07.74 4.33L8 11.53l-3.89 2.05.74-4.33L1.7 6.18l4.35-.63z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Star on GitHub</span><span class="gh-star__count is-loading" data-gh-stars-count aria-hidden="true"></span><span class="vh"> (opens in a new tab)</span></a>
           <a data-feature="gate" class="btn btn--quiet" href="/waitlist?src=home-hero" data-signin="https://app.apexyard.ai/signin?src=home-hero" data-waitlist="/waitlist?src=home-hero">Join the waitlist</a>
         </div>
-        <p class="hero-crew__more"><a href="/agentic-sdlc">See each step of the Agent SDLC, and how each step changes when agents do the work.</a></p>
+        <p class="hero-crew__more"><a href="/agentic-sdlc">See each ApexYard delivery phase, and how each phase changes when agents do the work.</a></p>
       </div>
 
       <figure class="hero-crew__art">
@@ -492,10 +491,17 @@
           </div>
         </div>
         <div class="faq__item">
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-standards" aria-expanded="true" aria-controls="faq-a-standards"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-founder-48.avif 48w, /img/crew/av-founder-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-founder-48.webp 48w, /img/crew/av-founder-96.webp 96w" sizes="28px"><img src="/img/crew/av-founder-96.png" srcset="/img/crew/av-founder-48.png 48w, /img/crew/av-founder-96.png 96w" sizes="28px" width="28" height="28" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">STANDARDS</span> <span class="faq__qtext">Who maintains ApexYard, ORBIT and AgDR, and do I need ApexYard to use them?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="faq__a" id="faq-a-standards">
+            <p class="faq__atext">Ahmed Mohamed (me2resh on GitHub) maintains ApexYard, with help from its contributors. He also maintains ORBIT and AgDR, the two open standards of the Agent SDLC family. ApexScript Ltd supports this work. You do not need ApexYard to use ORBIT or AgDR. Each standard has its own open specification, and any tool can use it. You can also use one standard without the other.</p>
+            <p class="faq__more"><a href="https://agentsdlc.ai/" target="_blank" rel="noopener">Read about the Agent SDLC standards at agentsdlc.ai<span class="vh"> (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></p>
+          </div>
+        </div>
+        <div class="faq__item">
           <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-8" aria-expanded="true" aria-controls="faq-a-8"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="32px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">THE IDEA</span> <span class="faq__qtext">What is the Agent SDLC?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="faq__a" id="faq-a-8">
-            <p class="faq__atext">It is the software life cycle you know, with agents doing the steps and you making the important decisions. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.</p>
-            <p class="faq__more"><a href="/agentic-sdlc">See each step of the Agent SDLC, and how each step changes when agents do the work.<span aria-hidden="true"> &rarr;</span></a></p>
+            <p class="faq__atext">Agent SDLC is a family of two open standards. ORBIT plans the work, and AgDR records why an agent made a decision. ApexYard uses both standards. In each ApexYard delivery phase, agents do the steps and you make the important decisions. Each phase keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.</p>
+            <p class="faq__more"><a href="/agentic-sdlc">See each ApexYard delivery phase, and how each phase changes when agents do the work.<span aria-hidden="true"> &rarr;</span></a></p>
           </div>
         </div>
       </div>
@@ -615,10 +621,18 @@
     },
     {
       "@type": "Question",
+      "name": "Who maintains ApexYard, ORBIT and AgDR, and do I need ApexYard to use them?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ahmed Mohamed (me2resh on GitHub) maintains ApexYard, with help from its contributors. He also maintains ORBIT and AgDR, the two open standards of the Agent SDLC family. ApexScript Ltd supports this work. You do not need ApexYard to use ORBIT or AgDR. Each standard has its own open specification, and any tool can use it. You can also use one standard without the other."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What is the Agent SDLC?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It is the software life cycle you know, with agents doing the steps and you making the important decisions. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval."
+        "text": "Agent SDLC is a family of two open standards. ORBIT plans the work, and AgDR records why an agent made a decision. ApexYard uses both standards. In each ApexYard delivery phase, agents do the steps and you make the important decisions. Each phase keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval."
       }
     }
   ]
@@ -713,7 +727,7 @@
       <section aria-labelledby="footer-group-2">
         <h2 id="footer-group-2">Learn</h2>
         <ul>
-          <li><a href="/agentic-sdlc">Agent SDLC</a></li>
+          <li><a href="/agentic-sdlc">Delivery phases</a></li>
           <li><a href="/docs">Docs</a></li>
           <li><a href="/docs/quickstart/architecture">Architecture</a></li>
           <li><a href="/skills">Skills</a></li>

@@ -21,7 +21,7 @@
       <section aria-labelledby="footer-group-2">
         <h2 id="footer-group-2">Learn</h2>
         <ul>
-          <li><a href="/agentic-sdlc">Agent SDLC</a></li>
+          <li><a href="/agentic-sdlc">Delivery phases</a></li>
           <li><a href="/docs">Docs</a></li>
           <li><a href="/docs/quickstart/architecture">Architecture</a></li>
           <li><a href="/skills">Skills</a></li>

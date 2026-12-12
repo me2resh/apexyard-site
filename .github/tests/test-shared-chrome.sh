@@ -11,7 +11,7 @@ root = Path(sys.argv[1])
 header = (root / '.github/chrome/header.partial').read_text()
 footer = (root / '.github/chrome/footer.partial').read_text()
 nav = re.search(r'<nav.*?</nav>', header, re.S)[0]
-assert re.findall(r'<a[^>]*>(.*?)</a>', nav) == ['Build', 'Gate', 'Readiness', 'Pricing', 'Agent SDLC', 'Docs', 'Log in']
+assert re.findall(r'<a[^>]*>(.*?)</a>', nav) == ['Build', 'Gate', 'Readiness', 'Pricing', 'Delivery phases', 'Docs', 'Log in']
 assert re.findall(r'<h2[^>]*>(.*?)</h2>', footer) == ['Product', 'How it compares', 'Learn', 'Open standards']
 for page in root.glob('vs-*.html'):
     line = re.search(r'<p class="wrap also-compare">(.*?)</p>', page.read_text())[1]

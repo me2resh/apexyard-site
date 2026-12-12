@@ -154,7 +154,10 @@ Coverage below names the specific guard. A guard does not establish full browser
 | Home questions and copy-prompt behavior | `.github/tests/test-home-faq.sh` |
 | Home FAQ source evidence | `.github/tests/test-faq-claims.sh` |
 | Comparison page claim evidence | `.github/tests/test-compare-claims.sh` |
-| Agent SDLC selector, discovery links, and zoom guards | `.github/tests/test-agentic-sdlc.sh` |
+| Delivery phases selector, discovery links, and zoom guards | `.github/tests/test-agentic-sdlc.sh` |
+| Agent files list only published pages for each flag set | `.github/tests/test-agent-files.sh` |
+| Social card tags and card URL versions | `.github/tests/test-og-cards.sh` |
+| One publisher in page structured data | `.github/tests/test-publisher.sh` |
 | Product connection pages and Keel anchor | `.github/tests/test-keel-pages.sh` |
 | Crew hero, motion, fonts, and marks | `.github/tests/test-crew-hero.sh` |
 | Hero replay, live stars, and optional video switches | `.github/tests/test-review-fixes.sh` |

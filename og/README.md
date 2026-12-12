@@ -36,6 +36,7 @@ brew install pngquant            # one-time
 2. Substitutes the counts into the `{{ROLES}}/{{SKILLS}}/{{HOOKS}}` placeholders (the committed templates stay count-agnostic).
 3. Renders each `templates/<card>.html` to a 1200×630 PNG via headless Chromium (`render.js`).
 4. Optimises with `pngquant --quality=70-90` and verifies every card is exactly 1200×630 and < 200 KB.
+5. Runs `../.github/scripts/og-version.sh`. It writes the first 12 hex digits of the SHA-256 of each card into every URL of that card, for example `og/index.png?v=0e59d51c5dfa`. A changed card gets a new URL, so LinkedIn and other sites fetch the new image. `.github/tests/test-og-cards.sh` fails when a URL has an old version.
 
 `templates/_base.css` carries the shared Swiss Graphite tokens; each `templates/<card>.html` is the per-card layout. Both the templates **and** the rendered PNGs are committed.
 

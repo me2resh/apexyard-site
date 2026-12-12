@@ -1,17 +1,17 @@
-# The Agent SDLC: the software life cycle with AI agents
+# ApexYard delivery phases
 
-> Summary: the phases of software do not change when agents write the code. The phases are plan, design, build, review, test, deploy and operate. What changes is who does each step, how fast it happens, and how each <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> works. This is the [Agent SDLC](https://agentsdlc.ai), also called the AI SDLC.
+> Summary: the phases of software do not change when agents write the code. The phases are plan, design, build, review, test, deploy and operate. What changes is who does each step, how fast it happens, and how each <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> works. ApexYard uses ORBIT and AgDR. These are the two open standards of the [Agent SDLC standards family](https://agentsdlc.ai/).
 
 ## The seven phases, compared
 
-Seven phases. Each phase shows the SDLC you know (people do each step) and the Agent SDLC (agents do the work and you decide). A <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> means: the next step starts only after the check passes.
+Seven phases. Each phase shows the SDLC you know (people do each step) and the work with ApexYard (agents do the work and you decide). A <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> means: the next step starts only after the check passes.
 
 ### 1. Plan
 
 The agent writes the first draft. You still decide what to build and why.
 
 - The SDLC you know (Product manager): Writes the requirements and the tickets. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Acceptance criteria agreed.
-- The Agent SDLC: Mariam drafts the spec and the tickets. You agree the outcome. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: No code change without a ticket. You decide.
+- With ApexYard: Mariam drafts the spec and the tickets. You agree the outcome. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: No code change without a ticket. You decide.
 
 **Before**
 
@@ -34,7 +34,7 @@ Commands: /idea · /write-spec · /plan-initiative · /start-ticket
 Every decision is recorded, so the record does not depend on someone remembering to write it.
 
 - The SDLC you know (Tech lead): Designs how it fits the system. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Design review meeting.
-- The Agent SDLC: An agent drafts the design and records each choice. Tariq reviews it. You approve it. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Decision record and review. You decide.
+- With ApexYard: An agent drafts the design and records each choice. Tariq reviews it. You approve it. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Decision record and review. You decide.
 
 **Before**
 
@@ -57,7 +57,7 @@ Commands: /c4 · /agdr · /approve-architecture · /design-review
 Building takes an hour instead of days, so the checks must run automatically.
 
 - The SDLC you know (Developers): Write the code over days. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Tests pass locally.
-- The Agent SDLC: Hadi writes the code and the tests in an hour, from your handbooks. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Hooks block unsafe actions.
+- With ApexYard: Hadi writes the code and the tests in an hour, from your handbooks. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Hooks block unsafe actions.
 
 **Before**
 
@@ -80,7 +80,7 @@ Commands: /scaffold · handbooks · golden templates
 Every change is reviewed, however quickly the agents write code.
 
 - The SDLC you know (A colleague): Reads the pull request when there is time. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: One approval.
-- The Agent SDLC: Rex reviews every change. Hakim reviews each change that affects security. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: No merge without review.
+- With ApexYard: Rex reviews every change. Hakim reviews each change that affects security. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: No merge without review.
 
 **Before**
 
@@ -103,7 +103,7 @@ Commands: /code-review · /security-review
 A person still gives approval, and it applies only to the exact commit that passes.
 
 - The SDLC you know (QA and CI): Test it against the requirements. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Green build.
-- The Agent SDLC: The checks run. You approve the exact commit. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Named approval. You decide.
+- With ApexYard: The checks run. You approve the exact commit. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Named approval. You decide.
 
 **Before**
 
@@ -126,7 +126,7 @@ Commands: /approve-merge
 The release checklist is replaced by a check that gives a verdict and that anyone can run again.
 
 - The SDLC you know (Release manager): Ships it after a checklist. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Release sign-off.
-- The Agent SDLC: /launch-check gives a verdict across ten areas. You decide whether to release. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: <!-- feature-all:readiness -->Readiness verdict<!-- /feature-all:readiness --><!-- feature-off:readiness -->Launch verdict<!-- /feature-off:readiness -->. You decide.
+- With ApexYard: /launch-check gives a verdict across ten areas. You decide whether to release. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: <!-- feature-all:readiness -->Readiness verdict<!-- /feature-all:readiness --><!-- feature-off:readiness -->Launch verdict<!-- /feature-off:readiness -->. You decide.
 
 **Before**
 
@@ -149,7 +149,7 @@ Commands: /launch-check · /migration · /release
 A lesson becomes a rule that the next change must follow.
 
 - The SDLC you know (On-call): Watches it and fixes what breaks. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Incident review.
-- The Agent SDLC: Each problem is filed as a ticket. For each problem that a review missed, a new rule is added after you approve it. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Back to Plan. You decide.
+- With ApexYard: Each problem is filed as a ticket. For each problem that a review missed, a new rule is added after you approve it. <!-- feature-all:gate -->Gate<!-- /feature-all:gate --><!-- feature-off:gate -->Checkpoint<!-- /feature-off:gate -->: Back to Plan. You decide.
 
 **Before**
 
