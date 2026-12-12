@@ -30,8 +30,9 @@ The script does these steps:
 2. Serve the repo root on localhost.
 3. Load the four pages in a headless browser. Fail on any console error.
 4. Scroll each page in 25 steps. At each step, once the line is on screen, check the `.marker` centre. It must sit below the 67 px header and inside the viewport.
-5. Check that `git status --porcelain` is the same before and after.
-6. Print one `## Verify evidence` block.
+5. Load `index.html` at 320, 390, 768, 1024 and 1440 px. The page must have no horizontal scroll (#302).
+6. Check that `git status --porcelain` is the same before and after.
+7. Print one `## Verify evidence` block.
 
 Exit code 0 means no check failed. Exit code 1 means at least one check failed.
 

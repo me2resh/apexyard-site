@@ -90,6 +90,9 @@ def sides(original, text):
     # sections. A removed section breaks that pattern, so rebuild it from the
     # sections that stay (#202). The first section keeps the side of the
     # first section of the unfiltered page.
+    # #302: a page with data-rail="straight" has one straight rail on the left
+    # and no joins, so a removed section leaves it whole. Keep it as it is.
+    if 'data-rail="straight"' in original: return text
     before = SECTION.findall(original)
     matches = list(SECTION.finditer(text))
     if not before or len(matches) == len(before): return text
