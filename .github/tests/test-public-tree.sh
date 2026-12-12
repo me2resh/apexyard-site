@@ -40,7 +40,7 @@ for tree in prod staging; do
   out="$tmp/$tree"
   for path in .claude .githooks .github .git CLAUDE.md README.md docs docs-site \
     og/render.js og/render.sh og/templates og/README.md install.source \
-    .lycheeignore .gitignore og/package.json; do
+    .lycheeignore .gitignore og/package.json apexdock; do
     assert "$tree: no $path" absent "$out" "$path"
   done
   no_gen() { [ -z "$(find "$1" -name '*.md.gen' -print -quit)" ]; }
@@ -52,7 +52,7 @@ for tree in prod staging; do
   for path in index.html privacy.html 404.html site.css product.css site.js \
     product.js AGENTS.md skill.md llms.txt llms-full.txt robots.txt sitemap.xml \
     creator-brief.md agent-permissions.json favicon.ico favicon.svg \
-    apple-touch-icon.png brand/apexyard-mark.svg og/index.png apexdock/assets/02-not-opened.png \
+    apple-touch-icon.png brand/apexyard-mark.svg og/index.png \
     index.md skills.md agentic-sdlc.md how-it-works.md; do
     assert "$tree: keeps $path" present "$out" "$path"
   done
