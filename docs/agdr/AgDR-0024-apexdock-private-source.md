@@ -34,6 +34,8 @@ Chosen: **A**, because it makes the gate real with the smallest change and no ne
 - The `apexdock/` folder leaves the published tree, so staging no longer serves ApexDock.
 - A shell test fails if any production sync with `--delete` lacks the exclude.
 - The files leave the repo in a later step, only after the private upload serves them. Git history keeps the old DMG; a history rewrite is a separate decision.
+- Treat `ApexDock-0.8.0.dmg` and the current gated pages as already public: they stay readable in the public git history. The gate protects only files that never enter this repo, starting with the next ApexDock release.
+- The SHA-256 checksum of the DMG goes on the gated page in the upload step (#299), not in this change.
 
 ## Consequences
 
