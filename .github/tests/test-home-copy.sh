@@ -102,8 +102,15 @@ compare() { # <page> <flags> -> prints the result, returns 1 on a difference
 import json, sys
 now, base, label = set(json.loads(sys.argv[1])), set(json.loads(sys.argv[2])), sys.argv[3]
 LAYOUT_ONLY = set()  # The A-evolve layout adds no words (#302).
-missing = sorted(base - now)
-added = sorted(now - base - LAYOUT_ONLY)
+# The one copy change that the owner approved on 12 Dec 2026 (#302): the line
+# above the h1 is the MIT line from the chosen design, in place of the old line.
+APPROVED_ADDED = {'Free, open-source framework · MIT licence'}
+APPROVED_REMOVED = {'Named approval for agent-written code'}
+if not APPROVED_ADDED <= now:
+    print('    approved line missing: ' + ', '.join(sorted(APPROVED_ADDED - now)))
+    sys.exit(1)
+missing = sorted(base - now - APPROVED_REMOVED)
+added = sorted(now - base - LAYOUT_ONLY - APPROVED_ADDED)
 for t in missing:
     print('    missing: ' + t[:140])
 for t in added:
