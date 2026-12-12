@@ -111,7 +111,7 @@ A review tool reads a pull request after the code exists. ApexYard starts before
 
 ### Who maintains ApexYard, ORBIT and AgDR, and do I need ApexYard to use them?
 
-Ahmed Mohamed (me2resh on GitHub) maintains ApexYard, with help from its contributors. He also maintains ORBIT and AgDR, the two open standards of the Agent SDLC family. ApexScript Ltd supports this work. You do not need ApexYard to use ORBIT or AgDR. Each standard has its own open specification, and any tool can use it. You can also use one standard without the other.
+The me2resh account on GitHub maintains ApexYard, with help from its contributors. It also maintains ORBIT and AgDR, the two open standards of the Agent SDLC family. ApexScript Ltd supports this work. You do not need ApexYard to use ORBIT or AgDR. Each standard has its own open specification, and any tool can use it. You can also use one standard without the other.
 
 ### What is the Agent SDLC?
 

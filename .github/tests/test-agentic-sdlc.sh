@@ -127,7 +127,7 @@ a = art[0]
 assert a['author']['name'], 'author'
 assert a['publisher'] == {'@id': 'https://apexscript.com/#organization'}, 'publisher'
 org = [b for b in blocks if b.get('@type') == 'Organization']
-assert org and org[0] == {'@context': 'https://schema.org', '@type': 'Organization', '@id': 'https://apexscript.com/#organization', 'name': 'ApexScript Ltd', 'url': 'https://apexscript.com/'}, 'organization'
+assert org and org[0] == {'@context': 'https://schema.org', '@type': 'Organization', '@id': 'https://apexscript.com/#organization', 'name': 'ApexScript', 'legalName': 'ApexScript Ltd', 'url': 'https://apexscript.com/'}, 'organization'
 assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', a['datePublished']) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', a['dateModified'])
 assert a['url'] == 'https://apexyard.ai/agentic-sdlc'
 PY

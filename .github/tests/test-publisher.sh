@@ -6,7 +6,7 @@
 #   - each JSON-LD block parses;
 #   - each "publisher" is {"@id": "https://apexscript.com/#organization"};
 #   - a page with a publisher holds the Organization node for that @id, with
-#     the name ApexScript Ltd and the url https://apexscript.com/;
+#     the name ApexScript, the legal name ApexScript Ltd and the url https://apexscript.com/;
 #   - no Organization node has a url on apexyard.ai, and none is named ApexYard.
 
 set -uo pipefail
@@ -48,7 +48,7 @@ for page in sorted(root.glob('*.html')) + sorted((root / 'apexdock').rglob('*.ht
         if pub != {'@id': ORG_ID}:
             errors.append('%s: publisher is %s' % (rel, json.dumps(pub)))
     orgs = [n for n in all_nodes if n.get('@type') == 'Organization']
-    if publishers and not any(o.get('@id') == ORG_ID and o.get('name') == 'ApexScript Ltd' and o.get('url') == 'https://apexscript.com/' for o in orgs):
+    if publishers and not any(o.get('@id') == ORG_ID and o.get('name') == 'ApexScript' and o.get('legalName') == 'ApexScript Ltd' and o.get('url') == 'https://apexscript.com/' for o in orgs):
         errors.append('%s: no Organization node for %s' % (rel, ORG_ID))
     for o in orgs:
         if 'apexyard.ai' in str(o.get('url', '')) or o.get('name') == 'ApexYard':
