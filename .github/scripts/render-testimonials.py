@@ -39,7 +39,7 @@ def render(entries):
         return ''
     body = figures[0] if len(figures) == 1 else '<ul class="testimonials__list">\n' + '\n'.join(f'<li>{figure}</li>' for figure in figures) + '\n</ul>'
     return '''  <section class="section sec t-deep testimonials" id="testimonials" aria-labelledby="testimonials-title" data-side="l">
-<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+<div class="rail" aria-hidden="true"></div>
     <div class="wrap">
       <h2 class="section__title" id="testimonials-title"><span class="stn" aria-hidden="true"></span>What teams say</h2>
       ''' + body + '''

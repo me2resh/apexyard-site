@@ -118,16 +118,20 @@ assert "site.js measures the track again on ay:sections" \
   file_has "$root/site.js" "document.addEventListener('ay:sections', layoutTrack);"
 assert "brief-form.js sends ay:sections after it shows the section" \
   file_has "$js" "doc.dispatchEvent(new win.CustomEvent('ay:sections'));"
-brief_is_last() {
+# #302: the home page has one straight rail (data-rail="straight"), so a hidden
+# brief leaves the line whole. The brief sits between Install and the questions.
+brief_between_install_and_questions() {
   python3 -I - "$page" <<'PY'
 import re, sys
 page = open(sys.argv[1], encoding='utf-8').read()
+assert '<body data-home data-rail="straight">' in page, 'the home rail is not straight'
 main = page[page.index('<main'):page.index('</main>')]
-secs = re.findall(r'<section\b[^>]*\bclass="[^"]*\bsec\b[^"]*"[^>]*>', main)
-assert 'id="make-the-case"' in secs[-1], 'the brief is not the last section on the rail'
+ids = re.findall(r'<section\b[^>]*\bclass="[^"]*\bsec\b[^"]*"[^>]*\bid="([^"]+)"', main)
+k = ids.index('make-the-case')
+assert ids[k - 1] == 'open-source' and ids[k + 1] == 'questions', ids
 PY
 }
-assert "the brief is the last section on the rail, so hiding it leaves the chain whole" brief_is_last
+assert "the brief sits between Install and the questions, on a straight rail" brief_between_install_and_questions
 assert "brief-form.js sends JSON" file_has "$js" "'Content-Type': 'application/json'"
 assert "brief-form.js body holds three keys only" \
   file_has "$js" 'JSON.stringify({ email: email, page: page, website: website })'

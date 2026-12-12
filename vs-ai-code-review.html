@@ -117,7 +117,7 @@
   .comparison .compare tr > :first-child { padding-inline: .75rem; }
 }
 </style>
-<script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>(function(){var t='light';try{if(localStorage.getItem('ay-theme')==='dark')t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
 <script>document.documentElement.classList.add("js")</script>
 <script src="/site.js" defer></script>
 </head>
@@ -180,6 +180,7 @@
 <!-- BEGIN shared:footer -->
 <footer class="site-footer ftr t-dark">
   <div class="wrap site-footer__inner ftr__in">
+    <a href="/" class="brand ftr__brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
     <nav class="ftr__nav" aria-label="Footer">
       <section data-feature="buildpage gate readiness pricing" aria-labelledby="footer-group-0">
         <h2 id="footer-group-0">Product</h2>

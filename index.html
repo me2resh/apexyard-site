@@ -55,7 +55,7 @@
   "url": "https://apexscript.com/"
 }
 </script>
-<script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>(function(){var t='light';try{if(localStorage.getItem('ay-theme')==='dark')t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
 <link rel="preload" as="image" type="image/avif" imagesrcset="/img/crew/crew-base-768.avif 768w, /img/crew/crew-base-1152.avif 1152w, /img/crew/crew-base-1536.avif 1536w" imagesizes="(max-width: 899px) calc(100vw - 48px), 56vw" fetchpriority="high">
 <link rel="stylesheet" href="/product.css">
 <link rel="stylesheet" href="/site.css">
@@ -90,7 +90,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <script src="/site.js" defer></script>
 </head>
-<body data-home>
+<body data-home data-rail="straight">
 
 <a href="#main" class="skip">Skip to content</a>
 
@@ -108,19 +108,18 @@
 
 <main id="main">
 
-  <section class="hero hero--crew is-playing" id="hero" data-run="clean" aria-labelledby="hero-title">
+  <div class="hero hero--crew is-playing" id="hero" data-run="clean">
+  <section class="hero-top" aria-labelledby="hero-title">
     <div class="wrap hero-crew">
       <div class="hero-crew__copy">
-        <p class="hero-crew__ask">Named approval for agent-written code</p>
+        <p class="hero-crew__ask"><svg class="hero-crew__shield" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg>Named approval for agent-written code</p>
         <h1 id="hero-title"><span class="hero-crew__line"><!-- feature:gate -->The gate decides which changes from your agents are merged<!-- /feature:gate --><!-- feature-off:gate -->Your team's rules guide every change your agents make<!-- /feature-off:gate --></span></h1>
         <p class="hero__sub hero-crew__lede">Use AI coding agents with a controlled engineering process.</p>
-        <p class="hero-crew__record">Each merge needs a passing check and the approval of a person your team names.</p>
         <div class="hero__actions">
           <a data-feature="build" class="btn btn--primary" href="#install">Install ApexYard</a>
           <a class="btn btn--quiet gh-star" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener" data-gh-stars><svg class="gh-star__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.6l1.95 3.95 4.35.63-3.15 3.07.74 4.33L8 11.53l-3.89 2.05.74-4.33L1.7 6.18l4.35-.63z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Star on GitHub</span><span class="gh-star__count is-loading" data-gh-stars-count aria-hidden="true"></span><span class="vh"> (opens in a new tab)</span></a>
           <a data-feature="gate" class="btn btn--quiet" href="/waitlist?src=home-hero" data-signin="https://app.apexyard.ai/signin?src=home-hero" data-waitlist="/waitlist?src=home-hero">Join the waitlist</a>
         </div>
-        <p class="hero-crew__more"><a href="/agentic-sdlc">See each ApexYard delivery phase, and how each phase changes when agents do the work.</a></p>
       </div>
 
       <figure class="hero-crew__art">
@@ -129,148 +128,9 @@
         <span class="hero-crew__hadi" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/hadi-lg-150.avif 150w, /img/crew/hadi-lg-300.avif 300w" sizes="(max-width: 899px) 19vw, 11vw"><source type="image/webp" srcset="/img/crew/hadi-lg-150.webp 150w, /img/crew/hadi-lg-300.webp 300w" sizes="(max-width: 899px) 19vw, 11vw"><img src="/img/crew/hadi-lg-300.png" srcset="/img/crew/hadi-lg-150.png 150w, /img/crew/hadi-lg-300.png 300w" sizes="(max-width: 899px) 19vw, 11vw" width="300" height="289" alt="" decoding="async"></picture></span>
       </figure>
 
-      <section class="gate-card" aria-label="A pull request from the ApexYard repository, shown one check at a time">
-        <div class="gc-tabs" role="group" aria-label="Choose an example" data-tabs>
-          <button class="gc-tab" type="button" data-run="clean" aria-pressed="true">A passing merge</button>
-          <button class="gc-tab" type="button" data-run="blocked" aria-pressed="false">A blocked merge</button>
-        </div>
-        <div class="gc-run gc-run--clean is-active" data-run="clean" role="group" aria-labelledby="gc-title">
-        <div class="gc-head">
-          <h2 class="gc-pr" id="gc-title">Pull request <a href="https://github.com/me2resh/apexyard/pull/2180" target="_blank" rel="noopener">me2resh/apexyard#2180<span class="vh"> (opens in a new tab)</span></a></h2>
-          <p class="gc-title">feat(#2177): Given/When/Then scenarios in tickets, PRs, code review and QA</p>
-        </div>
-        <ol class="gc-rows">
-          <li class="gc-row" style="--i:0">
-            <div class="gc-main">
-              <span class="gc-hadi" aria-hidden="true"></span>
-              <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-mariam-48.avif 48w, /img/crew/av-mariam-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-mariam-48.webp 48w, /img/crew/av-mariam-96.webp 96w" sizes="44px"><img src="/img/crew/av-mariam-96.png" srcset="/img/crew/av-mariam-48.png 48w, /img/crew/av-mariam-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-              <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-c-0"><b>Plan</b><span>Mariam</span><span class="vh">, evidence</span></button></span>
-              <a class="gc-fact" href="https://github.com/me2resh/apexyard/issues/2177" target="_blank" rel="noopener"><span>#2177, 9 acceptance criteria, 6 scenarios</span><span class="vh"> (opens in a new tab)</span></a>
-              <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span>
-              <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="gc-ev" id="ev-c-0" hidden><dl><div><dt>Check</dt><dd>The pull request closes a written ticket with acceptance criteria. The ticket comes before the code.</dd></div><div><dt>Result</dt><dd>Passed: ticket #2177, 9 acceptance criteria and 6 Given/When/Then scenarios.</dd></div><div><dt>By</dt><dd>Mariam, the planning agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/issues/2177" target="_blank" rel="noopener">Ticket #2177 on GitHub<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-          </li>
-          <li class="gc-row" style="--i:1">
-            <div class="gc-main">
-              <span class="gc-hadi" aria-hidden="true"></span>
-              <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-tariq-48.avif 48w, /img/crew/av-tariq-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-tariq-48.webp 48w, /img/crew/av-tariq-96.webp 96w" sizes="44px"><img src="/img/crew/av-tariq-96.png" srcset="/img/crew/av-tariq-48.png 48w, /img/crew/av-tariq-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-              <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-c-1"><b>Design</b><span>Tariq</span><span class="vh">, evidence</span></button></span>
-              <a class="gc-fact" href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6126695214" target="_blank" rel="noopener"><span>Design at <code>e9b944f</code>: approved by Tariq</span><span class="vh"> (opens in a new tab)</span></a>
-              <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span>
-              <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="gc-ev" id="ev-c-1" hidden><dl><div><dt>Check</dt><dd>Tariq reviews the technical design against the ticket's scenarios and acceptance criteria.</dd></div><div><dt>Result</dt><dd>Passed: commit <code>e9b944f</code>, no blocking finding. Commit <code>54eadd7</code>, after two merges from dev: approved again, the design file unchanged.</dd></div><div><dt>By</dt><dd>Tariq, the design agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6126695214" target="_blank" rel="noopener">Design review, <code>e9b944f</code><span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6128492009" target="_blank" rel="noopener">Approval again, <code>54eadd7</code><span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-          </li>
-          <li class="gc-row" style="--i:2">
-            <div class="gc-main">
-              <span class="gc-hadi" aria-hidden="true"></span>
-              <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-rex-48.avif 48w, /img/crew/av-rex-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-rex-48.webp 48w, /img/crew/av-rex-96.webp 96w" sizes="44px"><img src="/img/crew/av-rex-96.png" srcset="/img/crew/av-rex-48.png 48w, /img/crew/av-rex-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-              <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-c-2"><b>Review</b><span>Rex</span><span class="vh">, evidence</span></button></span>
-              <a class="gc-fact" href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6126366828" target="_blank" rel="noopener"><span>Commit <code>fff7ecb</code>: approved by Rex in round 2</span><span class="vh"> (opens in a new tab)</span></a>
-              <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span>
-              <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="gc-ev" id="ev-c-2" hidden><dl><div><dt>Check</dt><dd>Rex reviews the change against the ticket's acceptance criteria and scenarios, the tests and the code standards.</dd></div><div><dt>Result</dt><dd>Passed. Round 1, commit <code>fff7ecb</code>: 9 of 9 acceptance criteria and 6 of 6 scenarios met. One change requested: a test count in the pull request text. Round 2: approved, no code change. Commit <code>005d5d2</code>, after a merge from dev: approved again.</dd></div><div><dt>By</dt><dd>Rex, the review agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6125598392" target="_blank" rel="noopener">First review, <code>fff7ecb</code><span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6126366828" target="_blank" rel="noopener">Approval, <code>fff7ecb</code><span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6127682187" target="_blank" rel="noopener">Approval, <code>005d5d2</code><span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-          </li>
-          <li class="gc-row" style="--i:3">
-            <div class="gc-main">
-              <span class="gc-hadi" aria-hidden="true"></span>
-              <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-hakim-48.avif 48w, /img/crew/av-hakim-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-hakim-48.webp 48w, /img/crew/av-hakim-96.webp 96w" sizes="44px"><img src="/img/crew/av-hakim-96.png" srcset="/img/crew/av-hakim-48.png 48w, /img/crew/av-hakim-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-              <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-c-3"><b>Security</b><span>Hakim</span><span class="vh">, evidence</span></button></span>
-              <a class="gc-fact" href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6125506889" target="_blank" rel="noopener"><span>Commit <code>fff7ecb</code>: approved by Hakim</span><span class="vh"> (opens in a new tab)</span></a>
-              <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span>
-              <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="gc-ev" id="ev-c-3" hidden><dl><div><dt>Check</dt><dd>Hakim checks the hook that reads the ticket text, the review instructions and the QA stamp. The check covers whether ticket text can be passed into a command, and whether the change can add another way to give approval or weaken a check.</dd></div><div><dt>Result</dt><dd>Passed: no blocking finding, two low notes.</dd></div><div><dt>By</dt><dd>Hakim, the security agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6125506889" target="_blank" rel="noopener">Hakim's review of commit <code>fff7ecb</code><span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-          </li>
-          <li class="gc-row gc-row--approved" style="--i:4">
-            <div class="gc-main">
-              <span class="gc-hadi" aria-hidden="true"></span>
-              <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-founder-48.avif 48w, /img/crew/av-founder-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-founder-48.webp 48w, /img/crew/av-founder-96.webp 96w" sizes="44px"><img src="/img/crew/av-founder-96.png" srcset="/img/crew/av-founder-48.png 48w, /img/crew/av-founder-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-              <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-c-4"><b>Approval</b><span>The Founder</span><span class="vh">, evidence</span></button></span>
-              <a class="gc-fact" href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6127823817" target="_blank" rel="noopener"><span>Commit <code>54eadd7</code>: approved by @me2resh</span><span class="vh"> (opens in a new tab)</span></a>
-              <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved</span>
-              <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="gc-ev" id="ev-c-4" hidden><dl><div><dt>Check</dt><dd>A person gives the final approval for the merge. Agents do not give this approval.</dd></div><div><dt>Result</dt><dd>Approved by @me2resh at commit <code>54eadd7</code>.</dd></div><div><dt>By</dt><dd>@me2resh, the person who owns the merge</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6127823817" target="_blank" rel="noopener">The approval on pull request #2180<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-          </li>
-        </ol>
-        <div class="gc-foot">
-          <span class="gc-hadi gc-hadi--end" aria-hidden="true"></span>
-          <a class="gc-merged" href="https://github.com/me2resh/apexyard/commit/c873b9cb9975a2f5aaf33a813dd77307e896e4db" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 5.5v5M4 5.5c0 2.5 2 2.5 6 2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Merged &middot; <code>c873b9c</code></span><span class="vh"> (opens in a new tab)</span></a>
-        </div>
-        </div>
-        <div class="gc-run gc-run--blocked" data-run="blocked" role="group" aria-labelledby="gc-title-b">
-        <div class="gc-head">
-          <h2 class="gc-pr" id="gc-title-b">Pull request <a href="https://github.com/me2resh/apexyard/pull/2010" target="_blank" rel="noopener">me2resh/apexyard#2010<span class="vh"> (opens in a new tab)</span></a></h2>
-          <p class="gc-title">Keep the key that gives access to your code away from the agent</p>
-        </div>
-        <ol class="gc-rows">
-          <li class="gc-row" style="--i:0">
-            <div class="gc-main">
-              <span class="gc-hadi" aria-hidden="true"></span>
-              <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-mariam-48.avif 48w, /img/crew/av-mariam-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-mariam-48.webp 48w, /img/crew/av-mariam-96.webp 96w" sizes="44px"><img src="/img/crew/av-mariam-96.png" srcset="/img/crew/av-mariam-48.png 48w, /img/crew/av-mariam-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-              <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-0"><b>Plan</b><span>Mariam</span><span class="vh">, evidence</span></button></span>
-              <a class="gc-fact" href="https://github.com/me2resh/apexyard/issues/2006" target="_blank" rel="noopener"><span>Ticket #2006</span><span class="vh"> (opens in a new tab)</span></a>
-              <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span>
-              <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="gc-ev" id="ev-b-0" hidden><dl><div><dt>Check</dt><dd>The change starts from a written ticket with its scope and acceptance criteria.</dd></div><div><dt>Result</dt><dd>Passed: ticket #2006.</dd></div><div><dt>By</dt><dd>Mariam, the planning agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/issues/2006" target="_blank" rel="noopener">Ticket #2006 on GitHub<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-          </li>
-          <li class="gc-row gc-row--na" style="--i:1">
-            <div class="gc-main">
-              <span class="gc-hadi" aria-hidden="true"></span>
-              <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-tariq-48.avif 48w, /img/crew/av-tariq-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-tariq-48.webp 48w, /img/crew/av-tariq-96.webp 96w" sizes="44px"><img src="/img/crew/av-tariq-96.png" srcset="/img/crew/av-tariq-48.png 48w, /img/crew/av-tariq-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-              <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-1"><b>Design</b><span>Tariq</span><span class="vh">, evidence</span></button></span>
-              <a class="gc-fact" href="https://github.com/me2resh/apexyard/pull/2010/files" target="_blank" rel="noopener"><span>No design file in this change</span><span class="vh"> (opens in a new tab)</span></a>
-              <span class="gc-state gc-state--na"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.8 8h6.4" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round"/></svg>Not needed</span>
-              <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="gc-ev" id="ev-b-1" hidden><dl><div><dt>Check</dt><dd>Tariq reviews a pull request that adds a design document.</dd></div><div><dt>Result</dt><dd>Not needed: the pull request changes one settings file, two scripts, two tests and one docs page. It adds no design document, so the design review does not apply.</dd></div><div><dt>By</dt><dd>Tariq, the design agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2010/files" target="_blank" rel="noopener">The files in pull request #2010<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-          </li>
-          <li class="gc-row" style="--i:2">
-            <div class="gc-main">
-              <span class="gc-hadi" aria-hidden="true"></span>
-              <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-rex-48.avif 48w, /img/crew/av-rex-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-rex-48.webp 48w, /img/crew/av-rex-96.webp 96w" sizes="44px"><img src="/img/crew/av-rex-96.png" srcset="/img/crew/av-rex-48.png 48w, /img/crew/av-rex-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-              <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-2"><b>Review</b><span>Rex</span><span class="vh">, evidence</span></button></span>
-              <span class="gc-swap gc-swap--fact"><span class="gc-bad" aria-hidden="true">Changes requested by Rex</span><a class="gc-fact gc-ok" href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819199137" target="_blank" rel="noopener"><span>Commit <code>22e1b67</code>: approved by Rex after 2 rounds of changes</span><span class="vh"> (opens in a new tab)</span></a></span>
-              <span class="gc-swap gc-swap--state"><span class="gc-bad" aria-hidden="true"><span class="gc-state gc-state--block"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round"/></svg>Blocked</span></span><span class="gc-ok"><span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span></span></span>
-              <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="gc-ev" id="ev-b-2" hidden><dl><div><dt>Check</dt><dd>Rex reviews each round of the change until no blocking issue is left.</dd></div><div><dt>Result</dt><dd>Round 1, commit <code>c809c6e</code>: blocked, two changes requested. A rule is narrower than the ticket asks for, and a docs line is false. Round 2: one more change requested. Commit <code>22e1b67</code>: approved.</dd></div><div><dt>By</dt><dd>Rex, the review agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5818267630" target="_blank" rel="noopener">First review, <code>c809c6e</code><span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819199137" target="_blank" rel="noopener">Approval, <code>22e1b67</code><span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-          </li>
-          <li class="gc-row" style="--i:3">
-            <div class="gc-main">
-              <span class="gc-hadi" aria-hidden="true"></span>
-              <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-hakim-48.avif 48w, /img/crew/av-hakim-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-hakim-48.webp 48w, /img/crew/av-hakim-96.webp 96w" sizes="44px"><img src="/img/crew/av-hakim-96.png" srcset="/img/crew/av-hakim-48.png 48w, /img/crew/av-hakim-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-              <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-3"><b>Security</b><span>Hakim</span><span class="vh">, evidence</span></button></span>
-              <span class="gc-swap gc-swap--fact"><span class="gc-bad" aria-hidden="true">Key visible to the agent</span><a class="gc-fact gc-ok" href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819187528" target="_blank" rel="noopener"><span>Commit <code>22e1b67</code>: approved by Hakim after 3 fixes</span><span class="vh"> (opens in a new tab)</span></a></span>
-              <span class="gc-swap gc-swap--state"><span class="gc-bad" aria-hidden="true"><span class="gc-state gc-state--block"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round"/></svg>Blocked</span></span><span class="gc-ok"><span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span></span></span>
-              <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="gc-ev" id="ev-b-3" hidden><dl><div><dt>Check</dt><dd>Hakim checks that the agent cannot see the secret key that gives access to your code.</dd></div><div><dt>Result</dt><dd>Round 1, commit <code>c809c6e</code>: blocked. One command shows the key, so the agent can read it. Rounds 2 and 3: two more ways to show the key, both fixed. Commit <code>22e1b67</code>: approved.</dd></div><div><dt>By</dt><dd>Hakim, the security agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5818250332" target="_blank" rel="noopener">The block, <code>c809c6e</code><span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5818501541" target="_blank" rel="noopener">Round 2<span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819058959" target="_blank" rel="noopener">Round 3<span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819187528" target="_blank" rel="noopener">Approval, <code>22e1b67</code><span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-          </li>
-          <li class="gc-row gc-row--approved" style="--i:4">
-            <div class="gc-main">
-              <span class="gc-hadi" aria-hidden="true"></span>
-              <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-founder-48.avif 48w, /img/crew/av-founder-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-founder-48.webp 48w, /img/crew/av-founder-96.webp 96w" sizes="44px"><img src="/img/crew/av-founder-96.png" srcset="/img/crew/av-founder-48.png 48w, /img/crew/av-founder-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-              <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-4"><b>Approval</b><span>The Founder</span><span class="vh">, evidence</span></button></span>
-              <a class="gc-fact" href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819171083" target="_blank" rel="noopener"><span>Pull request #2010: approved by @me2resh</span><span class="vh"> (opens in a new tab)</span></a>
-              <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved</span>
-              <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <div class="gc-ev" id="ev-b-4" hidden><dl><div><dt>Check</dt><dd>A person gives the final approval for the merge. Agents do not give this approval.</dd></div><div><dt>Result</dt><dd>Approved by @me2resh.</dd></div><div><dt>By</dt><dd>@me2resh, the person who owns the merge</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819171083" target="_blank" rel="noopener">The approval on pull request #2010<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-          </li>
-        </ol>
-        <p class="gc-fix"><span class="gc-fix__tag">Fixed.</span><span> The agent can no longer see the key that gives access to your code. Hakim tests the fix three times before approving it. <a href="https://github.com/me2resh/apexyard/compare/c809c6e...22e1b67" target="_blank" rel="noopener">See the changes<span class="vh"> (opens in a new tab)</span></a></span></p>
-        <div class="gc-foot">
-          <span class="gc-hadi gc-hadi--end" aria-hidden="true"></span>
-          <a class="gc-merged" href="https://github.com/me2resh/apexyard/commit/8d0df1bf65b648d28e542e9c309bed733342781d" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 5.5v5M4 5.5c0 2.5 2 2.5 6 2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Merged &middot; <code>8d0df1b</code></span><span class="vh"> (opens in a new tab)</span></a>
-        </div>
-        </div>
-      </section>
     </div>
+  </section>
+  <div class="works-band">
     <div class="wrap hero-crew__fine">
       <p class="hero__hint" data-feature="pricing"><!--{{PLAN_HINT}}--><!--/{{PLAN_HINT}}--></p>
       <p class="hero__works">ApexYard works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.</p>
@@ -284,7 +144,158 @@
         <li>omp</li>
       </ul>
     </div>
-  </section>
+  </div>
+  <div class="sec t-panel merge-sec" id="merge" data-side="l">
+<div class="rail" aria-hidden="true"></div>
+    <div class="wrap merge">
+      <div class="merge__intro">
+        <p class="hero-crew__record"><span class="stn" aria-hidden="true"></span>Each merge needs a passing check and the approval of a person your team names.</p>
+        <p class="hero-crew__more"><a href="/agentic-sdlc">See each ApexYard delivery phase, and how each phase changes when agents do the work.</a></p>
+      </div>
+        <section class="gate-card" aria-label="A pull request from the ApexYard repository, shown one check at a time">
+          <div class="gc-tabs" role="group" aria-label="Choose an example" data-tabs>
+            <button class="gc-tab" type="button" data-run="clean" aria-pressed="true">A passing merge</button>
+            <button class="gc-tab" type="button" data-run="blocked" aria-pressed="false">A blocked merge</button>
+          </div>
+          <div class="gc-run gc-run--clean is-active" data-run="clean" role="group" aria-labelledby="gc-title">
+          <div class="gc-head">
+            <h2 class="gc-pr" id="gc-title">Pull request <a href="https://github.com/me2resh/apexyard/pull/2180" target="_blank" rel="noopener">me2resh/apexyard#2180<span class="vh"> (opens in a new tab)</span></a></h2>
+            <p class="gc-title">feat(#2177): Given/When/Then scenarios in tickets, PRs, code review and QA</p>
+          </div>
+          <ol class="gc-rows">
+            <li class="gc-row" style="--i:0">
+              <div class="gc-main">
+                <span class="gc-hadi" aria-hidden="true"></span>
+                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-mariam-48.avif 48w, /img/crew/av-mariam-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-mariam-48.webp 48w, /img/crew/av-mariam-96.webp 96w" sizes="44px"><img src="/img/crew/av-mariam-96.png" srcset="/img/crew/av-mariam-48.png 48w, /img/crew/av-mariam-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
+                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-c-0"><b>Plan</b><span>Mariam</span><span class="vh">, evidence</span></button></span>
+                <a class="gc-fact" href="https://github.com/me2resh/apexyard/issues/2177" target="_blank" rel="noopener"><span>#2177, 9 acceptance criteria, 6 scenarios</span><span class="vh"> (opens in a new tab)</span></a>
+                <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span>
+                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="gc-ev" id="ev-c-0" hidden><dl><div><dt>Check</dt><dd>The pull request closes a written ticket with acceptance criteria. The ticket comes before the code.</dd></div><div><dt>Result</dt><dd>Passed: ticket #2177, 9 acceptance criteria and 6 Given/When/Then scenarios.</dd></div><div><dt>By</dt><dd>Mariam, the planning agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/issues/2177" target="_blank" rel="noopener">Ticket #2177 on GitHub<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
+            </li>
+            <li class="gc-row" style="--i:1">
+              <div class="gc-main">
+                <span class="gc-hadi" aria-hidden="true"></span>
+                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-tariq-48.avif 48w, /img/crew/av-tariq-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-tariq-48.webp 48w, /img/crew/av-tariq-96.webp 96w" sizes="44px"><img src="/img/crew/av-tariq-96.png" srcset="/img/crew/av-tariq-48.png 48w, /img/crew/av-tariq-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
+                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-c-1"><b>Design</b><span>Tariq</span><span class="vh">, evidence</span></button></span>
+                <a class="gc-fact" href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6126695214" target="_blank" rel="noopener"><span>Design at <code>e9b944f</code>: approved by Tariq</span><span class="vh"> (opens in a new tab)</span></a>
+                <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span>
+                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="gc-ev" id="ev-c-1" hidden><dl><div><dt>Check</dt><dd>Tariq reviews the technical design against the ticket's scenarios and acceptance criteria.</dd></div><div><dt>Result</dt><dd>Passed: commit <code>e9b944f</code>, no blocking finding. Commit <code>54eadd7</code>, after two merges from dev: approved again, the design file unchanged.</dd></div><div><dt>By</dt><dd>Tariq, the design agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6126695214" target="_blank" rel="noopener">Design review, <code>e9b944f</code><span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6128492009" target="_blank" rel="noopener">Approval again, <code>54eadd7</code><span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
+            </li>
+            <li class="gc-row" style="--i:2">
+              <div class="gc-main">
+                <span class="gc-hadi" aria-hidden="true"></span>
+                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-rex-48.avif 48w, /img/crew/av-rex-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-rex-48.webp 48w, /img/crew/av-rex-96.webp 96w" sizes="44px"><img src="/img/crew/av-rex-96.png" srcset="/img/crew/av-rex-48.png 48w, /img/crew/av-rex-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
+                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-c-2"><b>Review</b><span>Rex</span><span class="vh">, evidence</span></button></span>
+                <a class="gc-fact" href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6126366828" target="_blank" rel="noopener"><span>Commit <code>fff7ecb</code>: approved by Rex in round 2</span><span class="vh"> (opens in a new tab)</span></a>
+                <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span>
+                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="gc-ev" id="ev-c-2" hidden><dl><div><dt>Check</dt><dd>Rex reviews the change against the ticket's acceptance criteria and scenarios, the tests and the code standards.</dd></div><div><dt>Result</dt><dd>Passed. Round 1, commit <code>fff7ecb</code>: 9 of 9 acceptance criteria and 6 of 6 scenarios met. One change requested: a test count in the pull request text. Round 2: approved, no code change. Commit <code>005d5d2</code>, after a merge from dev: approved again.</dd></div><div><dt>By</dt><dd>Rex, the review agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6125598392" target="_blank" rel="noopener">First review, <code>fff7ecb</code><span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6126366828" target="_blank" rel="noopener">Approval, <code>fff7ecb</code><span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6127682187" target="_blank" rel="noopener">Approval, <code>005d5d2</code><span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
+            </li>
+            <li class="gc-row" style="--i:3">
+              <div class="gc-main">
+                <span class="gc-hadi" aria-hidden="true"></span>
+                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-hakim-48.avif 48w, /img/crew/av-hakim-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-hakim-48.webp 48w, /img/crew/av-hakim-96.webp 96w" sizes="44px"><img src="/img/crew/av-hakim-96.png" srcset="/img/crew/av-hakim-48.png 48w, /img/crew/av-hakim-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
+                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-c-3"><b>Security</b><span>Hakim</span><span class="vh">, evidence</span></button></span>
+                <a class="gc-fact" href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6125506889" target="_blank" rel="noopener"><span>Commit <code>fff7ecb</code>: approved by Hakim</span><span class="vh"> (opens in a new tab)</span></a>
+                <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span>
+                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="gc-ev" id="ev-c-3" hidden><dl><div><dt>Check</dt><dd>Hakim checks the hook that reads the ticket text, the review instructions and the QA stamp. The check covers whether ticket text can be passed into a command, and whether the change can add another way to give approval or weaken a check.</dd></div><div><dt>Result</dt><dd>Passed: no blocking finding, two low notes.</dd></div><div><dt>By</dt><dd>Hakim, the security agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6125506889" target="_blank" rel="noopener">Hakim's review of commit <code>fff7ecb</code><span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
+            </li>
+            <li class="gc-row gc-row--approved" style="--i:4">
+              <div class="gc-main">
+                <span class="gc-hadi" aria-hidden="true"></span>
+                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-founder-48.avif 48w, /img/crew/av-founder-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-founder-48.webp 48w, /img/crew/av-founder-96.webp 96w" sizes="44px"><img src="/img/crew/av-founder-96.png" srcset="/img/crew/av-founder-48.png 48w, /img/crew/av-founder-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
+                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-c-4"><b>Approval</b><span>The Founder</span><span class="vh">, evidence</span></button></span>
+                <a class="gc-fact" href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6127823817" target="_blank" rel="noopener"><span>Commit <code>54eadd7</code>: approved by @me2resh</span><span class="vh"> (opens in a new tab)</span></a>
+                <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved</span>
+                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="gc-ev" id="ev-c-4" hidden><dl><div><dt>Check</dt><dd>A person gives the final approval for the merge. Agents do not give this approval.</dd></div><div><dt>Result</dt><dd>Approved by @me2resh at commit <code>54eadd7</code>.</dd></div><div><dt>By</dt><dd>@me2resh, the person who owns the merge</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6127823817" target="_blank" rel="noopener">The approval on pull request #2180<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
+            </li>
+          </ol>
+          <div class="gc-foot">
+            <span class="gc-hadi gc-hadi--end" aria-hidden="true"></span>
+            <a class="gc-merged" href="https://github.com/me2resh/apexyard/commit/c873b9cb9975a2f5aaf33a813dd77307e896e4db" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 5.5v5M4 5.5c0 2.5 2 2.5 6 2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Merged &middot; <code>c873b9c</code></span><span class="vh"> (opens in a new tab)</span></a>
+          </div>
+          </div>
+          <div class="gc-run gc-run--blocked" data-run="blocked" role="group" aria-labelledby="gc-title-b">
+          <div class="gc-head">
+            <h2 class="gc-pr" id="gc-title-b">Pull request <a href="https://github.com/me2resh/apexyard/pull/2010" target="_blank" rel="noopener">me2resh/apexyard#2010<span class="vh"> (opens in a new tab)</span></a></h2>
+            <p class="gc-title">Keep the key that gives access to your code away from the agent</p>
+          </div>
+          <ol class="gc-rows">
+            <li class="gc-row" style="--i:0">
+              <div class="gc-main">
+                <span class="gc-hadi" aria-hidden="true"></span>
+                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-mariam-48.avif 48w, /img/crew/av-mariam-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-mariam-48.webp 48w, /img/crew/av-mariam-96.webp 96w" sizes="44px"><img src="/img/crew/av-mariam-96.png" srcset="/img/crew/av-mariam-48.png 48w, /img/crew/av-mariam-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
+                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-0"><b>Plan</b><span>Mariam</span><span class="vh">, evidence</span></button></span>
+                <a class="gc-fact" href="https://github.com/me2resh/apexyard/issues/2006" target="_blank" rel="noopener"><span>Ticket #2006</span><span class="vh"> (opens in a new tab)</span></a>
+                <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span>
+                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="gc-ev" id="ev-b-0" hidden><dl><div><dt>Check</dt><dd>The change starts from a written ticket with its scope and acceptance criteria.</dd></div><div><dt>Result</dt><dd>Passed: ticket #2006.</dd></div><div><dt>By</dt><dd>Mariam, the planning agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/issues/2006" target="_blank" rel="noopener">Ticket #2006 on GitHub<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
+            </li>
+            <li class="gc-row gc-row--na" style="--i:1">
+              <div class="gc-main">
+                <span class="gc-hadi" aria-hidden="true"></span>
+                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-tariq-48.avif 48w, /img/crew/av-tariq-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-tariq-48.webp 48w, /img/crew/av-tariq-96.webp 96w" sizes="44px"><img src="/img/crew/av-tariq-96.png" srcset="/img/crew/av-tariq-48.png 48w, /img/crew/av-tariq-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
+                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-1"><b>Design</b><span>Tariq</span><span class="vh">, evidence</span></button></span>
+                <a class="gc-fact" href="https://github.com/me2resh/apexyard/pull/2010/files" target="_blank" rel="noopener"><span>No design file in this change</span><span class="vh"> (opens in a new tab)</span></a>
+                <span class="gc-state gc-state--na"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.8 8h6.4" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round"/></svg>Not needed</span>
+                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="gc-ev" id="ev-b-1" hidden><dl><div><dt>Check</dt><dd>Tariq reviews a pull request that adds a design document.</dd></div><div><dt>Result</dt><dd>Not needed: the pull request changes one settings file, two scripts, two tests and one docs page. It adds no design document, so the design review does not apply.</dd></div><div><dt>By</dt><dd>Tariq, the design agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2010/files" target="_blank" rel="noopener">The files in pull request #2010<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
+            </li>
+            <li class="gc-row" style="--i:2">
+              <div class="gc-main">
+                <span class="gc-hadi" aria-hidden="true"></span>
+                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-rex-48.avif 48w, /img/crew/av-rex-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-rex-48.webp 48w, /img/crew/av-rex-96.webp 96w" sizes="44px"><img src="/img/crew/av-rex-96.png" srcset="/img/crew/av-rex-48.png 48w, /img/crew/av-rex-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
+                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-2"><b>Review</b><span>Rex</span><span class="vh">, evidence</span></button></span>
+                <span class="gc-swap gc-swap--fact"><span class="gc-bad" aria-hidden="true">Changes requested by Rex</span><a class="gc-fact gc-ok" href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819199137" target="_blank" rel="noopener"><span>Commit <code>22e1b67</code>: approved by Rex after 2 rounds of changes</span><span class="vh"> (opens in a new tab)</span></a></span>
+                <span class="gc-swap gc-swap--state"><span class="gc-bad" aria-hidden="true"><span class="gc-state gc-state--block"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round"/></svg>Blocked</span></span><span class="gc-ok"><span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span></span></span>
+                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="gc-ev" id="ev-b-2" hidden><dl><div><dt>Check</dt><dd>Rex reviews each round of the change until no blocking issue is left.</dd></div><div><dt>Result</dt><dd>Round 1, commit <code>c809c6e</code>: blocked, two changes requested. A rule is narrower than the ticket asks for, and a docs line is false. Round 2: one more change requested. Commit <code>22e1b67</code>: approved.</dd></div><div><dt>By</dt><dd>Rex, the review agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5818267630" target="_blank" rel="noopener">First review, <code>c809c6e</code><span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819199137" target="_blank" rel="noopener">Approval, <code>22e1b67</code><span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
+            </li>
+            <li class="gc-row" style="--i:3">
+              <div class="gc-main">
+                <span class="gc-hadi" aria-hidden="true"></span>
+                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-hakim-48.avif 48w, /img/crew/av-hakim-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-hakim-48.webp 48w, /img/crew/av-hakim-96.webp 96w" sizes="44px"><img src="/img/crew/av-hakim-96.png" srcset="/img/crew/av-hakim-48.png 48w, /img/crew/av-hakim-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
+                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-3"><b>Security</b><span>Hakim</span><span class="vh">, evidence</span></button></span>
+                <span class="gc-swap gc-swap--fact"><span class="gc-bad" aria-hidden="true">Key visible to the agent</span><a class="gc-fact gc-ok" href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819187528" target="_blank" rel="noopener"><span>Commit <code>22e1b67</code>: approved by Hakim after 3 fixes</span><span class="vh"> (opens in a new tab)</span></a></span>
+                <span class="gc-swap gc-swap--state"><span class="gc-bad" aria-hidden="true"><span class="gc-state gc-state--block"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round"/></svg>Blocked</span></span><span class="gc-ok"><span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span></span></span>
+                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="gc-ev" id="ev-b-3" hidden><dl><div><dt>Check</dt><dd>Hakim checks that the agent cannot see the secret key that gives access to your code.</dd></div><div><dt>Result</dt><dd>Round 1, commit <code>c809c6e</code>: blocked. One command shows the key, so the agent can read it. Rounds 2 and 3: two more ways to show the key, both fixed. Commit <code>22e1b67</code>: approved.</dd></div><div><dt>By</dt><dd>Hakim, the security agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5818250332" target="_blank" rel="noopener">The block, <code>c809c6e</code><span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5818501541" target="_blank" rel="noopener">Round 2<span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819058959" target="_blank" rel="noopener">Round 3<span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819187528" target="_blank" rel="noopener">Approval, <code>22e1b67</code><span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
+            </li>
+            <li class="gc-row gc-row--approved" style="--i:4">
+              <div class="gc-main">
+                <span class="gc-hadi" aria-hidden="true"></span>
+                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-founder-48.avif 48w, /img/crew/av-founder-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-founder-48.webp 48w, /img/crew/av-founder-96.webp 96w" sizes="44px"><img src="/img/crew/av-founder-96.png" srcset="/img/crew/av-founder-48.png 48w, /img/crew/av-founder-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
+                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-4"><b>Approval</b><span>The Founder</span><span class="vh">, evidence</span></button></span>
+                <a class="gc-fact" href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819171083" target="_blank" rel="noopener"><span>Pull request #2010: approved by @me2resh</span><span class="vh"> (opens in a new tab)</span></a>
+                <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved</span>
+                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="gc-ev" id="ev-b-4" hidden><dl><div><dt>Check</dt><dd>A person gives the final approval for the merge. Agents do not give this approval.</dd></div><div><dt>Result</dt><dd>Approved by @me2resh.</dd></div><div><dt>By</dt><dd>@me2resh, the person who owns the merge</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819171083" target="_blank" rel="noopener">The approval on pull request #2010<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
+            </li>
+          </ol>
+          <p class="gc-fix"><span class="gc-fix__tag">Fixed.</span><span> The agent can no longer see the key that gives access to your code. Hakim tests the fix three times before approving it. <a href="https://github.com/me2resh/apexyard/compare/c809c6e...22e1b67" target="_blank" rel="noopener">See the changes<span class="vh"> (opens in a new tab)</span></a></span></p>
+          <div class="gc-foot">
+            <span class="gc-hadi gc-hadi--end" aria-hidden="true"></span>
+            <a class="gc-merged" href="https://github.com/me2resh/apexyard/commit/8d0df1bf65b648d28e542e9c309bed733342781d" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 5.5v5M4 5.5c0 2.5 2 2.5 6 2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Merged &middot; <code>8d0df1b</code></span><span class="vh"> (opens in a new tab)</span></a>
+          </div>
+          </div>
+        </section>
+    </div>
+  </div>
+  </div>
 
 
   <section data-feature="gate readiness" class="section one-rule sec t-deep" id="product" aria-labelledby="one-rule-title" data-side="l">
@@ -341,8 +352,8 @@
     </div>
   </section>
 
-  <section class="proof sec t-dark" aria-labelledby="proof-title" data-side="r">
-<div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+  <section class="proof sec t-panel" aria-labelledby="proof-title" data-side="l">
+<div class="rail" aria-hidden="true"></div>
     <div class="wrap">
       <h2 class="visually-hidden" id="proof-title">The framework in numbers</h2>
       <ul class="proof__metrics">
@@ -367,7 +378,7 @@
 
 <!-- BEGIN testimonials -->
   <section class="section sec t-deep testimonials" id="testimonials" aria-labelledby="testimonials-title" data-side="l">
-<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+<div class="rail" aria-hidden="true"></div>
     <div class="wrap">
       <h2 class="section__title" id="testimonials-title"><span class="stn" aria-hidden="true"></span>What teams say</h2>
       <ul class="testimonials__list">
@@ -379,8 +390,8 @@
   </section>
 <!-- END testimonials -->
 
-  <section data-feature="build" class="section sec t-panel" id="open-source" aria-labelledby="oss-title" data-side="r">
-<div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+  <section data-feature="build" class="section sec t-panel" id="open-source" aria-labelledby="oss-title" data-side="l">
+<div class="rail" aria-hidden="true"></div>
     <div class="wrap oss" id="install">
       <div class="oss__text">
         <h2 class="section__title oss__title" id="oss-title" data-feature="build"><span class="stn" aria-hidden="true"></span><picture class="oss__avatar"><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="32px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="32px" width="32" height="32" alt="" aria-hidden="true" loading="lazy" decoding="async"></picture>Install ApexYard</h2>
@@ -388,17 +399,15 @@
         <p class="oss__paid" data-feature="gate readiness pricing">The hosted parts are paid. Every rule, hook and review agent is a plain file you can read, change or remove.</p>
       </div>
       <div id="quickstart" class="install">
-        <div class="tabs" data-tabs>
-          <div class="tabs__list" role="tablist" aria-label="Install method">
-            <button type="button" class="tabs__tab" id="tab-brew" role="tab" aria-selected="true" aria-controls="panel-brew" tabindex="0">Homebrew</button>
-            <button type="button" class="tabs__tab" id="tab-npx" role="tab" aria-selected="false" aria-controls="panel-npx" tabindex="-1">npx</button>
-          </div>
-          <div class="tabs__panel" id="panel-brew" role="tabpanel" aria-labelledby="tab-brew" tabindex="0">
+        <div class="tabs install__card">
+          <div class="install__way">
+            <h3 class="install__name">Homebrew</h3>
             <p>Install the command line tool, then create your private ops repository. The command asks for the name and the account.</p>
             <div class="cmd"><pre tabindex="0"><code id="cmd-brew">brew install me2resh/tap/apexyard &amp;&amp; apexyard init</code></pre><button type="button" class="tabs__copy" data-copy-target="cmd-brew" aria-label="Copy the Homebrew install and init command">Copy command</button></div>
             <p class="tabs__note">For scripts, use the flag form in the <a href="/docs">docs</a>.</p>
           </div>
-          <div class="tabs__panel" id="panel-npx" role="tabpanel" aria-labelledby="tab-npx" tabindex="0">
+          <div class="install__way">
+            <h3 class="install__name">npx</h3>
             <p>This installs the command line tool if it is not there, then creates your private ops repository. The command asks for the name and the account.</p>
             <div class="cmd"><pre tabindex="0"><code id="cmd-npx">npx create-apexyard</code></pre><button type="button" class="tabs__copy" data-copy-target="cmd-npx" aria-label="Copy the npx command">Copy command</button></div>
           </div>
@@ -408,9 +417,57 @@
     </div>
   </section>
 
+  <!-- #302: the brief sits between Install and the questions. The rail is one straight line, so hiding the brief leaves it whole. -->
+  <section class="section sec t-panel brief" id="make-the-case" aria-labelledby="brief-title" data-side="l" data-brief hidden>
+<div class="rail" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="section__title" id="brief-title"><span class="stn" aria-hidden="true"></span>The ApexYard brief for your team</h2>
+      <p class="section__lede">We email you the ApexYard brief to read and share.</p>
+      <div class="brief__grid">
+        <figure class="brief__cover">
+          <picture><source type="image/avif" srcset="/img/brief/brief-cover-236.avif 236w, /img/brief/brief-cover-472.avif 472w" sizes="(max-width: 639px) 160px, 236px"><source type="image/webp" srcset="/img/brief/brief-cover-236.webp 236w, /img/brief/brief-cover-472.webp 472w" sizes="(max-width: 639px) 160px, 236px"><img src="/img/brief/brief-cover-236.png" srcset="/img/brief/brief-cover-236.png 236w, /img/brief/brief-cover-472.png 472w" sizes="(max-width: 639px) 160px, 236px" width="236" height="334" alt="Page 1 of the ApexYard brief. The heading says that AI agents can write code quickly and that releasing it safely needs a defined process." loading="lazy" decoding="async"></picture>
+          <figcaption>PDF &middot; 3 pages &middot; December 2026</figcaption>
+        </figure>
+        <div class="brief__what">
+          <h3 class="brief__what-title" id="brief-what">What is in it</h3>
+          <ul class="brief__list" aria-labelledby="brief-what">
+          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>How a change ships.</strong> Five steps, and the check that stops each one.</span></li>
+          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Questions leaders ask.</strong> Speed, rules an agent ignores, privacy, and how it fits the tools you have.</span></li>
+          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>What your team gets.</strong> Diagrams, reports, decision records and plans, all files in Git.</span></li>
+          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>What adoption takes.</strong> The install, /setup and /handover, the agents it works with, and what it costs.</span></li>
+          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Help rolling it out.</strong> What ApexScript offers teams that want a review or a guided rollout.</span></li>
+          </ul>
+        </div>
+        <div class="brief__card">
+          <form class="brief__form" id="brief-form" novalidate>
+            <div class="field" data-brief-field>
+              <label for="brief-email">Email address</label>
+              <input type="email" id="brief-email" name="email" autocomplete="email" required aria-describedby="brief-error">
+              <p class="field__err" id="brief-error" hidden></p>
+            </div>
+            <div class="brief__trap" aria-hidden="true">
+              <label for="brief-website">Leave this field empty</label>
+              <input type="text" id="brief-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="brief__updates" hidden>
+              <label><input type="checkbox" id="brief-updates" disabled> Send me updates</label>
+            </div>
+            <p><button type="submit" class="btn btn--primary" data-brief-submit>Email me the brief</button></p>
+            <p class="brief__promise">You get one email with the link. It works for 12 months. If you do not open it, we may send one reminder. Every email has an unsubscribe link. <a href="/privacy#item-brief">Privacy</a></p>
+          </form>
+          <div class="brief__done" id="brief-done" tabindex="-1" hidden>
+            <p class="brief__done-title">Thank you. We will email you the brief.</p>
+            <p class="brief__help" data-brief-help hidden><a href="#" data-brief-help-link>Get help with a rollout</a></p>
+          </div>
+          <p class="brief__status" id="brief-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- begin: home questions (#224). One block: the section, its FAQPage data and nothing else. -->
   <section data-feature="build" class="section sec t-deep faq-sec" id="questions" aria-labelledby="faq-title" data-side="l">
-<div class="join join--rl" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
+<div class="rail" aria-hidden="true"></div>
     <div class="wrap faq">
       <div class="faq__head">
         <h2 class="section__title oss__title" id="faq-title"><span class="stn" aria-hidden="true"></span><picture class="oss__avatar"><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="32px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="32px" width="32" height="32" alt="" aria-hidden="true" loading="lazy" decoding="async"></picture>Questions before your first merge</h2>
@@ -642,53 +699,6 @@
   </section>
   <!-- end: home questions (#224) -->
 
-  <!-- #221: the brief comes last, so hiding it never breaks the alternating rail. -->
-  <section class="section sec t-panel brief" id="make-the-case" aria-labelledby="brief-title" data-side="r" data-brief hidden>
-<div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
-    <div class="wrap">
-      <h2 class="section__title" id="brief-title"><span class="stn" aria-hidden="true"></span>The ApexYard brief for your team</h2>
-      <p class="section__lede">We email you the ApexYard brief to read and share.</p>
-      <div class="brief__grid">
-        <figure class="brief__cover">
-          <picture><source type="image/avif" srcset="/img/brief/brief-cover-236.avif 236w, /img/brief/brief-cover-472.avif 472w" sizes="(max-width: 639px) 160px, 236px"><source type="image/webp" srcset="/img/brief/brief-cover-236.webp 236w, /img/brief/brief-cover-472.webp 472w" sizes="(max-width: 639px) 160px, 236px"><img src="/img/brief/brief-cover-236.png" srcset="/img/brief/brief-cover-236.png 236w, /img/brief/brief-cover-472.png 472w" sizes="(max-width: 639px) 160px, 236px" width="236" height="334" alt="Page 1 of the ApexYard brief. The heading says that AI agents can write code quickly and that releasing it safely needs a defined process." loading="lazy" decoding="async"></picture>
-          <figcaption>PDF &middot; 3 pages &middot; December 2026</figcaption>
-        </figure>
-        <div class="brief__what">
-          <h3 class="brief__what-title" id="brief-what">What is in it</h3>
-          <ul class="brief__list" aria-labelledby="brief-what">
-          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>How a change ships.</strong> Five steps, and the check that stops each one.</span></li>
-          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Questions leaders ask.</strong> Speed, rules an agent ignores, privacy, and how it fits the tools you have.</span></li>
-          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>What your team gets.</strong> Diagrams, reports, decision records and plans, all files in Git.</span></li>
-          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>What adoption takes.</strong> The install, /setup and /handover, the agents it works with, and what it costs.</span></li>
-          <li><svg class="brief__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Help rolling it out.</strong> What ApexScript offers teams that want a review or a guided rollout.</span></li>
-          </ul>
-        </div>
-        <div class="brief__card">
-          <form class="brief__form" id="brief-form" novalidate>
-            <div class="field" data-brief-field>
-              <label for="brief-email">Email address</label>
-              <input type="email" id="brief-email" name="email" autocomplete="email" required aria-describedby="brief-error">
-              <p class="field__err" id="brief-error" hidden></p>
-            </div>
-            <div class="brief__trap" aria-hidden="true">
-              <label for="brief-website">Leave this field empty</label>
-              <input type="text" id="brief-website" name="website" tabindex="-1" autocomplete="off">
-            </div>
-            <div class="brief__updates" hidden>
-              <label><input type="checkbox" id="brief-updates" disabled> Send me updates</label>
-            </div>
-            <p><button type="submit" class="btn btn--primary" data-brief-submit>Email me the brief</button></p>
-            <p class="brief__promise">You get one email with the link. It works for 12 months. If you do not open it, we may send one reminder. Every email has an unsubscribe link. <a href="/privacy#item-brief">Privacy</a></p>
-          </form>
-          <div class="brief__done" id="brief-done" tabindex="-1" hidden>
-            <p class="brief__done-title">Thank you. We will email you the brief.</p>
-            <p class="brief__help" data-brief-help hidden><a href="#" data-brief-help-link>Get help with a rollout</a></p>
-          </div>
-          <p class="brief__status" id="brief-status" role="status" aria-live="polite"></p>
-        </div>
-      </div>
-    </div>
-  </section>
 
 </main>
 <div id="consent" class="consent" role="region" aria-label="Cookie consent" hidden>
@@ -707,6 +717,7 @@
 <!-- BEGIN shared:footer -->
 <footer class="site-footer ftr t-dark">
   <div class="wrap site-footer__inner ftr__in">
+    <a href="/" class="brand ftr__brand" aria-label="ApexYard home" aria-current="page"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
     <nav class="ftr__nav" aria-label="Footer">
       <section data-feature="buildpage gate readiness pricing" aria-labelledby="footer-group-0">
         <h2 id="footer-group-0">Product</h2>
