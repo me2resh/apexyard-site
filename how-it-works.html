@@ -29,7 +29,7 @@
 <meta property="og:url" content="https://apexyard.ai/how-it-works">
 <meta property="og:title" content="A day with ApexYard">
 <meta property="og:description" content="A walkthrough of one realistic day using ApexYard, for an engineering lead. It covers the inbox, code review, a contractor's work, launch preparation and the day's records.">
-<meta property="og:image" content="https://apexyard.ai/og/index.png">
+<meta property="og:image" content="https://apexyard.ai/og/index.png?v=0e59d51c5dfa">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
@@ -37,7 +37,7 @@
 <meta name="twitter:url" content="https://apexyard.ai/how-it-works">
 <meta name="twitter:title" content="A day with ApexYard">
 <meta name="twitter:description" content="A walkthrough of one realistic day using ApexYard, for an engineering lead. It covers the inbox, code review, a contractor's work, launch preparation and the day's records.">
-<meta name="twitter:image" content="https://apexyard.ai/og/index.png">
+<meta name="twitter:image" content="https://apexyard.ai/og/index.png?v=0e59d51c5dfa">
 
 <!-- Structured data: BreadcrumbList -->
 <script type="application/ld+json">
@@ -72,13 +72,18 @@
   "copyrightYear": "2026",
   "copyrightHolder": { "@type": "Person", "name": "me2resh", "url": "https://me2resh.com" },
   "author": { "@type": "Person", "name": "me2resh", "url": "https://me2resh.com" },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ApexYard",
-    "url": "https://apexyard.ai/",
-    "logo": "https://apexyard.ai/favicon.svg"
-  },
+  "publisher": { "@id": "https://apexscript.com/#organization" },
   "license": "https://opensource.org/licenses/MIT"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://apexscript.com/#organization",
+  "name": "ApexScript",
+  "legalName": "ApexScript Ltd",
+  "url": "https://apexscript.com/"
 }
 </script>
 
@@ -634,7 +639,7 @@ main { background: var(--paper); }
 <header class="hdr">
   <div class="hdr__bar">
     <a href="/" class="brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
-    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc">Agent SDLC</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
+    <nav class="nav" id="site-nav" aria-label="Primary"><a data-feature="buildpage" href="/build">Build</a><a data-feature="gate" href="/gate">Gate</a><a data-feature="readiness" href="/readiness">Readiness</a><a data-feature="pricing" href="/pricing">Pricing</a><a href="/agentic-sdlc">Delivery phases</a><a href="/docs">Docs</a><a data-feature="gate" href="/waitlist?src=nav-login" class="nav__login" data-login="https://app.apexyard.ai" data-waitlist="/waitlist?src=nav-login">Log in</a></nav>
     <div class="hdr__keys">
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle hidden>Theme</button></div>
@@ -947,7 +952,7 @@ main { background: var(--paper); }
       <section aria-labelledby="footer-group-2">
         <h2 id="footer-group-2">Learn</h2>
         <ul>
-          <li><a href="/agentic-sdlc">Agent SDLC</a></li>
+          <li><a href="/agentic-sdlc">Delivery phases</a></li>
           <li><a href="/docs">Docs</a></li>
           <li><a href="/docs/quickstart/architecture">Architecture</a></li>
           <li><a href="/skills">Skills</a></li>

@@ -14,13 +14,13 @@ ApexYard gives your agents a team's process. Then it checks every pull request a
 
 <!-- feature-all:gate readiness -->ApexYard has three products: Build, Gate and Readiness.
 <!-- /feature-all:gate readiness -->
-<!-- feature-off:gate readiness --><!-- feature:build -->Build guides your agents with shared rules.<!-- /feature:build -->
+<!-- feature-off:gate readiness --><!-- feature:build --><!-- feature:buildpage -->Build guides your agents with shared rules.<!-- /feature:buildpage --><!-- feature-off:buildpage -->ApexYard guides your agents with shared rules.<!-- /feature-off:buildpage --><!-- /feature:build -->
 <!-- /feature-off:gate readiness -->
 <!-- feature:gate readiness pricing -->Keel is the shared layer under them.<!-- /feature:gate readiness pricing -->
 
 | Name | What it does |
 |------|--------------|
-<!-- feature:build -->| Build | The open-source framework. It guides your agents. |<!-- /feature:build -->
+<!-- feature:build --><!-- feature:buildpage -->| Build | The open-source framework. It guides your agents. |<!-- /feature:buildpage --><!-- feature-off:buildpage -->| ApexYard | The open-source framework. It guides your agents. |<!-- /feature-off:buildpage --><!-- /feature:build -->
 <!-- feature:gate -->| Gate | Checks each pull request against your process. |<!-- /feature:gate -->
 <!-- feature:readiness -->| Readiness | Measures each repository. |<!-- /feature:readiness -->
 <!-- feature:gate readiness pricing -->| Keel | Your team's rules and context, read by every agent. |<!-- /feature:gate readiness pricing -->
@@ -30,13 +30,13 @@ ApexYard gives your agents a team's process. Then it checks every pull request a
 <!-- feature-all:gate readiness -->Keel is your team's rules and context. Build, the Gate and Readiness all work from it. A miss found in review becomes a new rule.
 <!-- /feature-all:gate readiness -->
 <!-- feature-off:gate readiness -->Keel holds your team's rules and context.
-<!-- feature:build -->Build guides your agents with those rules.<!-- /feature:build -->
+<!-- feature:build --><!-- feature:buildpage -->Build guides your agents with those rules.<!-- /feature:buildpage --><!-- feature-off:buildpage -->ApexYard guides your agents with those rules.<!-- /feature-off:buildpage --><!-- /feature:build -->
 <!-- feature:gate -->Gate checks pull requests against them.<!-- /feature:gate -->
 <!-- feature:readiness -->Readiness measures repositories against them.<!-- /feature:readiness -->
 <!-- /feature-off:gate readiness -->
 
 1. **Keel**: Every API endpoint checks who is calling. A rule your team adds to its handbook, marked blocking.
-<!-- feature:build -->2. **Build**: Before an agent writes code, it loads your rules. It writes each new endpoint with an auth check.<!-- /feature:build -->
+<!-- feature:build --><!-- feature:buildpage -->2. **Build**: Before an agent writes code, it loads your rules. It writes each new endpoint with an auth check.<!-- /feature:buildpage --><!-- feature-off:buildpage -->2. **ApexYard**: Before an agent writes code, it loads your rules. It writes each new endpoint with an auth check.<!-- /feature-off:buildpage --><!-- /feature:build -->
 <!-- feature:gate -->3. **Gate**: Rex, the review agent, checks each pull request against the rule. A blocking rule that fails stops the merge.<!-- /feature:gate -->
 <!-- feature:readiness -->4. **Readiness**: The readiness audit fails when a user-facing app has no authentication. On me2resh/ddd-sam-example, the report's top action is: add authentication to all patient appointment APIs.<!-- /feature:readiness -->
 5. **A miss becomes a rule**: When a person finds a miss in review, /codify-rule turns the comment into a draft rule. You approve it before it is saved.
@@ -44,18 +44,18 @@ ApexYard gives your agents a team's process. Then it checks every pull request a
 
 ## Works with
 
-<!-- feature:build -->Build works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.<!-- /feature:build -->
+<!-- feature:build --><!-- feature:buildpage -->Build works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.<!-- /feature:buildpage --><!-- feature-off:buildpage -->ApexYard works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.<!-- /feature-off:buildpage --><!-- /feature:build -->
 
 ---
 
 <!-- feature:build -->
 <!-- feature:buildpage --># Build (https://apexyard.ai/build)<!-- /feature:buildpage -->
 
-<!-- feature:build -->Build is the open-source framework. Your agents plan before they code. Every change is reviewed before it leaves your machine.<!-- /feature:build -->
+<!-- feature:build --><!-- feature:buildpage -->Build is the open-source framework. Your agents plan before they code. Every change is reviewed before it leaves your machine.<!-- /feature:buildpage --><!-- feature-off:buildpage -->ApexYard is the open-source framework. Your agents plan before they code. Every change is reviewed before it leaves your machine.<!-- /feature-off:buildpage --><!-- /feature:build -->
 
-<!-- feature:build -->Build is for founders and engineering leads who want the speed of coding agents and a defined engineering process.<!-- /feature:build -->
+<!-- feature:build --><!-- feature:buildpage -->Build is for founders and engineering leads who want the speed of coding agents and a defined engineering process.<!-- /feature:buildpage --><!-- feature-off:buildpage -->ApexYard is for founders and engineering leads who want the speed of coding agents and a defined engineering process.<!-- /feature-off:buildpage --><!-- /feature:build -->
 
-<!-- feature:build -->## What Build does<!-- /feature:build -->
+<!-- feature:build --><!-- feature:buildpage -->## What Build does<!-- /feature:buildpage --><!-- feature-off:buildpage -->## What ApexYard does<!-- /feature-off:buildpage --><!-- /feature:build -->
 
 - It turns an idea into a spec, a plan and small tickets. A person signs off each step.
 - It adds reviewer roles. Code, security, architecture and QA reviewers each check their own area and state what to fix.
@@ -64,9 +64,9 @@ ApexYard gives your agents a team's process. Then it checks every pull request a
 
 ## Licence and cost
 
-<!-- feature:build -->- Build is open source under the MIT licence.<!-- /feature:build -->
+<!-- feature:build --><!-- feature:buildpage -->- Build is open source under the MIT licence.<!-- /feature:buildpage --><!-- feature-off:buildpage -->- ApexYard is open source under the MIT licence.<!-- /feature-off:buildpage --><!-- /feature:build -->
 - Rules, roles, handbooks and hooks are plain files. You can read them, change them or remove them.
-<!-- feature:build -->- Build needs no account and no dashboard.<!-- /feature:build -->
+<!-- feature:build --><!-- feature:buildpage -->- Build needs no account and no dashboard.<!-- /feature:buildpage --><!-- feature-off:buildpage -->- ApexYard needs no account and no dashboard.<!-- /feature-off:buildpage --><!-- /feature:build -->
 
 ## Install
 
@@ -130,9 +130,13 @@ Any repository your agent can work in. The rules do not depend on the language. 
 
 A review tool reads a pull request after the code exists. ApexYard starts before the code is written. Your agents work from your rules, and a hook blocks a code change that has no ticket. Rex then reviews each pull request against your handbooks. A person you name approves the exact commit before it merges. The tickets, the decision records and the reviews stay in your own repositories and pull requests.
 
+### Who maintains ApexYard, ORBIT and AgDR, and do I need ApexYard to use them?
+
+The me2resh account on GitHub maintains ApexYard, with help from its contributors. It also maintains ORBIT and AgDR, the two open standards of the Agent SDLC family. ApexScript Ltd supports this work. You do not need ApexYard to use ORBIT or AgDR. Each standard has its own open specification, and any tool can use it. You can also use one standard without the other.
+
 ### What is the Agent SDLC?
 
-It is the software life cycle you know, with agents doing the steps and you making the important decisions. Each step keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.
+Agent SDLC is a family of two open standards. ORBIT plans the work, and AgDR records why an agent made a decision. ApexYard uses both standards. In each ApexYard delivery phase, agents do the steps and you make the important decisions. Each phase keeps a checkpoint, and each checkpoint leaves a record you can check: a ticket, a decision record, a review or an approval.
 
 <!-- feature:gate -->## How Build connects to Gate<!-- /feature:gate -->
 
@@ -223,7 +227,7 @@ You get a go or no-go, the gaps in each area and the top actions.
 
 <!-- feature:build --><!-- feature:readiness -->## How Readiness connects to Build<!-- /feature:readiness --><!-- /feature:build -->
 
-<!-- feature:build -->Turn a finding into a rule. Your agents pick up the rule on their next ticket in Build.<!-- /feature:build -->
+<!-- feature:build --><!-- feature:buildpage -->Turn a finding into a rule. Your agents pick up the rule on their next ticket in Build.<!-- /feature:buildpage --><!-- feature-off:buildpage -->Turn a finding into a rule. Your agents pick up the rule on their next ticket in ApexYard.<!-- /feature-off:buildpage --><!-- /feature:build -->
 
 ---
 
@@ -236,7 +240,7 @@ Keel is the name for your team's rules and context. Every agent reads it.
 <!-- feature-all:gate readiness -->The rules that you write one time live in Keel. Build uses them to guide your agents. Gate uses them to check pull requests. Readiness uses them to measure repositories.
 <!-- /feature-all:gate readiness -->
 <!-- feature-off:gate readiness -->The rules that you write one time live in Keel.
-<!-- feature:build -->Build uses them to guide your agents.<!-- /feature:build -->
+<!-- feature:build --><!-- feature:buildpage -->Build uses them to guide your agents.<!-- /feature:buildpage --><!-- feature-off:buildpage -->ApexYard uses them to guide your agents.<!-- /feature-off:buildpage --><!-- /feature:build -->
 <!-- feature:gate -->Gate uses them to check pull requests.<!-- /feature:gate -->
 <!-- feature:readiness -->Readiness uses them to measure repositories.<!-- /feature:readiness -->
 <!-- /feature-off:gate readiness --><!-- /feature:gate readiness pricing -->
@@ -261,7 +265,7 @@ Plan limits are not set yet. We publish them when the plans open. [Planned for 1
 - Claude Code hooks, what ApexYard adds: https://apexyard.ai/docs/roles-and-agents/claude-code-hooks. For developers: the hook events ApexYard uses, what each check blocks, and what ApexYard adds to plain hooks.
 <!-- feature:gate readiness pricing cockpit -->- Architecture: https://apexyard.ai/docs/quickstart/architecture. What runs on your machine, what is hosted, the data flow and the GitHub App permissions.<!-- /feature:gate readiness pricing cockpit --><!-- feature-off:gate --><!-- feature-off:readiness --><!-- feature-off:pricing --><!-- feature-off:cockpit -->- Architecture: https://apexyard.ai/docs/quickstart/architecture. The five layers of the framework, where each part belongs, and how the portfolio model works.<!-- /feature-off:cockpit --><!-- /feature-off:pricing --><!-- /feature-off:readiness --><!-- /feature-off:gate -->
 - Skills: https://apexyard.ai/skills. The slash commands, grouped by outcome.
-- Agent SDLC: https://apexyard.ai/agentic-sdlc. Each phase of the software life cycle (plan, design, build, review, test, deploy, operate), before and after agents do the work. The full page as markdown: https://apexyard.ai/agentic-sdlc.md.
+- ApexYard delivery phases: https://apexyard.ai/agentic-sdlc. Each phase of the software life cycle (plan, design, build, review, test, deploy, operate), before and after agents do the work. The full page as markdown: https://apexyard.ai/agentic-sdlc.md.
 
 ---
 
@@ -321,7 +325,7 @@ Tickets and decision records stay in your repositories and trackers. Reviews sta
 
 Yes. Use AI code review feedback to inform fixes and review discussions. Keep the ticket, plan, independent review and named human approval in the ApexYard process. Using them together makes code feedback part of the recorded process before merge.
 
-[ApexYard home](/) · [Governance process](/docs/quickstart/governance-for-ai-coding-agents) · [Agent SDLC](/agentic-sdlc)
+[ApexYard home](/) · [Governance process](/docs/quickstart/governance-for-ai-coding-agents) · [Delivery phases](/agentic-sdlc)
 
 # ApexYard compared with branch protection and code-owner files alone (https://apexyard.ai/vs-branch-protection)
 
@@ -394,7 +398,7 @@ An agent orchestrator is a system that coordinates agent tasks and handoffs.
 
 Use an agent framework to define agent behaviour and an orchestrator to coordinate tasks and handoffs. Their execution flow can include reviews, records and human checkpoints when you design it that way.
 
-Use ApexYard for the software development process around that work: a ticket first, a plan, independent reviewer agents and a named human approving the exact commit before merge. Read the [Agent SDLC page](/agentic-sdlc) for the life cycle.
+Use ApexYard for the software development process around that work: a ticket first, a plan, independent reviewer agents and a named human approving the exact commit before merge. Read the [ApexYard delivery phases page](/agentic-sdlc) for the life cycle.
 
 ## Using them together
 
@@ -424,13 +428,13 @@ The process keeps the ticket in your tracker, review findings on the pull reques
 
 ## Shared site navigation
 
-Top menu: <!-- feature:buildpage -->[Build](https://apexyard.ai/build) · <!-- /feature:buildpage --><!-- feature:gate -->[Gate](https://apexyard.ai/gate) · <!-- /feature:gate --><!-- feature:readiness -->[Readiness](https://apexyard.ai/readiness) · <!-- /feature:readiness --><!-- feature:pricing -->[Pricing](https://apexyard.ai/pricing) · <!-- /feature:pricing -->[Agent SDLC](https://apexyard.ai/agentic-sdlc) · [Docs](https://apexyard.ai/docs)<!-- feature:gate --> · [Log in](https://apexyard.ai/waitlist?src=nav-login)<!-- /feature:gate -->
+Top menu: <!-- feature:buildpage -->[Build](https://apexyard.ai/build) · <!-- /feature:buildpage --><!-- feature:gate -->[Gate](https://apexyard.ai/gate) · <!-- /feature:gate --><!-- feature:readiness -->[Readiness](https://apexyard.ai/readiness) · <!-- /feature:readiness --><!-- feature:pricing -->[Pricing](https://apexyard.ai/pricing) · <!-- /feature:pricing -->[Delivery phases](https://apexyard.ai/agentic-sdlc) · [Docs](https://apexyard.ai/docs)<!-- feature:gate --> · [Log in](https://apexyard.ai/waitlist?src=nav-login)<!-- /feature:gate -->
 
 Footer:
 <!-- feature:buildpage gate readiness pricing -->
 - Product: <!-- feature:buildpage -->[Build](https://apexyard.ai/build) <!-- /feature:buildpage --><!-- feature:gate -->[Gate](https://apexyard.ai/gate) <!-- /feature:gate --><!-- feature:readiness -->[Readiness](https://apexyard.ai/readiness) <!-- /feature:readiness --><!-- feature:pricing -->[Pricing](https://apexyard.ai/pricing)<!-- /feature:pricing -->
 <!-- /feature:buildpage gate readiness pricing -->
 - How it compares: [AI code review](https://apexyard.ai/vs-ai-code-review) · [Branch protection](https://apexyard.ai/vs-branch-protection) · [Agent frameworks](https://apexyard.ai/vs-agent-frameworks)
-- Learn: [Agent SDLC](https://apexyard.ai/agentic-sdlc) · [Docs](https://apexyard.ai/docs) · [Architecture](https://apexyard.ai/docs/quickstart/architecture) · [Skills](https://apexyard.ai/skills) · [Changelog ↗](https://github.com/me2resh/apexyard/releases)
+- Learn: [Delivery phases](https://apexyard.ai/agentic-sdlc) · [Docs](https://apexyard.ai/docs) · [Architecture](https://apexyard.ai/docs/quickstart/architecture) · [Skills](https://apexyard.ai/skills) · [Changelog ↗](https://github.com/me2resh/apexyard/releases)
 - Open standards: [agentsdlc.ai ↗](https://agentsdlc.ai) · [orbitspec.dev ↗](https://orbitspec.dev) · [agdr.dev ↗](https://agdr.dev)
 - Bottom row: [Creators](https://apexyard.ai/creators) · [GitHub ↗](https://github.com/me2resh/apexyard) · [What ApexScript offers ↗](https://apexscript.com) · [Privacy](https://apexyard.ai/privacy) · [Page list for agents (llms.txt)](https://apexyard.ai/llms.txt)

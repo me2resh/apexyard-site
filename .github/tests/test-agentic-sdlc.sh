@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 #
-# Guard for #218: the Agent SDLC page exists, works as a selector, is
+# Guard for #218: the delivery phases page exists, works as a selector, is
 # linked from the site nav, footer and home page, is listed for search and
 # agents, and names nothing paid. The owner chose on 2 Dec 2026 to make the
-# page visible and indexable.
+# page visible and indexable. #298 renamed it to "ApexYard delivery phases"
+# and keeps the URL. The page links to agentsdlc.ai for the Agent SDLC
+# standards family.
 
 set -uo pipefail
 
@@ -16,10 +18,22 @@ fail_msg() { printf 'FAIL  %s\n' "$1"; fail=1; }
 page="$root/agentic-sdlc.html"
 md="$root/agentic-sdlc.md.gen"
 
-if [ -f "$page" ] && grep -Fq '<h1 id="page-h">The software life cycle with AI agents</h1>' "$page"; then
-  pass "page exists with the H1"
+if [ -f "$page" ] && grep -Fq '<h1 id="page-h">ApexYard delivery phases</h1>' "$page" \
+   && grep -Fq '<title>ApexYard delivery phases with AI coding agents</title>' "$page"; then
+  pass "page exists with the title and the H1"
 else
-  fail_msg "page missing or H1 changed"
+  fail_msg "page missing, or the title or H1 changed"
+fi
+
+# #298: the page does not name itself Agent SDLC. Agent SDLC is the standards
+# family at agentsdlc.ai, and the page links to it.
+if grep -Fq '<a href="https://agentsdlc.ai/" target="_blank" rel="noopener">Agent SDLC standards family' "$page" \
+   && grep -Fq '[Agent SDLC standards family](https://agentsdlc.ai/)' "$md" \
+   && ! grep -Eq '<title>[^<]*Agent SDLC|<h1[^>]*>[^<]*Agent SDLC|"(headline|name)": "[^"]*Agent SDLC|(og|twitter):title" content="[^"]*Agent SDLC|sdlc-(tag|lane__t)">The Agent SDLC' "$page" \
+   && ! grep -Fq 'The Agent SDLC' "$md"; then
+  pass "page links to agentsdlc.ai and does not call itself Agent SDLC"
+else
+  fail_msg "page lacks the agentsdlc.ai link or still calls itself Agent SDLC"
 fi
 
 buttons=$(grep -o '<button type="button" class="sdlc-pick" aria-pressed="' "$page" | wc -l | tr -d ' ')
@@ -40,7 +54,7 @@ for f in "$root"/*.html; do
   grep -q 'id="site-nav"' "$f" || continue
   name=$(basename "$f")
   if grep -q '<nav class="nav" id="site-nav"[^>]*>.*<a href="/agentic-sdlc"' "$f" \
-     && grep -Eq '^[[:space:]]*<li><a href="/agentic-sdlc"( aria-current="page")?>Agent SDLC</a></li>$' "$f"; then
+     && grep -Eq '^[[:space:]]*<li><a href="/agentic-sdlc"( aria-current="page")?>Delivery phases</a></li>$' "$f"; then
     pass "$name links to the page in the nav and the footer"
   else
     fail_msg "$name lacks the nav or footer link"
@@ -110,7 +124,10 @@ blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json
 art = [b for b in blocks if b.get('@type') == 'TechArticle']
 assert art, 'no TechArticle'
 a = art[0]
-assert a['author']['name'] and a['publisher']['name'], 'author or publisher'
+assert a['author']['name'], 'author'
+assert a['publisher'] == {'@id': 'https://apexscript.com/#organization'}, 'publisher'
+org = [b for b in blocks if b.get('@type') == 'Organization']
+assert org and org[0] == {'@context': 'https://schema.org', '@type': 'Organization', '@id': 'https://apexscript.com/#organization', 'name': 'ApexScript', 'legalName': 'ApexScript Ltd', 'url': 'https://apexscript.com/'}, 'organization'
 assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', a['datePublished']) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', a['dateModified'])
 assert a['url'] == 'https://apexyard.ai/agentic-sdlc'
 PY
