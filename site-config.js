@@ -36,13 +36,6 @@ window.APEXYARD_SITE = {
   signinOpen: false,
   waitlistEndpoint: '',
   topBarLink: '',
-  briefEndpoint: '',
+  briefEndpoint: 'https://go.apexyard.ai/v1/signup',
   creatorVideo: { id: '', title: '' }
 };
-/* #314: the brief form shows on staging only, for the owner test sign-up of
-   the brief form go-live. Staging and production share this file, so the
-   production value above stays empty. A later change sets production on
-   launch day, after the owner confirms that the relay is live. */
-if (typeof location !== 'undefined' && location.hostname === 'staging.apexyard.ai') {
-  window.APEXYARD_SITE.briefEndpoint = 'https://go.apexyard.ai/v1/signup';
-}

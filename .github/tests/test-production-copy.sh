@@ -121,13 +121,15 @@ check('privacy.html: Emails to us states what, why, basis, period and rights',
                                      '<dt>How long</dt><dd>12 months after our last contact with you.',
                                      'access, correction or erasure', 'Information Commissioner')))
 check('privacy.html: Emails to us names no link that production lacks', 'Book a call' not in emails_text)
-check('privacy.html: Last updated is 9 December 2026', 'Last updated: 9 December 2026.' in privacy)
+check('privacy.html: Last updated is 13 December 2026', 'Last updated: 13 December 2026.' in privacy)
 check('privacy.html: meta description names no waitlist or brief',
       not re.search(r'<meta[^>]*description[^>]*(?:waitlist|brief)', privacy, re.I))
 check('privacy.html: the Brief request part stays hidden',
       re.search(r'<article\b[^>]*aria-labelledby="item-brief"[^>]*\bdata-brief-item hidden\b', privacy) is not None)
 config = (src / 'site-config.js').read_text()
-check('site-config.js: briefEndpoint is empty', "briefEndpoint: ''" in config)
+check('site-config.js: briefEndpoint is the brief API (#316)', "briefEndpoint: 'https://go.apexyard.ai/v1/signup'," in config)
+check('privacy.html: the Brief request part names the owner alert email (#316)',
+      'ApexScript Ltd gets an email in the company mailbox with your address and the time.' in privacy)
 check('site-config.js: waitlistEndpoint is empty', "waitlistEndpoint: ''" in config)
 
 offer = '<a href="https://apexscript.com" target="_blank" rel="noopener">What ApexScript offers ↗</a>'

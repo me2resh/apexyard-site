@@ -23,9 +23,9 @@ has() { [[ "$(section)" == *"$1"* ]]; }
 assert "brief-form.js exists" test -f "$js"
 assert "the section starts hidden in the HTML" \
   grep -Eq '<section[^>]*id="make-the-case"[^>]*data-brief hidden>' "$page"
-assert "site-config.js has an empty briefEndpoint" \
-  grep -Eq "^[[:space:]]+briefEndpoint: ''," "$root/site-config.js"
-# #314: only staging.apexyard.ai gets the endpoint; every other host gets ''.
+# #316: the brief form is live on every host, with the owner relay on.
+assert "site-config.js sets briefEndpoint to the brief API" \
+  grep -Eq "^[[:space:]]+briefEndpoint: 'https://go.apexyard.ai/v1/signup'," "$root/site-config.js"
 endpoint_for() {
   node -e '
     const vm = require("vm"), fs = require("fs");
@@ -35,10 +35,9 @@ endpoint_for() {
     process.stdout.write(ctx.window.APEXYARD_SITE.briefEndpoint);
   ' "$root/site-config.js" "$1"
 }
-assert "staging.apexyard.ai gets the brief endpoint" \
-  test "$(endpoint_for staging.apexyard.ai)" = "https://go.apexyard.ai/v1/signup"
-for host in apexyard.ai www.apexyard.ai localhost staging.apexyard.ai.example.test none; do
-  assert "$host gets an empty brief endpoint" test -z "$(endpoint_for "$host")"
+for host in apexyard.ai staging.apexyard.ai none; do
+  assert "$host gets the brief endpoint" \
+    test "$(endpoint_for "$host")" = "https://go.apexyard.ai/v1/signup"
 done
 assert "the email field has a visible label" has '<label for="brief-email">Email address</label>'
 assert "the email field is type email, required, autocomplete email" \
@@ -64,7 +63,7 @@ assert "product.js loads brief-form.js only when briefEndpoint is set" loader_is
 
 # --- The header key: "Get the brief" (owner approved 2 Dec 2026) ---
 no_key_in_html() { ! git -C "$root" grep -q -E 'data-brief-key|Get the brief' -- '*.html'; }
-assert "no shipped page has the Get the brief key in its HTML (briefEndpoint is empty)" no_key_in_html
+assert "no shipped page has the Get the brief key in its HTML (brief-form.js adds it)" no_key_in_html
 assert "brief-form.js adds the key with the document icon, hidden from readers" \
   file_has "$js" '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
 assert "brief-form.js gives the key the text Get the brief" file_has "$js" "'<span>Get the brief</span>'"
