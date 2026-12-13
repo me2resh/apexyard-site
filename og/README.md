@@ -4,7 +4,7 @@ Three 1200×630 share-preview PNGs referenced from the `<meta property="og:image
 
 | File | Page it backs | Purpose |
 |------|---------------|---------|
-| `index.png` | `index.html` | Hero banner — product name + tagline + the live component-count footer |
+| `index.png` | `index.html` and every other page | The approved ApexYard card (v2 Ticket logo). It is copied from the owner design files. It has no template, and `render.sh` does not render it. |
 | `architecture.png` | `architecture.html` | What runs where |
 | `skills.png` | `skills.html` | Skills-focused — a sample of slash commands + the skill count |
 

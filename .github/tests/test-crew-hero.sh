@@ -58,7 +58,7 @@ no_old_mark() { ! grep -lE '<text[^>]*>AY</text>' "$root"/*.html; }
 assert "no page header draws the old AY square" no_old_mark
 assert "headers use the new mark and an HTML wordmark" bash -c "for f in '$root'/index.html '$root'/build.html '$root'/gate.html '$root'/pricing.html; do grep -Fq 'class=\"brand__mark\" src=\"/brand/apexyard-mark.svg\"' \$f && grep -Fq '<span class=\"brand__word\">ApexYard</span>' \$f || exit 1; done"
 assert "mark SVGs hold no text" bash -c "! grep -l '<text' '$root'/brand/apexyard-mark*.svg '$root'/favicon.svg"
-assert "favicon.svg uses a 64 x 64 viewBox" grep -Fq 'viewBox="0 0 64 64"' "$root/favicon.svg"
+assert "favicon.svg uses the 16 x 16 small-size viewBox (#304)" grep -Fq 'viewBox="0 0 16 16"' "$root/favicon.svg"
 
 # Hadi, the main thread (#157). Build the old names from parts so this file does not match itself.
 old_names=("Sp""ark" "At""las")
