@@ -25,6 +25,21 @@ assert "the section starts hidden in the HTML" \
   grep -Eq '<section[^>]*id="make-the-case"[^>]*data-brief hidden>' "$page"
 assert "site-config.js has an empty briefEndpoint" \
   grep -Eq "^[[:space:]]+briefEndpoint: ''," "$root/site-config.js"
+# #314: only staging.apexyard.ai gets the endpoint; every other host gets ''.
+endpoint_for() {
+  node -e '
+    const vm = require("vm"), fs = require("fs");
+    const ctx = { window: {} };
+    if (process.argv[2] !== "none") ctx.location = { hostname: process.argv[2] };
+    vm.runInNewContext(fs.readFileSync(process.argv[1], "utf8"), ctx);
+    process.stdout.write(ctx.window.APEXYARD_SITE.briefEndpoint);
+  ' "$root/site-config.js" "$1"
+}
+assert "staging.apexyard.ai gets the brief endpoint" \
+  test "$(endpoint_for staging.apexyard.ai)" = "https://go.apexyard.ai/v1/signup"
+for host in apexyard.ai www.apexyard.ai localhost staging.apexyard.ai.example.test none; do
+  assert "$host gets an empty brief endpoint" test -z "$(endpoint_for "$host")"
+done
 assert "the email field has a visible label" has '<label for="brief-email">Email address</label>'
 assert "the email field is type email, required, autocomplete email" \
   has 'type="email" id="brief-email" name="email" autocomplete="email" required'
