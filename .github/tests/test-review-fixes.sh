@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # #216: site fixes from the 2 Dec 2026 review.
-# The hero story replays on return to view and on a tab click, and never plays with reduced motion.
+# The hero picture and the card each replay on return to view (#305), the card replays on a tab click, and nothing plays with reduced motion.
 # Star on GitHub shows a live count or no count. The top-bar switch and the creator video stay off.
 # The blocked-merge story uses plain words. Text wrapping and the footer legal lines.
 set -uo pipefail
@@ -47,20 +47,28 @@ function el(attrs) {
 function heroWorld(reduce) {
   const hero = el({ 'data-run': 'clean' });
   hero.classList.add('is-playing');
+  // Since #302 the card wrapper has display: contents. It has no box, so it never intersects.
+  // Only its example panels (.gc-run) have a box on screen (#305).
   const card = el({});
   const runs = [el({ 'data-run': 'clean' }), el({ 'data-run': 'blocked' })];
   runs[0].classList.add('is-active');
   const tabs = [el({ 'data-run': 'clean', 'aria-pressed': 'true' }), el({ 'data-run': 'blocked', 'aria-pressed': 'false' })];
   card.querySelectorAll = s => (s === '.gc-run' ? runs : s === '.gc-tab' ? tabs : []);
   const art = el({});
+  const lastLight = el({});
+  const otherLight = el({});
+  art.querySelector = s => (s === '.hero-crew__floor i:nth-child(5)' ? lastLight : null);
   hero.querySelector = s => (s === '.gate-card' ? card : s === '.hero-crew__art' ? art : null);
   const observers = [];
   function IntersectionObserver(cb, opts) { this.cb = cb; this.opts = opts; this.targets = []; observers.push(this); }
   IntersectionObserver.prototype.observe = function (t) { this.targets.push(t); };
   IntersectionObserver.prototype.disconnect = function () { this.targets = []; };
-  const plays = { n: 0 };
-  const realAdd = hero.classList.add;
-  hero.classList.add = c => { if (c === 'is-playing' && !hero.classList.has('gc-hold')) plays.n++; realAdd(c); };
+  // Count the plays of each scene: an is-playing add while the scene is not held.
+  const plays = { card: 0, art: 0, hero: 0 };
+  [['card', card], ['art', art], ['hero', hero]].forEach(([k, node]) => {
+    const realAdd = node.classList.add;
+    node.classList.add = c => { if (c === 'is-playing' && !node.classList.has('gc-hold')) plays[k]++; realAdd(c); };
+  });
   const window = { IntersectionObserver, matchMedia: q => ({ matches: reduce && q.indexOf('reduce') >= 0 }) };
   const document = { getElementById: id => (id === 'hero' ? hero : null) };
   vm.runInNewContext(read('crew-hero.js'), { window, document, IntersectionObserver });
@@ -68,54 +76,90 @@ function heroWorld(reduce) {
   const start = observers.find(o => o.opts.rootMargin);
   const leave = observers.find(o => !o.opts.rootMargin);
   const e = (target, on) => ({ target, isIntersecting: on, intersectionRatio: on ? 0.5 : 0 });
-  const view = (inView, artInView) => {
-    if (artInView === undefined) artInView = inView;
-    leave && leave.cb([e(card, inView), e(art, artInView)]);
-    start && start.cb([e(card, inView)]);
+  // The card wrapper never intersects. The active panel intersects when the card is on screen.
+  const cardView = on => {
+    leave && leave.cb([e(card, false), e(runs[0], on), e(runs[1], false)]);
+    start && start.cb([e(card, false), e(runs[0], on), e(runs[1], false)]);
   };
-  return { hero, tabs, runs, plays, start, leave, view, observers, card, art };
+  const artView = on => {
+    leave && leave.cb([e(art, on)]);
+    start && start.cb([e(art, on)]);
+  };
+  return { hero, tabs, runs, plays, start, leave, cardView, artView, observers, card, art, lastLight, otherLight };
 }
 
 {
   const w = heroWorld(false);
   assert(w.start && w.leave, 'two observers');
-  assert(w.hero.classList.has('gc-hold'), 'holds before the card is in view');
-  w.view(true);
-  assert.strictEqual(w.plays.n, 1, 'plays once in view');
-  assert(!w.hero.classList.has('gc-hold'), 'runs once in view');
-  // A partial exit (ratio above 0) does not replay.
-  w.leave.cb([{ target: w.card, isIntersecting: true, intersectionRatio: 0.1 }]);
-  w.start.cb([{ target: w.card, isIntersecting: true, intersectionRatio: 0.1 }]);
-  assert.strictEqual(w.plays.n, 1, 'no replay while part of the card is on screen');
-  // Below 900 px: the card is off screen but the picture is still on screen. No rewind.
-  w.view(false, true);
-  assert(!w.hero.classList.has('gc-hold'), 'no rewind while the picture is on screen');
-  w.view(true);
-  assert.strictEqual(w.plays.n, 1, 'no replay when only the card left');
-  // Fully out, then back.
-  w.view(false);
-  assert(w.hero.classList.has('gc-hold'), 'rewinds and holds while out of view');
-  assert.strictEqual(w.plays.n, 1, 'does not play out of view');
-  w.view(true);
-  assert.strictEqual(w.plays.n, 2, 'replays after the card left the viewport completely and came back');
-  console.log('PASS  Replay on return to view');
+  assert(!w.hero.classList.has('is-playing'), 'the scenes carry the play class, not the whole hero');
+  assert(w.card.classList.has('gc-hold') && w.art.classList.has('gc-hold'), 'both scenes hold before they are in view');
+  assert(w.art.classList.has('has-finale'), 'the picture has the finale');
+  assert(w.start.targets.includes(w.runs[0]), 'the script watches the card panels, which have a box');
 
+  // The picture is on screen at the top of the page: it plays on its own. The card waits.
+  w.artView(true);
+  assert.strictEqual(w.plays.art, 1, 'the picture plays when it is in view');
+  assert(!w.art.classList.has('gc-hold'), 'the picture runs');
+  assert(w.card.classList.has('gc-hold'), 'the card still waits below the fold');
+
+  // The finale starts when the last floor light ends, and not on another animation.
+  w.art.fire('animationend', { target: w.otherLight });
+  assert(!w.art.classList.has('is-finale'), 'no finale on another light');
+  w.art.fire('animationend', { target: w.lastLight });
+  assert(w.art.classList.has('is-finale'), 'Hadi joins when the last floor light ends');
+  console.log('PASS  The picture plays on its own and Hadi joins late');
+
+  // The card wrapper never intersects (display: contents). Its panel does, so the card plays.
+  w.cardView(true);
+  assert.strictEqual(w.plays.card, 1, 'the card plays once its panel is in view');
+  assert(!w.card.classList.has('gc-hold'), 'the card runs once in view');
+  // A partial exit (ratio above 0) does not replay.
+  w.leave.cb([{ target: w.runs[0], isIntersecting: true, intersectionRatio: 0.1 }]);
+  w.start.cb([{ target: w.runs[0], isIntersecting: true, intersectionRatio: 0.1 }]);
+  assert.strictEqual(w.plays.card, 1, 'no replay while part of the card is on screen');
+  // The picture leaves the viewport completely: only the picture rewinds.
+  w.artView(false);
+  assert(w.art.classList.has('gc-hold') && !w.art.classList.has('is-finale'), 'the picture rewinds and holds while out of view');
+  assert(!w.card.classList.has('gc-hold'), 'the card does not rewind while it is on screen');
+  // The card leaves completely, then comes back.
+  w.cardView(false);
+  assert(w.card.classList.has('gc-hold'), 'the card rewinds and holds while out of view');
+  assert.strictEqual(w.plays.card, 1, 'the card does not play out of view');
+  w.cardView(true);
+  assert.strictEqual(w.plays.card, 2, 'the card replays after it left the viewport completely and came back');
+  w.artView(true);
+  assert.strictEqual(w.plays.art, 2, 'the picture replays when it comes back');
+  console.log('PASS  Each scene replays on return to view');
+
+  // A tab click plays the card, and the picture too while it is on screen.
   w.tabs[1].fire('click');
-  assert.strictEqual(w.plays.n, 3, 'tab click plays');
+  assert.strictEqual(w.plays.card, 3, 'tab click plays the card');
+  assert.strictEqual(w.plays.art, 3, 'tab click plays the picture while it is on screen');
   assert.strictEqual(w.hero.getAttribute('data-run'), 'blocked');
+  assert.strictEqual(w.card.getAttribute('data-run'), 'blocked');
+  assert.strictEqual(w.art.getAttribute('data-run'), 'blocked');
   assert(w.runs[1].classList.has('is-active') && !w.runs[0].classList.has('is-active'));
   assert.strictEqual(w.tabs[1].getAttribute('aria-pressed'), 'true');
   w.tabs[1].fire('click');
-  assert.strictEqual(w.plays.n, 4, 'a click on the selected tab restarts it');
+  assert.strictEqual(w.plays.card, 4, 'a click on the selected tab restarts the card');
+  // With the picture off screen, a new example rewinds it, so it plays the new example on return.
+  w.artView(false);
+  w.tabs[0].fire('click');
+  assert.strictEqual(w.plays.card, 5, 'the other tab plays the card');
+  assert(w.art.classList.has('gc-hold'), 'the picture waits off screen with the new example');
+  w.artView(true);
+  assert.strictEqual(w.plays.art, 4, 'the picture plays the new example when it comes back');
+  assert.strictEqual(w.plays.hero, 0, 'the whole hero never plays as one story');
   console.log('PASS  Replay on tab click');
 }
 {
   const w = heroWorld(true);
   assert.strictEqual(w.observers.length, 0, 'no observer with reduced motion');
-  assert(!w.hero.classList.has('gc-hold'), 'no hold with reduced motion');
-  assert(!w.hero.classList.has('has-finale'), 'no finale with reduced motion');
+  assert(w.hero.classList.has('is-playing'), 'the hero keeps its finished state');
+  assert(!w.card.classList.has('gc-hold') && !w.art.classList.has('gc-hold'), 'no hold with reduced motion');
+  assert(!w.art.classList.has('has-finale') && !w.hero.classList.has('has-finale'), 'no finale with reduced motion');
   w.tabs[1].fire('click');
-  assert.strictEqual(w.plays.n, 0, 'a tab click switches the example and plays nothing');
+  assert.strictEqual(w.plays.card + w.plays.art, 0, 'a tab click switches the example and plays nothing');
   assert.strictEqual(w.hero.getAttribute('data-run'), 'blocked');
   console.log('PASS  Reduced motion shows the finished state and plays nothing');
 }

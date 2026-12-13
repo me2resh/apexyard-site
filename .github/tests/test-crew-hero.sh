@@ -192,7 +192,7 @@ controls_real() {
 }
 assert "every aria-controls value names a real panel" controls_real
 assert "the script opens evidence with aria-expanded and closes it on Escape" bash -c "grep -Fq 'aria-expanded' '$js' && grep -Fq \"'Escape'\" '$js' && grep -Fq 'btn.focus()' '$js'"
-assert "the script switches examples through data-run and plays the selected one" bash -c "grep -Fq \"hero.setAttribute('data-run'\" '$js' && sed -n '/function show(name)/,/^  }/p' '$js' | grep -Fq 'play();'"
+assert "the script switches examples through data-run and plays the selected one" bash -c "grep -Fq \"hero.setAttribute('data-run'\" '$js' && sed -n '/function show(name)/,/^  }/p' '$js' | grep -Fq 'play(cardScene);'"
 assert "the row evidence has a visible focus ring" grep -Fq '.gc-more:focus-visible::after { outline: 3px solid var(--focus)' "$css"
 assert "evidence links stay above the row's click area" bash -c "sed -n '/^\.gc-fact {/p' '$css' | grep -Fq 'z-index: 2'"
 
@@ -238,8 +238,8 @@ new_tab_hint() {
 }
 assert "every link in the gate card tells screen readers it opens in a new tab" new_tab_hint
 
-# The finale (#190): Hadi rolls in from the right when the story's last element ends.
-assert "the finale starts on the animationend of the last story element, not a timer" bash -c "grep -q \"addEventListener('animationend'\" '$root/crew-hero.js' && grep -q \"'gc-merged'\" '$root/crew-hero.js' && ! grep -Eq 'setTimeout|setInterval' '$root/crew-hero.js'"
+# The finale (#190, #305): Hadi rolls in from the right when the picture's last floor light ends.
+assert "the finale starts on the animationend of the picture's last floor light, not a timer" bash -c "grep -q \"addEventListener('animationend'\" '$root/crew-hero.js' && grep -Fq \"'.hero-crew__floor i:nth-child(5)'\" '$root/crew-hero.js' && ! grep -Eq 'setTimeout|setInterval' '$root/crew-hero.js'"
 assert "the finale is skipped when the visitor prefers reduced motion" grep -q "prefers-reduced-motion: reduce" "$root/crew-hero.js"
 assert "the finale animates only transform and opacity" bash -c "! sed -n '/@keyframes gc-finale-roll/,/^}/p;/@keyframes gc-finale-glow/p' '$root/site.css' | grep -Eq '(left|right|top|bottom|width|height|margin|filter):'"
 assert "the finale never loops and leaves no finale-done state" bash -c "! grep -q 'finale-done' '$root/crew-hero.js' && ! grep -Eq 'infinite' <(sed -n '/THE FINALE (#190)/,/The story waits until/p' '$root/site.css')"
