@@ -125,8 +125,8 @@ export ROLES SKILLS HOOKS
 echo "Rendering cards via headless Chromium ..."
 node render.js
 
-echo "Optimising with pngquant (--quality=70-90) ..."
-for f in index architecture skills; do
+echo "Optimising the rendered cards with pngquant (--quality=70-90) ..."
+for f in architecture skills; do
   pngquant --quality=70-90 --force --strip --output "${f}.png" "${f}.png" \
     || echo "  (pngquant skipped ${f}.png — already below quality floor)"
 done
