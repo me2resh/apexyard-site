@@ -35,7 +35,7 @@
   .wrap{max-width:780px;margin:0 auto;padding:0 24px 110px}
   header{padding:56px 0 34px;border-bottom:1px solid var(--border);margin-bottom:8px}
   .lockup{display:flex;align-items:center;gap:14px}
-  .mark{width:50px;height:50px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-weight:700;color:#fff;font-size:21px;letter-spacing:-.04em}
+  .mark{width:50px;height:50px;display:block;flex:none}
   .wm{font-family:Archivo,sans-serif;font-weight:700;font-size:25px;letter-spacing:-.02em}
   .kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;margin-top:18px}
   h1{font-family:Archivo,sans-serif;font-weight:800;font-size:38px;letter-spacing:-.025em;margin:24px 0 10px;line-height:1.12}
@@ -68,7 +68,7 @@
   .step h3{margin-top:18px}
   .step h3 .s{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;align-items:center;justify-content:center;margin-left:-37px;margin-right:11px;vertical-align:1px}
   footer{margin-top:60px;padding-top:26px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
-  .mark.xs{width:28px;height:28px;font-size:12px}
+  .mark.xs{width:28px;height:28px}
   .hero-crew__tag{display:inline-block;padding:0 .4em;border:2px dashed currentColor;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 </style>
 </head>
@@ -76,7 +76,7 @@
 <div class="wrap">
 
   <header>
-    <div class="lockup"><div class="mark">AY</div><div class="wm">ApexYard</div></div>
+    <div class="lockup"><img class="mark" src="/brand/apexyard-mark.svg" alt=""><div class="wm">ApexYard</div></div>
     <div class="kicker">Founder Onboarding · building an AWS portal</div>
     <h1>An AI engineering org that follows process.</h1>
     <p class="lede">You're about to stand up a real software-engineering <b>organisation</b> — product, architecture, engineering, security, design — except the team is AI, running under a strict, automated SDLC that keeps the work production-grade. You give direction in plain English; ApexYard turns it into specs, decisions, tickets, reviewed code, and shipped software. It's not "an AI that writes code" — it's an AI org that <em>follows process</em>.</p>
@@ -310,7 +310,7 @@ gh repo create … --private   → the portal's own private repo + register it
   <p>Have a great build. — The ApexYard team</p>
 
   <footer>
-    <div class="lockup"><div class="mark xs">AY</div><div style="font-family:Archivo;font-weight:700;font-size:14px;color:var(--ink)">ApexYard</div></div>
+    <div class="lockup"><img class="mark xs" src="/brand/apexyard-mark.svg" alt=""><div style="font-family:Archivo;font-weight:700;font-size:14px;color:var(--ink)">ApexYard</div></div>
     <div>Founder Onboarding</div>
     <div>ApexScript Ltd.<span data-owner-fact="company-number" hidden> Company number: <span data-owner-value></span>.</span> <a href="/privacy">Privacy</a></div>
     <nav aria-label="Open standards">
