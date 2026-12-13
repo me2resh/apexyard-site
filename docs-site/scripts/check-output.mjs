@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXCLUDED_PREFIXES, DENY_TERMS, DENY_ALLOW } from '../content-map.mjs';
+import { overviewProblems } from './skills-overview-check.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = process.env.DOCS_DIST || path.join(ROOT, 'dist');
@@ -74,9 +75,7 @@ for (const s of nav.sections) {
     const file = path.join(DIST, 'reference/skills/overview.html');
     if (fs.existsSync(file)) {
       const html = fs.readFileSync(file, 'utf8');
-      for (const p of rest) {
-        if (!html.includes(`href="/docs/${p.slug}"`)) fail(`skills: the overview does not link ${p.slug}.`);
-      }
+      for (const problem of overviewProblems(html, rest.map((p) => p.slug))) fail(`skills: ${problem}`);
       const badge = html.match(/<span class="large[^"]*">Skills<\/span>\s*<span class="[^"]*sl-count[^"]*">\s*(\d+)\s*</);
       if (!badge || Number(badge[1]) !== rest.length) fail(`skills: the sidebar badge shows ${badge?.[1]}, expected ${rest.length}.`);
       if (!/<span class="large[^"]*">Skills<\/span>[\s\S]*?<\/summary>(?:(?!<li)[\s\S])*?<li[^>]*>\s*<a href="\/docs\/reference\/skills\/overview"/.test(html)) fail('skills: "All skills" is not the first sidebar item of the Skills group.');
