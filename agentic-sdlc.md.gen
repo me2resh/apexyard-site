@@ -1,4 +1,4 @@
-# ApexYard delivery phases
+# The Agent SDLC in ApexYard
 
 > Summary: the phases of software do not change when agents write the code. The phases are plan, design, build, review, test, deploy and operate. What changes is who does each step, how fast it happens, and how each <!-- feature-all:gate -->gate<!-- /feature-all:gate --><!-- feature-off:gate -->checkpoint<!-- /feature-off:gate --> works. ApexYard uses ORBIT and AgDR. These are the two open standards of the [Agent SDLC standards family](https://agentsdlc.ai/).
 

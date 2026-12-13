@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 #
-# Guard for #218: the delivery phases page exists, works as a selector, is
+# Guard for #218: the Agent SDLC page exists, works as a selector, is
 # linked from the site nav, footer and home page, is listed for search and
 # agents, and names nothing paid. The owner chose on 2 Dec 2026 to make the
-# page visible and indexable. #298 renamed it to "ApexYard delivery phases"
+# page visible and indexable. #311 names it "The Agent SDLC in ApexYard"
 # and keeps the URL. The page links to agentsdlc.ai for the Agent SDLC
 # standards family.
 
@@ -18,22 +18,31 @@ fail_msg() { printf 'FAIL  %s\n' "$1"; fail=1; }
 page="$root/agentic-sdlc.html"
 md="$root/agentic-sdlc.md.gen"
 
-if [ -f "$page" ] && grep -Fq '<h1 id="page-h">ApexYard delivery phases</h1>' "$page" \
-   && grep -Fq '<title>ApexYard delivery phases with AI coding agents</title>' "$page"; then
+if [ -f "$page" ] && grep -Fq '<h1 id="page-h">The Agent SDLC in ApexYard</h1>' "$page" \
+   && grep -Fq '<title>The Agent SDLC in ApexYard</title>' "$page"; then
   pass "page exists with the title and the H1"
 else
   fail_msg "page missing, or the title or H1 changed"
 fi
 
-# #298: the page does not name itself Agent SDLC. Agent SDLC is the standards
-# family at agentsdlc.ai, and the page links to it.
+# #311: the page is named "The Agent SDLC in ApexYard" in the title, h1,
+# social titles and JSON-LD, and the lead links once to agentsdlc.ai.
+lead=$(grep -F 'class="sdlc-lead"' "$page")
 if grep -Fq '<a href="https://agentsdlc.ai/" target="_blank" rel="noopener">Agent SDLC standards family' "$page" \
+   && [ "$(printf '%s' "$lead" | grep -o 'agentsdlc.ai' | wc -l | tr -d ' ')" = 1 ] \
+   && printf '%s' "$lead" | grep -Fq 'ORBIT and AgDR' \
    && grep -Fq '[Agent SDLC standards family](https://agentsdlc.ai/)' "$md" \
-   && ! grep -Eq '<title>[^<]*Agent SDLC|<h1[^>]*>[^<]*Agent SDLC|"(headline|name)": "[^"]*Agent SDLC|(og|twitter):title" content="[^"]*Agent SDLC|sdlc-(tag|lane__t)">The Agent SDLC' "$page" \
-   && ! grep -Fq 'The Agent SDLC' "$md"; then
-  pass "page links to agentsdlc.ai and does not call itself Agent SDLC"
+   && grep -Fq '<meta property="og:title" content="The Agent SDLC in ApexYard">' "$page" \
+   && grep -Fq '<meta name="twitter:title" content="The Agent SDLC in ApexYard">' "$page" \
+   && grep -Fq '"headline": "The Agent SDLC in ApexYard"' "$page" \
+   && grep -Fq '"name": "The Agent SDLC in ApexYard", "item"' "$page" \
+   && grep -Fq '<span class="sdlc-pill">apexyard / agent sdlc</span>' "$page" \
+   && head -1 "$md" | grep -Fxq '# The Agent SDLC in ApexYard' \
+   && ! grep -qiE 'delivery phases([<]|[^ ]| with)' "$root"/*.html \
+   && ! grep -rqi 'Delivery phases' "$root"/*.md.gen "$root"/llms.txt "$root"/llms-full.txt "$root"/docs-site/src/components/SiteNav.astro; then
+  pass "page uses the Agent SDLC name and links once to agentsdlc.ai in the lead"
 else
-  fail_msg "page lacks the agentsdlc.ai link or still calls itself Agent SDLC"
+  fail_msg "page lacks the Agent SDLC name or the single agentsdlc.ai lead link"
 fi
 
 buttons=$(grep -o '<button type="button" class="sdlc-pick" aria-pressed="' "$page" | wc -l | tr -d ' ')
@@ -54,7 +63,7 @@ for f in "$root"/*.html; do
   grep -q 'id="site-nav"' "$f" || continue
   name=$(basename "$f")
   if grep -q '<nav class="nav" id="site-nav"[^>]*>.*<a href="/agentic-sdlc"' "$f" \
-     && grep -Eq '^[[:space:]]*<li><a href="/agentic-sdlc"( aria-current="page")?>Delivery phases</a></li>$' "$f"; then
+     && grep -Eq '^[[:space:]]*<li><a href="/agentic-sdlc"( aria-current="page")?>Agent SDLC</a></li>$' "$f"; then
     pass "$name links to the page in the nav and the footer"
   else
     fail_msg "$name lacks the nav or footer link"
