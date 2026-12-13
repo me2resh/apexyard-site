@@ -64,6 +64,28 @@ for (const s of nav.sections) {
   }
 }
 
+// #307: the skills group opens with an "All skills" page that lists every skill page.
+{
+  const skills = nav.sections.flatMap((s) => s.groups).find((g) => g.id === 'skills');
+  if (skills) {
+    const [first, ...rest] = skills.pages;
+    if (!first || first.slug !== 'reference/skills/overview' || !first.overview) fail('skills: the first page of the skills group is not reference/skills/overview.');
+    if (rest.some((p) => p.overview)) fail('skills: only the first skills page may be an overview.');
+    const file = path.join(DIST, 'reference/skills/overview.html');
+    if (fs.existsSync(file)) {
+      const html = fs.readFileSync(file, 'utf8');
+      for (const p of rest) {
+        if (!html.includes(`href="/docs/${p.slug}"`)) fail(`skills: the overview does not link ${p.slug}.`);
+      }
+      const badge = html.match(/<span class="large[^"]*">Skills<\/span>\s*<span class="[^"]*sl-count[^"]*">\s*(\d+)\s*</);
+      if (!badge || Number(badge[1]) !== rest.length) fail(`skills: the sidebar badge shows ${badge?.[1]}, expected ${rest.length}.`);
+      if (!/<span class="large[^"]*">Skills<\/span>[\s\S]*?<\/summary>(?:(?!<li)[\s\S])*?<li[^>]*>\s*<a href="\/docs\/reference\/skills\/overview"/.test(html)) fail('skills: "All skills" is not the first sidebar item of the Skills group.');
+    }
+    const row = home.match(/<li class="ay-row"[^>]*id="skills"[\s\S]*?<a href="([^"]+)"/);
+    if (!row || row[1] !== '/docs/reference/skills/overview') fail(`skills: the docs home Skills row links ${row?.[1]}, expected /docs/reference/skills/overview.`);
+  }
+}
+
 // ------------------------------------------------------------ 2. links
 
 // Expressive Code keeps the raw code in a data-code attribute for its copy

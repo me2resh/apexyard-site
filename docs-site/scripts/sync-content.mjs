@@ -391,6 +391,20 @@ function generateSkills() {
     });
 }
 
+// #307: one page that lists every skill page, with the description from its front matter.
+function skillsOverview(pages) {
+  const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+  const rows = pages.map((p) => `| [\`${p.title}\`](${BASE}/${p.slug}) | ${cell(p.description)} |`);
+  return {
+    slug: 'reference/skills/overview',
+    title: 'All skills',
+    description: `Each of the ${pages.length} skills, with what it does. Each name opens the skill's own page.`,
+    overview: true,
+    sources: ['.claude/skills/'],
+    body: [`ApexYard has ${pages.length} skills. Each one is a slash command that you run in Claude Code.`, '', '| Skill | What it does |', '| --- | --- |', ...rows].join('\n'),
+  };
+}
+
 function generateRules() {
   const dir = path.join(CACHE, '.claude', 'rules');
   return fs
@@ -644,6 +658,14 @@ function main() {
         p.group = group;
         kept.push(p);
       }
+      // #307: the skills group gets an "All skills" page first. It lists each kept
+      // skill page, so a skill that the private-term filter removes is not listed.
+      if (group.generate === 'skills' && kept.length) {
+        const ov = skillsOverview(kept);
+        const reason = denyReason(`${ov.title}\n${ov.description}\n${ov.body}`, ov.slug);
+        if (reason) exclusions.pages.push({ slug: ov.slug, title: ov.title, sources: ov.sources, reason });
+        else kept.unshift(Object.assign(ov, { section, group }));
+      }
       all.push(...kept);
       navSection.groups.push({
         id: group.id,
@@ -651,7 +673,7 @@ function main() {
         icon: group.icon,
         summary: group.summary,
         collapsed: !!group.collapsed,
-        pages: kept.map((p) => ({ slug: p.slug, title: p.title, description: p.description, coming: !!p.coming, sources: p.sources })),
+        pages: kept.map((p) => ({ slug: p.slug, title: p.title, description: p.description, coming: !!p.coming, overview: !!p.overview, sources: p.sources })),
       });
     }
     navSection.count = navSection.groups.reduce((n, g) => n + g.pages.length, 0);
