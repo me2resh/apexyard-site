@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXCLUDED_PREFIXES, DENY_TERMS, DENY_ALLOW } from '../content-map.mjs';
+import { overviewProblems } from './skills-overview-check.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = process.env.DOCS_DIST || path.join(ROOT, 'dist');
@@ -61,6 +62,26 @@ for (const s of nav.sections) {
   for (const g of s.groups) {
     const row = home.match(new RegExp(`<li class="ay-row"[^>]*id="${g.id}"[\\s\\S]*?<p class="ay-row__count"[^>]*>([^<]*)</p>`));
     if (!row || row[1].trim() !== plural(g.pages.length)) fail(`counts: home shows "${row?.[1]}" for group ${g.id}, expected "${plural(g.pages.length)}".`);
+  }
+}
+
+// #307: the skills group opens with an "All skills" page that lists every skill page.
+{
+  const skills = nav.sections.flatMap((s) => s.groups).find((g) => g.id === 'skills');
+  if (skills) {
+    const [first, ...rest] = skills.pages;
+    if (!first || first.slug !== 'reference/skills/overview' || !first.overview) fail('skills: the first page of the skills group is not reference/skills/overview.');
+    if (rest.some((p) => p.overview)) fail('skills: only the first skills page may be an overview.');
+    const file = path.join(DIST, 'reference/skills/overview.html');
+    if (fs.existsSync(file)) {
+      const html = fs.readFileSync(file, 'utf8');
+      for (const problem of overviewProblems(html, rest.map((p) => p.slug))) fail(`skills: ${problem}`);
+      const badge = html.match(/<span class="large[^"]*">Skills<\/span>\s*<span class="[^"]*sl-count[^"]*">\s*(\d+)\s*</);
+      if (!badge || Number(badge[1]) !== rest.length) fail(`skills: the sidebar badge shows ${badge?.[1]}, expected ${rest.length}.`);
+      if (!/<span class="large[^"]*">Skills<\/span>[\s\S]*?<\/summary>(?:(?!<li)[\s\S])*?<li[^>]*>\s*<a href="\/docs\/reference\/skills\/overview"/.test(html)) fail('skills: "All skills" is not the first sidebar item of the Skills group.');
+    }
+    const row = home.match(/<li class="ay-row"[^>]*id="skills"[\s\S]*?<a href="([^"]+)"/);
+    if (!row || row[1] !== '/docs/reference/skills/overview') fail(`skills: the docs home Skills row links ${row?.[1]}, expected /docs/reference/skills/overview.`);
   }
 }
 

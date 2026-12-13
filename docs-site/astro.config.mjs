@@ -33,7 +33,8 @@ const sidebar = nav.sections.map((section) => ({
     return {
       label: group.title,
       collapsed: group.collapsed,
-      badge: { text: String(group.pages.length), class: 'sl-count' },
+      // #307: an overview page ("All skills") is not counted. The badge counts the items.
+      badge: { text: String(group.pages.filter((page) => !page.overview).length), class: 'sl-count' },
       items,
     };
   }),
