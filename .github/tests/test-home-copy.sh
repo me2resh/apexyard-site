@@ -180,11 +180,11 @@ if has '<a href="https://apexscript.com" target="_blank" rel="noopener">What Ape
 else
   bad "the footer ApexScript link changed"
 fi
-no_agent_sdlc_link() { ! grep -Eq '<a [^>]*href="/agentic-sdlc"[^>]*>[^<]*Agent SDLC' "$home"; }
-if no_agent_sdlc_link && has '<a href="/agentic-sdlc">Delivery phases</a>'; then
-  ok "links to /agentic-sdlc say Delivery phases, never Agent SDLC"
+if has '<a href="/agentic-sdlc">Agent SDLC</a>' && ! has 'Delivery phases</a>' \
+   && has '<a href="/agentic-sdlc">See each phase of the Agent SDLC in ApexYard, and how each phase changes when agents do the work.</a>'; then
+  ok "links to /agentic-sdlc use the Agent SDLC name"
 else
-  bad "a link to /agentic-sdlc says Agent SDLC"
+  bad "a link to /agentic-sdlc lost the Agent SDLC name"
 fi
 
 # Negative self-tests: a lost sentence and a new sentence must both fail.
