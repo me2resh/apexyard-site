@@ -594,11 +594,13 @@ const learn = [
       },
     ],
   },
+  // #319: the roles and the coding tools are two groups. The page slugs keep
+  // the old roles-and-agents/ prefix, so the URLs do not change.
   {
-    id: 'roles-and-agents',
-    title: 'Roles and agents',
-    icon: 'puzzle',
-    summary: 'The roles that activate on triggers, the reviewer agents, and the coding tools you can use.',
+    id: 'roles-and-reviewers',
+    title: 'Roles and reviewers',
+    icon: 'star',
+    summary: 'The roles that start on triggers, and the reviewer agents.',
     pages: [
       {
         slug: 'roles-and-agents/roles',
@@ -615,6 +617,14 @@ const learn = [
           { source: 'workflows/code-review.md', sections: ['Approval Requirements'] },
         ],
       },
+    ],
+  },
+  {
+    id: 'coding-tools',
+    title: 'Coding tools',
+    icon: 'puzzle',
+    summary: 'The setup for each coding tool, and what each tool enforces.',
+    pages: [
       {
         slug: 'roles-and-agents/agent-tools',
         title: 'Agent tools',
@@ -1160,7 +1170,7 @@ const reference = [
     id: 'roles',
     title: 'Roles',
     icon: 'star',
-    summary: 'Each role file: identity, limits, interfaces and handoffs.',
+    summary: 'Each role: what it does, when it starts and what it hands over.',
     generate: 'roles',
     collapsed: true,
   },
