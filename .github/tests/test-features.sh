@@ -51,6 +51,7 @@ assert re.search(r'<section class="gate-card"', index), 'hero animation must car
 assert 'data-run="clean"' in index and 'data-run="blocked"' in index
 # #202: the moving line alternates sides with a matching join in every state,
 # and the first section keeps the side the source page gives it.
+# A page with a straight rail (#302) keeps every section on the left, no join.
 section = re.compile(r'<section\b(?=[^>]*\bclass="[^"]*\bsec\b[^"]*")(?=[^>]*\bdata-side="([lr])")[^>]*>(\s*<div class="(join(?: join--rl)?)")?')
 source_root = Path(sys.argv[3])
 for page in root.glob('*.html'):
@@ -58,6 +59,13 @@ for page in root.glob('*.html'):
     if not found: continue
     original = list(section.finditer((source_root/page.name).read_text()))
     assert found[0][1] == original[0][1], (page.name, 'first side changed')
+    # #302: a page with data-rail="straight" (the home page) has one straight
+    # rail on the left. Every section sits on the left and has no join, so the
+    # line holds whichever sections the flags or the hidden attribute remove.
+    if 'data-rail="straight"' in page.read_text():
+        for m in found:
+            assert m[1] == 'l' and not m[3], (page.name, 'straight rail: a section is on the right or has a join')
+        continue
     # #221: a section that ships with the hidden attribute (the brief form
     # while briefEndpoint is empty) is not on the page a visitor sees. The
     # chain must hold with it shown (all sections) and with it left out.

@@ -1,0 +1,78 @@
+version: 1
+feature: checkout
+project: sample-shop
+title: Sample checkout journey
+description: Six-page checkout flow for an invented shop with a sign-in branch and a declined card.
+generated_at: 2026-12-16T00:00:00Z
+generated_by: /journey
+
+personas: []
+
+pages:
+  - id: cart
+    title: Cart
+    description: The shopper checks the items in the cart.
+    contents:
+      - List of cart items with amount and quantity
+      - Subtotal
+      - Checkout button
+    success_state: The shopper clicks Checkout with at least one item in the cart.
+    error_state: An empty cart disables the Checkout button.
+  - id: sign-in
+    title: Sign in
+    description: A shopper without a session signs in or continues as a guest.
+    contents:
+      - Email and password form
+      - Continue as guest link
+  - id: delivery
+    title: Delivery
+    description: The shopper enters or picks a delivery address.
+    contents:
+      - Saved addresses
+      - New address form
+  - id: payment
+    title: Payment
+    description: The shopper enters card details and places the order.
+    contents:
+      - Order summary
+      - Card details form
+      - Place order button
+    success_state: The payment provider accepts the charge.
+    error_state: The payment provider declines the charge.
+  - id: payment-failed
+    title: Payment failed
+    description: The payment provider declined the card.
+    contents:
+      - Decline message
+      - Try again link to the payment page
+  - id: confirmation
+    title: Confirmation
+    description: The order is placed. The shopper sees the order number.
+    contents:
+      - Order number
+      - Delivery date
+
+transitions:
+  - from: cart
+    to: sign-in
+    trigger: no session
+  - from: cart
+    to: delivery
+    trigger: has session
+  - from: sign-in
+    to: payment
+    trigger: guest checkout
+  - from: delivery
+    to: payment
+    trigger: picks address
+  - from: payment
+    to: confirmation
+    trigger: payment accepted
+  - from: payment
+    to: payment-failed
+    trigger: card declined
+
+entry: cart
+
+notes: |
+  Invented sample for the docs. It is not a real shop.

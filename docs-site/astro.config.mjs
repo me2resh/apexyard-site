@@ -33,7 +33,8 @@ const sidebar = nav.sections.map((section) => ({
     return {
       label: group.title,
       collapsed: group.collapsed,
-      badge: { text: String(group.pages.length), class: 'sl-count' },
+      // #307: an overview page ("All skills") is not counted. The badge counts the items.
+      badge: { text: String(group.pages.filter((page) => !page.overview).length), class: 'sl-count' },
       items,
     };
   }),
@@ -73,12 +74,14 @@ export default defineConfig({
       },
       head: [
         { tag: 'script', attrs: { src: '/copy-for-ai.js', defer: true } },
+        // #318: click to zoom for the diagram images. The plain link is the fallback.
+        { tag: 'script', attrs: { src: '/docs/diagram-zoom.js', defer: true } },
         { tag: 'meta', attrs: { name: 'theme-color', content: '#0D1B2A' } },
         // #238: Starlight writes og:title and twitter:card but no image. Use the site card.
-        { tag: 'meta', attrs: { property: 'og:image', content: 'https://apexyard.ai/og/index.png' } },
+        { tag: 'meta', attrs: { property: 'og:image', content: 'https://apexyard.ai/og/index.png?v=6c1e29d7b86b' } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
-        { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://apexyard.ai/og/index.png' } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: 'https://apexyard.ai/og/index.png?v=6c1e29d7b86b' } },
       ],
       expressiveCode: {
         themes: ['github-dark-default', 'github-light-default'],

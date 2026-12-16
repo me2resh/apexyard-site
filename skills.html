@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://apexyard.ai/skills">
 <meta property="og:site_name" content="ApexYard">
-<meta property="og:image" content="https://apexyard.ai/og/skills.png">
+<meta property="og:image" content="https://apexyard.ai/og/skills.png?v=2ae508193976">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
@@ -35,7 +35,7 @@
 <meta name="twitter:url" content="https://apexyard.ai/skills">
 <meta name="twitter:title" content="Skills: 76 active slash commands | ApexYard">
 <meta name="twitter:description" content="All 76 active slash commands: what each one does and how to invoke it.">
-<meta name="twitter:image" content="https://apexyard.ai/og/skills.png">
+<meta name="twitter:image" content="https://apexyard.ai/og/skills.png?v=2ae508193976">
 
 <!-- Structured data: BreadcrumbList -->
 <script type="application/ld+json">
@@ -71,13 +71,18 @@
   "copyrightYear": "2026",
   "copyrightHolder": { "@type": "Person", "name": "me2resh", "url": "https://me2resh.com" },
   "author": { "@type": "Person", "name": "me2resh", "url": "https://me2resh.com" },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ApexYard",
-    "url": "https://apexyard.ai/",
-    "logo": "https://apexyard.ai/favicon.svg"
-  },
+  "publisher": { "@id": "https://apexscript.com/#organization" },
   "license": "https://opensource.org/licenses/MIT"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://apexscript.com/#organization",
+  "name": "ApexScript",
+  "legalName": "ApexScript Ltd",
+  "url": "https://apexscript.com/"
 }
 </script>
 <style>
@@ -545,6 +550,7 @@ main {
 <!-- end: gtag -->
 <script>document.documentElement.classList.add("js")</script>
 <script src="/site.js" defer></script>
+<script>(function(){var t='light';try{if(localStorage.getItem('ay-theme')==='dark')t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
@@ -1270,6 +1276,7 @@ main {
 <!-- BEGIN shared:footer -->
 <footer class="site-footer ftr t-dark">
   <div class="wrap site-footer__inner ftr__in">
+    <a href="/" class="brand ftr__brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
     <nav class="ftr__nav" aria-label="Footer">
       <section data-feature="buildpage gate readiness pricing" aria-labelledby="footer-group-0">
         <h2 id="footer-group-0">Product</h2>

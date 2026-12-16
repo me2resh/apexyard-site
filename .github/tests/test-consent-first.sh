@@ -88,7 +88,7 @@ while IFS= read -r f; do
   assert "$rel: no public font host" no_font_host "$f"
   assert "$rel: no static Google tag script" no_static_tag "$f"
 done < <(find "$pub/site" -name '*.html' -type f)
-assert "the scan covers the apexdock pages" grep -q apexdock <<<"$(find "$pub/site" -name '*.html')"
+assert "the published tree holds no apexdock pages (#299)" bash -c "! grep -q apexdock <<<\"\$(find \"\$1\" -name '*.html')\"" _ "$pub/site"
 assert "the scan covers more than the top-level pages" test "$pages" -gt 7
 
 # #268: index.html sends its events through track() in product.js. The

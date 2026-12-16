@@ -3,7 +3,9 @@
 # Guard for #218: the Agent SDLC page exists, works as a selector, is
 # linked from the site nav, footer and home page, is listed for search and
 # agents, and names nothing paid. The owner chose on 2 Dec 2026 to make the
-# page visible and indexable.
+# page visible and indexable. #311 names it "The Agent SDLC in ApexYard"
+# and keeps the URL. The page links to agentsdlc.ai for the Agent SDLC
+# standards family.
 
 set -uo pipefail
 
@@ -16,10 +18,31 @@ fail_msg() { printf 'FAIL  %s\n' "$1"; fail=1; }
 page="$root/agentic-sdlc.html"
 md="$root/agentic-sdlc.md.gen"
 
-if [ -f "$page" ] && grep -Fq '<h1 id="page-h">The software life cycle with AI agents</h1>' "$page"; then
-  pass "page exists with the H1"
+if [ -f "$page" ] && grep -Fq '<h1 id="page-h">The Agent SDLC in ApexYard</h1>' "$page" \
+   && grep -Fq '<title>The Agent SDLC in ApexYard</title>' "$page"; then
+  pass "page exists with the title and the H1"
 else
-  fail_msg "page missing or H1 changed"
+  fail_msg "page missing, or the title or H1 changed"
+fi
+
+# #311: the page is named "The Agent SDLC in ApexYard" in the title, h1,
+# social titles and JSON-LD, and the lead links once to agentsdlc.ai.
+lead=$(grep -F 'class="sdlc-lead"' "$page")
+if grep -Fq '<a href="https://agentsdlc.ai/" target="_blank" rel="noopener">Agent SDLC standards family' "$page" \
+   && [ "$(printf '%s' "$lead" | grep -o 'agentsdlc.ai' | wc -l | tr -d ' ')" = 1 ] \
+   && printf '%s' "$lead" | grep -Fq 'ORBIT and AgDR' \
+   && grep -Fq '[Agent SDLC standards family](https://agentsdlc.ai/)' "$md" \
+   && grep -Fq '<meta property="og:title" content="The Agent SDLC in ApexYard">' "$page" \
+   && grep -Fq '<meta name="twitter:title" content="The Agent SDLC in ApexYard">' "$page" \
+   && grep -Fq '"headline": "The Agent SDLC in ApexYard"' "$page" \
+   && grep -Fq '"name": "The Agent SDLC in ApexYard", "item"' "$page" \
+   && grep -Fq '<span class="sdlc-pill">apexyard / agent sdlc</span>' "$page" \
+   && head -1 "$md" | grep -Fxq '# The Agent SDLC in ApexYard' \
+   && ! grep -qiE 'delivery phases([<]|[^ ]| with)' "$root"/*.html \
+   && ! grep -rqi 'Delivery phases' "$root"/*.md.gen "$root"/llms.txt "$root"/llms-full.txt "$root"/docs-site/src/components/SiteNav.astro; then
+  pass "page uses the Agent SDLC name and links once to agentsdlc.ai in the lead"
+else
+  fail_msg "page lacks the Agent SDLC name or the single agentsdlc.ai lead link"
 fi
 
 buttons=$(grep -o '<button type="button" class="sdlc-pick" aria-pressed="' "$page" | wc -l | tr -d ' ')
@@ -110,7 +133,10 @@ blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json
 art = [b for b in blocks if b.get('@type') == 'TechArticle']
 assert art, 'no TechArticle'
 a = art[0]
-assert a['author']['name'] and a['publisher']['name'], 'author or publisher'
+assert a['author']['name'], 'author'
+assert a['publisher'] == {'@id': 'https://apexscript.com/#organization'}, 'publisher'
+org = [b for b in blocks if b.get('@type') == 'Organization']
+assert org and org[0] == {'@context': 'https://schema.org', '@type': 'Organization', '@id': 'https://apexscript.com/#organization', 'name': 'ApexScript', 'legalName': 'ApexScript Ltd', 'url': 'https://apexscript.com/'}, 'organization'
 assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', a['datePublished']) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', a['dateModified'])
 assert a['url'] == 'https://apexyard.ai/agentic-sdlc'
 PY

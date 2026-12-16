@@ -22,14 +22,14 @@
 <meta property="og:url" content="https://apexyard.ai/cockpit">
 <!-- feature-all:build --><meta property="og:title" content="Cockpit preview: the desktop app for Build | ApexYard"><!-- /feature-all:build -->
 <!-- feature-all:build --><meta property="og:description" content="Cockpit is a preview of the desktop app for ApexYard Build. See what works today, the known limits and how to get it."><!-- /feature-all:build -->
-<meta property="og:image" content="https://apexyard.ai/og/index.png">
+<meta property="og:image" content="https://apexyard.ai/og/index.png?v=6c1e29d7b86b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://apexyard.ai/cockpit">
 <!-- feature-all:build --><meta name="twitter:title" content="Cockpit preview: the desktop app for Build | ApexYard"><!-- /feature-all:build -->
 <!-- feature-all:build --><meta name="twitter:description" content="Cockpit is a preview of the desktop app for ApexYard Build. See what works today, the known limits and how to get it."><!-- /feature-all:build -->
-<meta name="twitter:image" content="https://apexyard.ai/og/index.png">
+<meta name="twitter:image" content="https://apexyard.ai/og/index.png?v=6c1e29d7b86b">
 <!-- feature-all:build --><script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,10 +38,20 @@
   "applicationCategory": "DeveloperApplication",
   "url": "https://apexyard.ai/cockpit",
   "description": "Cockpit is a preview of the desktop app for ApexYard Build. See what works today, the known limits and how to get it.",
-  "publisher": { "@type": "Organization", "name": "ApexScript Ltd", "url": "https://apexyard.ai/" }
+  "publisher": { "@id": "https://apexscript.com/#organization" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://apexscript.com/#organization",
+  "name": "ApexScript",
+  "legalName": "ApexScript Ltd",
+  "url": "https://apexscript.com/"
 }
 </script><!-- /feature-all:build -->
-<script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>(function(){var t='light';try{if(localStorage.getItem('ay-theme')==='dark')t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
 <link rel="stylesheet" href="/product.css">
 <link rel="stylesheet" href="/site.css">
 
@@ -170,6 +180,7 @@
 <!-- BEGIN shared:footer -->
 <footer class="site-footer ftr t-dark">
   <div class="wrap site-footer__inner ftr__in">
+    <a href="/" class="brand ftr__brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
     <nav class="ftr__nav" aria-label="Footer">
       <section data-feature="buildpage gate readiness pricing" aria-labelledby="footer-group-0">
         <h2 id="footer-group-0">Product</h2>

@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://apexyard.ai/apexdock">
 <meta property="og:title" content="ApexDock — Install &amp; Usage Guide">
 <meta property="og:description" content="ApexDock keeps apps, scripts, dev servers and bookmarks one click away, each with a live console and a history of every run.">
-<meta property="og:image" content="https://apexyard.ai/og/index.png">
+<meta property="og:image" content="https://apexyard.ai/og/index.png?v=6c1e29d7b86b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <style>
@@ -36,8 +36,7 @@
   /* header */
   header{padding:56px 0 36px;border-bottom:1px solid var(--border);margin-bottom:44px}
   .lockup{display:flex;align-items:center;gap:14px}
-  .mark{width:52px;height:52px;background:var(--accent);display:flex;align-items:center;justify-content:center;
-        font-family:'IBM Plex Mono',monospace;font-weight:700;color:#fff;font-size:22px;letter-spacing:-.04em}
+  .mark{width:52px;height:52px;display:block;flex:none}
   .wm{font-family:Archivo,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em}
   h1{font-family:Archivo,sans-serif;font-weight:800;font-size:40px;letter-spacing:-.025em;margin:26px 0 8px;line-height:1.1}
   .kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);text-transform:uppercase;
@@ -58,7 +57,7 @@
   /* download */
   .dl{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--border);
       border-radius:16px;padding:22px 24px;margin-top:18px;box-shadow:0 1px 3px rgba(20,24,31,.04)}
-  .dl .mark{width:46px;height:46px;font-size:19px;flex:none}
+  .dl .mark{width:46px;height:46px}
   .dl-meta{flex:1;min-width:0}
   .dl-meta strong{font-family:Archivo;font-weight:700;font-size:16px}
   .dl-meta span{display:block;font-size:13px;color:var(--muted);font-family:'IBM Plex Mono',monospace}
@@ -91,7 +90,7 @@
   .feat .d{color:var(--muted);font-size:15px}
   footer{margin-top:64px;padding-top:28px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;
          display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
-  .mark.xs{width:30px;height:30px;font-size:13px}
+  .mark.xs{width:30px;height:30px}
   .hero-crew__tag{display:inline-block;padding:0 .4em;border:2px dashed currentColor;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 </style>
 </head>
@@ -99,7 +98,7 @@
 <div class="wrap">
 
   <header>
-    <div class="lockup"><div class="mark">AY</div><div class="wm">ApexDock</div></div>
+    <div class="lockup"><img class="mark" src="/brand/apexyard-mark.svg" alt=""><div class="wm">ApexDock</div></div>
     <div class="kicker">Install &amp; Usage Guide · v0.8.0 · macOS</div>
     <h1>Your one-click launch pad for macOS.</h1>
     <p class="lede">ApexDock keeps everything you launch a single click away — apps, shell scripts, dev servers,
@@ -111,7 +110,7 @@
     <h2><span class="n">01</span>Download</h2>
     <p>ApexDock is a native macOS app. Grab the latest build:</p>
     <div class="dl">
-      <div class="mark">AY</div>
+      <img class="mark" src="/brand/apexyard-mark.svg" alt="">
       <div class="dl-meta">
         <strong>ApexDock 0.8.0</strong>
         <span>macOS · Apple Silicon &amp; Intel · 4.5&nbsp;MB · .dmg</span>
@@ -207,7 +206,7 @@
   </section>
 
   <footer>
-    <div class="lockup"><div class="mark xs">AY</div><div style="font-family:Archivo;font-weight:700;font-size:15px;color:var(--ink)">ApexDock</div></div>
+    <div class="lockup"><img class="mark xs" src="/brand/apexyard-mark.svg" alt=""><div style="font-family:Archivo;font-weight:700;font-size:15px;color:var(--ink)">ApexDock</div></div>
     <div>Part of ApexYard · v0.8.0</div>
     <div>ApexScript Ltd.<span data-owner-fact="company-number" hidden> Company number: <span data-owner-value></span>.</span> <a href="/privacy">Privacy</a></div>
     <nav aria-label="Open standards">

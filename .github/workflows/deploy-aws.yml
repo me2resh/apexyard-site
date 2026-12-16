@@ -231,6 +231,7 @@ jobs:
             --exclude "og/node_modules/*" \
             --exclude "docs/*" \
             --exclude "docs.html" \
+            --exclude "apexdock/*" \
             --exclude "og/templates/*" \
             --exclude "og/render*" \
             --exclude "og/package*.json" \

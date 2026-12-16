@@ -553,3 +553,130 @@ site-search button[data-open-modal]:hover {
 .ay-footer__legal a, .ay-footer__legal a:visited { color: var(--ay-link); text-decoration: underline; text-underline-offset: .2em; }
 .ay-footer__legal a:hover { color: var(--ay-text); }
 .ay-nw { white-space: nowrap; }
+
+/* ------------------------------------------------------------ #318 previews */
+
+/* A document preview: a filled sample of a file that a skill writes. The
+   headings in it are paragraphs (.doc-h), so they stay out of the table of
+   contents and add no anchors. */
+.doc-preview {
+  margin-block: 1.5rem 0.75rem;
+  border: 1px solid var(--ay-rule);
+  border-radius: 14px;
+  background: var(--ay-surface);
+  box-shadow: var(--ay-shadow);
+  overflow: hidden;
+}
+.sl-markdown-content .doc-preview p.doc-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.625rem;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--ay-rule);
+  background: var(--ay-tint-note);
+  font-size: 0.8125rem;
+  color: var(--ay-text-muted);
+}
+.doc-tag {
+  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sl-markdown-content .doc-path code {
+  padding: 0;
+  background: none;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+.doc-body {
+  padding: 1rem 1.25rem 1.25rem;
+  font-size: 0.9375rem;
+}
+.sl-markdown-content .doc-body > :first-child { margin-top: 0; }
+.sl-markdown-content .doc-body .doc-h {
+  margin-top: 1.25rem;
+  font-family: var(--ay-font-display);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ay-text);
+}
+.sl-markdown-content .doc-body > .doc-h:first-child { margin-top: 0; }
+.sl-markdown-content .doc-body .doc-h1 { font-size: 1.375rem; }
+.sl-markdown-content .doc-body .doc-h2 { font-size: 1.125rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--ay-rule); }
+.sl-markdown-content .doc-body .doc-h3 { font-size: 1rem; }
+.sl-markdown-content .doc-body .doc-h4 { font-size: 0.9375rem; }
+.doc-link {
+  color: var(--ay-link);
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+.doc-diagram img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--ay-rule);
+  border-radius: 10px;
+}
+.doc-sec + .doc-sec { margin-top: 0.75rem; }
+.sl-markdown-content .doc-preview p.doc-note {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--ay-rule);
+  font-size: 0.8125rem;
+  color: var(--ay-text-muted);
+}
+
+/* ------------------------------------------------------------ #318 zoom */
+
+figure.diagram a[href$=".svg"],
+.doc-diagram a[href$=".svg"] { cursor: zoom-in; }
+
+.dz-dialog {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0;
+  padding: 3.5rem 1.5rem 1.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--ay-text);
+}
+.dz-dialog::backdrop { background: rgba(12, 18, 26, 0.92); }
+.dz-stage {
+  height: 100%;
+  overflow: auto;
+  display: flex;
+}
+/* margin: auto centres the image and still lets a tall image scroll. */
+.dz-image {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: var(--ay-shadow);
+}
+.dz-close {
+  position: fixed;
+  top: 0.75rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--ay-rule);
+  border-radius: 999px;
+  background: var(--ay-surface);
+  color: var(--ay-text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.dz-close:focus-visible { outline: 3px solid var(--ay-focus); outline-offset: 2px; }
+html.dz-open { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .dz-dialog[open] { animation: dz-in 160ms ease-out; }
+  @keyframes dz-in { from { opacity: 0; } to { opacity: 1; } }
+}

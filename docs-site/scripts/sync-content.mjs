@@ -18,7 +18,9 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import GithubSlugger from 'github-slugger';
-import { SOURCE, SECTIONS, EXCLUDED_PREFIXES, DENY_TERMS, DENY_ALLOW, SITE_PATHS, RULE_TITLES, FEATURE_NAMES } from '../content-map.mjs';
+import { SOURCE, SECTIONS, EXCLUDED_PREFIXES, DENY_TERMS, DENY_ALLOW, SITE_PATHS, RULE_TITLES, FEATURE_NAMES, FIGURES } from '../content-map.mjs';
+import { applyFigures } from './figures.mjs';
+import { withPreviews } from './previews.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(ROOT, '.cache', `apexyard-${SOURCE.tag}`);
@@ -391,6 +393,20 @@ function generateSkills() {
     });
 }
 
+// #307: one page that lists every skill page, with the description from its front matter.
+function skillsOverview(pages) {
+  const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+  const rows = pages.map((p) => `| [\`${p.title}\`](${BASE}/${p.slug}) | ${cell(p.description)} |`);
+  return {
+    slug: 'reference/skills/overview',
+    title: 'All skills',
+    description: `Each of the ${pages.length} skills, with what it does. Each name opens the skill's own page.`,
+    overview: true,
+    sources: ['.claude/skills/'],
+    body: [`ApexYard has ${pages.length} skills. Each one is a slash command that you run in Claude Code.`, '', '| Skill | What it does |', '| --- | --- |', ...rows].join('\n'),
+  };
+}
+
 function generateRules() {
   const dir = path.join(CACHE, '.claude', 'rules');
   return fs
@@ -617,6 +633,7 @@ function main() {
   const removedSlugs = [];
   const removedGroups = [];
   const nav = { source: SOURCE, sections: [] };
+  const figured = new Set();
   for (const section of SECTIONS) {
     const navSection = { id: section.id, title: section.title, summary: section.summary, groups: [] };
     for (const group of section.groups) {
@@ -633,6 +650,17 @@ function main() {
       else if (group.generate === 'changelog') pages = generateChangelog(group);
       else pages = group.pages.filter(pageOn).map((p) => (p.generate === 'hook-index' ? hookIndex(p) : mapPage(p)));
 
+      // #318: put the diagram images on their pages. A missing target fails the sync.
+      for (const p of pages) {
+        if (!FIGURES[p.slug]) continue;
+        try {
+          p.body = applyFigures(p.body, p.slug, RENDERED[p.slug], BASE);
+        } catch (e) {
+          fail(e.message);
+        }
+        figured.add(p.slug);
+      }
+
       const kept = [];
       for (const p of pages) {
         const reason = denyReason(`${p.title}\n${p.description}\n${p.body}`, p.slug);
@@ -644,6 +672,14 @@ function main() {
         p.group = group;
         kept.push(p);
       }
+      // #307: the skills group gets an "All skills" page first. It lists each kept
+      // skill page, so a skill that the private-term filter removes is not listed.
+      if (group.generate === 'skills' && kept.length) {
+        const ov = skillsOverview(kept);
+        const reason = denyReason(`${ov.title}\n${ov.description}\n${ov.body}`, ov.slug);
+        if (reason) exclusions.pages.push({ slug: ov.slug, title: ov.title, sources: ov.sources, reason });
+        else kept.unshift(Object.assign(ov, { section, group }));
+      }
       all.push(...kept);
       navSection.groups.push({
         id: group.id,
@@ -651,13 +687,21 @@ function main() {
         icon: group.icon,
         summary: group.summary,
         collapsed: !!group.collapsed,
-        pages: kept.map((p) => ({ slug: p.slug, title: p.title, description: p.description, coming: !!p.coming, sources: p.sources })),
+        pages: kept.map((p) => ({ slug: p.slug, title: p.title, description: p.description, coming: !!p.coming, overview: !!p.overview, sources: p.sources })),
       });
     }
     navSection.count = navSection.groups.reduce((n, g) => n + g.pages.length, 0);
     nav.sections.push(navSection);
   }
   nav.total = nav.sections.reduce((n, s) => n + s.count, 0);
+
+  // #318: each FIGURES slug must name a page. With every feature on (the
+  // default build and the docs check), a missing page fails the sync.
+  for (const slug of Object.keys(FIGURES)) {
+    if (figured.has(slug)) continue;
+    if ('SITE_FEATURES' in process.env) console.log(`  figure skipped: ${slug} is not built with these features`);
+    else fail(`FIGURES names ${slug}, but no page has that slug. Update FIGURES in content-map.mjs.`);
+  }
 
   const bySource = buildLinkIndex(all);
   for (const p of all) rewriteLinks(p, bySource);
@@ -696,6 +740,14 @@ function main() {
   console.log(`  excluded pages: ${exclusions.pages.length}, changelog items removed: ${exclusions.changelogItems}`);
   // Log only the count and the path of the private list, never its terms.
   console.log(PRIVATE_TERMS.length ? `  private term list: ${PRIVATE_TERMS.length} terms from ${process.env.DOCS_PRIVATE_TERMS}` : '  private term list: not set (generic terms only)');
+}
+
+// #318: render the document previews first. The markdown processor is async.
+let RENDERED = {};
+try {
+  RENDERED = Object.fromEntries(await Promise.all(Object.entries(FIGURES).map(async ([slug, figs]) => [slug, await withPreviews(figs, BASE)])));
+} catch (e) {
+  fail(e.message);
 }
 
 main();

@@ -22,14 +22,14 @@
 <meta property="og:url" content="https://apexyard.ai/readiness">
 <meta property="og:title" content="Readiness: know what is safe to ship | ApexYard">
 <meta property="og:description" content="ApexYard Readiness audits a repository area by area and gives a go or no-go, the gaps and the top actions.">
-<meta property="og:image" content="https://apexyard.ai/og/index.png">
+<meta property="og:image" content="https://apexyard.ai/og/index.png?v=6c1e29d7b86b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://apexyard.ai/readiness">
 <meta name="twitter:title" content="Readiness: know what is safe to ship | ApexYard">
 <meta name="twitter:description" content="ApexYard Readiness audits a repository area by area and gives a go or no-go, the gaps and the top actions.">
-<meta name="twitter:image" content="https://apexyard.ai/og/index.png">
+<meta name="twitter:image" content="https://apexyard.ai/og/index.png?v=6c1e29d7b86b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,10 +39,20 @@
   "operatingSystem": "Web",
   "url": "https://apexyard.ai/readiness",
   "description": "ApexYard Readiness audits a repository area by area and gives a go or no-go, the gaps and the top actions.",
-  "publisher": { "@type": "Organization", "name": "ApexScript Ltd", "url": "https://apexyard.ai/" }
+  "publisher": { "@id": "https://apexscript.com/#organization" }
 }
 </script>
-<script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://apexscript.com/#organization",
+  "name": "ApexScript",
+  "legalName": "ApexScript Ltd",
+  "url": "https://apexscript.com/"
+}
+</script>
+<script>(function(){var t='light';try{if(localStorage.getItem('ay-theme')==='dark')t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
 <link rel="stylesheet" href="/product.css">
 <link rel="stylesheet" href="/site.css">
 
@@ -306,6 +316,7 @@
 <!-- BEGIN shared:footer -->
 <footer class="site-footer ftr t-dark">
   <div class="wrap site-footer__inner ftr__in">
+    <a href="/" class="brand ftr__brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
     <nav class="ftr__nav" aria-label="Footer">
       <section data-feature="buildpage gate readiness pricing" aria-labelledby="footer-group-0">
         <h2 id="footer-group-0">Product</h2>
