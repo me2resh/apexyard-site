@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1100 560" width="1100" height="560" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" role="img" aria-label="The infrastructure CI pipeline shape. Four checks run first. Change detection finds the changed stacks. Plan runs per stack on each branch. Apply runs per stack on main only.">
+  <title>The infrastructure CI pipeline shape. Four checks run first. Change detection finds the changed stacks. Plan runs per stack on each branch. Apply runs per stack on main only.</title>
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14181F"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3D4554"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2F6DF6"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B4232C"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#11804C"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2C4E70"/>
+    </marker>
+    <style>
+      /* Dark-mode adaptation: swap paper, card and zone fills, ink text and
+         line colours. Accent hues keep their identity, lifted for contrast.
+         Two ways in, like the page tokens: the OS setting (the media block,
+         skipped when the toggle pinned light) and the toggle pinning dark
+         (data-theme on the root element). Same swaps apply to both themes.
+         Keep them in sync. No angle brackets anywhere in this block: inside inline SVG the
+         style text is parsed as markup, not raw text, and a stray tag here
+         silently empties the whole sheet. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) [fill="#F7F9FC"] { fill: #121A30; }
+        :root:not([data-theme="light"]) [fill="#FFFFFF"] { fill: #1B2540; }
+        :root:not([data-theme="light"]) [fill="#EEF2F8"] { fill: #1E2A44; }
+        :root:not([data-theme="light"]) [fill="#E0E8F0"] { fill: #2A3A50; }
+        :root:not([data-theme="light"]) [fill="#DDE9DD"] { fill: #2A4A3A; }
+        :root:not([data-theme="light"]) [fill="#E8E0EA"] { fill: #3A2D45; }
+        :root:not([data-theme="light"]) [fill="#F9E8E8"] { fill: #3A2026; }
+        :root:not([data-theme="light"]) [fill="#14181F"] { fill: #F7F9FC; }
+        :root:not([data-theme="light"]) [fill="#3D4554"] { fill: #C3CCDB; }
+        :root:not([data-theme="light"]) [fill="#5B6472"] { fill: #A3AEC0; }
+        :root:not([data-theme="light"]) [fill="#1E3A5F"] { fill: #9DBBE0; }
+        :root:not([data-theme="light"]) [fill="#2D6A4F"] { fill: #86D3A4; }
+        :root:not([data-theme="light"]) [fill="#5B3E70"] { fill: #CDB0E3; }
+        :root:not([data-theme="light"]) [fill="#2F6DF6"] { fill: #7DA6FF; }
+        :root:not([data-theme="light"]) [fill="#B4232C"] { fill: #F48A90; }
+        :root:not([data-theme="light"]) [fill="#11804C"] { fill: #46D68E; }
+        :root:not([data-theme="light"]) [fill="#2C4E70"] { fill: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#14181F"] { stroke: #C3CCDB; }
+        :root:not([data-theme="light"]) [stroke="#3D4554"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#5B6472"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#2C4E70"] { stroke: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#2D6A4F"] { stroke: #7DC79A; }
+        :root:not([data-theme="light"]) [stroke="#5B3E70"] { stroke: #B795D0; }
+        :root:not([data-theme="light"]) [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+        :root:not([data-theme="light"]) [stroke="#B4232C"] { stroke: #F0767D; }
+        :root:not([data-theme="light"]) [stroke="#11804C"] { stroke: #3FCF86; }
+        :root:not([data-theme="light"]) [stroke="#C9D3DF"] { stroke: #3A4862; }
+      }
+      :root[data-theme="dark"] [fill="#F7F9FC"] { fill: #121A30; }
+      :root[data-theme="dark"] [fill="#FFFFFF"] { fill: #1B2540; }
+      :root[data-theme="dark"] [fill="#EEF2F8"] { fill: #1E2A44; }
+      :root[data-theme="dark"] [fill="#E0E8F0"] { fill: #2A3A50; }
+      :root[data-theme="dark"] [fill="#DDE9DD"] { fill: #2A4A3A; }
+      :root[data-theme="dark"] [fill="#E8E0EA"] { fill: #3A2D45; }
+      :root[data-theme="dark"] [fill="#F9E8E8"] { fill: #3A2026; }
+      :root[data-theme="dark"] [fill="#14181F"] { fill: #F7F9FC; }
+      :root[data-theme="dark"] [fill="#3D4554"] { fill: #C3CCDB; }
+      :root[data-theme="dark"] [fill="#5B6472"] { fill: #A3AEC0; }
+      :root[data-theme="dark"] [fill="#1E3A5F"] { fill: #9DBBE0; }
+      :root[data-theme="dark"] [fill="#2D6A4F"] { fill: #86D3A4; }
+      :root[data-theme="dark"] [fill="#5B3E70"] { fill: #CDB0E3; }
+      :root[data-theme="dark"] [fill="#2F6DF6"] { fill: #7DA6FF; }
+      :root[data-theme="dark"] [fill="#B4232C"] { fill: #F48A90; }
+      :root[data-theme="dark"] [fill="#11804C"] { fill: #46D68E; }
+      :root[data-theme="dark"] [fill="#2C4E70"] { fill: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#14181F"] { stroke: #C3CCDB; }
+      :root[data-theme="dark"] [stroke="#3D4554"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#5B6472"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#2C4E70"] { stroke: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#2D6A4F"] { stroke: #7DC79A; }
+      :root[data-theme="dark"] [stroke="#5B3E70"] { stroke: #B795D0; }
+      :root[data-theme="dark"] [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+      :root[data-theme="dark"] [stroke="#B4232C"] { stroke: #F0767D; }
+      :root[data-theme="dark"] [stroke="#11804C"] { stroke: #3FCF86; }
+      :root[data-theme="dark"] [stroke="#C9D3DF"] { stroke: #3A4862; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1100" height="560" fill="#F7F9FC"/>
+  <text x="40" y="46" font-size="22" font-weight="700" fill="#14181F">Infrastructure CI pipeline shape</text>
+  <text x="40" y="73" font-size="15" fill="#3D4554" font-style="italic">Checks, change detection, then plan and apply for each changed stack.</text>
+  <rect x="30" y="100" width="170" height="60" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="115" y="136" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">fmt check</text>
+  <rect x="30" y="180" width="170" height="60" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="115" y="216" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">validate</text>
+  <rect x="30" y="260" width="170" height="60" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="115" y="296" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">lint</text>
+  <rect x="30" y="340" width="170" height="60" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="115" y="376" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">security scan</text>
+  <path d="M 200 130 L 216 130 L 216 250" fill="none" stroke="#3D4554" stroke-width="1.4"/>
+  <path d="M 200 210 L 216 210 L 216 250" fill="none" stroke="#3D4554" stroke-width="1.4"/>
+  <path d="M 200 290 L 216 290 L 216 250" fill="none" stroke="#3D4554" stroke-width="1.4"/>
+  <path d="M 200 370 L 216 370 L 216 250" fill="none" stroke="#3D4554" stroke-width="1.4"/>
+  <path d="M 216 250 L 236 250" fill="none" stroke="#14181F" stroke-width="1.5" marker-end="url(#arrow-solid)"/>
+  <rect x="236" y="180" width="170" height="140" rx="8" fill="#E0E8F0" stroke="#2C4E70" stroke-width="1.3"/>
+  <text x="321" y="226" font-size="16" font-weight="700" fill="#1E3A5F" text-anchor="middle">Detect</text>
+  <text x="321" y="250" font-size="15" font-weight="700" fill="#1E3A5F" text-anchor="middle">changed</text>
+  <text x="321" y="272" font-size="15" font-weight="700" fill="#1E3A5F" text-anchor="middle">stacks</text>
+  <text x="321" y="294" font-size="15" fill="#5B6472" text-anchor="middle">(change tool)</text>
+  <path d="M 406 250 L 430 250" fill="none" stroke="#14181F" stroke-width="1.5" marker-end="url(#arrow-solid)"/>
+  <rect x="430" y="90" width="300" height="330" rx="8" fill="#E0E8F0" stroke="#2C4E70" stroke-width="1.6"/>
+  <text x="450" y="124" font-size="18" font-weight="700" fill="#1E3A5F">PLAN</text>
+  <text x="450" y="148" font-size="15" fill="#3D4554">matrix per stack</text>
+  <rect x="450" y="166" width="80" height="50" fill="#FFFFFF" stroke="#2C4E70" stroke-width="1.3"/>
+  <text x="490" y="197" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">s1</text>
+  <rect x="540" y="166" width="80" height="50" fill="#FFFFFF" stroke="#2C4E70" stroke-width="1.3"/>
+  <text x="580" y="197" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">s2</text>
+  <rect x="630" y="166" width="80" height="50" fill="#FFFFFF" stroke="#2C4E70" stroke-width="1.3"/>
+  <text x="670" y="197" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">s3</text>
+  <text x="450" y="256" font-size="15" fill="#14181F">- comments plan on PR</text>
+  <text x="450" y="286" font-size="15" fill="#14181F">- plan only on branches</text>
+  <text x="450" y="316" font-size="15" fill="#14181F">- state per stack</text>
+  <text x="450" y="396" font-size="15" fill="#5B6472" font-style="italic">Branches stop here.</text>
+  <path d="M 730 250 L 770 250" fill="none" stroke="#14181F" stroke-width="1.5" marker-end="url(#arrow-solid)"/>
+  <rect x="728" y="224" width="44" height="22" fill="#F7F9FC"/>
+  <text x="750" y="240" font-size="15" fill="#3D4554" text-anchor="middle">main</text>
+  <rect x="770" y="90" width="300" height="330" rx="8" fill="#DDE9DD" stroke="#2D6A4F" stroke-width="1.6"/>
+  <text x="790" y="124" font-size="18" font-weight="700" fill="#2D6A4F">APPLY</text>
+  <text x="790" y="148" font-size="15" fill="#3D4554">matrix per stack</text>
+  <rect x="790" y="166" width="80" height="50" fill="#FFFFFF" stroke="#2D6A4F" stroke-width="1.3"/>
+  <text x="830" y="197" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">s1</text>
+  <rect x="880" y="166" width="80" height="50" fill="#FFFFFF" stroke="#2D6A4F" stroke-width="1.3"/>
+  <text x="920" y="197" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">s2</text>
+  <rect x="970" y="166" width="80" height="50" fill="#FFFFFF" stroke="#2D6A4F" stroke-width="1.3"/>
+  <text x="1010" y="197" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">s3</text>
+  <text x="790" y="256" font-size="15" fill="#14181F">- main branch only</text>
+  <text x="790" y="286" font-size="15" fill="#14181F">- auto-approve per stack</text>
+  <text x="790" y="316" font-size="15" fill="#14181F">- OIDC, retry on lock</text>
+  <text x="790" y="396" font-size="15" fill="#5B6472" font-style="italic">No account ID in file.</text>
+  <text x="40" y="460" font-size="15" fill="#3D4554">Checks run on changed stacks. The security scan soft-fails by default.</text>
+  <text x="40" y="490" font-size="15" fill="#3D4554">Copy, then edit each # CUSTOMIZE marker before the first run.</text>
+</svg>
