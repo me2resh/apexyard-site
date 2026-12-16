@@ -253,3 +253,73 @@ test('the generated page text passes the strict STE100 lint', () => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// Review of 6bb0c06 (#325): these lines from the status and plan-initiative
+// pages are agent instructions. The check must name each one, and the
+// current synced pages must not hold them.
+const REVIEW_LINES = {
+  'reference/skills/status': [
+    'When `--briefing` (or `-b`) is passed, skip every other section and shell out to `.claude/skills/status/briefing.sh`. The full default `/status` output is unchanged for invocations without the flag.',
+    'Also run it once for the ops repo.',
+    'Use the helper from the ops repo, passing the clone directory as its argument:',
+    'The helper prints tab-separated fields with a header: `path`, `branch`, `owner`, `work`, and `ticket`.',
+    'The helper omits the main working tree.',
+    'After exit 0 with only a header, show `Worktrees: none` for that repo.',
+    'After exit 2, show `Worktrees: report failed — <stderr>`.',
+  ],
+  'reference/skills/plan-initiative': [
+    'The slug is the only argument. It supplies the filename (`<slug>.md`) and identifies the initiative during the interview. The slug must use kebab-case. If the argument uses another form, convert it to kebab-case and confirm before continuing.',
+    'If the operator supplies no slug, ask:',
+    'Create either directory on first write if missing.',
+  ],
+};
+
+test('the check names each agent line that the 6bb0c06 review found', () => {
+  for (const [slug, lines] of Object.entries(REVIEW_LINES)) {
+    for (const l of lines) {
+      const problems = checkPage(slug, page(`## Usage\n\n${l}`));
+      assert.ok(problems.some((p) => p.startsWith(`${slug}:4: `)), `${slug}: not found: ${l}`);
+    }
+  }
+});
+
+test('a kept line loses only its agent sentences', () => {
+  const out = humanSkill(['# /x', '', '## Usage', '', REVIEW_LINES['reference/skills/plan-initiative'][0], '', 'If the operator supplies no slug, ask:', '', FENCE, 'What is the slug?', FENCE].join('\n'), { name: 'x' }).lines.join('\n');
+  assert.match(out, /The slug must use kebab-case\.$/m);
+  assert.ok(!out.includes('convert it'), out);
+  assert.ok(!out.includes('What is the slug?'), 'the block after a removed "ask:" line stays');
+});
+
+test('the status and plan-initiative pages hold none of the review lines', (t) => {
+  if (!fs.existsSync(synced)) return t.skip('no sync output; run npm run sync first');
+  for (const [slug, lines] of Object.entries(REVIEW_LINES)) {
+    const md = fs.readFileSync(path.join(ROOT, `src/content/docs/${slug}.md`), 'utf8');
+    assert.deepEqual(checkPage(slug, md), [], slug);
+    for (const l of lines) assert.ok(!md.includes(l), `${slug} still shows: ${l}`);
+  }
+});
+
+test('a reference to removed text goes, and a reference to kept text stays', () => {
+  const src = [
+    '# /x', '', '## Usage', '',
+    '- `/x trend`: the trend report. See § "Trend-only mode" below.',
+    'It runs once (step 3 below), then stops.',
+    'See "Usage" above for the forms.',
+    '', '## Process', '', 'Steps.', '', '## Trend-only mode: `/x trend`', '', 'Agent steps.',
+  ].join('\n');
+  const out = humanSkill(src, { name: 'x' }).lines.join('\n');
+  assert.match(out, /^- `\/x trend`: the trend report\.$/m);
+  assert.match(out, /^It runs once, then stops\.$/m);
+  assert.match(out, /^See "Usage" above for the forms\.$/m);
+  const bad = checkPage('reference/skills/x', page('## Usage\n\nSee § "Trend-only mode" below.'));
+  assert.ok(bad.some((p) => p.includes('reference to removed text')), bad.join(' | '));
+});
+
+test('reader sections from the review are kept, and generic Modes only where listed', () => {
+  const mk = (h, body) => ['# /x', '', `## ${h}`, '', body].join('\n');
+  for (const h of ['Briefing mode (`--briefing` / `-b`)', 'Verbose mode', 'Verdict logic', 'Deep-dive companions', 'Subcommands']) {
+    assert.ok(humanSkill(mk(h, 'Reader text.'), { name: 'x' }).human, h);
+  }
+  assert.equal(humanSkill(mk('Modes', 'Reader text.'), { name: 'task' }).human, false);
+  assert.equal(humanSkill(mk('Modes', 'Reader text.'), { name: 'split-portfolio' }).human, true);
+});

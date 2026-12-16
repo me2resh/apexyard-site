@@ -45,7 +45,18 @@ export const SKILL_SECTIONS = [
   /^what this skill does not do$/,
   /^glossary$/,
   /^escape hatch$/,
+  /^subcommands$/,
+  /^briefing mode$/,
+  /^verbose mode$/,
+  /^verdict logic$/,
+  /^deep-dive companions$/,
 ];
+
+// Sections to keep for one skill only. A generic "Modes" section is agent
+// routing in most skills, so it is not in SKILL_SECTIONS.
+export const SKILL_SECTIONS_FOR = {
+  'split-portfolio': [/^modes$/],
+};
 
 // Role sections to keep. The sync adds "When it starts" from the activation
 // table in .claude/rules/role-triggers.md.
@@ -85,6 +96,52 @@ export const AGENT_LINES = [
   { name: 'approval file write', re: /\bwrites?\s+`[^`]*\.approved`/ },
   { name: 'output instruction', re: /^(?:Capture|Render|Treat|Give each|Keep (?:it|all)|Run the (?:helper|script)|Run sections|Include section|Mark an?|Surface anything)\b/ },
 ];
+
+// Sentences that give an instruction to the agent. The sync removes each
+// matching sentence from a prose line and keeps the rest of the line. The
+// check fails when one comes back. A sentence starts after ". ", "! " or
+// "? " before a capital letter, a backtick or "**".
+const AGENT_VERBS = '(?:skip|show|ask|print|convert|run|use|stop|write|create|call|tell|offer|refuse|confirm|emit|report|shell out|fall back|proceed|exit|abort|return|prompt|read|spawn|invoke)';
+export const AGENT_SENTENCES = [
+  // "If the argument uses another form, convert it ...", "After exit 2, show ..."
+  { name: 'conditional instruction', re: new RegExp(`^(?:If|When|After|On|Once|Before)\\b[^.]*?,\\s+(?:then\\s+)?${AGENT_VERBS}\\b`) },
+  // "Also run it once for the ops repo.", "Use the helper from ...", "Create either directory ..."
+  { name: 'helper detail', re: /^The (?:helper|script) (?:prints|omits|measures|detects|has|reads|writes|returns|exits)\b/ },
+  { name: 'helper instruction', re: /^(?:Also (?:run|use|call|show|print|seed|create|add|write)\b|(?:Use|Run|Call|Invoke) the (?:helper|script|library|lib)\b|Create (?:either|each|the|any) (?:missing )?(?:directory|directories|folder|folders)\b)/ },
+];
+
+export function sentencesOf(line) {
+  return line.split(/(?<=[.!?])\s+(?=[A-Z`*])/);
+}
+
+// The first rule that a line breaks, or null. A table row, a heading and an
+// HTML line count as one unit; prose is read one sentence at a time.
+export function agentRule(line) {
+  const hit = AGENT_LINES.find((r) => r.re.test(line));
+  if (hit) return hit;
+  if (/^\s*(\||#|<)/.test(line)) return null;
+  const body = line.replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/, '');
+  for (const sentence of sentencesOf(body)) {
+    const s = agentSentence(sentence);
+    if (s) return s;
+  }
+  return null;
+}
+
+// A sentence breaks a sentence rule, or a line rule read from its start.
+function agentSentence(sentence) {
+  const x = sentence.replace(/^\*\*/, '');
+  return AGENT_SENTENCES.find((r) => r.re.test(x)) || AGENT_LINES.find((r) => r.re.test(sentence)) || null;
+}
+
+// Remove the agent sentences from one prose line. Returns '' when no
+// sentence is left.
+export function stripAgentSentences(line) {
+  if (/^\s*(\||#|<)/.test(line)) return line;
+  const lead = (line.match(/^\s*(?:[-*+]\s+|\d+[.)]\s+)?/) || [''])[0];
+  const kept = sentencesOf(line.slice(lead.length)).filter((x) => !agentSentence(x));
+  return kept.length ? lead + kept.join(' ') : '';
+}
 
 // Headings that the check fails on. They mark an agent procedure or a
 // prompt list.
@@ -215,12 +272,35 @@ function dropShellBlocks(lines) {
 }
 
 export function isAgentLine(line) {
-  return AGENT_LINES.some((r) => r.re.test(line));
+  return agentRule(line) !== null;
 }
 
+// Drop each agent line. In other prose lines, drop each agent sentence.
+// A removed line that ends with a colon introduces the next block, for
+// example "If the operator supplies no slug, ask:". That block goes too.
 function dropAgentLines(lines) {
   const mask = fenceMask(lines);
-  return lines.filter((l, i) => mask[i] || !isAgentLine(l));
+  const blocks = new Map(blocksOf(lines).map((b) => [b.start, b]));
+  const out = [];
+  let dropBlock = false;
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    const b = blocks.get(i);
+    if (b && dropBlock) {
+      i = b.end;
+      dropBlock = false;
+      continue;
+    }
+    if (mask[i]) {
+      out.push(l);
+      continue;
+    }
+    if (l.trim()) dropBlock = false;
+    const kept = AGENT_LINES.some((r) => r.re.test(l)) ? '' : stripAgentSentences(l);
+    if (l.trim() && kept !== l && /:\s*$/.test(l) && !/:\s*$/.test(kept)) dropBlock = true;
+    if (kept || !l.trim()) out.push(kept);
+  }
+  return out;
 }
 
 export function unwrapInternalLinks(lines) {
@@ -273,9 +353,56 @@ function introParagraphs(lines) {
   flush();
   return paras
     .filter((p) => !p.some((l) => /^\s*([-*+]\s|\d+[.)]\s|\||>|<|#|\*\*[^*]+\*\*:)/.test(l)))
-    .filter((p) => !p.some(isAgentLine))
+    .filter((p) => !p.some((l) => AGENT_LINES.some((r) => r.re.test(l))))
+    .map((p) => p.map(stripAgentSentences).filter((l) => l.trim()))
+    .filter((p) => p.length)
     .filter((p) => !/:\s*$/.test(p[p.length - 1]))
     .filter((p) => !/^\s*(Read|Run|Use|Follow|Load|Call|Invoke|Do not|Never|Always)\b/.test(p[0]));
+}
+
+// ---------------------------------------------------------------- references
+
+// A reference such as 'See "Trend-only mode" below' or '(step 3 below)'
+// points at text on the page. When the filter removed that text, the
+// reference goes too. A named reference stays when the page still has a
+// heading with that name.
+const NAMED_REF = /(?:§\s*)?["\u201c]([^"\u201d]+)["\u201d]/;
+const PAREN_REF = /\s*\((?:[^()]*?\.\s+)?(?:see\s+)?(?:§\s*)?(?:"[^"]*"\s*|step [\w.]+\s+|the [^()]*?\s+)?(?:below|above)\)/gi;
+const SEE_SENTENCE = /^See\b[^.]*?(?:\b(?:below|above)\b|^See step\b)/i;
+const SEE_CLAUSE = /;\s*see\s+[^;.]*?\b(?:below|above)\b/gi;
+
+function refKept(text, names) {
+  const m = text.match(NAMED_REF);
+  return !!m && names.has(plainHeading(m[1]));
+}
+
+export function danglingRefs(line, names) {
+  const out = [];
+  for (const m of line.matchAll(PAREN_REF)) if (!refKept(m[0], names)) out.push(m[0].trim());
+  for (const m of line.matchAll(SEE_CLAUSE)) if (!refKept(m[0], names)) out.push(m[0].trim());
+  for (const x of sentencesOf(line.replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/, ''))) if ((SEE_SENTENCE.test(x) || /^See step\b/.test(x)) && !refKept(x, names)) out.push(x);
+  return out;
+}
+
+function headingNames(lines) {
+  return new Set(headingsOf(lines).map((h) => plainHeading(h.text)));
+}
+
+function dropDanglingRefs(lines) {
+  const names = headingNames(lines);
+  const mask = fenceMask(lines);
+  const out = [];
+  lines.forEach((l, i) => {
+    if (mask[i] || /^\s*(#|<)/.test(l)) return out.push(l);
+    let x = l.replace(PAREN_REF, (m) => (refKept(m, names) ? m : '')).replace(SEE_CLAUSE, (m) => (refKept(m, names) ? m : ''));
+    if (!/^\s*\|/.test(x)) {
+      const lead = (x.match(/^\s*(?:[-*+]\s+|\d+[.)]\s+)?/) || [''])[0];
+      const kept = sentencesOf(x.slice(lead.length)).filter((sn) => !((SEE_SENTENCE.test(sn) || /^See step\b/.test(sn)) && !refKept(sn, names)));
+      x = kept.length ? lead + kept.join(' ') : '';
+    }
+    if (x.trim() || !l.trim()) out.push(x);
+  });
+  return out;
 }
 
 // ---------------------------------------------------------------- harvest
@@ -318,7 +445,8 @@ export function sourceLinkHtml(url, rel, tag) {
 export function humanSkill(content, opts = {}) {
   const lines = content.split('\n');
   const s = sections(lines);
-  const kept = s.list.filter((x) => matches(SKILL_SECTIONS, plainHeading(x.heading.text)));
+  const allow = [...SKILL_SECTIONS, ...(SKILL_SECTIONS_FOR[opts.name] || [])];
+  const kept = s.list.filter((x) => matches(allow, plainHeading(x.heading.text)));
   const out = [];
   if (kept.length) out.push(...introParagraphs(lines.slice(...s.intro)).flatMap((p) => [...p, '']));
   const hasUsage = kept.some((x) => plainHeading(x.heading.text) === 'usage');
@@ -329,7 +457,7 @@ export function humanSkill(content, opts = {}) {
   for (const x of kept) out.push(...cleanChunk(toH2(lines.slice(x.start, x.end), s.top)), '');
   const extra = harvest(lines, out, opts.targets || []);
   if (extra.length) out.push(`## ${TEXT.skillExamples}`, '', ...extra);
-  return { lines: trimBlank(out), keptSections: kept.map((x) => x.heading.text), human: kept.length > 0 };
+  return { lines: trimBlank(dropDanglingRefs(out)), keptSections: kept.map((x) => x.heading.text), human: kept.length > 0 };
 }
 
 // ---------------------------------------------------------------- roles
@@ -374,7 +502,7 @@ export function humanRole(content, opts = {}) {
   const extra = harvest(lines, out, opts.targets || []);
   if (extra.length) out.push(`## ${TEXT.roleExamples}`, '', ...extra);
   if (opts.agentCount) out.push(TEXT.roleNote(opts.agentCount), '');
-  return { lines: trimBlank(out), keptSections: kept.map((x) => x.heading.text), moved: false };
+  return { lines: trimBlank(dropDanglingRefs(out)), keptSections: kept.map((x) => x.heading.text), moved: false };
 }
 
 function trimBlank(lines) {
@@ -396,6 +524,7 @@ export function agentTextProblems(body) {
   const lines = body.split('\n');
   const mask = fenceMask(lines);
   const problems = [];
+  const names = headingNames(lines);
   for (const b of blocksOf(lines)) {
     if (SHELL_LANGS.includes(b.lang)) problems.push({ line: b.start + 1, rule: 'shell code block', text: lines[b.start].trim() });
   }
@@ -407,8 +536,9 @@ export function agentTextProblems(body) {
       if (hit) problems.push({ line: i + 1, rule: hit.name, text: l.trim() });
       return;
     }
-    const hit = AGENT_LINES.find((r) => r.re.test(l));
+    const hit = agentRule(l);
     if (hit) problems.push({ line: i + 1, rule: hit.name, text: l.trim() });
+    else if (!/^\s*</.test(l)) for (const ref of danglingRefs(l, names)) problems.push({ line: i + 1, rule: 'reference to removed text', text: ref });
   });
   return problems;
 }
