@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1100 560" width="1100" height="560" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" role="img" aria-label="Two ways to work on three tickets. The wrong way starts all three and opens one PR for all of them. The right way takes each ticket through PR, review and QA to Done before the next one.">
+  <title>Two ways to work on three tickets. The wrong way starts all three and opens one PR for all of them. The right way takes each ticket through PR, review and QA to Done before the next one.</title>
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14181F"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3D4554"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2F6DF6"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B4232C"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#11804C"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2C4E70"/>
+    </marker>
+    <style>
+      /* Dark-mode adaptation: swap paper, card and zone fills, ink text and
+         line colours. Accent hues keep their identity, lifted for contrast.
+         Two ways in, like the page tokens: the OS setting (the media block,
+         skipped when the toggle pinned light) and the toggle pinning dark
+         (data-theme on the root element). Same swaps apply to both themes.
+         Keep them in sync. No angle brackets anywhere in this block: inside inline SVG the
+         style text is parsed as markup, not raw text, and a stray tag here
+         silently empties the whole sheet. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) [fill="#F7F9FC"] { fill: #121A30; }
+        :root:not([data-theme="light"]) [fill="#FFFFFF"] { fill: #1B2540; }
+        :root:not([data-theme="light"]) [fill="#EEF2F8"] { fill: #1E2A44; }
+        :root:not([data-theme="light"]) [fill="#E0E8F0"] { fill: #2A3A50; }
+        :root:not([data-theme="light"]) [fill="#DDE9DD"] { fill: #2A4A3A; }
+        :root:not([data-theme="light"]) [fill="#E8E0EA"] { fill: #3A2D45; }
+        :root:not([data-theme="light"]) [fill="#F9E8E8"] { fill: #3A2026; }
+        :root:not([data-theme="light"]) [fill="#14181F"] { fill: #F7F9FC; }
+        :root:not([data-theme="light"]) [fill="#3D4554"] { fill: #C3CCDB; }
+        :root:not([data-theme="light"]) [fill="#5B6472"] { fill: #A3AEC0; }
+        :root:not([data-theme="light"]) [fill="#1E3A5F"] { fill: #9DBBE0; }
+        :root:not([data-theme="light"]) [fill="#2D6A4F"] { fill: #86D3A4; }
+        :root:not([data-theme="light"]) [fill="#5B3E70"] { fill: #CDB0E3; }
+        :root:not([data-theme="light"]) [fill="#2F6DF6"] { fill: #7DA6FF; }
+        :root:not([data-theme="light"]) [fill="#B4232C"] { fill: #F48A90; }
+        :root:not([data-theme="light"]) [fill="#11804C"] { fill: #46D68E; }
+        :root:not([data-theme="light"]) [fill="#2C4E70"] { fill: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#14181F"] { stroke: #C3CCDB; }
+        :root:not([data-theme="light"]) [stroke="#3D4554"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#5B6472"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#2C4E70"] { stroke: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#2D6A4F"] { stroke: #7DC79A; }
+        :root:not([data-theme="light"]) [stroke="#5B3E70"] { stroke: #B795D0; }
+        :root:not([data-theme="light"]) [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+        :root:not([data-theme="light"]) [stroke="#B4232C"] { stroke: #F0767D; }
+        :root:not([data-theme="light"]) [stroke="#11804C"] { stroke: #3FCF86; }
+        :root:not([data-theme="light"]) [stroke="#C9D3DF"] { stroke: #3A4862; }
+      }
+      :root[data-theme="dark"] [fill="#F7F9FC"] { fill: #121A30; }
+      :root[data-theme="dark"] [fill="#FFFFFF"] { fill: #1B2540; }
+      :root[data-theme="dark"] [fill="#EEF2F8"] { fill: #1E2A44; }
+      :root[data-theme="dark"] [fill="#E0E8F0"] { fill: #2A3A50; }
+      :root[data-theme="dark"] [fill="#DDE9DD"] { fill: #2A4A3A; }
+      :root[data-theme="dark"] [fill="#E8E0EA"] { fill: #3A2D45; }
+      :root[data-theme="dark"] [fill="#F9E8E8"] { fill: #3A2026; }
+      :root[data-theme="dark"] [fill="#14181F"] { fill: #F7F9FC; }
+      :root[data-theme="dark"] [fill="#3D4554"] { fill: #C3CCDB; }
+      :root[data-theme="dark"] [fill="#5B6472"] { fill: #A3AEC0; }
+      :root[data-theme="dark"] [fill="#1E3A5F"] { fill: #9DBBE0; }
+      :root[data-theme="dark"] [fill="#2D6A4F"] { fill: #86D3A4; }
+      :root[data-theme="dark"] [fill="#5B3E70"] { fill: #CDB0E3; }
+      :root[data-theme="dark"] [fill="#2F6DF6"] { fill: #7DA6FF; }
+      :root[data-theme="dark"] [fill="#B4232C"] { fill: #F48A90; }
+      :root[data-theme="dark"] [fill="#11804C"] { fill: #46D68E; }
+      :root[data-theme="dark"] [fill="#2C4E70"] { fill: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#14181F"] { stroke: #C3CCDB; }
+      :root[data-theme="dark"] [stroke="#3D4554"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#5B6472"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#2C4E70"] { stroke: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#2D6A4F"] { stroke: #7DC79A; }
+      :root[data-theme="dark"] [stroke="#5B3E70"] { stroke: #B795D0; }
+      :root[data-theme="dark"] [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+      :root[data-theme="dark"] [stroke="#B4232C"] { stroke: #F0767D; }
+      :root[data-theme="dark"] [stroke="#11804C"] { stroke: #3FCF86; }
+      :root[data-theme="dark"] [stroke="#C9D3DF"] { stroke: #3A4862; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1100" height="560" fill="#F7F9FC"/>
+  <text x="40" y="46" font-size="22" font-weight="700" fill="#14181F">One ticket at a time</text>
+  <text x="40" y="73" font-size="15" fill="#3D4554" font-style="italic">Each PR holds one ticket only.</text>
+  <rect x="30" y="80" width="1040" height="150" rx="6" fill="#F9E8E8" stroke="#B4232C" stroke-width="1.3"/>
+  <text x="50" y="112" font-size="15" font-weight="700" fill="#B4232C" letter-spacing="1.5">WRONG</text>
+  <rect x="50" y="130" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="155" y="168" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">Start A</text>
+  <rect x="302" y="130" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="407" y="168" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">Start B</text>
+  <path d="M 260 162 L 302 162" fill="none" stroke="#B4232C" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <rect x="554" y="130" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="659" y="168" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">Start C</text>
+  <path d="M 512 162 L 554 162" fill="none" stroke="#B4232C" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <rect x="806" y="130" width="210" height="64" rx="8" fill="#FFFFFF" stroke="#B4232C" stroke-width="2"/>
+  <text x="911" y="168" font-size="15" font-weight="700" fill="#B4232C" text-anchor="middle">PR with all 3</text>
+  <path d="M 764 162 L 806 162" fill="none" stroke="#B4232C" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <rect x="30" y="250" width="1040" height="290" rx="6" fill="#DDE9DD" stroke="#2D6A4F" stroke-width="1.3"/>
+  <text x="50" y="282" font-size="15" font-weight="700" fill="#2D6A4F" letter-spacing="1.5">RIGHT</text>
+  <rect x="50" y="300" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="133" y="334" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">Start A</text>
+  <rect x="252" y="300" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="335" y="334" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">PR</text>
+  <path d="M 216 328 L 252 328" fill="none" stroke="#11804C" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="454" y="300" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="537" y="334" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">Review</text>
+  <path d="M 418 328 L 454 328" fill="none" stroke="#11804C" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="656" y="300" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="739" y="334" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">QA</text>
+  <path d="M 620 328 L 656 328" fill="none" stroke="#11804C" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="858" y="300" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#2D6A4F" stroke-width="2"/>
+  <text x="941" y="334" font-size="15" font-weight="700" fill="#2D6A4F" text-anchor="middle">Done</text>
+  <path d="M 822 328 L 858 328" fill="none" stroke="#11804C" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="50" y="376" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="133" y="410" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">Start B</text>
+  <rect x="252" y="376" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="335" y="410" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">PR</text>
+  <path d="M 216 404 L 252 404" fill="none" stroke="#11804C" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="454" y="376" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="537" y="410" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">Review</text>
+  <path d="M 418 404 L 454 404" fill="none" stroke="#11804C" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="656" y="376" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="739" y="410" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">QA</text>
+  <path d="M 620 404 L 656 404" fill="none" stroke="#11804C" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="858" y="376" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#2D6A4F" stroke-width="2"/>
+  <text x="941" y="410" font-size="15" font-weight="700" fill="#2D6A4F" text-anchor="middle">Done</text>
+  <path d="M 822 404 L 858 404" fill="none" stroke="#11804C" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="50" y="452" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="133" y="486" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">Start C</text>
+  <rect x="252" y="452" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="335" y="486" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">PR</text>
+  <path d="M 216 480 L 252 480" fill="none" stroke="#11804C" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="454" y="452" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="537" y="486" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">Review</text>
+  <path d="M 418 480 L 454 480" fill="none" stroke="#11804C" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="656" y="452" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.3"/>
+  <text x="739" y="486" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">QA</text>
+  <path d="M 620 480 L 656 480" fill="none" stroke="#11804C" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <rect x="858" y="452" width="166" height="56" rx="8" fill="#FFFFFF" stroke="#2D6A4F" stroke-width="2"/>
+  <text x="941" y="486" font-size="15" font-weight="700" fill="#2D6A4F" text-anchor="middle">Done</text>
+  <path d="M 822 480 L 858 480" fill="none" stroke="#11804C" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+</svg>

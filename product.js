@@ -39,15 +39,15 @@
     }
   });
 
-  // Theme toggle. The page follows the system setting until the visitor
-  // picks a theme; the choice is kept in localStorage when it is available.
+  // Theme toggle. The page is light until the visitor picks the dark theme (#302).
+  // The head script sets data-theme before paint. The choice is kept in
+  // localStorage when it is available.
   var themeBtn = document.querySelector('[data-theme-toggle]');
   if (themeBtn && window.matchMedia) {
     var docEl = document.documentElement;
     var dark = window.matchMedia('(prefers-color-scheme: dark)');
     var current = function () {
-      var t = docEl.getAttribute('data-theme');
-      return t === 'dark' || t === 'light' ? t : (dark.matches ? 'dark' : 'light');
+      return docEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     };
     var sync = function () { themeBtn.setAttribute('aria-pressed', current() === 'dark' ? 'true' : 'false'); };
     themeBtn.addEventListener('click', function () {

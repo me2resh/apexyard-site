@@ -46,11 +46,18 @@ fi
 
 # 2. Browser checks
 browser="none"
+# #302: the home page has no horizontal scroll at these widths (sweep.js WIDTH lines).
+width_skip() { # reason
+  for w in 320 390 768 1024 1440; do
+    add SKIPPED "phone: index.html has no horizontal scroll at $w px" "$1"
+  done
+}
 page_skip() { # reason
   for p in index how-it-works pricing skills; do
     add SKIPPED "page: $p.html loads, no console error" "$1"
     add SKIPPED "scroll sweep: $p.html marker in view" "$1"
   done
+  width_skip "$1"
 }
 if [ "${VERIFY_NO_BROWSER:-}" = "1" ]; then
   page_skip "VERIFY_NO_BROWSER=1"
@@ -85,6 +92,13 @@ else
         while IFS='|' read -r _ page status detail; do
           add "$status" "page: $page loads, no console error, marker in view during 25-step sweep" "$detail"
         done < <(grep '^RESULT|' "$tmp/sweep.out")
+        if grep -q '^WIDTH|' "$tmp/sweep.out"; then
+          while IFS='|' read -r _ w status detail; do
+            add "$status" "phone: index.html has no horizontal scroll at $w px" "$detail"
+          done < <(grep '^WIDTH|' "$tmp/sweep.out")
+        else
+          add FAIL "phone: index.html has no horizontal scroll" "sweep.js printed no WIDTH line"
+        fi
       else
         echo "  Playwright failed: $(head -c 200 "$tmp/sweep.err" "$tmp/sweep.out" | tr '\n' ' ')" >&2
       fi
@@ -115,6 +129,7 @@ else
           add SKIPPED "console check: $p.html" "Chrome --dump-dom cannot tell console.error from console.log; needs Playwright"
           add SKIPPED "scroll sweep: $p.html marker in view" "Chrome --dump-dom cannot scroll; needs Playwright"
         done
+        width_skip "Chrome --dump-dom cannot set a viewport width; needs Playwright"
       fi
     fi
   fi

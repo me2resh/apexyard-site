@@ -58,7 +58,7 @@ no_old_mark() { ! grep -lE '<text[^>]*>AY</text>' "$root"/*.html; }
 assert "no page header draws the old AY square" no_old_mark
 assert "headers use the new mark and an HTML wordmark" bash -c "for f in '$root'/index.html '$root'/build.html '$root'/gate.html '$root'/pricing.html; do grep -Fq 'class=\"brand__mark\" src=\"/brand/apexyard-mark.svg\"' \$f && grep -Fq '<span class=\"brand__word\">ApexYard</span>' \$f || exit 1; done"
 assert "mark SVGs hold no text" bash -c "! grep -l '<text' '$root'/brand/apexyard-mark*.svg '$root'/favicon.svg"
-assert "favicon.svg uses a 64 x 64 viewBox" grep -Fq 'viewBox="0 0 64 64"' "$root/favicon.svg"
+assert "favicon.svg uses the 16 x 16 small-size viewBox (#304)" grep -Fq 'viewBox="0 0 16 16"' "$root/favicon.svg"
 
 # Hadi, the main thread (#157). Build the old names from parts so this file does not match itself.
 old_names=("Sp""ark" "At""las")
@@ -192,12 +192,12 @@ controls_real() {
 }
 assert "every aria-controls value names a real panel" controls_real
 assert "the script opens evidence with aria-expanded and closes it on Escape" bash -c "grep -Fq 'aria-expanded' '$js' && grep -Fq \"'Escape'\" '$js' && grep -Fq 'btn.focus()' '$js'"
-assert "the script switches examples through data-run and plays the selected one" bash -c "grep -Fq \"hero.setAttribute('data-run'\" '$js' && sed -n '/function show(name)/,/^  }/p' '$js' | grep -Fq 'play();'"
+assert "the script switches examples through data-run and plays the selected one" bash -c "grep -Fq \"hero.setAttribute('data-run'\" '$js' && sed -n '/function show(name)/,/^  }/p' '$js' | grep -Fq 'play(cardScene);'"
 assert "the row evidence has a visible focus ring" grep -Fq '.gc-more:focus-visible::after { outline: 3px solid var(--focus)' "$css"
 assert "evidence links stay above the row's click area" bash -c "sed -n '/^\.gc-fact {/p' '$css' | grep -Fq 'z-index: 2'"
 
 # ---- #160: the buyer's question ----
-assert "the buyer's question leads the hero" bash -c "sed -n '/<div class=\"hero-crew__copy\">/,/<h1/p' '$home' | grep -Fq 'Named approval for agent-written code'"
+assert "the MIT line leads the hero" bash -c "sed -n '/<div class=\"hero-crew__copy\">/,/<h1/p' '$home' | grep -Fq 'open-source framework'"
 assert "the supporting lines stay as they were" bash -c "grep -Fq 'Use AI coding agents with a controlled engineering process.' '$home' && grep -Fq 'Each merge needs a passing check and the approval of a person your team names.' '$home'"
 hero_html() { sed -n '/id="hero"/,/<\/section>/p' "$home"; }
 no_price() { ! hero_html | grep -Eq '(\$|\xC2\xA3|\xE2\x82\xAC)[0-9]'; }
@@ -238,8 +238,8 @@ new_tab_hint() {
 }
 assert "every link in the gate card tells screen readers it opens in a new tab" new_tab_hint
 
-# The finale (#190): Hadi rolls in from the right when the story's last element ends.
-assert "the finale starts on the animationend of the last story element, not a timer" bash -c "grep -q \"addEventListener('animationend'\" '$root/crew-hero.js' && grep -q \"'gc-merged'\" '$root/crew-hero.js' && ! grep -Eq 'setTimeout|setInterval' '$root/crew-hero.js'"
+# The finale (#190, #305): Hadi rolls in from the right when the picture's last floor light ends.
+assert "the finale starts on the animationend of the picture's last floor light, not a timer" bash -c "grep -q \"addEventListener('animationend'\" '$root/crew-hero.js' && grep -Fq \"'.hero-crew__floor i:nth-child(5)'\" '$root/crew-hero.js' && ! grep -Eq 'setTimeout|setInterval' '$root/crew-hero.js'"
 assert "the finale is skipped when the visitor prefers reduced motion" grep -q "prefers-reduced-motion: reduce" "$root/crew-hero.js"
 assert "the finale animates only transform and opacity" bash -c "! sed -n '/@keyframes gc-finale-roll/,/^}/p;/@keyframes gc-finale-glow/p' '$root/site.css' | grep -Eq '(left|right|top|bottom|width|height|margin|filter):'"
 assert "the finale never loops and leaves no finale-done state" bash -c "! grep -q 'finale-done' '$root/crew-hero.js' && ! grep -Eq 'infinite' <(sed -n '/THE FINALE (#190)/,/The story waits until/p' '$root/site.css')"

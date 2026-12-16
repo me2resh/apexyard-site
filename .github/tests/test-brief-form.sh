@@ -25,6 +25,21 @@ assert "the section starts hidden in the HTML" \
   grep -Eq '<section[^>]*id="make-the-case"[^>]*data-brief hidden>' "$page"
 assert "site-config.js has an empty briefEndpoint" \
   grep -Eq "^[[:space:]]+briefEndpoint: ''," "$root/site-config.js"
+# #314: only staging.apexyard.ai gets the endpoint; every other host gets ''.
+endpoint_for() {
+  node -e '
+    const vm = require("vm"), fs = require("fs");
+    const ctx = { window: {} };
+    if (process.argv[2] !== "none") ctx.location = { hostname: process.argv[2] };
+    vm.runInNewContext(fs.readFileSync(process.argv[1], "utf8"), ctx);
+    process.stdout.write(ctx.window.APEXYARD_SITE.briefEndpoint);
+  ' "$root/site-config.js" "$1"
+}
+assert "staging.apexyard.ai gets the brief endpoint" \
+  test "$(endpoint_for staging.apexyard.ai)" = "https://go.apexyard.ai/v1/signup"
+for host in apexyard.ai www.apexyard.ai localhost staging.apexyard.ai.example.test none; do
+  assert "$host gets an empty brief endpoint" test -z "$(endpoint_for "$host")"
+done
 assert "the email field has a visible label" has '<label for="brief-email">Email address</label>'
 assert "the email field is type email, required, autocomplete email" \
   has 'type="email" id="brief-email" name="email" autocomplete="email" required'
@@ -118,16 +133,20 @@ assert "site.js measures the track again on ay:sections" \
   file_has "$root/site.js" "document.addEventListener('ay:sections', layoutTrack);"
 assert "brief-form.js sends ay:sections after it shows the section" \
   file_has "$js" "doc.dispatchEvent(new win.CustomEvent('ay:sections'));"
-brief_is_last() {
+# #302: the home page has one straight rail (data-rail="straight"), so a hidden
+# brief leaves the line whole. The brief sits between Install and the questions.
+brief_between_install_and_questions() {
   python3 -I - "$page" <<'PY'
 import re, sys
 page = open(sys.argv[1], encoding='utf-8').read()
+assert '<body data-home data-rail="straight">' in page, 'the home rail is not straight'
 main = page[page.index('<main'):page.index('</main>')]
-secs = re.findall(r'<section\b[^>]*\bclass="[^"]*\bsec\b[^"]*"[^>]*>', main)
-assert 'id="make-the-case"' in secs[-1], 'the brief is not the last section on the rail'
+ids = re.findall(r'<section\b[^>]*\bclass="[^"]*\bsec\b[^"]*"[^>]*\bid="([^"]+)"', main)
+k = ids.index('make-the-case')
+assert ids[k - 1] == 'open-source' and ids[k + 1] == 'questions', ids
 PY
 }
-assert "the brief is the last section on the rail, so hiding it leaves the chain whole" brief_is_last
+assert "the brief sits between Install and the questions, on a straight rail" brief_between_install_and_questions
 assert "brief-form.js sends JSON" file_has "$js" "'Content-Type': 'application/json'"
 assert "brief-form.js body holds three keys only" \
   file_has "$js" 'JSON.stringify({ email: email, page: page, website: website })'

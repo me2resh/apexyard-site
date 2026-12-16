@@ -29,7 +29,7 @@
 <meta property="og:url" content="https://apexyard.ai/how-it-works">
 <meta property="og:title" content="A day with ApexYard">
 <meta property="og:description" content="A walkthrough of one realistic day using ApexYard, for an engineering lead. It covers the inbox, code review, a contractor's work, launch preparation and the day's records.">
-<meta property="og:image" content="https://apexyard.ai/og/index.png">
+<meta property="og:image" content="https://apexyard.ai/og/index.png?v=6c1e29d7b86b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
@@ -37,7 +37,7 @@
 <meta name="twitter:url" content="https://apexyard.ai/how-it-works">
 <meta name="twitter:title" content="A day with ApexYard">
 <meta name="twitter:description" content="A walkthrough of one realistic day using ApexYard, for an engineering lead. It covers the inbox, code review, a contractor's work, launch preparation and the day's records.">
-<meta name="twitter:image" content="https://apexyard.ai/og/index.png">
+<meta name="twitter:image" content="https://apexyard.ai/og/index.png?v=6c1e29d7b86b">
 
 <!-- Structured data: BreadcrumbList -->
 <script type="application/ld+json">
@@ -72,13 +72,18 @@
   "copyrightYear": "2026",
   "copyrightHolder": { "@type": "Person", "name": "me2resh", "url": "https://me2resh.com" },
   "author": { "@type": "Person", "name": "me2resh", "url": "https://me2resh.com" },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ApexYard",
-    "url": "https://apexyard.ai/",
-    "logo": "https://apexyard.ai/favicon.svg"
-  },
+  "publisher": { "@id": "https://apexscript.com/#organization" },
   "license": "https://opensource.org/licenses/MIT"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://apexscript.com/#organization",
+  "name": "ApexScript",
+  "legalName": "ApexScript Ltd",
+  "url": "https://apexscript.com/"
 }
 </script>
 
@@ -624,6 +629,7 @@ main { background: var(--paper); }
 <!-- end: gtag -->
 <script>document.documentElement.classList.add("js")</script>
 <script src="/site.js" defer></script>
+<script>(function(){var t='light';try{if(localStorage.getItem('ay-theme')==='dark')t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
@@ -926,6 +932,7 @@ main { background: var(--paper); }
 <!-- BEGIN shared:footer -->
 <footer class="site-footer ftr t-dark">
   <div class="wrap site-footer__inner ftr__in">
+    <a href="/" class="brand ftr__brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
     <nav class="ftr__nav" aria-label="Footer">
       <section data-feature="buildpage gate readiness pricing" aria-labelledby="footer-group-0">
         <h2 id="footer-group-0">Product</h2>

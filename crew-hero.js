@@ -1,48 +1,89 @@
-/* Crew hero: the gate card story (#144, #157, #160, #216).
+/* Crew hero: the gate card story (#144, #157, #160, #216, #305).
    The story is CSS only. All times come from the variables in site.css (--gc-*), so the card,
    small Hadi, large Hadi and the floor lights never drift apart.
-   This file starts the story when the card scrolls into view. It plays the story again when the
-   card has left the viewport completely and comes back, and when a tab is clicked. It switches
-   between the two examples and opens a row's evidence. It never loops on its own.
-   With reduced motion, the card shows the finished state and the story never plays. */
+   Since the home rebuild (#302), the picture and the card are in different sections. Each one is a
+   scene that plays its own story: the picture plays when it is on screen, and the card plays when
+   it scrolls into view. A scene plays again when it has left the viewport completely and comes
+   back. A tab click plays the card again. The script switches between the two examples and opens
+   a row's evidence. It never loops on its own.
+   With reduced motion, the card shows the finished state and no story plays. */
 (function () {
   var hero = document.getElementById('hero');
   if (!hero) return;
   var card = hero.querySelector('.gate-card');
   if (!card) return;
+  var art = hero.querySelector('.hero-crew__art');
   var runs = card.querySelectorAll('.gc-run');
   var tabs = card.querySelectorAll('.gc-tab');
 
-  // The finale (#190, #204): Hadi enters last, from the right edge only, when the story's last
-  // element ends. He parks at the bottom right next to the Founder. Each replay runs it again.
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var watch = 'IntersectionObserver' in window;
+
+  // A scene: the element that carries the play classes (scope), and the elements that have a box on
+  // screen (targets). The card wrapper has display: contents in the new layout, so it has no box.
+  // Its example panels have the box, so the script watches them too.
+  var scenes = [];
+  function scene(scope, targets) {
+    var s = { scope: scope, targets: targets, seen: [], due: true };
+    for (var n = 0; n < targets.length; n++) s.seen.push(!watch);
+    scenes.push(s);
+    return s;
+  }
+  function onScreen(s) {
+    for (var n = 0; n < s.seen.length; n++) if (s.seen[n]) return true;
+    return false;
+  }
+  function owner(target) {
+    for (var n = 0; n < scenes.length; n++) if (scenes[n].targets.indexOf(target) >= 0) return scenes[n];
+    return null;
+  }
+
+  // Play a scene from its first frame.
+  function play(s) {
+    if (!s) return;
+    s.due = false;
+    s.scope.classList.remove('is-finale');
+    s.scope.classList.remove('gc-hold');
+    s.scope.classList.remove('is-playing');
+    void s.scope.offsetWidth;
+    s.scope.classList.add('is-playing');
+  }
+
+  // Put a scene back to its first frame and hold it there, out of sight.
+  function rewind(s) {
+    s.due = true;
+    s.scope.classList.remove('is-finale');
+    s.scope.classList.remove('is-playing');
+    void s.scope.offsetWidth;
+    s.scope.classList.add('gc-hold');
+    s.scope.classList.add('is-playing');
+  }
+
+  var cardScene = null;
+  var artScene = null;
   if (!reduce) {
-    hero.classList.add('has-finale');
-    hero.addEventListener('animationend', function (e) {
-      if (hero.classList.contains('is-finale')) return;
-      if (e.target.classList && e.target.classList.contains('gc-merged')) hero.classList.add('is-finale');
-    });
-  }
-
-  // due is true while the story waits to play from its first frame.
-  var due = true;
-  function play() {
-    if (reduce) return;
-    due = false;
-    hero.classList.remove('is-finale');
-    hero.classList.remove('gc-hold');
+    // The page HTML puts the play class on the whole hero, so the story plays without the script.
+    // With the script, each scene carries its own play class.
     hero.classList.remove('is-playing');
-    void hero.offsetWidth;
-    hero.classList.add('is-playing');
-  }
-
-  // Put the story back to its first frame and hold it there, out of sight.
-  function rewind() {
-    hero.classList.remove('is-finale');
-    hero.classList.remove('is-playing');
-    void hero.offsetWidth;
-    hero.classList.add('gc-hold');
-    hero.classList.add('is-playing');
+    var cardTargets = [card];
+    for (var r = 0; r < runs.length; r++) cardTargets.push(runs[r]);
+    cardScene = scene(card, cardTargets);
+    if (art) {
+      artScene = scene(art, [art]);
+      // The finale (#190, #204): Hadi enters last, from the right edge only, when the picture's
+      // last floor light (the approval) has lit. He parks at the bottom right next to the Founder.
+      art.classList.add('has-finale');
+      var lastLight = art.querySelector('.hero-crew__floor i:nth-child(5)');
+      art.addEventListener('animationend', function (e) {
+        if (art.classList.contains('is-finale')) return;
+        if (lastLight && e.target === lastLight) art.classList.add('is-finale');
+      });
+    }
+    for (var c = 0; c < scenes.length; c++) {
+      scenes[c].scope.setAttribute('data-run', hero.getAttribute('data-run') || 'clean');
+      scenes[c].scope.classList.add('gc-hold');
+      scenes[c].scope.classList.add('is-playing');
+    }
   }
 
   // Row evidence. One row is open at a time. Escape closes it and puts focus back on its button.
@@ -79,6 +120,8 @@
   });
 
   // The two examples: a merge that passed and a merge that was blocked.
+  // The picture follows the selected example. It plays again now if it is on screen,
+  // else when it comes back into view.
   function show(name) {
     closeEvidence();
     for (var n = 0; n < runs.length; n++) {
@@ -88,50 +131,52 @@
       tabs[m].setAttribute('aria-pressed', tabs[m].getAttribute('data-run') === name ? 'true' : 'false');
     }
     hero.setAttribute('data-run', name);
-    play();
+    for (var k = 0; k < scenes.length; k++) scenes[k].scope.setAttribute('data-run', name);
+    play(cardScene);
+    if (artScene) {
+      if (onScreen(artScene)) play(artScene);
+      else rewind(artScene);
+    }
   }
   for (var t = 0; t < tabs.length; t++) {
     tabs[t].addEventListener('click', function (e) {
       var name = e.currentTarget.getAttribute('data-run');
       if (hero.getAttribute('data-run') !== name) show(name);
-      else play();
+      else play(cardScene);
     });
   }
 
-  if (!reduce && 'IntersectionObserver' in window) {
-    hero.classList.add('gc-hold');
-    // Start as soon as any part of the card is on screen, a little above the
-    // bottom edge. A ratio threshold never fires when the card is taller than
-    // the viewport (for example at 400% zoom), which would leave the ticks hidden.
-    var start = new IntersectionObserver(function (entries) {
-      for (var n = 0; n < entries.length; n++) {
-        if (entries[n].isIntersecting && due) {
-          play();
-          return;
-        }
-      }
-    }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
-    // The card has left the viewport completely: no part of it is on screen.
-    // Rewind the story, so it plays again from the start when the card comes back.
-    // Below 900 px the picture sits above the card and is part of the story (the floor
-    // lights and Hadi), so the story rewinds only when the picture is off screen too.
-    // Else a visitor at the top of the page would see the picture reset.
-    var art = hero.querySelector('.hero-crew__art');
-    var parts = art ? [card, art] : [card];
-    var seen = [true, true];
-    var leave = new IntersectionObserver(function (entries) {
-      for (var n = 0; n < entries.length; n++) {
-        var k = parts.indexOf(entries[n].target);
-        if (k >= 0) seen[k] = entries[n].isIntersecting || entries[n].intersectionRatio > 0;
-      }
-      var gone = true;
-      for (var m = 0; m < parts.length; m++) if (seen[m]) gone = false;
-      if (gone && !due) {
-        due = true;
-        rewind();
-      }
-    }, { threshold: 0 });
-    start.observe(card);
-    for (var q = 0; q < parts.length; q++) leave.observe(parts[q]);
+  if (reduce) return;
+  if (!watch) {
+    for (var p = 0; p < scenes.length; p++) play(scenes[p]);
+    return;
+  }
+  // Start a scene as soon as any part of it is on screen, a little above the bottom edge.
+  // A ratio threshold never fires when the card is taller than the viewport (for example at
+  // 400% zoom), which would leave the ticks hidden.
+  var start = new IntersectionObserver(function (entries) {
+    for (var n = 0; n < entries.length; n++) {
+      var s = owner(entries[n].target);
+      if (s && s.due && entries[n].isIntersecting) play(s);
+    }
+  }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
+  // A scene has left the viewport completely: no part of it is on screen.
+  // Rewind it, so it plays again from the start when it comes back.
+  var leave = new IntersectionObserver(function (entries) {
+    for (var n = 0; n < entries.length; n++) {
+      var s = owner(entries[n].target);
+      if (!s) continue;
+      var k = s.targets.indexOf(entries[n].target);
+      s.seen[k] = entries[n].isIntersecting || entries[n].intersectionRatio > 0;
+    }
+    for (var m = 0; m < scenes.length; m++) {
+      if (!scenes[m].due && !onScreen(scenes[m])) rewind(scenes[m]);
+    }
+  }, { threshold: 0 });
+  for (var q = 0; q < scenes.length; q++) {
+    for (var x = 0; x < scenes[q].targets.length; x++) {
+      start.observe(scenes[q].targets[x]);
+      leave.observe(scenes[q].targets[x]);
+    }
   }
 }());

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Render the four Swiss Graphite OG cards to 1200x630 PNG via headless Chromium.
+ * Render the OG cards that have a template (index.png is the approved card, copied in by hand) to 1200x630 PNG via headless Chromium.
  *
  * Usage: node render.js [--roles N --skills N --hooks N]
  * Counts default to env ROLES/SKILLS/HOOKS (set by render.sh). The HTML
@@ -14,7 +14,7 @@ const path = require('path');
 
 const TPL_DIR = path.join(__dirname, 'templates');
 const OUT_DIR = __dirname;
-const CARDS = ['index', 'architecture', 'skills'];
+const CARDS = ['architecture', 'skills'];
 
 const counts = {
   ROLES: process.env.ROLES || '0',

@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>@media (prefers-color-scheme: dark){.b{fill:#5B8CFF}}</style><path class="b" d="M32 4 L62 58 L46 58 L32 32 L18 58 L2 58 Z" fill="#2F6DF6"/><path d="M24.6 50 L39.4 50 L42.6 58 L21.4 58 Z" fill="#F5821F"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="ApexYard">
+  <style>@media (prefers-color-scheme: dark) { .apex { fill: #5B8CFF } }</style>
+  <path class="apex" fill="#2F6DF6" d="M7.25 1 H8.75 L16 14 V15 H12 V10 H9.5 L8 7 L6.5 10 H4 V15 H0 V14 Z"/>
+  <path fill="#F5821F" d="M5 11 H11 V12 L10 13 L11 14 V15 H5 V14 L6 13 L5 12 Z"/>
+</svg>

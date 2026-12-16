@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1100 860" width="1100" height="860" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" role="img" aria-label="Sample candidate process model for an invented onboarding flow. Five of seven discovery axes found evidence. Three swimlanes, one for each service, hold the start event, tasks, a message, a gateway and the end event.">
+  <title>Sample candidate process model for an invented onboarding flow. Five of seven discovery axes found evidence. Three swimlanes, one for each service, hold the start event, tasks, a message, a gateway and the end event.</title>
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14181F"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3D4554"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2F6DF6"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B4232C"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#11804C"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2C4E70"/>
+    </marker>
+    <style>
+      /* Dark-mode adaptation: swap paper, card and zone fills, ink text and
+         line colours. Accent hues keep their identity, lifted for contrast.
+         Two ways in, like the page tokens: the OS setting (the media block,
+         skipped when the toggle pinned light) and the toggle pinning dark
+         (data-theme on the root element). Same swaps apply to both themes.
+         Keep them in sync. No angle brackets anywhere in this block: inside inline SVG the
+         style text is parsed as markup, not raw text, and a stray tag here
+         silently empties the whole sheet. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) [fill="#F7F9FC"] { fill: #121A30; }
+        :root:not([data-theme="light"]) [fill="#FFFFFF"] { fill: #1B2540; }
+        :root:not([data-theme="light"]) [fill="#EEF2F8"] { fill: #1E2A44; }
+        :root:not([data-theme="light"]) [fill="#E0E8F0"] { fill: #2A3A50; }
+        :root:not([data-theme="light"]) [fill="#DDE9DD"] { fill: #2A4A3A; }
+        :root:not([data-theme="light"]) [fill="#E8E0EA"] { fill: #3A2D45; }
+        :root:not([data-theme="light"]) [fill="#F9E8E8"] { fill: #3A2026; }
+        :root:not([data-theme="light"]) [fill="#14181F"] { fill: #F7F9FC; }
+        :root:not([data-theme="light"]) [fill="#3D4554"] { fill: #C3CCDB; }
+        :root:not([data-theme="light"]) [fill="#5B6472"] { fill: #A3AEC0; }
+        :root:not([data-theme="light"]) [fill="#1E3A5F"] { fill: #9DBBE0; }
+        :root:not([data-theme="light"]) [fill="#2D6A4F"] { fill: #86D3A4; }
+        :root:not([data-theme="light"]) [fill="#5B3E70"] { fill: #CDB0E3; }
+        :root:not([data-theme="light"]) [fill="#2F6DF6"] { fill: #7DA6FF; }
+        :root:not([data-theme="light"]) [fill="#B4232C"] { fill: #F48A90; }
+        :root:not([data-theme="light"]) [fill="#11804C"] { fill: #46D68E; }
+        :root:not([data-theme="light"]) [fill="#2C4E70"] { fill: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#14181F"] { stroke: #C3CCDB; }
+        :root:not([data-theme="light"]) [stroke="#3D4554"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#5B6472"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#2C4E70"] { stroke: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#2D6A4F"] { stroke: #7DC79A; }
+        :root:not([data-theme="light"]) [stroke="#5B3E70"] { stroke: #B795D0; }
+        :root:not([data-theme="light"]) [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+        :root:not([data-theme="light"]) [stroke="#B4232C"] { stroke: #F0767D; }
+        :root:not([data-theme="light"]) [stroke="#11804C"] { stroke: #3FCF86; }
+        :root:not([data-theme="light"]) [stroke="#C9D3DF"] { stroke: #3A4862; }
+      }
+      :root[data-theme="dark"] [fill="#F7F9FC"] { fill: #121A30; }
+      :root[data-theme="dark"] [fill="#FFFFFF"] { fill: #1B2540; }
+      :root[data-theme="dark"] [fill="#EEF2F8"] { fill: #1E2A44; }
+      :root[data-theme="dark"] [fill="#E0E8F0"] { fill: #2A3A50; }
+      :root[data-theme="dark"] [fill="#DDE9DD"] { fill: #2A4A3A; }
+      :root[data-theme="dark"] [fill="#E8E0EA"] { fill: #3A2D45; }
+      :root[data-theme="dark"] [fill="#F9E8E8"] { fill: #3A2026; }
+      :root[data-theme="dark"] [fill="#14181F"] { fill: #F7F9FC; }
+      :root[data-theme="dark"] [fill="#3D4554"] { fill: #C3CCDB; }
+      :root[data-theme="dark"] [fill="#5B6472"] { fill: #A3AEC0; }
+      :root[data-theme="dark"] [fill="#1E3A5F"] { fill: #9DBBE0; }
+      :root[data-theme="dark"] [fill="#2D6A4F"] { fill: #86D3A4; }
+      :root[data-theme="dark"] [fill="#5B3E70"] { fill: #CDB0E3; }
+      :root[data-theme="dark"] [fill="#2F6DF6"] { fill: #7DA6FF; }
+      :root[data-theme="dark"] [fill="#B4232C"] { fill: #F48A90; }
+      :root[data-theme="dark"] [fill="#11804C"] { fill: #46D68E; }
+      :root[data-theme="dark"] [fill="#2C4E70"] { fill: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#14181F"] { stroke: #C3CCDB; }
+      :root[data-theme="dark"] [stroke="#3D4554"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#5B6472"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#2C4E70"] { stroke: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#2D6A4F"] { stroke: #7DC79A; }
+      :root[data-theme="dark"] [stroke="#5B3E70"] { stroke: #B795D0; }
+      :root[data-theme="dark"] [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+      :root[data-theme="dark"] [stroke="#B4232C"] { stroke: #F0767D; }
+      :root[data-theme="dark"] [stroke="#11804C"] { stroke: #3FCF86; }
+      :root[data-theme="dark"] [stroke="#C9D3DF"] { stroke: #3A4862; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1100" height="860" fill="#F7F9FC"/>
+  <text x="40" y="46" font-size="22" font-weight="700" fill="#14181F">PROCESS: onboarding</text>
+  <text x="40" y="73" font-size="15" fill="#3D4554" font-style="italic">ANCHOR: POST /signup (signup-svc). Candidate model before the interview.</text>
+  <text x="40" y="112" font-size="15" font-weight="700" fill="#3D4554" letter-spacing="1.5">DISCOVERY: 5 OF 7 AXES FOUND EVIDENCE</text>
+  <rect x="30" y="126" width="139" height="44" rx="6" fill="#DDE9DD" stroke="#2D6A4F" stroke-width="1.2"/>
+  <text x="100" y="154" font-size="15" font-weight="700" fill="#2D6A4F" text-anchor="middle">1 workflows</text>
+  <rect x="179" y="126" width="139" height="44" rx="6" fill="#DDE9DD" stroke="#2D6A4F" stroke-width="1.2"/>
+  <text x="249" y="154" font-size="15" font-weight="700" fill="#2D6A4F" text-anchor="middle">2 queues</text>
+  <rect x="328" y="126" width="139" height="44" rx="6" fill="#DDE9DD" stroke="#2D6A4F" stroke-width="1.2"/>
+  <text x="398" y="154" font-size="15" font-weight="700" fill="#2D6A4F" text-anchor="middle">3 cron</text>
+  <rect x="477" y="126" width="139" height="44" rx="6" fill="#EEF2F8" stroke="#C9D3DF" stroke-width="1.2"/>
+  <text x="547" y="154" font-size="15" fill="#5B6472" text-anchor="middle">4 state cols</text>
+  <rect x="626" y="126" width="139" height="44" rx="6" fill="#DDE9DD" stroke="#2D6A4F" stroke-width="1.2"/>
+  <text x="696" y="154" font-size="15" font-weight="700" fill="#2D6A4F" text-anchor="middle">5 API calls</text>
+  <rect x="775" y="126" width="139" height="44" rx="6" fill="#EEF2F8" stroke="#C9D3DF" stroke-width="1.2"/>
+  <text x="845" y="154" font-size="15" fill="#5B6472" text-anchor="middle">6 BPMN</text>
+  <rect x="924" y="126" width="139" height="44" rx="6" fill="#DDE9DD" stroke="#2D6A4F" stroke-width="1.2"/>
+  <text x="994" y="154" font-size="15" font-weight="700" fill="#2D6A4F" text-anchor="middle">7 docs</text>
+  <rect x="30" y="200" width="1040" height="130" fill="#FFFFFF" stroke="#C9D3DF" stroke-width="1.2"/>
+  <rect x="30" y="200" width="44" height="130" fill="#E0E8F0" stroke="#C9D3DF" stroke-width="1.2"/>
+  <text x="58" y="265" font-size="15" font-weight="700" fill="#1E3A5F" text-anchor="middle" transform="rotate(-90 58 265)">signup-svc</text>
+  <rect x="30" y="330" width="1040" height="130" fill="#EEF2F8" stroke="#C9D3DF" stroke-width="1.2"/>
+  <rect x="30" y="330" width="44" height="130" fill="#E0E8F0" stroke="#C9D3DF" stroke-width="1.2"/>
+  <text x="58" y="395" font-size="15" font-weight="700" fill="#1E3A5F" text-anchor="middle" transform="rotate(-90 58 395)">identity-svc</text>
+  <rect x="30" y="460" width="1040" height="130" fill="#FFFFFF" stroke="#C9D3DF" stroke-width="1.2"/>
+  <rect x="30" y="460" width="44" height="130" fill="#E0E8F0" stroke="#C9D3DF" stroke-width="1.2"/>
+  <text x="58" y="525" font-size="15" font-weight="700" fill="#1E3A5F" text-anchor="middle" transform="rotate(-90 58 525)">onboarding-svc</text>
+  <circle cx="120" cy="265" r="18" fill="#DDE9DD" stroke="#11804C" stroke-width="2"/>
+  <rect x="170" y="230" width="140" height="70" rx="10" fill="#FFFFFF" stroke="#14181F" stroke-width="1.3"/>
+  <text x="240" y="260" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">Validate</text>
+  <text x="240" y="284" font-size="15" fill="#14181F" text-anchor="middle">payload</text>
+  <rect x="340" y="230" width="140" height="70" rx="10" fill="#FFFFFF" stroke="#14181F" stroke-width="1.3"/>
+  <text x="410" y="260" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">Create</text>
+  <text x="410" y="284" font-size="15" fill="#14181F" text-anchor="middle">user record</text>
+  <rect x="510" y="230" width="140" height="70" rx="10" fill="#FFFFFF" stroke="#14181F" stroke-width="1.3"/>
+  <text x="580" y="260" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">Send verify</text>
+  <text x="580" y="284" font-size="15" fill="#14181F" text-anchor="middle">email</text>
+  <rect x="510" y="360" width="140" height="70" rx="10" fill="#FFFFFF" stroke="#14181F" stroke-width="1.3"/>
+  <text x="580" y="390" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">Verify</text>
+  <text x="580" y="414" font-size="15" fill="#14181F" text-anchor="middle">identity</text>
+  <path d="M 760 361 L 794 395 L 760 429 L 726 395 Z" fill="#E0E8F0" stroke="#2F6DF6" stroke-width="1.8"/>
+  <text x="812" y="387" font-size="15" font-weight="700" fill="#14181F">Email</text>
+  <text x="812" y="409" font-size="15" font-weight="700" fill="#14181F">verified?</text>
+  <rect x="690" y="490" width="140" height="70" rx="10" fill="#FFFFFF" stroke="#14181F" stroke-width="1.3"/>
+  <text x="760" y="520" font-size="15" font-weight="700" fill="#14181F" text-anchor="middle">Complete</text>
+  <text x="760" y="544" font-size="15" fill="#14181F" text-anchor="middle">profile</text>
+  <circle cx="950" cy="525" r="18" fill="#F9E8E8" stroke="#B4232C" stroke-width="4"/>
+  <text x="950" y="569" font-size="15" fill="#3D4554" text-anchor="middle">Onboarding complete</text>
+  <path d="M 138 265 L 170 265" fill="none" stroke="#14181F" stroke-width="1.5" marker-end="url(#arrow-solid)"/>
+  <path d="M 310 265 L 340 265" fill="none" stroke="#14181F" stroke-width="1.5" marker-end="url(#arrow-solid)"/>
+  <path d="M 480 265 L 510 265" fill="none" stroke="#14181F" stroke-width="1.5" marker-end="url(#arrow-solid)"/>
+  <path d="M 580 300 L 580 360" fill="none" stroke="#2F6DF6" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow-accent)"/>
+  <rect x="588" y="321" width="71" height="22" fill="#F7F9FC"/>
+  <text x="592" y="337" font-size="15" fill="#2F6DF6">message</text>
+  <path d="M 650 395 L 726 395" fill="none" stroke="#14181F" stroke-width="1.5" marker-end="url(#arrow-solid)"/>
+  <path d="M 760 429 L 760 490" fill="none" stroke="#14181F" stroke-width="1.5" marker-end="url(#arrow-solid)"/>
+  <rect x="768" y="445" width="35" height="22" fill="#F7F9FC"/>
+  <text x="772" y="461" font-size="15" fill="#3D4554">yes</text>
+  <path d="M 830 525 L 932 525" fill="none" stroke="#14181F" stroke-width="1.5" marker-end="url(#arrow-solid)"/>
+  <path d="M 760 361 L 760 214 L 120 214 L 120 247" fill="none" stroke="#3D4554" stroke-width="1.5" marker-end="url(#arrow-solid)"/>
+  <rect x="359.5" y="203" width="161" height="22" fill="#F7F9FC"/>
+  <text x="440" y="219" font-size="15" fill="#3D4554" text-anchor="middle">no: loop to start</text>
+  <rect x="30" y="610" width="510" height="230" rx="6" fill="#FFFFFF" stroke="#C9D3DF" stroke-width="1.3"/>
+  <text x="50" y="642" font-size="15" font-weight="700" fill="#3D4554" letter-spacing="1.5">AMBIGUITIES (INTERVIEW)</text>
+  <text x="52" y="668" font-size="15" fill="#14181F">- task_send_verify: user task,</text>
+  <text x="52" y="696" font-size="15" fill="#14181F">  service task or API call?</text>
+  <text x="52" y="740" font-size="15" fill="#14181F">- task_step2: what is its</text>
+  <text x="52" y="768" font-size="15" fill="#14181F">  name in the BPMN?</text>
+  <rect x="560" y="610" width="510" height="230" rx="6" fill="#E0E8F0" stroke="#2C4E70" stroke-width="1.3"/>
+  <text x="580" y="642" font-size="15" font-weight="700" fill="#1E3A5F" letter-spacing="1.5">INVISIBLE LANE (SUGGESTED)</text>
+  <text x="582" y="668" font-size="15" fill="#14181F">Admin approval: the code starts a</text>
+  <text x="582" y="696" font-size="15" fill="#14181F">manual review job, but no approver</text>
+  <text x="582" y="724" font-size="15" fill="#14181F">role exists in the code.</text>
+  <text x="582" y="752" font-size="15" font-weight="700" fill="#1E3A5F">Add lane? [Y/n]</text>
+</svg>

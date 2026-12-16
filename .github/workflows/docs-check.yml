@@ -46,3 +46,40 @@ jobs:
         run: .github/scripts/build-docs.sh "$RUNNER_TEMP/site"
       - name: Check the docs build for each feature state
         run: .github/tests/test-docs-features.sh
+
+  # #318: the real-output diagram images are committed. This job makes them
+  # again from docs-site/samples/ with the pinned framework renderers and
+  # fails when a committed SVG differs. Then it builds the docs and checks the
+  # click-to-zoom dialog in a browser. Only this job installs a browser.
+  diagrams:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+      - name: Install the docs dependencies
+        working-directory: docs-site
+        run: |
+          python3 --version
+          npm ci --no-audit --no-fund
+      - name: Get the framework at the pinned tag
+        working-directory: docs-site
+        run: npm run sync
+      - name: Install the headless browser for playwright-core
+        working-directory: docs-site
+        run: npx --no-install playwright-core install --with-deps --only-shell chromium
+      - name: Check that the diagram images are current
+        working-directory: docs-site
+        run: npm run diagrams:check
+      - name: Build the docs
+        working-directory: docs-site
+        run: npm run build
+      - name: Check the click-to-zoom dialog in the browser
+        working-directory: docs-site
+        run: npm run check:zoom

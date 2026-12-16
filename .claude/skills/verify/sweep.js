@@ -8,6 +8,7 @@ const STEPS = 25;
 // Never touch the real keychain: Chrome would try to create its Safe Storage key.
 const ARGS = ['--use-mock-keychain', '--password-store=basic'];
 const MIN_CHECKED = 5; // fewer checked steps than this cannot prove the marker stays in view
+const WIDTHS = [320, 390, 768, 1024, 1440]; // home page widths with no horizontal scroll (#302)
 
 async function launch() {
   try { return await pw.chromium.launch({ args: ARGS }); } catch (e) { /* try system Chrome */ }
@@ -58,6 +59,24 @@ async function launch() {
       console.log('RESULT|' + name + '|' + (detail.length ? 'FAIL' : 'PASS') + '|' + (detail.concat(note)).join('; '));
     } catch (e) {
       console.log('RESULT|' + name + '|FAIL|' + String(e.message).split('\n')[0]);
+    }
+    await page.close();
+  }
+  // #302: the home page has no horizontal scroll at phone, tablet and desktop widths.
+  // Prints WIDTH|<px>|PASS or FAIL|detail. A value that cannot be measured is a FAIL.
+  for (const w of WIDTHS) {
+    const page = await browser.newPage({ viewport: { width: w, height: 800 } });
+    try {
+      await page.goto(base + '/index.html', { waitUntil: 'load', timeout: 20000 });
+      await page.waitForTimeout(300);
+      const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+      if (!m || typeof m.sw !== 'number' || typeof m.cw !== 'number') {
+        console.log('WIDTH|' + w + '|FAIL|could not measure the page width');
+      } else {
+        console.log('WIDTH|' + w + '|' + (m.sw > m.cw ? 'FAIL' : 'PASS') + '|scrollWidth ' + m.sw + ', viewport ' + m.cw);
+      }
+    } catch (e) {
+      console.log('WIDTH|' + w + '|FAIL|' + String(e.message).split('\n')[0]);
     }
     await page.close();
   }

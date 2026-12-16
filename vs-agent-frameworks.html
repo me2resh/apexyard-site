@@ -12,6 +12,18 @@
 <meta property="og:title" content="ApexYard and agent frameworks or orchestrators">
 <meta property="og:description" content="Agent frameworks and orchestrators run agents. ApexYard governs software work through tickets, plans, independent review and human merge approval.">
 <meta property="og:url" content="https://apexyard.ai/vs-agent-frameworks">
+<meta property="og:site_name" content="ApexYard">
+<meta property="og:image" content="https://apexyard.ai/og/index.png?v=6c1e29d7b86b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="ApexYard card: open-source framework under the MIT licence, for AI agents that build production software.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://apexyard.ai/vs-agent-frameworks">
+<meta name="twitter:title" content="ApexYard and agent frameworks or orchestrators">
+<meta name="twitter:description" content="Agent frameworks and orchestrators run agents. ApexYard governs software work through tickets, plans, independent review and human merge approval.">
+<meta name="twitter:image" content="https://apexyard.ai/og/index.png?v=6c1e29d7b86b">
+<meta name="twitter:image:alt" content="ApexYard card: open-source framework under the MIT licence, for AI agents that build production software.">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "TechArticle",
@@ -24,11 +36,7 @@
     "name": "Ahmed Mohamed",
     "url": "https://me2resh.com"
   },
-  "publisher": {
-    "@type": "Organization",
-    "name": "ApexScript Ltd",
-    "url": "https://apexscript.com"
-  },
+  "publisher": { "@id": "https://apexscript.com/#organization" },
   "about": [
     "ApexYard",
     "Agent frameworks",
@@ -36,6 +44,16 @@
   ],
   "url": "https://apexyard.ai/vs-agent-frameworks"
 }</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://apexscript.com/#organization",
+  "name": "ApexScript",
+  "legalName": "ApexScript Ltd",
+  "url": "https://apexscript.com/"
+}
+</script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -74,7 +92,7 @@
     }
   ]
 }</script>
-<script>try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>(function(){var t='light';try{if(localStorage.getItem('ay-theme')==='dark')t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
 <link rel="stylesheet" href="/product.css">
 <link rel="stylesheet" href="/site.css">
 <style>
@@ -138,7 +156,7 @@
 <div class="wrap">
 <h2 id="fits-h">When to use each</h2>
 <p>Use an agent framework to define agent behaviour and an orchestrator to coordinate tasks and handoffs. Their execution flow can include reviews, records and human checkpoints when you design it that way.</p>
-<p>Use ApexYard for the software development process around that work: a ticket first, a plan, independent reviewer agents and a named human approving the exact commit before merge. Read the <a href="/agentic-sdlc">Agent SDLC page</a> for the life cycle.</p>
+<p>Use ApexYard for the software development process around that work: a ticket first, a plan, independent reviewer agents and a named human approving the exact commit before merge. Read the <a href="/agentic-sdlc">Agent SDLC in ApexYard page</a> for the life cycle.</p>
 </div>
 </section>
 <section class="compare-body sec t-deep" aria-labelledby="together-h" data-side="l">
@@ -170,6 +188,7 @@
 <!-- BEGIN shared:footer -->
 <footer class="site-footer ftr t-dark">
   <div class="wrap site-footer__inner ftr__in">
+    <a href="/" class="brand ftr__brand" aria-label="ApexYard home"><img class="brand__mark" src="/brand/apexyard-mark.svg" width="36" height="36" alt=""><span class="brand__word">ApexYard</span></a>
     <nav class="ftr__nav" aria-label="Footer">
       <section data-feature="buildpage gate readiness pricing" aria-labelledby="footer-group-0">
         <h2 id="footer-group-0">Product</h2>

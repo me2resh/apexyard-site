@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1100 500" width="1100" height="500" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" role="img" aria-label="Overview of the tech vision skill. Your answers, section by section, go into the skill. A one page architecture vision document comes out.">
+  <title>Overview of the tech vision skill. Your answers, section by section, go into the skill. A one page architecture vision document comes out.</title>
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14181F"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3D4554"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2F6DF6"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B4232C"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#11804C"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2C4E70"/>
+    </marker>
+    <style>
+      /* Dark-mode adaptation: swap paper, card and zone fills, ink text and
+         line colours. Accent hues keep their identity, lifted for contrast.
+         Two ways in, like the page tokens: the OS setting (the media block,
+         skipped when the toggle pinned light) and the toggle pinning dark
+         (data-theme on the root element). Same swaps apply to both themes.
+         Keep them in sync. No angle brackets anywhere in this block: inside inline SVG the
+         style text is parsed as markup, not raw text, and a stray tag here
+         silently empties the whole sheet. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) [fill="#F7F9FC"] { fill: #121A30; }
+        :root:not([data-theme="light"]) [fill="#FFFFFF"] { fill: #1B2540; }
+        :root:not([data-theme="light"]) [fill="#EEF2F8"] { fill: #1E2A44; }
+        :root:not([data-theme="light"]) [fill="#E0E8F0"] { fill: #2A3A50; }
+        :root:not([data-theme="light"]) [fill="#DDE9DD"] { fill: #2A4A3A; }
+        :root:not([data-theme="light"]) [fill="#E8E0EA"] { fill: #3A2D45; }
+        :root:not([data-theme="light"]) [fill="#F9E8E8"] { fill: #3A2026; }
+        :root:not([data-theme="light"]) [fill="#14181F"] { fill: #F7F9FC; }
+        :root:not([data-theme="light"]) [fill="#3D4554"] { fill: #C3CCDB; }
+        :root:not([data-theme="light"]) [fill="#5B6472"] { fill: #A3AEC0; }
+        :root:not([data-theme="light"]) [fill="#1E3A5F"] { fill: #9DBBE0; }
+        :root:not([data-theme="light"]) [fill="#2D6A4F"] { fill: #86D3A4; }
+        :root:not([data-theme="light"]) [fill="#5B3E70"] { fill: #CDB0E3; }
+        :root:not([data-theme="light"]) [fill="#2F6DF6"] { fill: #7DA6FF; }
+        :root:not([data-theme="light"]) [fill="#B4232C"] { fill: #F48A90; }
+        :root:not([data-theme="light"]) [fill="#11804C"] { fill: #46D68E; }
+        :root:not([data-theme="light"]) [fill="#2C4E70"] { fill: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#14181F"] { stroke: #C3CCDB; }
+        :root:not([data-theme="light"]) [stroke="#3D4554"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#5B6472"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#2C4E70"] { stroke: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#2D6A4F"] { stroke: #7DC79A; }
+        :root:not([data-theme="light"]) [stroke="#5B3E70"] { stroke: #B795D0; }
+        :root:not([data-theme="light"]) [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+        :root:not([data-theme="light"]) [stroke="#B4232C"] { stroke: #F0767D; }
+        :root:not([data-theme="light"]) [stroke="#11804C"] { stroke: #3FCF86; }
+        :root:not([data-theme="light"]) [stroke="#C9D3DF"] { stroke: #3A4862; }
+      }
+      :root[data-theme="dark"] [fill="#F7F9FC"] { fill: #121A30; }
+      :root[data-theme="dark"] [fill="#FFFFFF"] { fill: #1B2540; }
+      :root[data-theme="dark"] [fill="#EEF2F8"] { fill: #1E2A44; }
+      :root[data-theme="dark"] [fill="#E0E8F0"] { fill: #2A3A50; }
+      :root[data-theme="dark"] [fill="#DDE9DD"] { fill: #2A4A3A; }
+      :root[data-theme="dark"] [fill="#E8E0EA"] { fill: #3A2D45; }
+      :root[data-theme="dark"] [fill="#F9E8E8"] { fill: #3A2026; }
+      :root[data-theme="dark"] [fill="#14181F"] { fill: #F7F9FC; }
+      :root[data-theme="dark"] [fill="#3D4554"] { fill: #C3CCDB; }
+      :root[data-theme="dark"] [fill="#5B6472"] { fill: #A3AEC0; }
+      :root[data-theme="dark"] [fill="#1E3A5F"] { fill: #9DBBE0; }
+      :root[data-theme="dark"] [fill="#2D6A4F"] { fill: #86D3A4; }
+      :root[data-theme="dark"] [fill="#5B3E70"] { fill: #CDB0E3; }
+      :root[data-theme="dark"] [fill="#2F6DF6"] { fill: #7DA6FF; }
+      :root[data-theme="dark"] [fill="#B4232C"] { fill: #F48A90; }
+      :root[data-theme="dark"] [fill="#11804C"] { fill: #46D68E; }
+      :root[data-theme="dark"] [fill="#2C4E70"] { fill: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#14181F"] { stroke: #C3CCDB; }
+      :root[data-theme="dark"] [stroke="#3D4554"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#5B6472"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#2C4E70"] { stroke: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#2D6A4F"] { stroke: #7DC79A; }
+      :root[data-theme="dark"] [stroke="#5B3E70"] { stroke: #B795D0; }
+      :root[data-theme="dark"] [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+      :root[data-theme="dark"] [stroke="#B4232C"] { stroke: #F0767D; }
+      :root[data-theme="dark"] [stroke="#11804C"] { stroke: #3FCF86; }
+      :root[data-theme="dark"] [stroke="#C9D3DF"] { stroke: #3A4862; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1100" height="500" fill="#F7F9FC"/>
+  <text x="40" y="66" font-size="34" font-weight="700" fill="#14181F">/tech-vision</text>
+  <text x="40" y="102" font-size="17" fill="#3D4554">One page that says where the architecture goes.</text>
+  <text x="40" y="150" font-size="15" font-weight="700" fill="#5B6472" letter-spacing="1.5">IN: YOUR ANSWERS</text>
+  <rect x="40" y="190" width="250" height="52" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="56" y="222" font-size="15" font-weight="700" fill="#14181F">1 purpose</text>
+  <rect x="40" y="256" width="250" height="52" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="56" y="288" font-size="15" font-weight="700" fill="#14181F">2 principles</text>
+  <rect x="40" y="322" width="250" height="52" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="56" y="354" font-size="15" font-weight="700" fill="#14181F">3 NFRs</text>
+  <rect x="40" y="388" width="250" height="52" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="56" y="420" font-size="15" font-weight="700" fill="#14181F">4 will not build</text>
+  <path d="M 300 315 L 348 315" fill="none" stroke="#2F6DF6" stroke-width="2.6" marker-end="url(#arrow-accent)"/>
+  <rect x="350" y="280" width="210" height="70" rx="35" fill="#2F6DF6"/>
+  <text x="455" y="323" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">/tech-vision</text>
+  <path d="M 562 315 L 610 315" fill="none" stroke="#2F6DF6" stroke-width="2.6" marker-end="url(#arrow-accent)"/>
+  <text x="620" y="150" font-size="15" font-weight="700" fill="#5B6472" letter-spacing="1.5">OUT: vision.md</text>
+  <path d="M 680 170 L 978 170 L 1000 192 L 1000 440 L 680 440 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="696" y="202" font-size="15" font-weight="700" fill="#14181F">Architecture vision</text>
+  <rect x="700" y="224" width="10" height="10" fill="#2F6DF6"/>
+  <text x="720" y="234" font-size="15" font-weight="700" fill="#14181F">Purpose</text>
+  <rect x="720" y="246" width="220" height="8" rx="3" fill="#EEF2F8"/>
+  <rect x="700" y="276" width="10" height="10" fill="#2F6DF6"/>
+  <text x="720" y="286" font-size="15" font-weight="700" fill="#14181F">Principles</text>
+  <rect x="720" y="298" width="220" height="8" rx="3" fill="#EEF2F8"/>
+  <rect x="700" y="328" width="10" height="10" fill="#2F6DF6"/>
+  <text x="720" y="338" font-size="15" font-weight="700" fill="#14181F">NFR table</text>
+  <rect x="720" y="350" width="220" height="8" rx="3" fill="#EEF2F8"/>
+  <rect x="700" y="380" width="10" height="10" fill="#2F6DF6"/>
+  <text x="720" y="390" font-size="15" font-weight="700" fill="#14181F">Will not build</text>
+  <rect x="720" y="402" width="220" height="8" rx="3" fill="#EEF2F8"/>
+</svg>
