@@ -18,7 +18,9 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import GithubSlugger from 'github-slugger';
-import { SOURCE, SECTIONS, EXCLUDED_PREFIXES, DENY_TERMS, DENY_ALLOW, SITE_PATHS, RULE_TITLES, FEATURE_NAMES } from '../content-map.mjs';
+import { SOURCE, SECTIONS, EXCLUDED_PREFIXES, DENY_TERMS, DENY_ALLOW, SITE_PATHS, RULE_TITLES, FEATURE_NAMES, FIGURES } from '../content-map.mjs';
+import { applyFigures } from './figures.mjs';
+import { withPreviews } from './previews.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(ROOT, '.cache', `apexyard-${SOURCE.tag}`);
@@ -631,6 +633,7 @@ function main() {
   const removedSlugs = [];
   const removedGroups = [];
   const nav = { source: SOURCE, sections: [] };
+  const figured = new Set();
   for (const section of SECTIONS) {
     const navSection = { id: section.id, title: section.title, summary: section.summary, groups: [] };
     for (const group of section.groups) {
@@ -646,6 +649,17 @@ function main() {
       else if (group.generate === 'roles') pages = generateRoles();
       else if (group.generate === 'changelog') pages = generateChangelog(group);
       else pages = group.pages.filter(pageOn).map((p) => (p.generate === 'hook-index' ? hookIndex(p) : mapPage(p)));
+
+      // #318: put the diagram images on their pages. A missing target fails the sync.
+      for (const p of pages) {
+        if (!FIGURES[p.slug]) continue;
+        try {
+          p.body = applyFigures(p.body, p.slug, RENDERED[p.slug], BASE);
+        } catch (e) {
+          fail(e.message);
+        }
+        figured.add(p.slug);
+      }
 
       const kept = [];
       for (const p of pages) {
@@ -680,6 +694,14 @@ function main() {
     nav.sections.push(navSection);
   }
   nav.total = nav.sections.reduce((n, s) => n + s.count, 0);
+
+  // #318: each FIGURES slug must name a page. With every feature on (the
+  // default build and the docs check), a missing page fails the sync.
+  for (const slug of Object.keys(FIGURES)) {
+    if (figured.has(slug)) continue;
+    if ('SITE_FEATURES' in process.env) console.log(`  figure skipped: ${slug} is not built with these features`);
+    else fail(`FIGURES names ${slug}, but no page has that slug. Update FIGURES in content-map.mjs.`);
+  }
 
   const bySource = buildLinkIndex(all);
   for (const p of all) rewriteLinks(p, bySource);
@@ -718,6 +740,14 @@ function main() {
   console.log(`  excluded pages: ${exclusions.pages.length}, changelog items removed: ${exclusions.changelogItems}`);
   // Log only the count and the path of the private list, never its terms.
   console.log(PRIVATE_TERMS.length ? `  private term list: ${PRIVATE_TERMS.length} terms from ${process.env.DOCS_PRIVATE_TERMS}` : '  private term list: not set (generic terms only)');
+}
+
+// #318: render the document previews first. The markdown processor is async.
+let RENDERED = {};
+try {
+  RENDERED = Object.fromEntries(await Promise.all(Object.entries(FIGURES).map(async ([slug, figs]) => [slug, await withPreviews(figs, BASE)])));
+} catch (e) {
+  fail(e.message);
 }
 
 main();

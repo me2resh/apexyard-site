@@ -1,0 +1,88 @@
+{
+  "schema": "apexyard.diagram/v1",
+  "diagram": {
+    "type": "feature",
+    "title": "Feature diagram: checkout",
+    "project": "sample-shop",
+    "direction": "LR"
+  },
+  "generated": {
+    "by": "/feature-diagram",
+    "date": "2026-12-16"
+  },
+  "repo": {
+    "name": "example-org/sample-shop",
+    "web_url": null,
+    "commit": null
+  },
+  "groups": [
+    {
+      "id": "Screens",
+      "kind": "layer",
+      "label": "UI Screens"
+    },
+    {
+      "id": "Routes",
+      "kind": "layer",
+      "label": "HTTP Routes"
+    },
+    {
+      "id": "Models",
+      "kind": "layer",
+      "label": "Data Models"
+    },
+    {
+      "id": "Jobs",
+      "kind": "layer",
+      "label": "Async Jobs"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "screen_checkout",
+      "kind": "screen",
+      "label": "Checkout page",
+      "group": "Screens"
+    },
+    {
+      "id": "route_post_orders",
+      "kind": "route",
+      "label": "POST /api/orders",
+      "group": "Routes"
+    },
+    {
+      "id": "model_order",
+      "kind": "model",
+      "label": "Order",
+      "group": "Models"
+    },
+    {
+      "id": "job_send_receipt",
+      "kind": "job",
+      "label": "Send receipt",
+      "group": "Jobs"
+    }
+  ],
+  "edges": [
+    {
+      "from": "Screens",
+      "to": "Routes",
+      "label": "submits"
+    },
+    {
+      "from": "Routes",
+      "to": "Models",
+      "label": "reads/writes"
+    },
+    {
+      "from": "Routes",
+      "to": "Jobs",
+      "label": "enqueues"
+    },
+    {
+      "from": "Jobs",
+      "to": "Models",
+      "label": "reads/writes"
+    }
+  ]
+}

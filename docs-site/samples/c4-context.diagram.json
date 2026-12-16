@@ -1,0 +1,79 @@
+{
+  "schema": "apexyard.diagram/v1",
+  "diagram": {
+    "type": "c4-context",
+    "title": "System context for the sample shop",
+    "project": "sample-shop",
+    "direction": "LR"
+  },
+  "generated": {
+    "by": "/c4",
+    "date": "2026-12-16"
+  },
+  "repo": {
+    "name": "example-org/sample-shop",
+    "web_url": null,
+    "commit": null
+  },
+  "groups": [],
+  "nodes": [
+    {
+      "id": "shopper",
+      "kind": "person",
+      "label": "Shopper",
+      "description": "Browses products and places orders."
+    },
+    {
+      "id": "admin",
+      "kind": "person",
+      "label": "Shop admin",
+      "description": "Manages products and orders."
+    },
+    {
+      "id": "identity",
+      "kind": "external_system",
+      "label": "Identity provider",
+      "technology": "OIDC",
+      "description": "Signs users in."
+    },
+    {
+      "id": "payments",
+      "kind": "external_system",
+      "label": "Payment provider",
+      "technology": "HTTPS API",
+      "description": "Takes card payments."
+    },
+    {
+      "id": "shop",
+      "kind": "system",
+      "label": "Sample shop",
+      "description": "Sells products online."
+    }
+  ],
+  "edges": [
+    {
+      "from": "shopper",
+      "to": "shop",
+      "label": "Browses and orders",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "admin",
+      "to": "shop",
+      "label": "Manages the catalogue",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "identity",
+      "to": "shop",
+      "label": "Confirms sign-in",
+      "technology": "OIDC"
+    },
+    {
+      "from": "payments",
+      "to": "shop",
+      "label": "Confirms payments",
+      "technology": "Webhook"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1100 780" width="1100" height="780" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" role="img" aria-label="Split-portfolio layout. A public framework fork and a private portfolio repository sit side by side. Five config keys in the fork point at files in the private repository.">
+  <title>Split-portfolio layout. A public framework fork and a private portfolio repository sit side by side. Five config keys in the fork point at files in the private repository.</title>
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14181F"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3D4554"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2F6DF6"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B4232C"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#11804C"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2C4E70"/>
+    </marker>
+    <style>
+      /* Dark-mode adaptation: swap paper, card and zone fills, ink text and
+         line colours. Accent hues keep their identity, lifted for contrast.
+         Two ways in, like the page tokens: the OS setting (the media block,
+         skipped when the toggle pinned light) and the toggle pinning dark
+         (data-theme on the root element). Same swaps apply to both themes.
+         Keep them in sync. No angle brackets anywhere in this block: inside inline SVG the
+         style text is parsed as markup, not raw text, and a stray tag here
+         silently empties the whole sheet. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) [fill="#F7F9FC"] { fill: #121A30; }
+        :root:not([data-theme="light"]) [fill="#FFFFFF"] { fill: #1B2540; }
+        :root:not([data-theme="light"]) [fill="#EEF2F8"] { fill: #1E2A44; }
+        :root:not([data-theme="light"]) [fill="#E0E8F0"] { fill: #2A3A50; }
+        :root:not([data-theme="light"]) [fill="#DDE9DD"] { fill: #2A4A3A; }
+        :root:not([data-theme="light"]) [fill="#E8E0EA"] { fill: #3A2D45; }
+        :root:not([data-theme="light"]) [fill="#F9E8E8"] { fill: #3A2026; }
+        :root:not([data-theme="light"]) [fill="#14181F"] { fill: #F7F9FC; }
+        :root:not([data-theme="light"]) [fill="#3D4554"] { fill: #C3CCDB; }
+        :root:not([data-theme="light"]) [fill="#5B6472"] { fill: #A3AEC0; }
+        :root:not([data-theme="light"]) [fill="#1E3A5F"] { fill: #9DBBE0; }
+        :root:not([data-theme="light"]) [fill="#2D6A4F"] { fill: #86D3A4; }
+        :root:not([data-theme="light"]) [fill="#5B3E70"] { fill: #CDB0E3; }
+        :root:not([data-theme="light"]) [fill="#2F6DF6"] { fill: #7DA6FF; }
+        :root:not([data-theme="light"]) [fill="#B4232C"] { fill: #F48A90; }
+        :root:not([data-theme="light"]) [fill="#11804C"] { fill: #46D68E; }
+        :root:not([data-theme="light"]) [fill="#2C4E70"] { fill: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#14181F"] { stroke: #C3CCDB; }
+        :root:not([data-theme="light"]) [stroke="#3D4554"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#5B6472"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#2C4E70"] { stroke: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#2D6A4F"] { stroke: #7DC79A; }
+        :root:not([data-theme="light"]) [stroke="#5B3E70"] { stroke: #B795D0; }
+        :root:not([data-theme="light"]) [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+        :root:not([data-theme="light"]) [stroke="#B4232C"] { stroke: #F0767D; }
+        :root:not([data-theme="light"]) [stroke="#11804C"] { stroke: #3FCF86; }
+        :root:not([data-theme="light"]) [stroke="#C9D3DF"] { stroke: #3A4862; }
+      }
+      :root[data-theme="dark"] [fill="#F7F9FC"] { fill: #121A30; }
+      :root[data-theme="dark"] [fill="#FFFFFF"] { fill: #1B2540; }
+      :root[data-theme="dark"] [fill="#EEF2F8"] { fill: #1E2A44; }
+      :root[data-theme="dark"] [fill="#E0E8F0"] { fill: #2A3A50; }
+      :root[data-theme="dark"] [fill="#DDE9DD"] { fill: #2A4A3A; }
+      :root[data-theme="dark"] [fill="#E8E0EA"] { fill: #3A2D45; }
+      :root[data-theme="dark"] [fill="#F9E8E8"] { fill: #3A2026; }
+      :root[data-theme="dark"] [fill="#14181F"] { fill: #F7F9FC; }
+      :root[data-theme="dark"] [fill="#3D4554"] { fill: #C3CCDB; }
+      :root[data-theme="dark"] [fill="#5B6472"] { fill: #A3AEC0; }
+      :root[data-theme="dark"] [fill="#1E3A5F"] { fill: #9DBBE0; }
+      :root[data-theme="dark"] [fill="#2D6A4F"] { fill: #86D3A4; }
+      :root[data-theme="dark"] [fill="#5B3E70"] { fill: #CDB0E3; }
+      :root[data-theme="dark"] [fill="#2F6DF6"] { fill: #7DA6FF; }
+      :root[data-theme="dark"] [fill="#B4232C"] { fill: #F48A90; }
+      :root[data-theme="dark"] [fill="#11804C"] { fill: #46D68E; }
+      :root[data-theme="dark"] [fill="#2C4E70"] { fill: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#14181F"] { stroke: #C3CCDB; }
+      :root[data-theme="dark"] [stroke="#3D4554"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#5B6472"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#2C4E70"] { stroke: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#2D6A4F"] { stroke: #7DC79A; }
+      :root[data-theme="dark"] [stroke="#5B3E70"] { stroke: #B795D0; }
+      :root[data-theme="dark"] [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+      :root[data-theme="dark"] [stroke="#B4232C"] { stroke: #F0767D; }
+      :root[data-theme="dark"] [stroke="#11804C"] { stroke: #3FCF86; }
+      :root[data-theme="dark"] [stroke="#C9D3DF"] { stroke: #3A4862; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1100" height="780" fill="#F7F9FC"/>
+  <text x="40" y="46" font-size="22" font-weight="700" fill="#14181F">Split-portfolio layout</text>
+  <text x="40" y="73" font-size="15" fill="#3D4554" font-style="italic">~/ops/ holds two repositories: the public fork and its private sibling.</text>
+  <rect x="30" y="90" width="520" height="630" rx="8" fill="#FFFFFF" stroke="#2F6DF6" stroke-width="1.8"/>
+  <text x="54" y="128" font-size="18" font-weight="700" fill="#14181F">apexyard/</text>
+  <rect x="440" y="111" width="66.4" height="24" rx="4" fill="#E0E8F0" stroke="#2F6DF6" stroke-width="1"/>
+  <text x="448" y="129" font-size="14" font-weight="700" fill="#2F6DF6">PUBLIC</text>
+  <text x="54" y="156" font-size="15" fill="#3D4554">public fork: framework code and tooling</text>
+  <line x1="62" y1="208" x2="62" y2="263" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="62" y1="229" x2="80" y2="229" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="62" y1="263" x2="80" y2="263" stroke="#5B6472" stroke-width="1.2"/>
+  <path d="M 54 188 L 60 188 L 62 191 L 71 191 L 71 202 L 54 202 Z" fill="#E0E8F0" stroke="#2C4E70" stroke-width="1.2"/>
+  <text x="80" y="200" font-size="15" font-weight="700" fill="#14181F">.claude/</text>
+  <path d="M 84 222 L 90 222 L 92 225 L 101 225 L 101 236 L 84 236 Z" fill="#E0E8F0" stroke="#2C4E70" stroke-width="1.2"/>
+  <text x="110" y="234" font-size="15" font-weight="700" fill="#14181F">hooks/ skills/ rules/</text>
+  <path d="M 86 255 L 95 255 L 99 259 L 99 271 L 86 271 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="110" y="268" font-size="15" fill="#14181F">project-config.json</text>
+  <line x1="291" y1="264" x2="358" y2="264" stroke="#C9D3DF" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="370" y="268" font-size="15" fill="#2F6DF6">portfolio: block</text>
+  <path d="M 54 290 L 60 290 L 62 293 L 71 293 L 71 304 L 54 304 Z" fill="#E0E8F0" stroke="#2C4E70" stroke-width="1.2"/>
+  <text x="80" y="302" font-size="15" font-weight="700" fill="#14181F">templates/ handbooks/</text>
+  <path d="M 56 323 L 65 323 L 69 327 L 69 339 L 56 339 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="80" y="336" font-size="15" fill="#14181F">.apexyard-fork</text>
+  <line x1="216" y1="332" x2="358" y2="332" stroke="#C9D3DF" stroke-width="1" stroke-dasharray="2 4"/>
+  <text x="370" y="336" font-size="15" fill="#3D4554">v2 anchor</text>
+  <rect x="54" y="356" width="472" height="330" rx="6" fill="#E0E8F0" stroke="#2C4E70" stroke-width="1.3"/>
+  <text x="74" y="388" font-size="16" font-weight="700" fill="#1E3A5F">portfolio: block</text>
+  <text x="74" y="412" font-size="15" fill="#3D4554">in .claude/project-config.json</text>
+  <rect x="74" y="438" width="200" height="32" rx="4" fill="#FFFFFF" stroke="#2C4E70" stroke-width="1"/>
+  <text x="88" y="460" font-size="15" font-weight="700" fill="#14181F">registry</text>
+  <rect x="74" y="480" width="200" height="32" rx="4" fill="#FFFFFF" stroke="#2C4E70" stroke-width="1"/>
+  <text x="88" y="502" font-size="15" font-weight="700" fill="#14181F">projects_dir</text>
+  <rect x="74" y="522" width="200" height="32" rx="4" fill="#FFFFFF" stroke="#2C4E70" stroke-width="1"/>
+  <text x="88" y="544" font-size="15" font-weight="700" fill="#14181F">ideas_backlog</text>
+  <rect x="74" y="564" width="200" height="32" rx="4" fill="#FFFFFF" stroke="#2C4E70" stroke-width="1"/>
+  <text x="88" y="586" font-size="15" font-weight="700" fill="#14181F">onboarding</text>
+  <rect x="74" y="606" width="200" height="32" rx="4" fill="#FFFFFF" stroke="#2C4E70" stroke-width="1"/>
+  <text x="88" y="628" font-size="15" font-weight="700" fill="#14181F">workspace_dir</text>
+  <text x="74" y="676" font-size="15" fill="#5B6472" font-style="italic">One helper script resolves all five keys.</text>
+  <rect x="600" y="90" width="470" height="630" rx="8" fill="#FFFFFF" stroke="#5B3E70" stroke-width="1.8"/>
+  <text x="624" y="128" font-size="18" font-weight="700" fill="#14181F">apexyard-portfolio/</text>
+  <rect x="968" y="111" width="74.8" height="24" rx="4" fill="#E8E0EA" stroke="#5B3E70" stroke-width="1"/>
+  <text x="976" y="129" font-size="14" font-weight="700" fill="#5B3E70">PRIVATE</text>
+  <text x="624" y="156" font-size="15" fill="#3D4554">private: registry and project docs</text>
+  <rect x="624" y="436" width="420" height="36" rx="4" fill="#E8E0EA" stroke="#5B3E70" stroke-width="1.1"/>
+  <text x="640" y="460" font-size="15" font-weight="700" fill="#14181F">apexyard.projects.yaml</text>
+  <text x="1032" y="460" font-size="15" fill="#3D4554" text-anchor="end">registry</text>
+  <path d="M 274 454 L 624 454" fill="none" stroke="#2F6DF6" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+  <rect x="624" y="478" width="420" height="36" rx="4" fill="#E8E0EA" stroke="#5B3E70" stroke-width="1.1"/>
+  <text x="640" y="502" font-size="15" font-weight="700" fill="#14181F">projects/</text>
+  <text x="1032" y="502" font-size="15" fill="#3D4554" text-anchor="end">project docs</text>
+  <path d="M 274 496 L 624 496" fill="none" stroke="#2F6DF6" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+  <rect x="654" y="520" width="390" height="36" rx="4" fill="#E8E0EA" stroke="#5B3E70" stroke-width="1.1"/>
+  <text x="670" y="544" font-size="15" font-weight="700" fill="#14181F">ideas-backlog.md</text>
+  <text x="1032" y="544" font-size="15" fill="#3D4554" text-anchor="end">ideas</text>
+  <path d="M 274 538 L 654 538" fill="none" stroke="#2F6DF6" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+  <rect x="624" y="562" width="420" height="36" rx="4" fill="#E8E0EA" stroke="#5B3E70" stroke-width="1.1"/>
+  <text x="640" y="586" font-size="15" font-weight="700" fill="#14181F">onboarding.yaml</text>
+  <text x="1032" y="586" font-size="15" fill="#3D4554" text-anchor="end">company config</text>
+  <path d="M 274 580 L 624 580" fill="none" stroke="#2F6DF6" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+  <rect x="624" y="604" width="420" height="36" rx="4" fill="#E8E0EA" stroke="#5B3E70" stroke-width="1.1"/>
+  <text x="640" y="628" font-size="15" font-weight="700" fill="#14181F">workspace/</text>
+  <text x="1032" y="628" font-size="15" fill="#3D4554" text-anchor="end">local clones</text>
+  <path d="M 274 622 L 624 622" fill="none" stroke="#2F6DF6" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+  <text x="624" y="676" font-size="15" fill="#5B6472" font-style="italic">workspace/*/ is git-ignored.</text>
+  <text x="40" y="756" font-size="15" fill="#3D4554">Older setups use symlinks for the registry and projects/ instead of the config block.</text>
+</svg>

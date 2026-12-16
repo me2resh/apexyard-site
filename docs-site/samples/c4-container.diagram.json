@@ -1,0 +1,102 @@
+{
+  "schema": "apexyard.diagram/v1",
+  "diagram": {
+    "type": "c4-container",
+    "title": "Container diagram for the sample shop",
+    "project": "sample-shop",
+    "direction": "LR"
+  },
+  "generated": {
+    "by": "/c4",
+    "date": "2026-12-16"
+  },
+  "repo": {
+    "name": "example-org/sample-shop",
+    "web_url": null,
+    "commit": null
+  },
+  "groups": [
+    {
+      "id": "boundary",
+      "kind": "system_boundary",
+      "label": "Sample shop"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "shopper",
+      "kind": "person",
+      "label": "Shopper",
+      "description": "Browses products and places orders."
+    },
+    {
+      "id": "admin",
+      "kind": "person",
+      "label": "Shop admin",
+      "description": "Manages products and orders."
+    },
+    {
+      "id": "app",
+      "kind": "container",
+      "label": "Shop app",
+      "technology": "HTTP service",
+      "description": "Serves the pages and the API.",
+      "group": "boundary"
+    },
+    {
+      "id": "db",
+      "kind": "store",
+      "label": "Database",
+      "technology": "SQL",
+      "description": "Stores products, carts and orders.",
+      "group": "boundary"
+    },
+    {
+      "id": "files",
+      "kind": "store",
+      "label": "Object store",
+      "technology": "File storage",
+      "description": "Stores product images.",
+      "group": "boundary"
+    },
+    {
+      "id": "payments",
+      "kind": "external_system",
+      "label": "Payment provider",
+      "technology": "HTTPS API",
+      "description": "Takes card payments."
+    }
+  ],
+  "edges": [
+    {
+      "from": "shopper",
+      "to": "app",
+      "label": "Uses",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "admin",
+      "to": "app",
+      "label": "Manages",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "app",
+      "to": "db",
+      "label": "Reads and writes",
+      "technology": "SQL"
+    },
+    {
+      "from": "app",
+      "to": "files",
+      "label": "Stores files",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "app",
+      "to": "payments",
+      "label": "Takes payments",
+      "technology": "HTTPS"
+    }
+  ]
+}

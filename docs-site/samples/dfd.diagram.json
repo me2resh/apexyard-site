@@ -1,0 +1,94 @@
+{
+  "schema": "apexyard.diagram/v1",
+  "diagram": {
+    "type": "dfd",
+    "title": "Data flow diagram for the sample billing API",
+    "project": "billing-api",
+    "direction": "LR"
+  },
+  "generated": {
+    "by": "/dfd",
+    "date": "2026-12-16"
+  },
+  "repo": {
+    "name": "example-org/billing-api",
+    "web_url": null,
+    "commit": null
+  },
+  "groups": [
+    {
+      "id": "internet",
+      "kind": "trust_zone",
+      "label": "Public internet"
+    },
+    {
+      "id": "backend",
+      "kind": "trust_zone",
+      "label": "Backend"
+    },
+    {
+      "id": "data",
+      "kind": "trust_zone",
+      "label": "Data stores"
+    },
+    {
+      "id": "vendors",
+      "kind": "trust_zone",
+      "label": "Third parties"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "customer",
+      "kind": "actor",
+      "label": "Customer",
+      "group": "internet"
+    },
+    {
+      "id": "operator",
+      "kind": "actor",
+      "label": "Admin",
+      "group": "internet"
+    },
+    {
+      "id": "api",
+      "kind": "process",
+      "label": "HTTP API",
+      "group": "backend"
+    },
+    {
+      "id": "db",
+      "kind": "store",
+      "label": "Main database",
+      "group": "data"
+    },
+    {
+      "id": "payments",
+      "kind": "external_service",
+      "label": "Payment provider",
+      "group": "vendors"
+    }
+  ],
+  "edges": [
+    {
+      "from": "customer",
+      "to": "api",
+      "label": "Charge request (PII)"
+    },
+    {
+      "from": "operator",
+      "to": "api",
+      "label": "Admin actions"
+    },
+    {
+      "from": "api",
+      "to": "db",
+      "label": "Customer records (PII)"
+    },
+    {
+      "from": "api",
+      "to": "payments",
+      "label": "Charge (PCI)"
+    }
+  ]
+}

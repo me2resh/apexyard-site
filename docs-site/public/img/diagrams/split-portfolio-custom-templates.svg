@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1100 830" width="1100" height="830" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" role="img" aria-label="Custom templates by path mirroring. Each file under custom-templates in the private repository overrides the file at the same path under templates in the framework.">
+  <title>Custom templates by path mirroring. Each file under custom-templates in the private repository overrides the file at the same path under templates in the framework.</title>
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14181F"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3D4554"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2F6DF6"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B4232C"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#11804C"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2C4E70"/>
+    </marker>
+    <style>
+      /* Dark-mode adaptation: swap paper, card and zone fills, ink text and
+         line colours. Accent hues keep their identity, lifted for contrast.
+         Two ways in, like the page tokens: the OS setting (the media block,
+         skipped when the toggle pinned light) and the toggle pinning dark
+         (data-theme on the root element). Same swaps apply to both themes.
+         Keep them in sync. No angle brackets anywhere in this block: inside inline SVG the
+         style text is parsed as markup, not raw text, and a stray tag here
+         silently empties the whole sheet. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) [fill="#F7F9FC"] { fill: #121A30; }
+        :root:not([data-theme="light"]) [fill="#FFFFFF"] { fill: #1B2540; }
+        :root:not([data-theme="light"]) [fill="#EEF2F8"] { fill: #1E2A44; }
+        :root:not([data-theme="light"]) [fill="#E0E8F0"] { fill: #2A3A50; }
+        :root:not([data-theme="light"]) [fill="#DDE9DD"] { fill: #2A4A3A; }
+        :root:not([data-theme="light"]) [fill="#E8E0EA"] { fill: #3A2D45; }
+        :root:not([data-theme="light"]) [fill="#F9E8E8"] { fill: #3A2026; }
+        :root:not([data-theme="light"]) [fill="#14181F"] { fill: #F7F9FC; }
+        :root:not([data-theme="light"]) [fill="#3D4554"] { fill: #C3CCDB; }
+        :root:not([data-theme="light"]) [fill="#5B6472"] { fill: #A3AEC0; }
+        :root:not([data-theme="light"]) [fill="#1E3A5F"] { fill: #9DBBE0; }
+        :root:not([data-theme="light"]) [fill="#2D6A4F"] { fill: #86D3A4; }
+        :root:not([data-theme="light"]) [fill="#5B3E70"] { fill: #CDB0E3; }
+        :root:not([data-theme="light"]) [fill="#2F6DF6"] { fill: #7DA6FF; }
+        :root:not([data-theme="light"]) [fill="#B4232C"] { fill: #F48A90; }
+        :root:not([data-theme="light"]) [fill="#11804C"] { fill: #46D68E; }
+        :root:not([data-theme="light"]) [fill="#2C4E70"] { fill: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#14181F"] { stroke: #C3CCDB; }
+        :root:not([data-theme="light"]) [stroke="#3D4554"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#5B6472"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#2C4E70"] { stroke: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#2D6A4F"] { stroke: #7DC79A; }
+        :root:not([data-theme="light"]) [stroke="#5B3E70"] { stroke: #B795D0; }
+        :root:not([data-theme="light"]) [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+        :root:not([data-theme="light"]) [stroke="#B4232C"] { stroke: #F0767D; }
+        :root:not([data-theme="light"]) [stroke="#11804C"] { stroke: #3FCF86; }
+        :root:not([data-theme="light"]) [stroke="#C9D3DF"] { stroke: #3A4862; }
+      }
+      :root[data-theme="dark"] [fill="#F7F9FC"] { fill: #121A30; }
+      :root[data-theme="dark"] [fill="#FFFFFF"] { fill: #1B2540; }
+      :root[data-theme="dark"] [fill="#EEF2F8"] { fill: #1E2A44; }
+      :root[data-theme="dark"] [fill="#E0E8F0"] { fill: #2A3A50; }
+      :root[data-theme="dark"] [fill="#DDE9DD"] { fill: #2A4A3A; }
+      :root[data-theme="dark"] [fill="#E8E0EA"] { fill: #3A2D45; }
+      :root[data-theme="dark"] [fill="#F9E8E8"] { fill: #3A2026; }
+      :root[data-theme="dark"] [fill="#14181F"] { fill: #F7F9FC; }
+      :root[data-theme="dark"] [fill="#3D4554"] { fill: #C3CCDB; }
+      :root[data-theme="dark"] [fill="#5B6472"] { fill: #A3AEC0; }
+      :root[data-theme="dark"] [fill="#1E3A5F"] { fill: #9DBBE0; }
+      :root[data-theme="dark"] [fill="#2D6A4F"] { fill: #86D3A4; }
+      :root[data-theme="dark"] [fill="#5B3E70"] { fill: #CDB0E3; }
+      :root[data-theme="dark"] [fill="#2F6DF6"] { fill: #7DA6FF; }
+      :root[data-theme="dark"] [fill="#B4232C"] { fill: #F48A90; }
+      :root[data-theme="dark"] [fill="#11804C"] { fill: #46D68E; }
+      :root[data-theme="dark"] [fill="#2C4E70"] { fill: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#14181F"] { stroke: #C3CCDB; }
+      :root[data-theme="dark"] [stroke="#3D4554"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#5B6472"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#2C4E70"] { stroke: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#2D6A4F"] { stroke: #7DC79A; }
+      :root[data-theme="dark"] [stroke="#5B3E70"] { stroke: #B795D0; }
+      :root[data-theme="dark"] [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+      :root[data-theme="dark"] [stroke="#B4232C"] { stroke: #F0767D; }
+      :root[data-theme="dark"] [stroke="#11804C"] { stroke: #3FCF86; }
+      :root[data-theme="dark"] [stroke="#C9D3DF"] { stroke: #3A4862; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1100" height="830" fill="#F7F9FC"/>
+  <text x="40" y="46" font-size="22" font-weight="700" fill="#14181F">Custom templates: path mirroring</text>
+  <text x="40" y="73" font-size="15" fill="#3D4554" font-style="italic">custom-templates/&lt;path&gt; wins over templates/&lt;path&gt;.</text>
+  <rect x="30" y="86" width="460" height="720" rx="8" fill="#FFFFFF" stroke="#5B3E70" stroke-width="1.8"/>
+  <text x="50" y="118" font-size="15" font-weight="700" fill="#5B3E70" letter-spacing="1.5">PRIVATE: apexyard-portfolio/</text>
+  <rect x="610" y="86" width="460" height="720" rx="8" fill="#FFFFFF" stroke="#2F6DF6" stroke-width="1.8"/>
+  <text x="630" y="118" font-size="15" font-weight="700" fill="#1E3A5F" letter-spacing="1.5">FRAMEWORK: apexyard/</text>
+  <line x1="58" y1="246" x2="58" y2="641" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="58" y1="267" x2="76" y2="267" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="58" y1="301" x2="76" y2="301" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="58" y1="335" x2="76" y2="335" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="58" y1="369" x2="76" y2="369" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="58" y1="641" x2="76" y2="641" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="88" y1="382" x2="88" y2="607" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="88" y1="403" x2="106" y2="403" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="88" y1="437" x2="106" y2="437" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="88" y1="471" x2="106" y2="471" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="88" y1="505" x2="106" y2="505" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="88" y1="539" x2="106" y2="539" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="88" y1="573" x2="106" y2="573" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="88" y1="607" x2="106" y2="607" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="88" y1="654" x2="88" y2="709" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="88" y1="675" x2="106" y2="675" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="88" y1="709" x2="106" y2="709" stroke="#5B6472" stroke-width="1.2"/>
+  <path d="M 52 157 L 61 157 L 65 161 L 65 173 L 52 173 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="76" y="170" font-size="15" fill="#14181F">apexyard.projects.yaml</text>
+  <path d="M 50 192 L 56 192 L 58 195 L 67 195 L 67 206 L 50 206 Z" fill="#E0E8F0" stroke="#2C4E70" stroke-width="1.2"/>
+  <text x="76" y="204" font-size="15" font-weight="700" fill="#14181F">projects/</text>
+  <path d="M 50 226 L 56 226 L 58 229 L 67 229 L 67 240 L 50 240 Z" fill="#E8E0EA" stroke="#5B3E70" stroke-width="1.2"/>
+  <text x="76" y="238" font-size="15" font-weight="700" fill="#5B3E70">custom-templates/</text>
+  <path d="M 82 259 L 91 259 L 95 263 L 95 275 L 82 275 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="106" y="272" font-size="15" fill="#14181F">prd.md</text>
+  <path d="M 82 293 L 91 293 L 95 297 L 95 309 L 82 309 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="106" y="306" font-size="15" fill="#14181F">agdr.md</text>
+  <path d="M 82 327 L 91 327 L 95 331 L 95 343 L 82 343 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="106" y="340" font-size="15" fill="#14181F">agdr-migration.md</text>
+  <path d="M 80 362 L 86 362 L 88 365 L 97 365 L 97 376 L 80 376 Z" fill="#E0E8F0" stroke="#2C4E70" stroke-width="1.2"/>
+  <text x="106" y="374" font-size="15" font-weight="700" fill="#14181F">tickets/</text>
+  <path d="M 112 395 L 121 395 L 125 399 L 125 411 L 112 411 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="136" y="408" font-size="15" fill="#14181F">feature.md</text>
+  <path d="M 112 429 L 121 429 L 125 433 L 125 445 L 112 445 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="136" y="442" font-size="15" fill="#14181F">bug.md</text>
+  <path d="M 112 463 L 121 463 L 125 467 L 125 479 L 112 479 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="136" y="476" font-size="15" fill="#14181F">task.md</text>
+  <path d="M 112 497 L 121 497 L 125 501 L 125 513 L 112 513 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="136" y="510" font-size="15" fill="#14181F">migration.md</text>
+  <path d="M 112 531 L 121 531 L 125 535 L 125 547 L 112 547 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="136" y="544" font-size="15" fill="#14181F">idea.md</text>
+  <path d="M 112 565 L 121 565 L 125 569 L 125 581 L 112 581 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="136" y="578" font-size="15" fill="#14181F">spike.md</text>
+  <path d="M 112 599 L 121 599 L 125 603 L 125 615 L 112 615 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="136" y="612" font-size="15" fill="#14181F">investigation.md</text>
+  <path d="M 80 634 L 86 634 L 88 637 L 97 637 L 97 648 L 80 648 Z" fill="#E0E8F0" stroke="#2C4E70" stroke-width="1.2"/>
+  <text x="106" y="646" font-size="15" font-weight="700" fill="#14181F">architecture/</text>
+  <path d="M 112 667 L 121 667 L 125 671 L 125 683 L 112 683 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="136" y="680" font-size="15" fill="#14181F">c4-context.md</text>
+  <path d="M 112 701 L 121 701 L 125 705 L 125 717 L 112 717 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="136" y="714" font-size="15" fill="#14181F">c4-container.md</text>
+  <path d="M 52 735 L 61 735 L 65 739 L 65 751 L 52 751 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="76" y="748" font-size="15" fill="#14181F">README.md</text>
+  <line x1="638" y1="246" x2="638" y2="641" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="638" y1="267" x2="656" y2="267" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="638" y1="301" x2="656" y2="301" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="638" y1="335" x2="656" y2="335" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="638" y1="369" x2="656" y2="369" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="638" y1="641" x2="656" y2="641" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="668" y1="382" x2="668" y2="607" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="668" y1="403" x2="686" y2="403" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="668" y1="437" x2="686" y2="437" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="668" y1="471" x2="686" y2="471" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="668" y1="505" x2="686" y2="505" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="668" y1="539" x2="686" y2="539" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="668" y1="573" x2="686" y2="573" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="668" y1="607" x2="686" y2="607" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="668" y1="654" x2="668" y2="709" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="668" y1="675" x2="686" y2="675" stroke="#5B6472" stroke-width="1.2"/>
+  <line x1="668" y1="709" x2="686" y2="709" stroke="#5B6472" stroke-width="1.2"/>
+  <path d="M 630 226 L 636 226 L 638 229 L 647 229 L 647 240 L 630 240 Z" fill="#E0E8F0" stroke="#2C4E70" stroke-width="1.2"/>
+  <text x="656" y="238" font-size="15" font-weight="700" fill="#1E3A5F">templates/</text>
+  <path d="M 662 259 L 671 259 L 675 263 L 675 275 L 662 275 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="686" y="272" font-size="15" fill="#14181F">prd.md</text>
+  <path d="M 662 293 L 671 293 L 675 297 L 675 309 L 662 309 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="686" y="306" font-size="15" fill="#14181F">agdr.md</text>
+  <path d="M 662 327 L 671 327 L 675 331 L 675 343 L 662 343 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="686" y="340" font-size="15" fill="#14181F">agdr-migration.md</text>
+  <path d="M 660 362 L 666 362 L 668 365 L 677 365 L 677 376 L 660 376 Z" fill="#E0E8F0" stroke="#2C4E70" stroke-width="1.2"/>
+  <text x="686" y="374" font-size="15" font-weight="700" fill="#14181F">tickets/</text>
+  <path d="M 692 395 L 701 395 L 705 399 L 705 411 L 692 411 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="716" y="408" font-size="15" fill="#14181F">feature.md</text>
+  <path d="M 692 429 L 701 429 L 705 433 L 705 445 L 692 445 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="716" y="442" font-size="15" fill="#14181F">bug.md</text>
+  <path d="M 692 463 L 701 463 L 705 467 L 705 479 L 692 479 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="716" y="476" font-size="15" fill="#14181F">task.md</text>
+  <path d="M 692 497 L 701 497 L 705 501 L 705 513 L 692 513 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="716" y="510" font-size="15" fill="#14181F">migration.md</text>
+  <path d="M 692 531 L 701 531 L 705 535 L 705 547 L 692 547 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="716" y="544" font-size="15" fill="#14181F">idea.md</text>
+  <path d="M 692 565 L 701 565 L 705 569 L 705 581 L 692 581 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="716" y="578" font-size="15" fill="#14181F">spike.md</text>
+  <path d="M 692 599 L 701 599 L 705 603 L 705 615 L 692 615 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="716" y="612" font-size="15" fill="#14181F">investigation.md</text>
+  <path d="M 660 634 L 666 634 L 668 637 L 677 637 L 677 648 L 660 648 Z" fill="#E0E8F0" stroke="#2C4E70" stroke-width="1.2"/>
+  <text x="686" y="646" font-size="15" font-weight="700" fill="#14181F">architecture/</text>
+  <path d="M 692 667 L 701 667 L 705 671 L 705 683 L 692 683 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="716" y="680" font-size="15" fill="#14181F">c4-context.md</text>
+  <path d="M 692 701 L 701 701 L 705 705 L 705 717 L 692 717 Z" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.2"/>
+  <text x="716" y="714" font-size="15" fill="#14181F">c4-container.md</text>
+  <path d="M 420 267 L 650 267" fill="none" stroke="#2F6DF6" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <path d="M 420 301 L 650 301" fill="none" stroke="#2F6DF6" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <path d="M 420 335 L 650 335" fill="none" stroke="#2F6DF6" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <path d="M 420 403 L 650 403" fill="none" stroke="#2F6DF6" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <path d="M 420 437 L 650 437" fill="none" stroke="#2F6DF6" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <path d="M 420 471 L 650 471" fill="none" stroke="#2F6DF6" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <path d="M 420 505 L 650 505" fill="none" stroke="#2F6DF6" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <path d="M 420 539 L 650 539" fill="none" stroke="#2F6DF6" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <path d="M 420 573 L 650 573" fill="none" stroke="#2F6DF6" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <path d="M 420 607 L 650 607" fill="none" stroke="#2F6DF6" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <path d="M 420 675 L 650 675" fill="none" stroke="#2F6DF6" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <path d="M 420 709 L 650 709" fill="none" stroke="#2F6DF6" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <rect x="505.5" y="218" width="89" height="22" fill="#F7F9FC"/>
+  <text x="550" y="234" font-size="15" fill="#2F6DF6" text-anchor="middle">wins over</text>
+  <text x="50" y="794" font-size="15" fill="#3D4554">The custom file wins in full. No merge.</text>
+  <text x="630" y="794" font-size="15" fill="#3D4554">Default when no override exists.</text>
+</svg>
