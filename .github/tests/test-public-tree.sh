@@ -45,7 +45,7 @@ for tree in prod staging; do
   done
   no_gen() { [ -z "$(find "$1" -name '*.md.gen' -print -quit)" ]; }
   assert "$tree: no *.md.gen file" no_gen "$out"
-  no_hidden() { [ -z "$(find "$1" -mindepth 1 -name '.*' -print -quit)" ]; }
+  no_hidden() { [ -z "$(find "$1" -mindepth 1 -name '.*' ! -name '.well-known' ! -path '*/.well-known/*' -print -quit)" ]; }
   assert "$tree: no hidden file or folder" no_hidden "$out"
   no_links() { [ -z "$(find "$1" -type l -print -quit)" ]; }
   assert "$tree: no symbolic link" no_links "$out"
@@ -53,7 +53,7 @@ for tree in prod staging; do
     product.js AGENTS.md skill.md llms.txt llms-full.txt robots.txt sitemap.xml \
     creator-brief.md agent-permissions.json favicon.ico favicon.svg \
     apple-touch-icon.png brand/apexyard-mark.svg og/index.png \
-    index.md skills.md agentic-sdlc.md how-it-works.md; do
+    index.md skills.md agentic-sdlc.md how-it-works.md .well-known/security.txt; do
     assert "$tree: keeps $path" present "$out" "$path"
   done
 done

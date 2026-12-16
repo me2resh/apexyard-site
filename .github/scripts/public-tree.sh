@@ -27,6 +27,7 @@
 #   top-level *.html, *.css, *.js and *.md.gen (as *.md);
 #   the top-level files in FILES below;
 #   the folders in DIRS below, without hidden entries;
+#   .well-known/security.txt (RFC 9116; the only hidden file that ships);
 #   og/*.png (the social cards; not the render tooling).
 # Symbolic links are never copied.
 
@@ -87,6 +88,12 @@ for dir in $DIRS; do
     copy_file "$f" "$rel"
   done < <(find "$src/$dir" -type f ! -path '*/.*' -print0)
 done
+
+# RFC 9116 security.txt. The DIRS loop skips hidden entries, so name it here.
+if [ -f "$src/.well-known/security.txt" ]; then
+  mkdir -p "$out/.well-known"
+  copy_file "$src/.well-known/security.txt" ".well-known/security.txt"
+fi
 
 if [ -d "$src/og" ] && [ ! -L "$src/og" ]; then
   mkdir -p "$out/og"
