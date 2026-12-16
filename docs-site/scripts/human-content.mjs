@@ -83,6 +83,7 @@ export const AGENT_HEADINGS = [
 // plumbing. The sync removes each matching line from a kept section. The
 // check fails when one comes back.
 export const AGENT_LINES = [
+  { name: 'writing standard reference', re: /\.claude\/rules\/writing-standard\.md|controlled technical writing profile/i },
   { name: 'writing rule instruction', re: /^\s*(?:[-*]\s+)?Writing: read\b/ },
   { name: 'agent question tool', re: /\bAskUserQuestion\b/ },
   { name: 'hook event name', re: /\b(?:PreToolUse|PostToolUse|UserPromptSubmit)\b/ },
@@ -332,8 +333,30 @@ function dropFooter(lines) {
   return out;
 }
 
+// A prose paragraph that tells the agent how to write (it names the writing
+// standard or its writing profile) goes as a whole. Such a sentence often
+// wraps across lines, so the line and sentence rules cannot remove it.
+export const WRITING_RULE = /\.claude\/rules\/writing-standard\.md|controlled technical writing profile/i;
+function dropWritingParagraphs(lines) {
+  const mask = fenceMask(lines);
+  const drop = new Set();
+  let start = -1;
+  const close = (end) => {
+    if (start < 0) return;
+    if (WRITING_RULE.test(lines.slice(start, end).join(' '))) for (let k = start; k < end; k++) drop.add(k);
+    start = -1;
+  };
+  for (let i = 0; i < lines.length; i++) {
+    const prose = !mask[i] && lines[i].trim() && !/^\s*(\||#|<)/.test(lines[i]);
+    if (prose && start < 0) start = i;
+    if (!prose) close(i);
+  }
+  close(lines.length);
+  return lines.filter((_, i) => !drop.has(i));
+}
+
 function cleanChunk(chunk) {
-  return dropEmptyHeadings(dropFooter(unwrapInternalLinks(dropAgentLines(dropShellBlocks(dropAgentSubsections(chunk))))));
+  return dropEmptyHeadings(dropFooter(unwrapInternalLinks(dropAgentLines(dropWritingParagraphs(dropShellBlocks(dropAgentSubsections(chunk)))))));
 }
 
 // Intro paragraphs: plain prose only. A list, a table, a code block, a
@@ -448,7 +471,7 @@ export function humanSkill(content, opts = {}) {
   const allow = [...SKILL_SECTIONS, ...(SKILL_SECTIONS_FOR[opts.name] || [])];
   const kept = s.list.filter((x) => matches(allow, plainHeading(x.heading.text)));
   const out = [];
-  if (kept.length) out.push(...introParagraphs(lines.slice(...s.intro)).flatMap((p) => [...p, '']));
+  if (kept.length) out.push(...introParagraphs(dropWritingParagraphs(lines.slice(...s.intro))).flatMap((p) => [...p, '']));
   const hasUsage = kept.some((x) => plainHeading(x.heading.text) === 'usage');
   if (!hasUsage && opts.argumentHint !== undefined && opts.name) {
     out.push('## Usage', '', '```', `/${opts.name}${opts.argumentHint ? ' ' + opts.argumentHint : ''}`, '```', '');
@@ -481,7 +504,7 @@ export function humanRole(content, opts = {}) {
   const out = [];
   if (/\(moved\)/i.test(opts.title || '') || !s.list.length) {
     const intro = lines.slice(...s.intro).filter((l) => !/^\s*\*\*[^*]+\*\*:/.test(l));
-    const first = introParagraphs(intro)[0];
+    const first = introParagraphs(dropWritingParagraphs(intro))[0];
     if (first) out.push(...cleanChunk(first), '');
     return { lines: trimBlank(out), keptSections: [], moved: true };
   }

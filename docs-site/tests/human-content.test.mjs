@@ -323,3 +323,45 @@ test('reader sections from the review are kept, and generic Modes only where lis
   assert.equal(humanSkill(mk('Modes', 'Reader text.'), { name: 'task' }).human, false);
   assert.equal(humanSkill(mk('Modes', 'Reader text.'), { name: 'split-portfolio' }).human, true);
 });
+
+// Rex review 6380352056: the writing-standard instruction wraps across lines
+// on /release and /release-sync, so the line rules missed it.
+const WRAPPED = [
+  '# /rel: Cut a release',
+  '',
+  'Cuts a release from dev.',
+  '',
+  'The sync PR body is a durable, human-facing artefact. Read',
+  '`.claude/rules/writing-standard.md`. Use the **controlled technical writing profile**: lead with the',
+  'outcome and next action, use plain concise prose, and remove empty sections.',
+  '',
+  '## Usage',
+  '',
+  'Run it after a release merges. Read',
+  '`.claude/rules/writing-standard.md` first.',
+  '',
+  FENCE,
+  '/rel',
+  FENCE,
+].join('\n');
+
+test('a wrapped writing-standard paragraph goes from the intro and kept sections', () => {
+  const out = humanSkill(WRAPPED, { name: 'rel' }).lines.join('\n');
+  assert.ok(!/writing-standard|writing profile/i.test(out), out);
+  assert.match(out, /Cuts a release from dev\./);
+  assert.match(out, /\/rel/);
+});
+
+test('the check flags the writing-standard reference', () => {
+  const problems = checkPage('reference/skills/rel', page('## Usage\n\nRead\n`.claude/rules/writing-standard.md`. Use the controlled technical writing profile.'));
+  assert.ok(problems.some((p) => p.includes('writing standard reference')), problems.join('\n'));
+});
+
+test('the release pages hold no writing-standard instruction', (t) => {
+  if (!fs.existsSync(synced)) return t.skip('no sync output; run npm run sync first');
+  for (const slug of ['reference/skills/release', 'reference/skills/release-sync']) {
+    const md = fs.readFileSync(path.join(ROOT, `src/content/docs/${slug}.md`), 'utf8');
+    assert.ok(!/writing-standard|writing profile/i.test(md), `${slug} still shows the writing instruction`);
+    assert.deepEqual(checkPage(slug, md), [], slug);
+  }
+});
