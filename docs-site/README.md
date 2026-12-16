@@ -71,7 +71,7 @@ npm run diagrams                               # writes public/img/diagrams/*.sv
 
 Commit the changed SVGs. The `diagrams` job in `.github/workflows/docs-check.yml` runs `npm run diagrams:check` and fails when a committed SVG differs. The deploy build does not run the generator.
 
-Each real-output image is cropped to its content with a 20 px margin. The generator does the crop, so the drift check covers it. Keep each sample small: 4 to 6 nodes that still show the shape of the output.
+Each real-output image is cropped to its content with a 20 px margin. The generator does the crop, so the drift check covers it. Keep each sample small: 3 to 6 nodes that still show the shape of the output.
 
 ### Document previews
 

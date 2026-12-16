@@ -51,7 +51,7 @@ Chosen: **images and hooks in the site repo**.
 
 - Images live in `docs-site/public/img/diagrams/`. They use the style, fonts and dark-mode block of `docs-site/public/img/framework-architecture.svg`.
 - `FIGURES` in `docs-site/content-map.mjs` lists each image by page slug: source, alt text, caption, size, placement and target.
-- `docs-site/scripts/figures.mjs` applies the map in the sync, after each mapped or generated page body exists. It has two placements:
+- `docs-site/scripts/figures.mjs` applies the map in the sync, after each mapped or generated page body exists. It has four placements. The first two are:
   - `top` puts the overview image before the first heading. When the page starts with a text paragraph, the image goes directly after it. An empty page body stops the sync.
   - `replace` puts one image in place of one diagram block. A diagram block is a diagram-language block (for example Mermaid), a box-drawing or ASCII text-art block, or a text output that describes a diagram model. The raw block moves into a closed details block directly under the image. The summary is "Source" for diagram code and "Text version" for text-art and text output.
 - A template block with placeholders becomes a filled sample of the same shape. Third-party product names in a block become generic labels in the image, for example "payment provider".
@@ -62,9 +62,9 @@ Chosen: **images and hooks in the site repo**.
   - Each generated SVG starts with a marker comment that names the skill, the tool, the tag and the sample. The caption starts with "Output of" and names the tag.
   - A real-output image keeps the size and text styles that the tool gives. Thus some are wider than 1100 px and have small text in the column. The image link opens it at full size.
   - The `diagrams` job in `.github/workflows/docs-check.yml` runs `npm run diagrams:check` on an ubuntu runner and fails on any difference. A run in a Linux container with Python 3.11 gave the same bytes as macOS with Python 3.9 and 3.15.
-  - A third placement, `above`, puts an image above a block and keeps the block open. The `/journey` YAML input format uses it.
-  - The generator crops each real-output image to its content box with a 20 px margin. Each sample has 4 to 6 nodes. Thus the drift check also covers the crop.
-- A template of a file that a skill or a role writes gets a document preview (placement `preview`):
+  - The third placement, `above`, puts an image above a block and keeps the block open. The `/journey` YAML input format uses it.
+  - The generator crops each real-output image to its content box with a 20 px margin. Each sample has 3 to 6 nodes. Thus the drift check also covers the crop.
+- A template of a file that a skill or a role writes gets a document preview (the fourth placement, `preview`):
   - The preview is HTML in a framed card, not an image. It has a file path label, a filled sample rendered as page HTML, and a caption. The template moves into a closed "Source" block under the card.
   - The samples are in `docs-site/samples/previews/`. `docs-site/scripts/previews.mjs` renders them with the markdown processor of the docs build.
   - Headings in a card become styled paragraphs, so the card adds no table of contents entry and no duplicate anchor. Links become plain text, because they point to sample files.
