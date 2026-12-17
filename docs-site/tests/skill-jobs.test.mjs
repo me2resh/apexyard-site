@@ -80,3 +80,42 @@ test('the job map in content-map.mjs has the seven jobs in order, and no skill i
   assert.equal(new Set(names).size, names.length);
   for (const j of SKILL_JOBS) for (const entry of j.skills) assert.equal(entry.length, 3, `${entry[0]} needs a name, what it gives you and when to use it`);
 });
+
+// #331: the skill breadcrumb and the stacked table.
+import { skillJob, crumbProblems, stackProblems } from '../scripts/skill-jobs.mjs';
+import { labelTable } from '../scripts/table-labels.mjs';
+
+const navSample = { sections: [{ groups: [{ job: true, title: 'Design', links: [{ slug: 'reference/skills/feature-diagram' }] }, { title: 'Skills A to Z', pages: [] }] }] };
+const crumbHtml = (items) => `<nav class="ay-crumbs" aria-label="Breadcrumb"><ol>${items.map((i) => `<li><a href="/x">${i}</a></li>`).join('')}</ol></nav>`;
+
+test('skillJob finds the job of a skill page', () => {
+  assert.deepEqual(skillJob(navSample, 'reference/skills/feature-diagram', (t) => t.toLowerCase()), { job: 'Design', anchor: 'design' });
+  assert.equal(skillJob(navSample, 'quickstart/install', (t) => t), null);
+});
+
+test('a skill breadcrumb with Reference fails', () => {
+  const html = crumbHtml(['Docs', 'Reference', 'Skills A to Z', '/feature-diagram']);
+  assert.equal(crumbProblems(html, 'reference/skills/feature-diagram', 'Design', '/feature-diagram').length, 1);
+});
+
+test('a skill breadcrumb with the job passes', () => {
+  const html = crumbHtml(['Docs', 'Skills', 'Design', '/feature-diagram']);
+  assert.deepEqual(crumbProblems(html, 'reference/skills/feature-diagram', 'Design', '/feature-diagram'), []);
+});
+
+const el = (tagName, children = [], properties = {}) => ({ type: 'element', tagName, properties, children });
+const txt = (value) => ({ type: 'text', value });
+
+test('labelTable labels the cells of a Pick a skill table only', () => {
+  const mk = (heads) => el('table', [el('thead', [el('tr', heads.map((h) => el('th', [txt(h)])))]), el('tbody', [el('tr', [el('td'), el('td'), el('td')])])]);
+  const t = mk(['Skill', 'What it gives you', 'When to use it']);
+  assert.equal(labelTable(t), true);
+  assert.equal(t.children[1].children[0].children[1].properties.dataLabel, 'What it gives you');
+  assert.equal(labelTable(mk(['A', 'B', 'C'])), false);
+});
+
+test('stackProblems fails an unlabeled table and passes a labeled one', () => {
+  const row = '<tr><td data-label="Skill">a</td><td data-label="What it gives you">b</td><td data-label="When to use it">c</td></tr>';
+  assert.deepEqual(stackProblems(`<table class="ay-stack"><tbody>${row}</tbody></table>`), []);
+  assert.ok(stackProblems('<table><tbody><tr><td>a</td><td>b</td><td>c</td></tr></tbody></table>').length > 0);
+});

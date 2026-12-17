@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { unified } from '@astrojs/markdown-remark';
+import rehypeTableLabels from './scripts/table-labels.mjs';
 
 const nav = JSON.parse(fs.readFileSync(new URL('./src/generated/nav.json', import.meta.url), 'utf8'));
 
@@ -58,7 +59,7 @@ export default defineConfig({
   compressHTML: true,
   // Astro 7 defaults to the Satteri processor, which renders "--" as an en
   // dash. The unified (remark) processor keeps the Astro 5 typography.
-  markdown: { processor: unified() },
+  markdown: { processor: unified(), rehypePlugins: [rehypeTableLabels] },
   integrations: [
     starlight({
       title: 'ApexYard docs',

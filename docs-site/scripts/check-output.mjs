@@ -24,7 +24,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXCLUDED_PREFIXES, DENY_TERMS, DENY_ALLOW } from '../content-map.mjs';
 import { overviewProblems } from './skills-overview-check.mjs';
-import { jobLinkProblems } from './skill-jobs.mjs';
+import { jobLinkProblems, crumbProblems, stackProblems } from './skill-jobs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = process.env.DOCS_DIST || path.join(ROOT, 'dist');
@@ -260,6 +260,19 @@ for (const p of navPages) {
   const hasFileSource = (p.sources || []).some((s) => !s.endsWith('/'));
   if (hasFileSource && !/>\s*Edit on GitHub\s*</.test(html)) fail(`parts: ${p.slug} has no Edit on GitHub link.`);
 }
+// #331: a skill page shows the Skills section path, as the sidebar does.
+for (const sec of nav.sections) {
+  for (const g of sec.groups) {
+    for (const l of g.job ? g.links : []) {
+      const file = path.join(DIST, `${l.slug}.html`);
+      if (!fs.existsSync(file)) continue;
+      for (const m of crumbProblems(fs.readFileSync(file, 'utf8'), l.slug, g.title, l.title)) fail(`parts: ${m}`);
+    }
+  }
+}
+// #331: the Pick a skill tables carry the labels that the phone layout shows.
+const pickFile = path.join(DIST, 'pick-a-skill.html');
+if (fs.existsSync(pickFile)) for (const m of stackProblems(fs.readFileSync(pickFile, 'utf8'))) fail(`parts: ${m}`);
 if (!fs.existsSync(path.join(DIST, 'pagefind', 'pagefind.js'))) fail('search: dist/pagefind/pagefind.js is missing.');
 if (!fs.existsSync(path.join(DIST, 'llms.txt'))) fail('agents: dist/llms.txt is missing.');
 

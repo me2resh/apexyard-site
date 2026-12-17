@@ -71,3 +71,46 @@ export function jobLinkProblems(skillSlugs, jobGroups) {
   }
   return problems;
 }
+
+// #331: the Skills section path of a skill page, so that the breadcrumb matches
+// the sidebar. Returns { job, jobId } for the job group that links the page,
+// or null when the page is not a skill page. `nav` is nav.json. `slugify`
+// makes the heading id of the job on the "Pick a skill" page.
+export function skillJob(nav, slug, slugify) {
+  for (const section of nav.sections) {
+    for (const group of section.groups) {
+      if (group.job && (group.links || []).some((l) => l.slug === slug)) {
+        return { job: group.title, anchor: slugify(group.title) };
+      }
+    }
+  }
+  return null;
+}
+
+// #331: problems with the breadcrumb of a built skill page. It must read
+// Docs / Skills / <job> / <skill>, and it must not name Reference.
+export function crumbProblems(html, slug, job, title) {
+  const m = html.match(/<nav class="ay-crumbs"[^>]*>([\s\S]*?)<\/nav>/);
+  if (!m) return [`${slug} has no breadcrumb.`];
+  const items = [...m[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((x) => x[1].replace(/<[^>]*>/g, '').trim());
+  const want = ['Docs', 'Skills', job, title];
+  if (items.join(' / ') === want.join(' / ')) return [];
+  return [`the breadcrumb of ${slug} reads "${items.join(' / ')}", but it must read "${want.join(' / ')}".`];
+}
+
+// #331: problems with the stacked tables of the "Pick a skill" page. Each
+// table needs the ay-stack class, and each body cell needs its data-label.
+export function stackProblems(html) {
+  const problems = [];
+  const tables = [...html.matchAll(/<table[^>]*>[\s\S]*?<\/table>/g)].map((x) => x[0]);
+  if (!tables.length) return ['the Pick a skill page has no table.'];
+  for (const t of tables) {
+    if (!/<table[^>]*class="[^"]*\bay-stack\b/.test(t)) problems.push('a Pick a skill table has no ay-stack class.');
+    const rows = (t.match(/<tbody[\s\S]*<\/tbody>/) || [''])[0].match(/<tr[\s>]/g) || [];
+    for (const label of ['Skill', 'What it gives you', 'When to use it']) {
+      const n = (t.match(new RegExp(`<td[^>]*data-label="${label}"`, 'g')) || []).length;
+      if (n !== rows.length) problems.push(`a Pick a skill table has ${n} "${label}" labels for ${rows.length} rows.`);
+    }
+  }
+  return problems;
+}
