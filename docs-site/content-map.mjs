@@ -120,7 +120,7 @@ const ORBIT_EXAMPLE_SLICE = {
   contributesTo: ['ac1-1', 'ac1-2'],
   scope: {
     include: ['A gift card model with a unique code and a balance', 'A purchase page for a fixed amount', 'An email that sends the code', 'Tests for the purchase and the email'],
-    exclude: ['Payment with a gift card at checkout (o2)', 'Gift card refunds'],
+    exclude: ['Payment with a gift card at checkout (o2)', 'Gift card expiry rules'],
   },
 };
 const ORBIT_EXAMPLE_ASSESSMENT = {
