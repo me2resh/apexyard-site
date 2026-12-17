@@ -114,7 +114,8 @@ const learn = [
             '| Work on one ticket | [Tickets](/docs/day-to-day/tickets) |',
             '| Write my own coding standards | [Handbooks](/docs/your-rules/handbooks) |',
             '| See which coding tools work with ApexYard | [Agent tools](/docs/roles-and-agents/agent-tools) |',
-            '| Look up a skill, a hook or a setting | [Reference](/docs/reference/cli) |',
+            '| Find the skill for a job | [Pick a skill for the job](/docs/pick-a-skill), in the Skills section |',
+            '| Look up a hook, a rule or a setting | [Reference](/docs/reference/cli) |',
             '| Try the desktop app | [Cockpit](/docs/cockpit/overview), a preview |',
           ].join('\n'),
         }],
@@ -1132,13 +1133,192 @@ const learn = [
   },
 ];
 
+// The job map for the Skills section (#327). Each job is one sidebar group.
+// Each entry is [skill folder name, what it gives you, when to use it].
+// The entries link to the existing skill pages under /docs/reference/skills/.
+// The sync puts a skill that no job lists into "Other skills" (OTHER_SKILLS)
+// and prints a warning. Add the new skill to a job here to clear the warning.
+// A skill must be in one job only. The sync stops when a skill is in two jobs.
+export const SKILL_JOBS = [
+  {
+    id: 'job-plan',
+    title: 'Plan',
+    icon: 'notes',
+    summary: 'Write down ideas, specs and tickets before you build.',
+    skills: [
+      ['idea', 'An entry in the ideas backlog.', 'You have an idea, but no ticket yet.'],
+      ['validate-idea', 'Five quick questions that test an idea.', 'Before you write a spec for an idea.'],
+      ['write-spec', 'A feature spec or a PRD.', 'An idea is worth a spec.'],
+      ['feature', 'A feature ticket with a user story and acceptance criteria.', 'You plan a new feature for users.'],
+      ['bug', 'A bug ticket with a scenario, steps and a severity.', 'You find a defect in your project.'],
+      ['task', 'A technical task ticket.', 'The work is tech debt, infrastructure or a refactor.'],
+      ['investigation', 'An investigation ticket and a live document.', 'You must find the root cause of a hard problem.'],
+      ['spike', 'A time-boxed spike ticket that tests one hypothesis.', 'You must test an unknown before you commit to it.'],
+      ['prototype', 'A ticket for a prototype that you discard by default.', 'You want a quick demo of a user flow.'],
+      ['walking-skeleton', 'A ticket for the thinnest path through each layer.', 'You start a new system and want one path that works from end to end.'],
+      ['migration', 'Expand and contract tickets with one shared decision record.', 'You change a schema or an API in safe steps.'],
+      ['plan-initiative', 'Milestones and tasks in order, from an interview.', 'You plan a large piece of work.'],
+      ['roadmap', 'An updated product roadmap.', 'You add, remove or reorder milestones.'],
+      ['orbit', 'The ORBIT planning cycle for one project.', 'You plan a project by outcomes and slices.'],
+      ['challenge', 'A strong case against an idea or a plan.', 'You want to test a plan before you commit to it.'],
+      ['report-apexyard-bug', 'A bug report on the ApexYard framework.', 'A hook, skill or rule of ApexYard does not work.'],
+      ['request-apexyard-feature', 'A feature request for the ApexYard framework.', 'You want ApexYard itself to do more.'],
+    ],
+  },
+  {
+    id: 'job-design',
+    title: 'Design',
+    icon: 'pen',
+    summary: 'Make diagrams, designs and decision records before you build.',
+    skills: [
+      ['tech-vision', 'A one-page architecture vision.', 'A project needs a clear technical direction.'],
+      ['tech-design', 'A design for a large change, from your project standards.', 'A change is large or has risk.'],
+      ['decide', 'A decision record (AgDR) with the options and the reasons.', 'You make a material technical choice.'],
+      ['agdr', 'A search of past decision records.', 'You want to know if the team made this decision before.'],
+      ['c4', 'C4 context and container diagrams from the code.', 'You need a map of a system.'],
+      ['dfd', 'A data-flow diagram with trust boundaries.', 'Before a threat model or a privacy review.'],
+      ['journey', 'A user-journey map as one HTML file.', 'Between the spec and the technical design.'],
+      ['feature-diagram', 'A flowchart for one feature.', 'You must explain how one feature works.'],
+      ['extract-features', 'A list of every feature in a codebase.', 'Before you rewrite a system.'],
+      ['process', 'A BPMN process diagram from the code.', 'You must document a business process.'],
+      ['design-sync', 'Component updates in a claude.ai design system.', 'You change a component library.'],
+      ['pdf', 'A PDF from Markdown, HTML or BPMN.', 'You must share a document outside the repository.'],
+    ],
+  },
+  {
+    id: 'job-build',
+    title: 'Build',
+    icon: 'code-branch',
+    summary: 'Start a ticket, write the code and get it to green.',
+    skills: [
+      ['start-ticket', 'An active ticket, so the hooks let code edits through.', 'Before you edit code for a ticket.'],
+      ['scaffold', 'A project floor from a short interview.', 'You start a new project.'],
+      ['harness-map', 'A repository map that agents read before they change code.', 'Agents need a current map of a repository.'],
+      ['debug', 'A debug process that starts from a hypothesis.', 'A bug stays after the first fix.'],
+      ['fan-out', 'Agents that work in parallel, each in its own worktree.', 'You have tasks that do not depend on each other.'],
+      ['bulk-reader', 'Summaries of large files from a read-only agent.', 'An agent must read many files.'],
+      ['drive-to-green', 'One PR through CI, review and fixes.', 'A PR is open and you want it ready for approval.'],
+      ['mutation-test', 'A mutation score for your tests.', 'At a milestone, to check the strength of your tests.'],
+      ['verify', 'Hook tests and a skill smoke test for the framework.', 'Before you open a PR on the ApexYard framework.'],
+    ],
+  },
+  {
+    id: 'job-review',
+    title: 'Review',
+    icon: 'magnifier',
+    summary: 'Get an independent review and record each approval.',
+    skills: [
+      ['code-review', 'A code review from the Code Reviewer agent (Rex).', 'Each PR, before merge.'],
+      ['security-review', 'A security review from the Security Reviewer agent (Hakim).', 'A PR changes authentication, secrets or input handling.'],
+      ['design-review', 'An architecture review of a design before the build starts.', 'A design or a spec is ready.'],
+      ['explain-pr', 'A walk-through of a PR: the changes, the reasons and the risks.', 'You must understand a PR before you approve it.'],
+      ['works-check', 'A check of a running app at the head commit of a PR.', 'A PR changes a web view.'],
+      ['approve-design', 'A record of design approval for one PR.', 'The designer approves a UI PR.'],
+      ['approve-architecture', 'A record of architecture approval for one PR.', 'The architect approves a design PR.'],
+      ['codify-rule', 'A draft handbook entry from a review comment.', 'A review finds a problem that Rex did not find.'],
+      ['eval-agents', 'A score for a review agent against labelled PRs.', 'You change a review agent and want to measure it.'],
+    ],
+  },
+  {
+    id: 'job-audit',
+    title: 'Audit',
+    icon: 'analytics',
+    summary: 'Check a product against one standard before launch.',
+    skills: [
+      ['launch-check', 'A go or no-go result across ten dimensions.', 'Before a launch to production.'],
+      ['accessibility-audit', 'A WCAG 2.2 AA audit.', 'Before launch, or after a large UI change.'],
+      ['analytics-audit', 'An audit of events, funnels and dashboards.', 'You must trust your product data.'],
+      ['audit-deps', 'A list of packages with known vulnerabilities, old versions or license problems.', 'Before a release, or on a schedule.'],
+      ['compliance-check', 'A GDPR and ePrivacy audit.', 'Your product collects personal data.'],
+      ['docs-audit', 'A docs audit against the Diataxis types.', 'You want to find gaps in your docs.'],
+      ['geo-audit', 'An audit of how AI assistants read your site.', 'You want AI answers to cite your site.'],
+      ['monitoring-audit', 'An audit of logs, alerts, health checks and runbooks.', 'Before you run a service in production.'],
+      ['performance-audit', 'An audit of bundle size, caching and Core Web Vitals.', 'Pages load slowly.'],
+      ['seo-audit', 'A technical SEO audit.', 'Before launch, or when search traffic drops.'],
+      ['threat-model', 'A STRIDE threat model.', 'You design a system that holds sensitive data.'],
+    ],
+  },
+  {
+    id: 'job-ship',
+    title: 'Ship',
+    icon: 'rocket',
+    summary: 'Approve, merge and release.',
+    skills: [
+      ['pr-status', 'The gate state of one PR and the next missing step.', 'You want to know why a PR cannot merge.'],
+      ['approve-merge', 'A record of your approval, and the merge.', 'You approve one PR.'],
+      ['approve-window', 'A time-boxed window for merges without a person.', 'You want agents to merge while you are away.'],
+      ['convoy', 'Merges of up to four approved PRs, in order.', 'Several approved PRs wait for merge.'],
+      ['release', 'A release PR with a changelog and a version number.', 'You release the ApexYard framework.'],
+      ['release-sync', 'A PR that brings main back into dev.', 'After a release.'],
+    ],
+  },
+  {
+    id: 'job-portfolio',
+    title: 'Portfolio and status',
+    icon: 'desktop',
+    summary: 'Set up ApexYard, add projects and see what needs you.',
+    skills: [
+      ['status', 'A snapshot of one project.', 'You start a session on a project.'],
+      ['projects', 'A list of all managed projects.', 'You want a view of the portfolio.'],
+      ['inbox', 'Each item across the portfolio that needs you.', 'At the start of your day.'],
+      ['tasks', 'A flat task list with direct links.', 'You want the next actions in one list.'],
+      ['stakeholder-update', 'A weekly, monthly or launch update.', 'You report progress to stakeholders.'],
+      ['handover', 'An assessment of an external repository.', 'You add an existing repository to the portfolio.'],
+      ['onboard', 'A guided first run with a first real ticket.', 'You start with a new ApexYard fork.'],
+      ['setup', 'A configured fork from three questions.', 'Immediately after you install ApexYard.'],
+      ['preflight', 'A check of your local environment.', 'Before setup, or when hooks fail.'],
+      ['tutorial', 'The capability tour and the glossary again.', 'You want to learn the roles, skills and gates again.'],
+      ['update', 'Framework updates on a sync branch.', 'A new ApexYard release is available.'],
+      ['split-portfolio', 'A move to a public framework and a private portfolio.', 'Your project records must stay private.'],
+    ],
+  },
+];
+
+// A skill that the job map does not list goes into this group.
+export const OTHER_SKILLS = {
+  id: 'job-other',
+  title: 'Other skills',
+  icon: 'random',
+  summary: 'Skills that the job map does not list yet.',
+};
+
+// Skills section groups. The first group holds the overview page. Its
+// sidebar link sits directly under the section label (`flat`). The job
+// groups hold links to the skill pages, not pages (`job`).
+const skills = [
+  {
+    id: 'skills-overview',
+    title: 'Overview',
+    icon: 'question-circle',
+    summary: 'One table for each job: the skill, what it gives you and when to use it.',
+    flat: true,
+    pages: [
+      {
+        slug: 'pick-a-skill',
+        title: 'Pick a skill for the job',
+        description: 'Find the skill that does the job. Each name opens the skill page.',
+        generate: 'skill-jobs',
+        parts: [{
+          text: [
+            'A skill is a slash command, such as `/feature`. You type it in your coding agent, and it does one job.',
+            '',
+            'Find your job below. Then pick the skill that fits. Each name opens the full skill page.',
+            'The [All skills](/docs/reference/skills/overview) page in Reference lists every skill from A to Z.',
+          ].join('\n'),
+        }],
+      },
+    ],
+  },
+  ...SKILL_JOBS.map(({ skills: _list, ...job }) => ({ ...job, job: true, collapsed: true })),
+];
+
 // Reference groups. A group with `generate` gets its pages from the source tree.
 const reference = [
   {
-    id: 'skills',
-    title: 'Skills',
+    id: 'skills-a-z',
+    title: 'Skills A to Z',
     icon: 'forward-slash',
-    summary: 'One page for each slash command, from its own definition.',
+    summary: 'One page for each slash command, from A to Z, from its own definition.',
     generate: 'skills',
     collapsed: true,
   },
@@ -1236,6 +1416,7 @@ const reference = [
 
 export const SECTIONS = [
   { id: 'learn', title: 'Learn', summary: 'Guides that explain how to work with ApexYard.', groups: learn },
+  { id: 'skills', title: 'Skills', summary: 'Skills grouped by the job that they do. Each entry opens the skill page in Reference.', groups: skills },
   { id: 'reference', title: 'Reference', summary: 'Facts to look up: every skill, hook, rule, role and setting.', groups: reference },
 ];
 
