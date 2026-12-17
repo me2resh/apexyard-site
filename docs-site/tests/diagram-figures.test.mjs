@@ -29,6 +29,7 @@ const SCOPE = [
   'reference/golden-paths/topologies', 'reference/golden-paths/pipelines', 'reference/hooks/overview',
   'reference/rules/role-triggers', 'reference/rules/workflow-gates',
   'reference/roles/engineering-qa-engineer', 'reference/roles/design-ui-designer', 'day-to-day/tickets',
+  'day-to-day/orbit-planning',
 ];
 
 // Blocks with box-drawing characters that stay as text, with the reason.
@@ -210,6 +211,9 @@ const TEMPLATE_SKIP = [
   ['reference/golden-paths/pipelines', 'schedule:', 'a config snippet to paste, not a file that a skill writes'],
   ['reference/golden-paths/pipelines', 'ESLint', 'a config snippet to paste, not a file that a skill writes'],
   ['reference/golden-paths/pipelines', '"scripts": {', 'a config snippet to paste, not a file that a skill writes'],
+  ['day-to-day/orbit-planning', '"specVersion": "0.1"', 'a filled sample record of the worked example, not a template'],
+  ['day-to-day/orbit-planning', '"criterionId": "ac1-2"', 'a filled sample assessment of the worked example, not a template'],
+  ['day-to-day/orbit-planning', '**ORBIT slice:**', 'the ticket line of the worked example, not a template'],
 ];
 const TEMPLATE_LANGS = ['markdown', 'md', 'yaml', 'yml', 'json', 'html'];
 
