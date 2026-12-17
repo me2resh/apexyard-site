@@ -1,6 +1,7 @@
 ---
-// Docs home: a grouped index. Learn and Reference are lists, not card grids.
+// Docs home: a grouped index. Learn, Skills and Reference are lists, not card grids.
 // Each group row links to its first page. The counts come from nav.json.
+// #327: a Skills job row links its table on the overview page and lists its skills.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { Icon } from '@astrojs/starlight/components';
 import nav from '../generated/nav.json';
@@ -9,6 +10,14 @@ import nav from '../generated/nav.json';
 const features = 'SITE_FEATURES' in process.env ? process.env.SITE_FEATURES.split(',').map((x) => x.trim()) : ['gate'];
 const paid = features.some((f) => ['gate', 'readiness', 'pricing', 'cockpit'].includes(f));
 const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
+const skillCount = (n: number) => `${n} ${n === 1 ? 'skill' : 'skills'}`;
+type NavGroup = { id: string; title: string; icon: string; summary: string; job?: boolean; links?: { slug: string; title: string }[]; pages: { slug: string; title: string; coming: boolean }[] };
+type NavSection = { id: string; title: string; summary: string; count: number; skills?: number; groups: NavGroup[] };
+const sections = nav.sections as NavSection[];
+// The overview page of the Skills section. A job row links the table of its job.
+const jobsPage = sections.flatMap((s) => s.groups).find((g) => g.id === 'skills-overview')?.pages[0]?.slug;
+const anchor = (title: string) => title.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/ /g, '-');
+const rowHref = (group: NavGroup) => (group.job ? `/docs/${jobsPage}#${anchor(group.title)}` : `/docs/${group.pages[0].slug}`);
 ---
 
 <StarlightPage
@@ -22,6 +31,11 @@ const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
   <p class="ay-home__intro">
     Learn how ApexYard guides your agents and gates each merge. Then look up each skill, hook, rule and setting.
   </p>
+  {jobsPage && (
+    <p class="ay-home__intro">
+      Not sure which skill to use? <a href={`/docs/${jobsPage}`}>Pick a skill for the job</a> in the Skills section.
+    </p>
+  )}
   {paid && (
     <p class="ay-home__intro">
       Keel is your team's rules and context, read by every agent. It holds the rules, handbooks and decisions your agents read. In the framework, these are files in your repository.
@@ -29,11 +43,11 @@ const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
   )}
 
   {
-    nav.sections.map((section) => (
+    sections.map((section) => (
       <section class={`ay-index dsec ay-index--${section.id}`} aria-labelledby={section.id}>
         <div class="ay-index__head dsec__head">
           <h2 id={section.id}>{section.title}</h2>
-          <p class="ay-index__count">{pages(section.count)}</p>
+          <p class="ay-index__count">{section.skills !== undefined ? skillCount(section.skills) : pages(section.count)}</p>
         </div>
         <p class="ay-index__summary">{section.summary}</p>
         <ul class="ay-index__list dlist not-content">
@@ -43,7 +57,7 @@ const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
               <Icon name={group.icon as any} class="ay-row__icon" size="1.25rem" />
               <div class="ay-row__body dr__body">
                 <h3 class="ay-row__title">
-                  <a href={`/docs/${group.pages[0].slug}`}>{group.title}</a>
+                  <a href={rowHref(group)}>{group.title}</a>
                 </h3>
                 <p class="ay-row__summary">{group.summary}</p>
                 {section.id === 'learn' && (
@@ -56,8 +70,17 @@ const pages = (n: number) => `${n} ${n === 1 ? 'page' : 'pages'}`;
                     ))}
                   </ul>
                 )}
+                {group.job && group.links && (
+                  <ul class="ay-row__pages">
+                    {group.links.map((l) => (
+                      <li>
+                        <a href={`/docs/${l.slug}`}>{l.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
-              <p class="ay-row__count">{pages(group.pages.length)}</p>
+              <p class="ay-row__count">{group.job && group.links ? skillCount(group.links.length) : pages(group.pages.length)}</p>
             </li>
           ))}
         </ul>
