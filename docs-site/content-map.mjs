@@ -82,6 +82,96 @@ export const EXCLUDED_PREFIXES = [
   { prefix: 'marketplace/', reason: 'Duplicate copies of audit skills for the plugin marketplace' },
 ];
 
+// #328: the worked example on the ORBIT planning page. The initiative is
+// invented. The records use the ORBIT record shapes (specVersion 0.1) that
+// the framework's own docs/orbit/ records use. Keep the shapes the same when
+// the ORBIT spec changes. JSON.stringify keeps each sample valid JSON.
+const orbitJson = (record) => ['```json', JSON.stringify(record, null, 2), '```'];
+const ORBIT_EXAMPLE_PLAN = {
+  specVersion: '0.1',
+  id: 'plan-sample-shop-gift-cards',
+  revision: 1,
+  project: { id: 'sample-shop' },
+  title: 'Gift cards: customers buy a gift card and spend it at checkout',
+  intent: 'A customer can give a shop gift card to a friend. The friend spends it on an order.',
+  outcomes: [
+    { id: 'o1-buy-gift-card', title: 'A customer can buy a gift card and gets its code by email.', intent: 'The shop can sell gift cards.' },
+    { id: 'o2-spend-gift-card', title: 'A customer can pay with a gift card code at checkout.', intent: 'A gift card is worth its balance in the shop.' },
+  ],
+  acceptanceCriteria: [
+    { id: 'ac1-1', outcomeId: 'o1-buy-gift-card', statement: 'A customer can buy a gift card for a fixed amount.' },
+    { id: 'ac1-2', outcomeId: 'o1-buy-gift-card', statement: 'The customer gets the gift card code by email within 5 minutes.' },
+    { id: 'ac2-1', outcomeId: 'o2-spend-gift-card', statement: 'A gift card code at checkout takes its balance off the order total.' },
+    { id: 'ac2-2', outcomeId: 'o2-spend-gift-card', statement: 'Checkout refuses a code with no balance and shows a clear message.' },
+  ],
+};
+const ORBIT_EXAMPLE_SLICE = {
+  specVersion: '0.1',
+  id: 'slice-gift-cards-o1-buy',
+  planId: 'plan-sample-shop-gift-cards',
+  outcomeId: 'o1-buy-gift-card',
+  basedOn: {
+    planRevision: 1,
+    reconciliationId: 'reconciliation-plan-sample-shop-gift-cards-20261102T090000Z',
+    repositories: { 'example-org/sample-shop': 'c7e6bd7f3b47a6da73198735a368d55e5eff3d29' },
+  },
+  objective: 'A customer buys a gift card and gets its code by email.',
+  why: 'Every o1 criterion is not-verified. The shop has no gift card model, no purchase page and no code email.',
+  contributesTo: ['ac1-1', 'ac1-2'],
+  scope: {
+    include: ['A gift card model with a unique code and a balance', 'A purchase page for a fixed amount', 'An email that sends the code', 'Tests for the purchase and the email'],
+    exclude: ['Payment with a gift card at checkout (o2)', 'Gift card expiry rules'],
+  },
+};
+const ORBIT_EXAMPLE_ASSESSMENT = {
+  criterionId: 'ac1-2',
+  status: 'partially-verified',
+  evidence: ['The purchase test checks that the shop sends the code email.', 'No test measures the delivery time.'],
+  explanation: 'Missing: No check of the 5 minute delivery time. Next: Add a delivery time check in the next o1 slice.',
+};
+const ORBIT_EXAMPLE = [
+  '## Worked example',
+  '',
+  'This example uses an invented initiative: a small shop adds gift cards. The initiative has 2 outcomes. The records are short samples in the ORBIT record shapes.',
+  '',
+  '### The plan',
+  '',
+  'The plan holds the intent, the outcomes and the acceptance criteria. Each criterion belongs to one outcome. The record goes into `docs/orbit/plans/`.',
+  '',
+  ...orbitJson(ORBIT_EXAMPLE_PLAN),
+  '',
+  '### The first slice record',
+  '',
+  'The first reconcile finds no gift card code, so each criterion is `not-verified`. The first slice takes outcome `o1-buy-gift-card`. The `basedOn` field names the plan revision, the reconcile and the commit. The record goes into `docs/orbit/slices/` before the work starts.',
+  '',
+  ...orbitJson(ORBIT_EXAMPLE_SLICE),
+  '',
+  '### The ticket line',
+  '',
+  'The handoff files one ticket for the slice. The ticket body starts with this line:',
+  '',
+  '```markdown',
+  `**ORBIT slice:** \`${ORBIT_EXAMPLE_SLICE.id}\``,
+  '```',
+  '',
+  'One pull request delivers the ticket. It merges after the review and the approval. One slice gets one ticket and one pull request.',
+  '',
+  '### The reconcile line',
+  '',
+  'After a batch of slices merges, a reconcile checks each criterion against a new snapshot. Here the batch is the first slice. Each criterion gets a status and its evidence:',
+  '',
+  ...orbitJson(ORBIT_EXAMPLE_ASSESSMENT),
+  '',
+  'Criterion `ac1-1` is `achieved` and `ac1-2` is `partially-verified`. The progress view counts a partial criterion as half, and shows this progress for each outcome:',
+  '',
+  '```text',
+  'o1-buy-gift-card · 75% (1 of 2 achieved, 1 partly)',
+  'o2-spend-gift-card · 0% (0 of 2 achieved, 0 partly)',
+  '```',
+  '',
+  'Outcome `o2-spend-gift-card` has no slice, so the adapter shows a warning for it. The next slice record starts from this reconcile, and the loop starts again.',
+].join('\n');
+
 const learn = [
   {
     id: 'quickstart',
@@ -556,7 +646,7 @@ const learn = [
         slug: 'day-to-day/orbit-planning',
         title: 'ORBIT planning',
         description: 'Plan an initiative in slices, one ticket and one pull request for each slice.',
-        parts: [{ source: 'docs/orbit-adapter.md' }],
+        parts: [{ source: 'docs/orbit-adapter.md' }, { text: ORBIT_EXAMPLE }],
       },
     ],
   },
@@ -1761,5 +1851,10 @@ export const FIGURES = {
       'Two ways to work on three tickets. The wrong way starts all three and opens one PR for all of them. The right way takes each ticket through PR, review and QA to Done before the next one.',
       'The wrong way and the right way to work on three tickets.',
       'text', { lang: '', contains: 'Start ticket A' }),
+  ],
+  'day-to-day/orbit-planning': [
+    top('top-orbit-planning', 900, 450,
+      'The ORBIT loop. An initiative sets its outcomes. Work on an outcome starts with a slice record. The slice record becomes one ticket, and the ticket becomes one pull request. The pull request merges. After a batch of slices, a reconcile checks the evidence. The reconcile updates the progress of each outcome and leads to the next slice record.',
+      'At a glance: each slice gets one record, one ticket and one PR. A reconcile then updates the outcomes and starts the next slice.'),
   ],
 };
