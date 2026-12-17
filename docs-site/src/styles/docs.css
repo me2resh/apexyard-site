@@ -260,6 +260,42 @@ site-search button[data-open-modal]:hover {
   font-size: 0.9375rem;
 }
 
+/* #331: on a phone, each row of a "Pick a skill" table is a stacked block
+   with the label of each cell. The table keeps its table roles. */
+@media (max-width: 37.5rem) {
+  .sl-markdown-content table.ay-stack {
+    display: table;
+    overflow-x: visible;
+    width: 100%;
+  }
+  .sl-markdown-content table.ay-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .sl-markdown-content table.ay-stack tr {
+    display: block;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--ay-rule);
+  }
+  .sl-markdown-content table.ay-stack td {
+    display: block;
+    padding: 0.25rem 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .sl-markdown-content table.ay-stack td + td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ay-text-muted);
+  }
+}
+
 .sl-markdown-content th {
   background: var(--ay-surface);
 }
