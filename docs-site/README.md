@@ -40,6 +40,22 @@ The build runs the lint in report-only mode. The lint exits 0 and prints a summa
 - Set `APEXYARD_REPO=/path/to/apexyard` to read the tag from a local clone instead of GitHub.
 - Set `DOCS_PRIVATE_TERMS=/path/outside/repo.txt` to add private names to the exclusion check. Keep that file out of this repository.
 
+## Skill and role pages
+
+A SKILL.md or a role file holds instructions for an agent. The skill and role pages show only the human part (#319, `docs/agdr/AgDR-0026-human-docs-allowlist.md`). All rules are in `scripts/human-content.mjs`.
+
+- The rules use an allowlist. The sync keeps only the sections that `SKILL_SECTIONS` or `ROLE_SECTIONS` names. A new section in a release does not show until you add its heading.
+- A skill page keeps the intro prose and the kept sections, for example Usage, Options, Output, When to use this and Out of scope.
+- Inside a kept section, the sync removes shell code blocks, step sub-sections, agent instruction lines (`AGENT_LINES`) and links to internal agent files.
+- A role page keeps Responsibilities, Interfaces and Handoffs. The sync adds "When it starts" from the activation table in `.claude/rules/role-triggers.md`.
+- A block that a figure in `FIGURES` targets stays on the page. When the sync removes its section, the block moves to "Example output" (skill) or "Examples" (role).
+- A skill with no kept section gets a short page: the description, the usage line from `argument-hint` and a note. The sync log lists these skills.
+- Each skill and role page ends with one "Source file on GitHub" link to the file at the pinned tag.
+
+`npm run check` runs `scripts/check-human-pages.mjs`. The check reads each synced skill and role page. It fails on a shell code block, an agent procedure heading, a CAN or CANNOT heading or an agent instruction line. Each failure names the page, the line and the text.
+
+To show a new human section, add its heading pattern to `SKILL_SECTIONS` or `ROLE_SECTIONS`. Then run `npm run sync` and `npm run check`.
+
 ## Update to a new framework release
 
 1. Change `SOURCE.tag` and `SOURCE.commit` in `content-map.mjs`.
