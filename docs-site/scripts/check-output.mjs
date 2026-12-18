@@ -11,6 +11,11 @@
 //      DOCS_PRIVATE_TERMS adds the private term list when it is set.
 //   4. Page parts: each article has one h1, a breadcrumb, Copy link,
 //      Copy for AI, and Edit on GitHub when it has a source.
+//   5. Sitemap: each page has an entry.
+//
+// Job groups of the Skills section (#327) hold links to the skill pages in
+// Reference, not pages. The page counts do not include these links, so no
+// check counts a skill page twice.
 //
 // Exit 0 when all checks pass. Exit 1 and list each failure otherwise.
 
@@ -19,6 +24,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXCLUDED_PREFIXES, DENY_TERMS, DENY_ALLOW } from '../content-map.mjs';
 import { overviewProblems } from './skills-overview-check.mjs';
+import { jobLinkProblems, crumbProblems, stackProblems } from './skill-jobs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = process.env.DOCS_DIST || path.join(ROOT, 'dist');
@@ -56,18 +62,27 @@ for (const s of nav.sections) {
 
 const home = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 const plural = (n) => `${n} ${n === 1 ? 'page' : 'pages'}`;
+const skillsText = (n) => `${n} ${n === 1 ? 'skill' : 'skills'}`;
 for (const s of nav.sections) {
+  const want = s.skills !== undefined ? skillsText(s.skills) : plural(s.count);
   const sectionBlock = home.match(new RegExp(`<h2 id="${s.id}"[^>]*>[^<]*</h2>\\s*<p class="ay-index__count"[^>]*>([^<]*)</p>`));
-  if (!sectionBlock || sectionBlock[1].trim() !== plural(s.count)) fail(`counts: home shows "${sectionBlock?.[1]}" for ${s.id}, expected "${plural(s.count)}".`);
+  if (!sectionBlock || sectionBlock[1].trim() !== want) fail(`counts: home shows "${sectionBlock?.[1]}" for ${s.id}, expected "${want}".`);
   for (const g of s.groups) {
+    const wantRow = g.job ? skillsText(g.links.length) : plural(g.pages.length);
     const row = home.match(new RegExp(`<li class="ay-row"[^>]*id="${g.id}"[\\s\\S]*?<p class="ay-row__count"[^>]*>([^<]*)</p>`));
-    if (!row || row[1].trim() !== plural(g.pages.length)) fail(`counts: home shows "${row?.[1]}" for group ${g.id}, expected "${plural(g.pages.length)}".`);
+    if (!row || row[1].trim() !== wantRow) fail(`counts: home shows "${row?.[1]}" for group ${g.id}, expected "${wantRow}".`);
   }
+}
+// Each id on the docs home is unique. A section id and a group id share the page.
+{
+  const ids = [...home.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) fail(`home: the id "${id}" is on the docs home more than once.`);
 }
 
 // #307: the skills group opens with an "All skills" page that lists every skill page.
 {
-  const skills = nav.sections.flatMap((s) => s.groups).find((g) => g.id === 'skills');
+  const skills = nav.sections.flatMap((s) => s.groups).find((g) => g.id === 'skills-a-z');
+  if (!skills) fail('skills: nav.json has no skills-a-z group in Reference.');
   if (skills) {
     const [first, ...rest] = skills.pages;
     if (!first || first.slug !== 'reference/skills/overview' || !first.overview) fail('skills: the first page of the skills group is not reference/skills/overview.');
@@ -76,12 +91,47 @@ for (const s of nav.sections) {
     if (fs.existsSync(file)) {
       const html = fs.readFileSync(file, 'utf8');
       for (const problem of overviewProblems(html, rest.map((p) => p.slug))) fail(`skills: ${problem}`);
-      const badge = html.match(/<span class="large[^"]*">Skills<\/span>\s*<span class="[^"]*sl-count[^"]*">\s*(\d+)\s*</);
+      const badge = html.match(/<span class="large[^"]*">Skills A to Z<\/span>\s*<span class="[^"]*sl-count[^"]*">\s*(\d+)\s*</);
       if (!badge || Number(badge[1]) !== rest.length) fail(`skills: the sidebar badge shows ${badge?.[1]}, expected ${rest.length}.`);
-      if (!/<span class="large[^"]*">Skills<\/span>[\s\S]*?<\/summary>(?:(?!<li)[\s\S])*?<li[^>]*>\s*<a href="\/docs\/reference\/skills\/overview"/.test(html)) fail('skills: "All skills" is not the first sidebar item of the Skills group.');
+      if (!/<span class="large[^"]*">Skills A to Z<\/span>\s*<span[^>]*>[^<]*<\/span>\s*<\/span>[\s\S]*?<\/summary>(?:(?!<li)[\s\S])*?<li[^>]*>\s*<a href="\/docs\/reference\/skills\/overview"/.test(html)) fail('skills: "All skills" is not the first sidebar item of the Skills A to Z group.');
     }
-    const row = home.match(/<li class="ay-row"[^>]*id="skills"[\s\S]*?<a href="([^"]+)"/);
+    const row = home.match(/<li class="ay-row"[^>]*id="skills-a-z"[\s\S]*?<a href="([^"]+)"/);
     if (!row || row[1] !== '/docs/reference/skills/overview') fail(`skills: the docs home Skills row links ${row?.[1]}, expected /docs/reference/skills/overview.`);
+  }
+}
+
+// #327: the Skills section sits between Learn and Reference. Its job groups
+// link each skill page once, and its overview page links each skill page.
+{
+  const order = nav.sections.map((s) => s.id).join(',');
+  if (order !== 'learn,skills,reference') fail(`sections: the order is ${order}, expected learn,skills,reference.`);
+  const section = nav.sections.find((s) => s.id === 'skills');
+  const az = nav.sections.flatMap((s) => s.groups).find((g) => g.id === 'skills-a-z');
+  if (section && az) {
+    const skillSlugs = az.pages.filter((p) => !p.overview).map((p) => p.slug);
+    const jobs = section.groups.filter((g) => g.job);
+    for (const problem of jobLinkProblems(skillSlugs, jobs)) fail(`skills section: ${problem}`);
+    const links = jobs.reduce((n, g) => n + g.links.length, 0);
+    if (section.skills !== links) fail(`skills section: nav.json says ${section.skills} skills, but the job groups hold ${links} links.`);
+    if (section.groups.some((g) => g.job && g.pages.length)) fail('skills section: a job group holds pages. It must hold links only.');
+    const file = path.join(DIST, 'pick-a-skill.html');
+    if (!fs.existsSync(file)) fail('skills section: dist/pick-a-skill.html is missing.');
+    else {
+      const html = fs.readFileSync(file, 'utf8');
+      for (const problem of overviewProblems(html, skillSlugs)) fail(`skills section: ${problem.replace('overview table', 'Pick a skill for the job table')}`);
+      if (!/<span class="large[^"]*">Skills<\/span>\s*<\/span>[\s\S]*?<\/summary>(?:(?!<li)[\s\S])*?<li[^>]*>\s*<a href="\/docs\/pick-a-skill"/.test(html)) fail('skills section: "Pick a skill for the job" is not the first sidebar item of the Skills section.');
+    }
+    // On a skill page, the sidebar marks one entry: the link in the Skills section.
+    for (const slug of skillSlugs) {
+      const page = path.join(DIST, `${slug}.html`);
+      if (!fs.existsSync(page)) continue;
+      const sidebar = (fs.readFileSync(page, 'utf8').match(/<nav[^>]*aria-label="Main"[\s\S]*?<\/nav>/) || [''])[0];
+      // The site links in the mobile menu mark /docs as current. Count the docs page links only.
+      const current = [...sidebar.matchAll(/<a href="(\/docs\/[^"]+)"[^>]*aria-current="page"/g)].map((m) => m[1]);
+      const skillsPart = sidebar.split(/<span class="large[^"]*">Reference<\/span>/)[0];
+      if (current.length !== 1 || current[0] !== `/docs/${slug}`) fail(`skills section: ${slug} marks ${current.length} sidebar entries as current, expected 1.`);
+      else if (!/aria-current="page"/.test(skillsPart)) fail(`skills section: on ${slug}, the current sidebar entry is not in the Skills section.`);
+    }
   }
 }
 
@@ -210,6 +260,19 @@ for (const p of navPages) {
   const hasFileSource = (p.sources || []).some((s) => !s.endsWith('/'));
   if (hasFileSource && !/>\s*Edit on GitHub\s*</.test(html)) fail(`parts: ${p.slug} has no Edit on GitHub link.`);
 }
+// #331: a skill page shows the Skills section path, as the sidebar does.
+for (const sec of nav.sections) {
+  for (const g of sec.groups) {
+    for (const l of g.job ? g.links : []) {
+      const file = path.join(DIST, `${l.slug}.html`);
+      if (!fs.existsSync(file)) continue;
+      for (const m of crumbProblems(fs.readFileSync(file, 'utf8'), l.slug, g.title, l.title)) fail(`parts: ${m}`);
+    }
+  }
+}
+// #331: the Pick a skill tables carry the labels that the phone layout shows.
+const pickFile = path.join(DIST, 'pick-a-skill.html');
+if (fs.existsSync(pickFile)) for (const m of stackProblems(fs.readFileSync(pickFile, 'utf8'))) fail(`parts: ${m}`);
 if (!fs.existsSync(path.join(DIST, 'pagefind', 'pagefind.js'))) fail('search: dist/pagefind/pagefind.js is missing.');
 if (!fs.existsSync(path.join(DIST, 'llms.txt'))) fail('agents: dist/llms.txt is missing.');
 

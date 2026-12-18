@@ -12,17 +12,25 @@ import fs from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { unified } from '@astrojs/markdown-remark';
+import rehypeTableLabels from './scripts/table-labels.mjs';
 
 const nav = JSON.parse(fs.readFileSync(new URL('./src/generated/nav.json', import.meta.url), 'utf8'));
 
+const pageItem = (page) => ({
+  label: page.title,
+  slug: page.slug,
+  ...(page.coming ? { badge: { text: 'Coming', class: 'sl-coming' } } : {}),
+});
+
 const sidebar = nav.sections.map((section) => ({
   label: section.title,
-  items: section.groups.map((group) => {
-    const items = group.pages.map((page) => ({
-      label: page.title,
-      slug: page.slug,
-      ...(page.coming ? { badge: { text: 'Coming', class: 'sl-coming' } } : {}),
-    }));
+  items: section.groups.flatMap((group) => {
+    // #327: a flat group puts its pages directly under the section label.
+    if (group.flat) return group.pages.map(pageItem);
+    // #327: a job group links the skill pages in Reference. The pages are not
+    // copied. Starlight marks only the first sidebar link to a page as the
+    // current entry, so on a skill page the Skills section entry is current.
+    const items = group.job ? group.links.map(pageItem) : group.pages.map(pageItem);
     if (group.id === 'changelog') {
       items.push({
         label: 'All releases',
@@ -30,13 +38,14 @@ const sidebar = nav.sections.map((section) => ({
         attrs: { rel: 'noopener' },
       });
     }
-    return {
+    // #307: an overview page ("All skills") is not counted. The badge counts the items.
+    const count = group.job ? group.links.length : group.pages.filter((page) => !page.overview).length;
+    return [{
       label: group.title,
       collapsed: group.collapsed,
-      // #307: an overview page ("All skills") is not counted. The badge counts the items.
-      badge: { text: String(group.pages.filter((page) => !page.overview).length), class: 'sl-count' },
+      badge: { text: String(count), class: 'sl-count' },
       items,
-    };
+    }];
   }),
 }));
 
@@ -50,7 +59,7 @@ export default defineConfig({
   compressHTML: true,
   // Astro 7 defaults to the Satteri processor, which renders "--" as an en
   // dash. The unified (remark) processor keeps the Astro 5 typography.
-  markdown: { processor: unified() },
+  markdown: { processor: unified(), rehypePlugins: [rehypeTableLabels] },
   integrations: [
     starlight({
       title: 'ApexYard docs',

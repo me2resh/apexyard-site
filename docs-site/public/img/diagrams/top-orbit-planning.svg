@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 450" width="900" height="450" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" role="img" aria-label="The ORBIT loop. An initiative sets its outcomes. Work on an outcome starts with a slice record. The slice record becomes one ticket, and the ticket becomes one pull request. The pull request merges. After a batch of slices, a reconcile checks the evidence. The reconcile updates the progress of each outcome and leads to the next slice record.">
+  <title>The ORBIT loop. An initiative sets its outcomes. Work on an outcome starts with a slice record. The slice record becomes one ticket, and the ticket becomes one pull request. The pull request merges. After a batch of slices, a reconcile checks the evidence. The reconcile updates the progress of each outcome and leads to the next slice record.</title>
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#14181F"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3D4554"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2F6DF6"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B4232C"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#11804C"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2C4E70"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5B3E70"/>
+    </marker>
+    <style>
+      /* Dark-mode adaptation: swap paper, card and zone fills, ink text and
+         line colours. Accent hues keep their identity, lifted for contrast.
+         Two ways in, like the page tokens: the OS setting (the media block,
+         skipped when the toggle pinned light) and the toggle pinning dark
+         (data-theme on the root element). Same swaps apply to both themes.
+         Keep them in sync. No angle brackets anywhere in this block: inside inline SVG the
+         style text is parsed as markup, not raw text, and a stray tag here
+         silently empties the whole sheet. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) [fill="#F7F9FC"] { fill: #121A30; }
+        :root:not([data-theme="light"]) [fill="#FFFFFF"] { fill: #1B2540; }
+        :root:not([data-theme="light"]) [fill="#EEF2F8"] { fill: #1E2A44; }
+        :root:not([data-theme="light"]) [fill="#E0E8F0"] { fill: #2A3A50; }
+        :root:not([data-theme="light"]) [fill="#DDE9DD"] { fill: #2A4A3A; }
+        :root:not([data-theme="light"]) [fill="#E8E0EA"] { fill: #3A2D45; }
+        :root:not([data-theme="light"]) [fill="#F9E8E8"] { fill: #3A2026; }
+        :root:not([data-theme="light"]) [fill="#14181F"] { fill: #F7F9FC; }
+        :root:not([data-theme="light"]) [fill="#3D4554"] { fill: #C3CCDB; }
+        :root:not([data-theme="light"]) [fill="#5B6472"] { fill: #A3AEC0; }
+        :root:not([data-theme="light"]) [fill="#1E3A5F"] { fill: #9DBBE0; }
+        :root:not([data-theme="light"]) [fill="#2D6A4F"] { fill: #86D3A4; }
+        :root:not([data-theme="light"]) [fill="#5B3E70"] { fill: #CDB0E3; }
+        :root:not([data-theme="light"]) [fill="#2F6DF6"] { fill: #7DA6FF; }
+        :root:not([data-theme="light"]) [fill="#B4232C"] { fill: #F48A90; }
+        :root:not([data-theme="light"]) [fill="#11804C"] { fill: #46D68E; }
+        :root:not([data-theme="light"]) [fill="#2C4E70"] { fill: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#14181F"] { stroke: #C3CCDB; }
+        :root:not([data-theme="light"]) [stroke="#3D4554"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#5B6472"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#2C4E70"] { stroke: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#2D6A4F"] { stroke: #7DC79A; }
+        :root:not([data-theme="light"]) [stroke="#5B3E70"] { stroke: #B795D0; }
+        :root:not([data-theme="light"]) [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+        :root:not([data-theme="light"]) [stroke="#B4232C"] { stroke: #F0767D; }
+        :root:not([data-theme="light"]) [stroke="#11804C"] { stroke: #3FCF86; }
+        :root:not([data-theme="light"]) [stroke="#C9D3DF"] { stroke: #3A4862; }
+      }
+      :root[data-theme="dark"] [fill="#F7F9FC"] { fill: #121A30; }
+      :root[data-theme="dark"] [fill="#FFFFFF"] { fill: #1B2540; }
+      :root[data-theme="dark"] [fill="#EEF2F8"] { fill: #1E2A44; }
+      :root[data-theme="dark"] [fill="#E0E8F0"] { fill: #2A3A50; }
+      :root[data-theme="dark"] [fill="#DDE9DD"] { fill: #2A4A3A; }
+      :root[data-theme="dark"] [fill="#E8E0EA"] { fill: #3A2D45; }
+      :root[data-theme="dark"] [fill="#F9E8E8"] { fill: #3A2026; }
+      :root[data-theme="dark"] [fill="#14181F"] { fill: #F7F9FC; }
+      :root[data-theme="dark"] [fill="#3D4554"] { fill: #C3CCDB; }
+      :root[data-theme="dark"] [fill="#5B6472"] { fill: #A3AEC0; }
+      :root[data-theme="dark"] [fill="#1E3A5F"] { fill: #9DBBE0; }
+      :root[data-theme="dark"] [fill="#2D6A4F"] { fill: #86D3A4; }
+      :root[data-theme="dark"] [fill="#5B3E70"] { fill: #CDB0E3; }
+      :root[data-theme="dark"] [fill="#2F6DF6"] { fill: #7DA6FF; }
+      :root[data-theme="dark"] [fill="#B4232C"] { fill: #F48A90; }
+      :root[data-theme="dark"] [fill="#11804C"] { fill: #46D68E; }
+      :root[data-theme="dark"] [fill="#2C4E70"] { fill: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#14181F"] { stroke: #C3CCDB; }
+      :root[data-theme="dark"] [stroke="#3D4554"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#5B6472"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#2C4E70"] { stroke: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#2D6A4F"] { stroke: #7DC79A; }
+      :root[data-theme="dark"] [stroke="#5B3E70"] { stroke: #B795D0; }
+      :root[data-theme="dark"] [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+      :root[data-theme="dark"] [stroke="#B4232C"] { stroke: #F0767D; }
+      :root[data-theme="dark"] [stroke="#11804C"] { stroke: #3FCF86; }
+      :root[data-theme="dark"] [stroke="#C9D3DF"] { stroke: #3A4862; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="900" height="450" fill="#F7F9FC"/>
+  <text x="30" y="52" font-size="30" font-weight="700" fill="#14181F">The ORBIT loop</text>
+  <text x="30" y="84" font-size="16" fill="#3D4554">One slice. One ticket. One PR. Then reconcile.</text>
+  <rect x="30" y="120" width="170" height="80" rx="6" fill="#E0E8F0" stroke="#2C4E70" stroke-width="2"/>
+  <text x="115" y="155" font-size="22" font-weight="700" fill="#1E3A5F" text-anchor="middle">Initiative</text>
+  <text x="115" y="181" font-size="15" fill="#3D4554" text-anchor="middle">the plan</text>
+  <rect x="30" y="290" width="170" height="80" rx="6" fill="#E8E0EA" stroke="#5B3E70" stroke-width="2"/>
+  <text x="115" y="325" font-size="22" font-weight="700" fill="#5B3E70" text-anchor="middle">Outcomes</text>
+  <text x="115" y="351" font-size="15" fill="#3D4554" text-anchor="middle">o1, o2, criteria</text>
+  <rect x="270" y="120" width="180" height="80" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="360" y="155" font-size="22" font-weight="700" fill="#14181F" text-anchor="middle">Slice record</text>
+  <text x="360" y="181" font-size="15" fill="#3D4554" text-anchor="middle">one outcome</text>
+  <rect x="475" y="120" width="180" height="80" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="565" y="155" font-size="22" font-weight="700" fill="#14181F" text-anchor="middle">Ticket</text>
+  <text x="565" y="181" font-size="15" fill="#3D4554" text-anchor="middle">ORBIT slice: id</text>
+  <rect x="680" y="120" width="180" height="80" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="770" y="155" font-size="22" font-weight="700" fill="#14181F" text-anchor="middle">Pull request</text>
+  <text x="770" y="181" font-size="15" fill="#3D4554" text-anchor="middle">one per ticket</text>
+  <rect x="680" y="290" width="180" height="80" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="770" y="325" font-size="22" font-weight="700" fill="#14181F" text-anchor="middle">Merge</text>
+  <text x="770" y="351" font-size="15" fill="#3D4554" text-anchor="middle">after approval</text>
+  <rect x="270" y="290" width="180" height="80" rx="6" fill="#E0E8F0" stroke="#2F6DF6" stroke-width="2"/>
+  <text x="360" y="325" font-size="22" font-weight="700" fill="#1E3A5F" text-anchor="middle">Reconcile</text>
+  <text x="360" y="351" font-size="15" fill="#3D4554" text-anchor="middle">% per outcome</text>
+  <path d="M 115 200 L 115 288" fill="none" stroke="#2C4E70" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 200 330 L 235 330 L 235 160 L 268 160" fill="none" stroke="#2C4E70" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 450 160 L 474 160" fill="none" stroke="#2F6DF6" stroke-width="2.4" marker-end="url(#arrow-accent)"/>
+  <path d="M 655 160 L 679 160" fill="none" stroke="#2F6DF6" stroke-width="2.4" marker-end="url(#arrow-accent)"/>
+  <path d="M 770 200 L 770 288" fill="none" stroke="#2F6DF6" stroke-width="2.4" marker-end="url(#arrow-accent)"/>
+  <path d="M 680 330 L 452 330" fill="none" stroke="#2F6DF6" stroke-width="2.4" marker-end="url(#arrow-accent)"/>
+  <text x="565" y="318" font-size="15" fill="#3D4554" text-anchor="middle">after a batch</text>
+  <path d="M 360 290 L 360 202" fill="none" stroke="#2F6DF6" stroke-width="2.4" marker-end="url(#arrow-accent)"/>
+  <text x="372" y="251" font-size="15" font-weight="700" fill="#2F6DF6">next slice</text>
+  <path d="M 360 370 L 360 405 L 115 405 L 115 372" fill="none" stroke="#5B3E70" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-violet)"/>
+  <text x="237" y="432" font-size="15" font-weight="700" fill="#5B3E70" text-anchor="middle">updates progress</text>
+</svg>
