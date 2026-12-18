@@ -17,7 +17,7 @@ const built = (slug) => file(`dist/${slug}.html`);
 const FENCE = '```';
 
 // The standout skills. /roundtable is not a skill at v6.1.0, so it has no page.
-const SKILLS = ['orbit', 'agdr', 'decide', 'debug', 'code-review', 'challenge', 'threat-model', 'handover', 'launch-check', 'codify-rule', 'spike'];
+const SKILLS = ['orbit', 'agdr', 'decide', 'debug', 'code-review', 'challenge', 'threat-model', 'handover', 'launch-check', 'codify-rule', 'spike', 'eval-agents'];
 
 // Terms that each block names. Each term must be in the SKILL.md at the tag,
 // so a tag change that drops a step fails here. The match ignores case.
@@ -33,6 +33,7 @@ const ANCHORS = {
   'launch-check': ['10 dimensions', 'pass', 'warn', 'fail', 'conditional go', 'no-go', 'deep dive'],
   'codify-rule': ['rex missed', 'file:line', 'bucket', 'domain', 'architecture', 'general', 'language', 'what rex flags', "what's not a violation", 'yes / edit / no', 'must flag', '_source:_'],
   spike: ['hypothesis', 'budget', 'kill criteria', 'promote', 'discard', 'memo', 'spike/'],
+  'eval-agents': ['labeled pr corpus', 'frozen', 'ground-truth', 'never a prose rubric', 'sanitize', 'contamination', 'caught', 'missed', 'false alarm', 'approve-precision', 'verdict_justified', 'forces warn', 'rex', 'hakim', 'tariq'],
 };
 
 const sentences = (s) => s.split(/(?<=[.!?:])\s+(?=[A-Z`/"])/).filter((x) => x.trim());

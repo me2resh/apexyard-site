@@ -2078,4 +2078,10 @@ export const HOW_IT_WORKS = {
       'The /spike method. The ticket states one hypothesis, a hard budget and kill criteria. The disposition is PROMOTE or DISCARD, and you choose it before the work starts. The work runs on a spike branch. At the close, PROMOTE files a feature ticket and DISCARD writes a memo.',
       'At a glance: a hypothesis in a time box, with the disposition chosen first.'),
   },
+  'eval-agents': {
+    text: '`/eval-agents` measures a review agent against a labeled corpus of real, reviewed PRs, not with a prose rubric. Each corpus entry has a frozen set of real defects that a person set once. The skill runs Rex, Hakim or Tariq fresh on a sanitized diff and scores the findings as caught, missed or false alarms against that key. The headline metric is approve-precision: the share of approvals that were justified, and a missed BLOCKING or HIGH defect always forces WARN.',
+    figure: how('eval-agents', 913,
+      'The /eval-agents method. A labeled corpus of real PRs holds a frozen set of real defects. The skill gives a fresh review agent a sanitized diff with no PR number. A contamination check guards each run. The findings score as caught, missed or false alarms against the frozen key. Approve-precision is the headline metric. The verdict is PASS or WARN, and it is advisory.',
+      'At a glance: a frozen answer key, a fresh run on a sanitized diff, and approve-precision as the headline.'),
+  },
 };
