@@ -18,9 +18,11 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import GithubSlugger from 'github-slugger';
-import { SOURCE, SECTIONS, EXCLUDED_PREFIXES, DENY_TERMS, DENY_ALLOW, SITE_PATHS, RULE_TITLES, FEATURE_NAMES, FIGURES } from '../content-map.mjs';
+import { SOURCE, SECTIONS, EXCLUDED_PREFIXES, DENY_TERMS, DENY_ALLOW, SITE_PATHS, RULE_TITLES, FEATURE_NAMES, FIGURES, SKILL_JOBS, OTHER_SKILLS } from '../content-map.mjs';
+import { groupByJob, jobTables } from './skill-jobs.mjs';
 import { applyFigures } from './figures.mjs';
 import { withPreviews } from './previews.mjs';
+import { humanSkill, humanRole, triggerSignals, sourceLinkHtml, TEXT } from './human-content.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(ROOT, '.cache', `apexyard-${SOURCE.tag}`);
@@ -380,17 +382,32 @@ function generateSkills() {
     .map((d) => d.name)
     .sort()
     .map((name) => {
+      ALL_SKILL_NAMES.push(name);
       const rel = `.claude/skills/${name}/SKILL.md`;
       const raw = readSource(rel);
-      const fm = matter(raw).data || {};
+      const { data: fm = {}, content } = matter(raw);
+      const slug = `reference/skills/${name}`;
+      // #319: only the human part of the SKILL.md (scripts/human-content.mjs).
+      const human = humanSkill(content, { name: fm.name || name, argumentHint: fm['argument-hint'], targets: figureTargets(slug) });
+      if (!human.human) NO_HUMAN_PART.push(name);
       return {
-        slug: `reference/skills/${name}`,
+        slug,
         title: `/${fm.name || name}`,
         description: String(fm.description || firstSentence(wholeFile(raw))).replace(/\s+/g, ' ').trim(),
         sources: [rel],
-        body: convertAlerts(wholeFile(raw)).join('\n'),
+        human: true,
+        body: convertAlerts(human.lines).join('\n'),
       };
     });
+}
+
+// #319: the fenced blocks that FIGURES targets on a page. The human-content
+// filter keeps them, so each figure still finds its block.
+const NO_HUMAN_PART = [];
+// #327: every skill name at the tag, also the names that the deny filter removes.
+const ALL_SKILL_NAMES = [];
+function figureTargets(slug) {
+  return (FIGURES[slug] || []).filter((f) => f.placement !== 'top' && f.target).map((f) => f.target);
 }
 
 // #307: one page that lists every skill page, with the description from its front matter.
@@ -431,6 +448,10 @@ function generateRules() {
 function generateRoles() {
   const root = path.join(CACHE, 'roles');
   const pages = [];
+  // #319: "When it starts" comes from the activation table of the role triggers rule.
+  const triggers = readSource('.claude/rules/role-triggers.md');
+  const agentDir = path.join(CACHE, '.claude', 'agents');
+  const agentCount = fs.existsSync(agentDir) ? fs.readdirSync(agentDir).filter((f) => f.endsWith('.md')).length : 0;
   for (const dept of fs.readdirSync(root).sort()) {
     const d = path.join(root, dept);
     if (!fs.statSync(d).isDirectory()) continue;
@@ -440,12 +461,15 @@ function generateRoles() {
       const persona = (raw.match(/\*\*Persona name\*\*:\s*([^\n]+)/) || [])[1];
       const title = (firstH1(raw) || f).replace(/^Role:\s*/, '');
       const deptName = dept[0].toUpperCase() + dept.slice(1);
+      const slug = `reference/roles/${dept}-${f.replace(/\.md$/, '')}`;
+      const human = humanRole(stripFrontMatter(raw), { title, signals: triggerSignals(triggers, rel), agentCount, targets: figureTargets(slug) });
       pages.push({
-        slug: `reference/roles/${dept}-${f.replace(/\.md$/, '')}`,
+        slug,
         title,
         description: persona ? `${deptName} role. Persona name: ${persona.trim()}.` : `${deptName} role.`,
         sources: [rel],
-        body: convertAlerts(wholeFile(raw)).join('\n'),
+        human: true,
+        body: convertAlerts(human.lines).join('\n'),
       });
     }
   }
@@ -619,6 +643,8 @@ function writeFile(file, text) {
 
 function provenance(p) {
   if (!p.sources.length) return '';
+  // #319: a skill or role page ends with one link to its source file at the tag.
+  if (p.human) return `\n\n${sourceLinkHtml(githubUrl(p.sources[0]), p.sources[0], SOURCE.tag)}\n`;
   const list = p.sources.map((s) => `[\`${s}\`](${githubUrl(s)})`).join(', ');
   return `\n\n<p class="provenance">Generated from ${list} at ${SOURCE.tag}.</p>\n`;
 }
@@ -628,8 +654,15 @@ function main() {
   for (const dir of [OUT_CONTENT, OUT_GEN]) fs.rmSync(dir, { recursive: true, force: true });
   fs.rmSync(path.join(OUT_PUBLIC, 'reference'), { recursive: true, force: true });
   for (const s of SECTIONS) for (const g of s.groups) fs.rmSync(path.join(OUT_PUBLIC, g.id), { recursive: true, force: true });
+  // A group id can differ from the first part of its page slugs (#319), so clean those folders too.
+  for (const s of SECTIONS) for (const g of s.groups) for (const pg of g.pages || []) if (pg.slug.includes('/')) fs.rmSync(path.join(OUT_PUBLIC, pg.slug.split('/')[0]), { recursive: true, force: true });
+  // A top-level page (#327) writes public/<slug>.md. Remove it too.
+  for (const s of SECTIONS) for (const g of s.groups) for (const pg of g.pages || []) if (!pg.slug.includes('/')) fs.rmSync(path.join(OUT_PUBLIC, `${pg.slug}.md`), { force: true });
 
   const all = [];
+  let skillPages = [];
+  let jobsPage = null;
+  let jobSection = null;
   const removedSlugs = [];
   const removedGroups = [];
   const nav = { source: SOURCE, sections: [] };
@@ -648,6 +681,8 @@ function main() {
       else if (group.generate === 'rules') pages = generateRules();
       else if (group.generate === 'roles') pages = generateRoles();
       else if (group.generate === 'changelog') pages = generateChangelog(group);
+      // #327: a job group links skill pages. The links come after the loop.
+      else if (group.job) pages = [];
       else pages = group.pages.filter(pageOn).map((p) => (p.generate === 'hook-index' ? hookIndex(p) : mapPage(p)));
 
       // #318: put the diagram images on their pages. A missing target fails the sync.
@@ -672,6 +707,9 @@ function main() {
         p.group = group;
         kept.push(p);
       }
+      if (group.generate === 'skills') skillPages = [...kept];
+      for (const p of kept) if (p.generate === 'skill-jobs') jobsPage = p;
+      if (group.job) jobSection = navSection;
       // #307: the skills group gets an "All skills" page first. It lists each kept
       // skill page, so a skill that the private-term filter removes is not listed.
       if (group.generate === 'skills' && kept.length) {
@@ -687,6 +725,8 @@ function main() {
         icon: group.icon,
         summary: group.summary,
         collapsed: !!group.collapsed,
+        ...(group.flat ? { flat: true } : {}),
+        ...(group.job ? { job: true, links: [] } : {}),
         pages: kept.map((p) => ({ slug: p.slug, title: p.title, description: p.description, coming: !!p.coming, overview: !!p.overview, sources: p.sources })),
       });
     }
@@ -694,6 +734,28 @@ function main() {
     nav.sections.push(navSection);
   }
   nav.total = nav.sections.reduce((n, s) => n + s.count, 0);
+
+  // #327: the Skills section. Each job group links the skill pages of its job.
+  // A skill that the job map does not list goes into "Other skills", and the
+  // sync prints a warning. The skill pages stay in Reference only.
+  if (jobSection) {
+    const { groups, warnings, errors } = groupByJob(skillPages, SKILL_JOBS, OTHER_SKILLS, ALL_SKILL_NAMES);
+    if (errors.length) fail(errors.join(' '));
+    for (const w of warnings) console.warn(`sync-content: warning: ${w}`);
+    const byId = new Map(groups.map((g) => [g.id, g]));
+    jobSection.groups = jobSection.groups.filter((g) => !g.job || byId.has(g.id));
+    for (const g of jobSection.groups) if (g.job) g.links = byId.get(g.id).links.map(({ slug, title, description }) => ({ slug, title, description }));
+    if (byId.has(OTHER_SKILLS.id)) {
+      const o = byId.get(OTHER_SKILLS.id);
+      jobSection.groups.push({ id: o.id, title: o.title, icon: o.icon, summary: o.summary, collapsed: true, job: true, links: o.links.map(({ slug, title, description }) => ({ slug, title, description })), pages: [] });
+    }
+    jobSection.skills = jobSection.groups.reduce((n, g) => n + (g.links ? g.links.length : 0), 0);
+    if (jobsPage) {
+      jobsPage.body = [jobsPage.body, '', ...jobTables(groups)].join('\n');
+      const reason = denyReason(jobsPage.body, jobsPage.slug);
+      if (reason) fail(`${jobsPage.slug}: ${reason}`);
+    }
+  }
 
   // #318: each FIGURES slug must name a page. With every feature on (the
   // default build and the docs check), a missing page fails the sync.
@@ -726,7 +788,8 @@ function main() {
     const body = p.body.replace(/<!--[\s\S]*?-->/g, '').replace(/\n{3,}/g, '\n\n').trim();
     const head = `---\n${yaml({ title: fm.title, description: fm.description, editUrl: fm.editUrl })}\n---\n\n`;
     writeFile(path.join(OUT_CONTENT, `${p.slug}.md`), head + body + provenance(p));
-    writeFile(path.join(OUT_PUBLIC, `${p.slug}.md`), `# ${p.title}\n\n> ${p.description}\n\n${body}\n\n---\nSource: ${p.sources.join(', ') || 'none yet'} at ${SOURCE.repo}@${SOURCE.tag}\n`);
+    const tail = p.human ? `[${TEXT.sourceLink}](${githubUrl(p.sources[0])})` : `Source: ${p.sources.join(', ') || 'none yet'} at ${SOURCE.repo}@${SOURCE.tag}`;
+    writeFile(path.join(OUT_PUBLIC, `${p.slug}.md`), `# ${p.title}\n\n> ${p.description}\n\n${body}\n\n---\n${tail}\n`);
   }
   writeFile(path.join(OUT_PUBLIC, 'llms.txt'), llms.join('\n'));
   // The site favicon lives at the site root. Starlight links it under /docs.
@@ -734,10 +797,11 @@ function main() {
   writeFile(path.join(OUT_GEN, 'nav.json'), JSON.stringify(nav, null, 2));
   writeFile(path.join(OUT_GEN, 'exclusions.json'), JSON.stringify(exclusions, null, 2));
 
-  const counts = nav.sections.map((s) => `${s.title} ${s.count} (${s.groups.map((g) => `${g.title} ${g.pages.length}`).join(', ')})`);
+  const counts = nav.sections.map((s) => `${s.title} ${s.count} (${s.groups.map((g) => `${g.title} ${g.links ? `${g.links.length} links` : g.pages.length}`).join(', ')})`);
   console.log(`sync-content: ${nav.total} pages from ${SOURCE.repo}@${SOURCE.tag}`);
   counts.forEach((c) => console.log(`  ${c}`));
   console.log(`  excluded pages: ${exclusions.pages.length}, changelog items removed: ${exclusions.changelogItems}`);
+  console.log(`  skills with no human part: ${NO_HUMAN_PART.length ? NO_HUMAN_PART.join(', ') : 'none'}`);
   // Log only the count and the path of the private list, never its terms.
   console.log(PRIVATE_TERMS.length ? `  private term list: ${PRIVATE_TERMS.length} terms from ${process.env.DOCS_PRIVATE_TERMS}` : '  private term list: not set (generic terms only)');
 }

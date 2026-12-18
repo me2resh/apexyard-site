@@ -58,10 +58,12 @@ if 'upcoming' not in enabled:
 else:
     assert any(pg['coming'] for sec in nav['sections'] for g in sec['groups'] for pg in g['pages']) or 'gate' not in enabled, 'Coming gate pages missing with upcoming'
 # The group counts on the docs home match nav.json.
+# A job group of the Skills section (#327) counts its skill links, not pages.
 for sec in nav['sections']:
     for g in sec['groups']:
-        n = len(g['pages'])
-        assert re.search(re.escape(g['title']) + r'.{0,2000}?' + str(n) + ' page' + ('' if n == 1 else 's'), home, re.S), (g['id'], 'count on home')
+        n = len(g['links']) if g.get('job') else len(g['pages'])
+        unit = ' skill' if g.get('job') else ' page'
+        assert re.search(re.escape(g['title']) + r'.{0,2000}?' + str(n) + unit + ('' if n == 1 else 's'), home, re.S), (g['id'], 'count on home')
 # The header link: /#product needs Gate, /#open-source otherwise. No docs page links to /build (#204).
 want = '/#product' if 'gate' in enabled else '/#open-source'
 # The label reads Framework with the paid flags off (#210).

@@ -1,7 +1,9 @@
 ---
 // Article head: breadcrumb, title, summary and page actions.
 const PAGE_TITLE_ID = '_top';
+import GithubSlugger from 'github-slugger';
 import nav from '../generated/nav.json';
+import { skillJob } from '../../scripts/skill-jobs.mjs';
 
 const route = Astro.locals.starlightRoute;
 const { title, description } = route.entry.data;
@@ -18,6 +20,16 @@ for (const section of nav.sections) {
       ];
     }
   }
+}
+// #331: a skill page shows the Skills section path, as the sidebar does.
+// The Skills crumb opens "Pick a skill". The job crumb opens that job on the same page.
+const skill = skillJob(nav, slug, (t: string) => new GithubSlugger().slug(t));
+if (skill && crumbs.length) {
+  crumbs = [
+    { label: 'Docs', href: '/docs' },
+    { label: 'Skills', href: '/docs/pick-a-skill' },
+    { label: skill.job, href: `/docs/pick-a-skill#${skill.anchor}` },
+  ];
 }
 const isArticle = crumbs.length > 0;
 const edit = route.editUrl?.href;
