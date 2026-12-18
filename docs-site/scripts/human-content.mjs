@@ -165,6 +165,7 @@ export const INTERNAL_LINK = /(?:^|\/)(?:\.claude\/hooks\/|\.claude\/session\/|d
 // Generated text. Keep it in ASD-STE100 style. The unit test lints it.
 export const TEXT = {
   skillExamples: 'Example output',
+  howItWorks: 'How it works',
   roleExamples: 'Examples',
   noGuide: 'This skill has no reader guide yet. The source file holds the steps that the agent follows.',
   whenStarts: 'When it starts',
@@ -462,25 +463,38 @@ export function sourceLinkHtml(url, rel, tag) {
 // ---------------------------------------------------------------- skills
 
 // content: the SKILL.md text without front matter.
-// opts: { name, argumentHint, targets }
+// opts: { name, argumentHint, targets, site }
 // Returns { lines, keptSections, human } where human is false when the
-// skill has no kept section.
+// skill has no kept section and no site block.
+// opts.site (#335): the site-owned block from content-map.mjs HOW_IT_WORKS,
+// as { how: lines, sections: lines }. The "How it works" lines go after the
+// intro and before the first section. The extra sections go directly after
+// the Usage section. A page with a site block is a reader page, so it shows
+// no "no reader guide" note. The filter does not change site lines; the
+// check reads them like all other page text.
 export function humanSkill(content, opts = {}) {
   const lines = content.split('\n');
   const s = sections(lines);
   const allow = [...SKILL_SECTIONS, ...(SKILL_SECTIONS_FOR[opts.name] || [])];
   const kept = s.list.filter((x) => matches(allow, plainHeading(x.heading.text)));
+  const site = opts.site || null;
+  const siteSections = site && site.sections && site.sections.length ? [...site.sections, ''] : [];
   const out = [];
   if (kept.length) out.push(...introParagraphs(dropWritingParagraphs(lines.slice(...s.intro))).flatMap((p) => [...p, '']));
+  if (site) out.push(...site.how, '');
   const hasUsage = kept.some((x) => plainHeading(x.heading.text) === 'usage');
   if (!hasUsage && opts.argumentHint !== undefined && opts.name) {
     out.push('## Usage', '', '```', `/${opts.name}${opts.argumentHint ? ' ' + opts.argumentHint : ''}`, '```', '');
   }
-  if (!kept.length) out.push(TEXT.noGuide, '');
-  for (const x of kept) out.push(...cleanChunk(toH2(lines.slice(x.start, x.end), s.top)), '');
+  if (!hasUsage) out.push(...siteSections);
+  if (!kept.length && !site) out.push(TEXT.noGuide, '');
+  for (const x of kept) {
+    out.push(...cleanChunk(toH2(lines.slice(x.start, x.end), s.top)), '');
+    if (plainHeading(x.heading.text) === 'usage') out.push(...siteSections);
+  }
   const extra = harvest(lines, out, opts.targets || []);
   if (extra.length) out.push(`## ${TEXT.skillExamples}`, '', ...extra);
-  return { lines: trimBlank(dropDanglingRefs(out)), keptSections: kept.map((x) => x.heading.text), human: kept.length > 0 };
+  return { lines: trimBlank(dropDanglingRefs(out)), keptSections: kept.map((x) => x.heading.text), human: kept.length > 0 || !!site };
 }
 
 // ---------------------------------------------------------------- roles

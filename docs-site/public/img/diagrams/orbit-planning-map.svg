@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 480 1223" width="480" height="1223" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" role="img" aria-label="The planning path. /idea, /validate-idea, /write-spec and /plan-initiative come first. Today you run /orbit plan by hand after them. /orbit slice cuts one slice. One ticket and one pull request deliver it. /orbit reconcile updates the progress of each outcome and leads to the next slice. /orbit status shows the progress. /roadmap does not read it yet.">
+  <title>The planning path. /idea, /validate-idea, /write-spec and /plan-initiative come first. Today you run /orbit plan by hand after them. /orbit slice cuts one slice. One ticket and one pull request deliver it. /orbit reconcile updates the progress of each outcome and leads to the next slice. /orbit status shows the progress. /roadmap does not read it yet.</title>
+  <defs>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2F6DF6"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5B3E70"/>
+    </marker>
+    <style>
+      /* Dark-mode adaptation: swap paper, card and zone fills, ink text and
+         line colours. Accent hues keep their identity, lifted for contrast.
+         Two ways in, like the page tokens: the OS setting (the media block,
+         skipped when the toggle pinned light) and the toggle pinning dark
+         (data-theme on the root element). Same swaps apply to both themes.
+         Keep them in sync. No angle brackets anywhere in this block: inside inline SVG the
+         style text is parsed as markup, not raw text, and a stray tag here
+         silently empties the whole sheet. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) [fill="#F7F9FC"] { fill: #121A30; }
+        :root:not([data-theme="light"]) [fill="#FFFFFF"] { fill: #1B2540; }
+        :root:not([data-theme="light"]) [fill="#EEF2F8"] { fill: #1E2A44; }
+        :root:not([data-theme="light"]) [fill="#E0E8F0"] { fill: #2A3A50; }
+        :root:not([data-theme="light"]) [fill="#DDE9DD"] { fill: #2A4A3A; }
+        :root:not([data-theme="light"]) [fill="#E8E0EA"] { fill: #3A2D45; }
+        :root:not([data-theme="light"]) [fill="#F9E8E8"] { fill: #3A2026; }
+        :root:not([data-theme="light"]) [fill="#14181F"] { fill: #F7F9FC; }
+        :root:not([data-theme="light"]) [fill="#3D4554"] { fill: #C3CCDB; }
+        :root:not([data-theme="light"]) [fill="#5B6472"] { fill: #A3AEC0; }
+        :root:not([data-theme="light"]) [fill="#1E3A5F"] { fill: #9DBBE0; }
+        :root:not([data-theme="light"]) [fill="#2D6A4F"] { fill: #86D3A4; }
+        :root:not([data-theme="light"]) [fill="#5B3E70"] { fill: #CDB0E3; }
+        :root:not([data-theme="light"]) [fill="#2F6DF6"] { fill: #7DA6FF; }
+        :root:not([data-theme="light"]) [fill="#B4232C"] { fill: #F48A90; }
+        :root:not([data-theme="light"]) [fill="#11804C"] { fill: #46D68E; }
+        :root:not([data-theme="light"]) [fill="#2C4E70"] { fill: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#14181F"] { stroke: #C3CCDB; }
+        :root:not([data-theme="light"]) [stroke="#3D4554"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#5B6472"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#2C4E70"] { stroke: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#2D6A4F"] { stroke: #7DC79A; }
+        :root:not([data-theme="light"]) [stroke="#5B3E70"] { stroke: #B795D0; }
+        :root:not([data-theme="light"]) [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+        :root:not([data-theme="light"]) [stroke="#B4232C"] { stroke: #F0767D; }
+        :root:not([data-theme="light"]) [stroke="#11804C"] { stroke: #3FCF86; }
+        :root:not([data-theme="light"]) [stroke="#C9D3DF"] { stroke: #3A4862; }
+      }
+      :root[data-theme="dark"] [fill="#F7F9FC"] { fill: #121A30; }
+      :root[data-theme="dark"] [fill="#FFFFFF"] { fill: #1B2540; }
+      :root[data-theme="dark"] [fill="#EEF2F8"] { fill: #1E2A44; }
+      :root[data-theme="dark"] [fill="#E0E8F0"] { fill: #2A3A50; }
+      :root[data-theme="dark"] [fill="#DDE9DD"] { fill: #2A4A3A; }
+      :root[data-theme="dark"] [fill="#E8E0EA"] { fill: #3A2D45; }
+      :root[data-theme="dark"] [fill="#F9E8E8"] { fill: #3A2026; }
+      :root[data-theme="dark"] [fill="#14181F"] { fill: #F7F9FC; }
+      :root[data-theme="dark"] [fill="#3D4554"] { fill: #C3CCDB; }
+      :root[data-theme="dark"] [fill="#5B6472"] { fill: #A3AEC0; }
+      :root[data-theme="dark"] [fill="#1E3A5F"] { fill: #9DBBE0; }
+      :root[data-theme="dark"] [fill="#2D6A4F"] { fill: #86D3A4; }
+      :root[data-theme="dark"] [fill="#5B3E70"] { fill: #CDB0E3; }
+      :root[data-theme="dark"] [fill="#2F6DF6"] { fill: #7DA6FF; }
+      :root[data-theme="dark"] [fill="#B4232C"] { fill: #F48A90; }
+      :root[data-theme="dark"] [fill="#11804C"] { fill: #46D68E; }
+      :root[data-theme="dark"] [fill="#2C4E70"] { fill: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#14181F"] { stroke: #C3CCDB; }
+      :root[data-theme="dark"] [stroke="#3D4554"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#5B6472"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#2C4E70"] { stroke: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#2D6A4F"] { stroke: #7DC79A; }
+      :root[data-theme="dark"] [stroke="#5B3E70"] { stroke: #B795D0; }
+      :root[data-theme="dark"] [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+      :root[data-theme="dark"] [stroke="#B4232C"] { stroke: #F0767D; }
+      :root[data-theme="dark"] [stroke="#11804C"] { stroke: #3FCF86; }
+      :root[data-theme="dark"] [stroke="#C9D3DF"] { stroke: #3A4862; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="480" height="1223" fill="#F7F9FC"/>
+  <text x="24" y="46" font-size="26" font-weight="700" fill="#14181F">Planning with ORBIT</text>
+  <text x="24" y="76" font-size="16" fill="#3D4554">From an idea to a reconcile.</text>
+  <rect x="24" y="104" width="404" height="73" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="226" y="135" font-size="20" font-weight="700" fill="#14181F" text-anchor="middle">/idea</text>
+  <text x="226" y="158" font-size="16" fill="#3D4554" text-anchor="middle">capture the idea in the backlog</text>
+  <path d="M 226 177 L 226 213" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="215" width="404" height="73" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="226" y="246" font-size="20" font-weight="700" fill="#14181F" text-anchor="middle">/validate-idea</text>
+  <text x="226" y="269" font-size="16" fill="#3D4554" text-anchor="middle">five questions, GREEN to RED</text>
+  <path d="M 226 288 L 226 324" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="326" width="404" height="73" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="226" y="357" font-size="20" font-weight="700" fill="#14181F" text-anchor="middle">/write-spec</text>
+  <text x="226" y="380" font-size="16" fill="#3D4554" text-anchor="middle">a spec with measurable outcomes</text>
+  <path d="M 226 399 L 226 435" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="437" width="404" height="73" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="226" y="468" font-size="20" font-weight="700" fill="#14181F" text-anchor="middle">/plan-initiative</text>
+  <text x="226" y="491" font-size="16" fill="#3D4554" text-anchor="middle">milestones in dependency order</text>
+  <path d="M 226 510 L 226 546" fill="none" stroke="#5B3E70" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-violet)"/>
+  <text x="238" y="534" font-size="15" font-weight="700" fill="#5B3E70">by hand today</text>
+  <rect x="24" y="548" width="404" height="73" rx="6" fill="#E0E8F0" stroke="#2F6DF6" stroke-width="2"/>
+  <text x="226" y="579" font-size="20" font-weight="700" fill="#1E3A5F" text-anchor="middle">/orbit plan</text>
+  <text x="226" y="602" font-size="16" fill="#3D4554" text-anchor="middle">outcomes and acceptance criteria</text>
+  <path d="M 226 621 L 226 657" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="659" width="404" height="73" rx="6" fill="#E0E8F0" stroke="#2F6DF6" stroke-width="2"/>
+  <text x="226" y="690" font-size="20" font-weight="700" fill="#1E3A5F" text-anchor="middle">/orbit slice</text>
+  <text x="226" y="713" font-size="16" fill="#3D4554" text-anchor="middle">one outcome, then /orbit handoff</text>
+  <path d="M 226 732 L 226 768" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="770" width="404" height="73" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="226" y="801" font-size="20" font-weight="700" fill="#14181F" text-anchor="middle">Ticket</text>
+  <text x="226" y="824" font-size="16" fill="#3D4554" text-anchor="middle">from handoff, /feature or /task</text>
+  <path d="M 226 843 L 226 879" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="881" width="404" height="73" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="226" y="912" font-size="20" font-weight="700" fill="#14181F" text-anchor="middle">Pull request</text>
+  <text x="226" y="935" font-size="16" fill="#3D4554" text-anchor="middle">one PR for the ticket</text>
+  <path d="M 226 954 L 226 990" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="992" width="404" height="73" rx="6" fill="#E0E8F0" stroke="#2F6DF6" stroke-width="2"/>
+  <text x="226" y="1023" font-size="20" font-weight="700" fill="#1E3A5F" text-anchor="middle">/orbit reconcile</text>
+  <text x="226" y="1046" font-size="16" fill="#3D4554" text-anchor="middle">progress for each outcome</text>
+  <path d="M 226 1065 L 226 1084 L 121 1084 L 121 1101" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <path d="M 226 1084 L 331 1084 L 331 1101" fill="none" stroke="#2F6DF6" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="1103" width="194" height="96" rx="6" fill="#DDE9DD" stroke="#2D6A4F" stroke-width="2"/>
+  <text x="121" y="1134" font-size="20" font-weight="700" fill="#2D6A4F" text-anchor="middle">/orbit status</text>
+  <text x="121" y="1157" font-size="16" fill="#3D4554" text-anchor="middle">shows progress</text>
+  <text x="121" y="1180" font-size="16" fill="#3D4554" text-anchor="middle">today</text>
+  <rect x="234" y="1103" width="194" height="96" rx="6" fill="#E8E0EA" stroke="#5B3E70" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="331" y="1134" font-size="20" font-weight="700" fill="#5B3E70" text-anchor="middle">/roadmap</text>
+  <text x="331" y="1157" font-size="16" fill="#3D4554" text-anchor="middle">not yet, see</text>
+  <text x="331" y="1180" font-size="16" fill="#3D4554" text-anchor="middle">apexyard#2308</text>
+  <path d="M 428 1028.5 L 450 1028.5 L 450 695.5 L 431 695.5" fill="none" stroke="#5B3E70" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-violet)"/>
+  <text x="468" y="862" font-size="15" font-weight="700" fill="#5B3E70" text-anchor="middle" transform="rotate(-90 468 862)">next slice</text>
+</svg>
