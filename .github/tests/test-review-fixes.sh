@@ -342,7 +342,7 @@ site_footers() {
     sed -n '/<footer/,/<\/footer>/p' "$f" | grep -Fq '<div class="ftr__legal">' || { echo "    $f"; return 1; }
     [ "$(sed -n '/class="ftr__legal"/,/<\/div>/p' "$f" | grep -c '^      <p>')" -eq 3 ] || { echo "    lines $f"; return 1; }
     # #337: the maintainer line is in each footer one time.
-    [ "$(sed -n '/<footer/,/<\/footer>/p' "$f" | grep -Fc '<p>ApexYard is created and maintained by me2resh.</p>')" -eq 1 ] || { echo "    maintainer $f"; return 1; }
+    [ "$(sed -n '/<footer/,/<\/footer>/p' "$f" | grep -Fc '<p>me2resh created ApexYard and maintains it.</p>')" -eq 1 ] || { echo "    maintainer $f"; return 1; }
   done
   [ "$n" -ge 13 ]
 }
