@@ -18,9 +18,9 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import GithubSlugger from 'github-slugger';
-import { SOURCE, SECTIONS, EXCLUDED_PREFIXES, DENY_TERMS, DENY_ALLOW, SITE_PATHS, RULE_TITLES, FEATURE_NAMES, FIGURES, SKILL_JOBS, OTHER_SKILLS } from '../content-map.mjs';
+import { SOURCE, SECTIONS, EXCLUDED_PREFIXES, DENY_TERMS, DENY_ALLOW, SITE_PATHS, RULE_TITLES, FEATURE_NAMES, FIGURES, SKILL_JOBS, OTHER_SKILLS, HOW_IT_WORKS } from '../content-map.mjs';
 import { groupByJob, jobTables } from './skill-jobs.mjs';
-import { applyFigures } from './figures.mjs';
+import { applyFigures, figureHtml } from './figures.mjs';
 import { withPreviews } from './previews.mjs';
 import { humanSkill, humanRole, triggerSignals, sourceLinkHtml, TEXT } from './human-content.mjs';
 
@@ -324,6 +324,10 @@ function buildPart(part) {
   if (part.text !== undefined) {
     return { source: null, lines: fillTag(part.text).split('\n') };
   }
+  // #335: a site-owned diagram image inside the page text.
+  if (part.figure) {
+    return { source: null, lines: [figureHtml(BASE, part.figure)] };
+  }
   // A table of skills, built from each SKILL.md front matter at the tag.
   if (part.skillList) {
     const rows = part.skillList.map((name) => {
@@ -388,7 +392,7 @@ function generateSkills() {
       const { data: fm = {}, content } = matter(raw);
       const slug = `reference/skills/${name}`;
       // #319: only the human part of the SKILL.md (scripts/human-content.mjs).
-      const human = humanSkill(content, { name: fm.name || name, argumentHint: fm['argument-hint'], targets: figureTargets(slug) });
+      const human = humanSkill(content, { name: fm.name || name, argumentHint: fm['argument-hint'], targets: figureTargets(slug), site: siteBlock(name) });
       if (!human.human) NO_HUMAN_PART.push(name);
       return {
         slug,
@@ -399,6 +403,13 @@ function generateSkills() {
         body: convertAlerts(human.lines).join('\n'),
       };
     });
+}
+
+// #335: the site-owned "How it works" block of a skill page, or null.
+function siteBlock(name) {
+  const h = HOW_IT_WORKS[name];
+  if (!h) return null;
+  return { how: [`## ${TEXT.howItWorks}`, '', h.text, '', figureHtml(BASE, h.figure)], sections: h.sections || [] };
 }
 
 // #319: the fenced blocks that FIGURES targets on a page. The human-content
@@ -757,6 +768,10 @@ function main() {
     }
   }
 
+  // #335: each HOW_IT_WORKS name must be a skill at the tag.
+  for (const name of Object.keys(HOW_IT_WORKS)) {
+    if (!ALL_SKILL_NAMES.includes(name)) fail(`HOW_IT_WORKS names ${name}, but ${SOURCE.tag} has no skill with that name. Update HOW_IT_WORKS in content-map.mjs.`);
+  }
   // #318: each FIGURES slug must name a page. With every feature on (the
   // default build and the docs check), a missing page fails the sync.
   for (const slug of Object.keys(FIGURES)) {
