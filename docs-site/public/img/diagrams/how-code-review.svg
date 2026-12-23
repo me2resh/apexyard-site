@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 480 802" width="480" height="802" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" role="img" aria-label="The /code-review method. Rex starts after CI is green. Rex checks each acceptance criterion and scenario as met, not met or not verifiable. Rex runs the checklist. Each finding gets one tag, and only an Important finding can block. Rex gives a verdict. A person approves the merge.">
+  <title>The /code-review method. Rex starts after CI is green. Rex checks each acceptance criterion and scenario as met, not met or not verifiable. Rex runs the checklist. Each finding gets one tag, and only an Important finding can block. Rex gives a verdict. A person approves the merge.</title>
+  <defs>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2F6DF6"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5B3E70"/>
+    </marker>
+    <style>
+      /* Dark-mode adaptation: swap paper, card and zone fills, ink text and
+         line colours. Accent hues keep their identity, lifted for contrast.
+         Two ways in, like the page tokens: the OS setting (the media block,
+         skipped when the toggle pinned light) and the toggle pinning dark
+         (data-theme on the root element). Same swaps apply to both themes.
+         Keep them in sync. No angle brackets anywhere in this block: inside inline SVG the
+         style text is parsed as markup, not raw text, and a stray tag here
+         silently empties the whole sheet. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) [fill="#F7F9FC"] { fill: #121A30; }
+        :root:not([data-theme="light"]) [fill="#FFFFFF"] { fill: #1B2540; }
+        :root:not([data-theme="light"]) [fill="#EEF2F8"] { fill: #1E2A44; }
+        :root:not([data-theme="light"]) [fill="#E0E8F0"] { fill: #2A3A50; }
+        :root:not([data-theme="light"]) [fill="#DDE9DD"] { fill: #2A4A3A; }
+        :root:not([data-theme="light"]) [fill="#E8E0EA"] { fill: #3A2D45; }
+        :root:not([data-theme="light"]) [fill="#F9E8E8"] { fill: #3A2026; }
+        :root:not([data-theme="light"]) [fill="#14181F"] { fill: #F7F9FC; }
+        :root:not([data-theme="light"]) [fill="#3D4554"] { fill: #C3CCDB; }
+        :root:not([data-theme="light"]) [fill="#5B6472"] { fill: #A3AEC0; }
+        :root:not([data-theme="light"]) [fill="#1E3A5F"] { fill: #9DBBE0; }
+        :root:not([data-theme="light"]) [fill="#2D6A4F"] { fill: #86D3A4; }
+        :root:not([data-theme="light"]) [fill="#5B3E70"] { fill: #CDB0E3; }
+        :root:not([data-theme="light"]) [fill="#2F6DF6"] { fill: #7DA6FF; }
+        :root:not([data-theme="light"]) [fill="#B4232C"] { fill: #F48A90; }
+        :root:not([data-theme="light"]) [fill="#11804C"] { fill: #46D68E; }
+        :root:not([data-theme="light"]) [fill="#2C4E70"] { fill: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#14181F"] { stroke: #C3CCDB; }
+        :root:not([data-theme="light"]) [stroke="#3D4554"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#5B6472"] { stroke: #8B95A7; }
+        :root:not([data-theme="light"]) [stroke="#2C4E70"] { stroke: #7AA0CC; }
+        :root:not([data-theme="light"]) [stroke="#2D6A4F"] { stroke: #7DC79A; }
+        :root:not([data-theme="light"]) [stroke="#5B3E70"] { stroke: #B795D0; }
+        :root:not([data-theme="light"]) [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+        :root:not([data-theme="light"]) [stroke="#B4232C"] { stroke: #F0767D; }
+        :root:not([data-theme="light"]) [stroke="#11804C"] { stroke: #3FCF86; }
+        :root:not([data-theme="light"]) [stroke="#C9D3DF"] { stroke: #3A4862; }
+      }
+      :root[data-theme="dark"] [fill="#F7F9FC"] { fill: #121A30; }
+      :root[data-theme="dark"] [fill="#FFFFFF"] { fill: #1B2540; }
+      :root[data-theme="dark"] [fill="#EEF2F8"] { fill: #1E2A44; }
+      :root[data-theme="dark"] [fill="#E0E8F0"] { fill: #2A3A50; }
+      :root[data-theme="dark"] [fill="#DDE9DD"] { fill: #2A4A3A; }
+      :root[data-theme="dark"] [fill="#E8E0EA"] { fill: #3A2D45; }
+      :root[data-theme="dark"] [fill="#F9E8E8"] { fill: #3A2026; }
+      :root[data-theme="dark"] [fill="#14181F"] { fill: #F7F9FC; }
+      :root[data-theme="dark"] [fill="#3D4554"] { fill: #C3CCDB; }
+      :root[data-theme="dark"] [fill="#5B6472"] { fill: #A3AEC0; }
+      :root[data-theme="dark"] [fill="#1E3A5F"] { fill: #9DBBE0; }
+      :root[data-theme="dark"] [fill="#2D6A4F"] { fill: #86D3A4; }
+      :root[data-theme="dark"] [fill="#5B3E70"] { fill: #CDB0E3; }
+      :root[data-theme="dark"] [fill="#2F6DF6"] { fill: #7DA6FF; }
+      :root[data-theme="dark"] [fill="#B4232C"] { fill: #F48A90; }
+      :root[data-theme="dark"] [fill="#11804C"] { fill: #46D68E; }
+      :root[data-theme="dark"] [fill="#2C4E70"] { fill: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#14181F"] { stroke: #C3CCDB; }
+      :root[data-theme="dark"] [stroke="#3D4554"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#5B6472"] { stroke: #8B95A7; }
+      :root[data-theme="dark"] [stroke="#2C4E70"] { stroke: #7AA0CC; }
+      :root[data-theme="dark"] [stroke="#2D6A4F"] { stroke: #7DC79A; }
+      :root[data-theme="dark"] [stroke="#5B3E70"] { stroke: #B795D0; }
+      :root[data-theme="dark"] [stroke="#2F6DF6"] { stroke: #6D9BFF; }
+      :root[data-theme="dark"] [stroke="#B4232C"] { stroke: #F0767D; }
+      :root[data-theme="dark"] [stroke="#11804C"] { stroke: #3FCF86; }
+      :root[data-theme="dark"] [stroke="#C9D3DF"] { stroke: #3A4862; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="480" height="802" fill="#F7F9FC"/>
+  <text x="24" y="46" font-size="26" font-weight="700" fill="#14181F">How /code-review works</text>
+  <text x="24" y="76" font-size="16" fill="#3D4554">An independent reviewer. Then a person.</text>
+  <rect x="24" y="104" width="404" height="73" rx="6" fill="#E0E8F0" stroke="#2C4E70" stroke-width="2"/>
+  <text x="226" y="135" font-size="20" font-weight="700" fill="#1E3A5F" text-anchor="middle">Green CI</text>
+  <text x="226" y="158" font-size="16" fill="#3D4554" text-anchor="middle">Rex starts after CI passes</text>
+  <path d="M 226 177 L 226 213" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="215" width="404" height="73" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="226" y="246" font-size="20" font-weight="700" fill="#14181F" text-anchor="middle">Criteria and scenarios</text>
+  <text x="226" y="269" font-size="16" fill="#3D4554" text-anchor="middle">met, not met or not verifiable</text>
+  <path d="M 226 288 L 226 324" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="326" width="404" height="73" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="226" y="357" font-size="20" font-weight="700" fill="#14181F" text-anchor="middle">Checklist</text>
+  <text x="226" y="380" font-size="16" fill="#3D4554" text-anchor="middle">architecture, quality, tests, security</text>
+  <path d="M 226 399 L 226 435" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="437" width="404" height="119" rx="6" fill="#E0E8F0" stroke="#2F6DF6" stroke-width="2"/>
+  <text x="226" y="468" font-size="20" font-weight="700" fill="#1E3A5F" text-anchor="middle">Tag each finding</text>
+  <text x="226" y="491" font-size="16" fill="#3D4554" text-anchor="middle">Important: can block</text>
+  <text x="226" y="514" font-size="16" fill="#3D4554" text-anchor="middle">Nit: does not block</text>
+  <text x="226" y="537" font-size="16" fill="#3D4554" text-anchor="middle">Pre-existing: does not block</text>
+  <path d="M 226 556 L 226 592" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="594" width="404" height="73" rx="6" fill="#FFFFFF" stroke="#3D4554" stroke-width="1.4"/>
+  <text x="226" y="625" font-size="20" font-weight="700" fill="#14181F" text-anchor="middle">Verdict</text>
+  <text x="226" y="648" font-size="16" fill="#3D4554" text-anchor="middle">APPROVED, CHANGES REQUESTED, COMMENT</text>
+  <path d="M 226 667 L 226 703" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <rect x="24" y="705" width="404" height="73" rx="6" fill="#DDE9DD" stroke="#2D6A4F" stroke-width="2"/>
+  <text x="226" y="736" font-size="20" font-weight="700" fill="#2D6A4F" text-anchor="middle">Human approval</text>
+  <text x="226" y="759" font-size="16" fill="#3D4554" text-anchor="middle">a person approves the merge</text>
+</svg>

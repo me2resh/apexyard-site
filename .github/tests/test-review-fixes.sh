@@ -340,11 +340,13 @@ site_footers() {
     grep -q 'class="site-footer' "$f" || continue
     n=$((n + 1))
     sed -n '/<footer/,/<\/footer>/p' "$f" | grep -Fq '<div class="ftr__legal">' || { echo "    $f"; return 1; }
-    [ "$(sed -n '/class="ftr__legal"/,/<\/div>/p' "$f" | grep -c '^      <p>')" -eq 2 ] || { echo "    lines $f"; return 1; }
+    [ "$(sed -n '/class="ftr__legal"/,/<\/div>/p' "$f" | grep -c '^      <p>')" -eq 3 ] || { echo "    lines $f"; return 1; }
+    # #337: the maintainer line is in each footer one time.
+    [ "$(sed -n '/<footer/,/<\/footer>/p' "$f" | grep -Fc '<p>me2resh created ApexYard and maintains it.</p>')" -eq 1 ] || { echo "    maintainer $f"; return 1; }
   done
   [ "$n" -ge 13 ]
 }
-assert "every site footer has two legal lines" site_footers
+assert "every site footer has the maintainer line and two legal lines" site_footers
 assert "the docs footer has two legal lines with the dynamic version" bash -c "f='$root/docs-site/src/components/Footer.astro'; grep -Fq 'class=\"ay-footer__legal\"' \$f && grep -Fq '{source.repo} {source.tag}' \$f && grep -Fq '© 2026 ApexScript Ltd' \$f"
 assert "footer link text never breaks across lines" bash -c "grep -Fq '.nw { white-space: nowrap; }' '$css' && grep -Fq '.ay-nw { white-space: nowrap; }' '$root/docs-site/src/styles/docs.css'"
 assert "footer links keep one colour after a visit" bash -c "grep -Fq '.ftr__legal a:visited' '$css' && grep -Fq '.ay-footer__legal a:visited' '$root/docs-site/src/styles/docs.css'"

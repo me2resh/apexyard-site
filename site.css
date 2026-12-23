@@ -664,7 +664,7 @@ main { position: relative; }
 .ftr__nav a { color: inherit; text-decoration: none; padding: .5rem 0; }
 .ftr__nav a:hover { text-decoration: underline; }
 .ftr__legal { grid-column: 1 / -1; color: var(--sub); font-size: .8125rem; line-height: 1.6; border-top: 1px solid var(--line); padding-top: .9rem; max-width: none; }
-/* #216: two short muted lines with " · " separators, the same as the docs footer (.ay-footer__legal).
+/* #216: the maintainer line (#337), then two short muted lines with " · " separators, the same as the docs footer (.ay-footer__legal).
    No link text breaks across lines. Links keep one colour, also after a visit. */
 .ftr__legal p { margin: 0; max-width: none; }
 .ftr__legal p + p { margin-top: .125rem; }

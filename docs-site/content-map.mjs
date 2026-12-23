@@ -9,6 +9,8 @@
 //   { source: 'path.md', sections: ['Heading'] } only the named sections
 //   { source: 'path', code: 'yaml' }            file shown as one code block
 //   { source: 'bin/x', heredoc: 'usage' }       first heredoc of a shell function
+//   { text: '...' }                              site-owned text
+//   { figure: { src, width, height, alt, caption } } a site-owned diagram image
 //
 // A page with `coming` has no source yet. It renders a Coming callout.
 
@@ -170,6 +172,39 @@ const ORBIT_EXAMPLE = [
   '```',
   '',
   'Outcome `o2-spend-gift-card` has no slice, so the adapter shows a warning for it. The next slice record starts from this reconcile, and the loop starts again.',
+].join('\n');
+
+// #335: the "Planning with ORBIT" section on the ORBIT planning page. It shows
+// where each planning skill fits, from an idea to a reconcile. Each step must
+// be in the skill files at the pinned tag. The planning skills do not offer
+// the ORBIT step at the tag; me2resh/apexyard#2308 asks for that change.
+const skillLink = (name, label = `/${name}`) => `[\`${label}\`](/docs/reference/skills/${name})`;
+export const ORBIT_PLANNING_FIGURE = {
+  src: 'img/diagrams/orbit-planning-map.svg',
+  width: 480,
+  height: 1223,
+  alt: 'The planning path. /idea, /validate-idea, /write-spec and /plan-initiative come first. Today you run /orbit plan by hand after them. /orbit slice cuts one slice. One ticket and one pull request deliver it. /orbit reconcile updates the progress of each outcome and leads to the next slice. /orbit status shows the progress. /roadmap does not read it yet.',
+  caption: 'The planning path from an idea to a reconcile. The dashed arrow is a step that you start by hand today.',
+  placement: 'inline',
+};
+const ORBIT_PLANNING_LEAD = [
+  '## Planning with ORBIT',
+  '',
+  'The planning skills and ORBIT make one path, from an idea to a reconcile. The planning skills shape the idea. ORBIT then records the outcomes, cuts each slice and measures the progress.',
+].join('\n');
+const ORBIT_PLANNING_STEPS = [
+  `1. ${skillLink('idea')} adds the idea to the ideas backlog.`,
+  `2. ${skillLink('validate-idea')} asks five questions and gives a GREEN, YELLOW or RED verdict.`,
+  `3. ${skillLink('write-spec')} writes the spec, with specific and measurable outcomes.`,
+  `4. ${skillLink('plan-initiative')} splits the initiative into milestones in dependency order.`,
+  `5. ${skillLink('orbit', '/orbit plan')} records the initiative, its outcomes and its acceptance criteria.`,
+  `6. ${skillLink('orbit', '/orbit slice')} cuts the next slice for one outcome. \`/orbit handoff\` files its ticket after your yes.`,
+  `7. A ticket from ${skillLink('feature')} or ${skillLink('task')} names its slice in an \`ORBIT slice:\` line.`,
+  '8. One pull request delivers the ticket, after the review and the approval.',
+  `9. ${skillLink('orbit', '/orbit reconcile')} checks the criteria after a batch of slices. It updates the progress of each outcome.`,
+  `10. ${skillLink('orbit', '/orbit status')} shows the progress. ${skillLink('roadmap')} keeps the milestone roadmap, but it does not read the ORBIT progress.`,
+  '',
+  'Today the planning skills `/idea`, `/validate-idea`, `/write-spec`, `/plan-initiative` and `/roadmap` do not offer the ORBIT step. You start `/orbit plan` and `/orbit slice` yourself. With ORBIT default planning on, `/start-ticket` warns when a ticket names no slice. The framework request [me2resh/apexyard#2308](https://github.com/me2resh/apexyard/issues/2308) asks each planning skill to offer the next ORBIT step.',
 ].join('\n');
 
 const learn = [
@@ -646,7 +681,7 @@ const learn = [
         slug: 'day-to-day/orbit-planning',
         title: 'ORBIT planning',
         description: 'Plan an initiative in slices, one ticket and one pull request for each slice.',
-        parts: [{ source: 'docs/orbit-adapter.md' }, { text: ORBIT_EXAMPLE }],
+        parts: [{ source: 'docs/orbit-adapter.md' }, { text: ORBIT_PLANNING_LEAD }, { figure: ORBIT_PLANNING_FIGURE }, { text: ORBIT_PLANNING_STEPS }, { text: ORBIT_EXAMPLE }],
       },
     ],
   },
@@ -1857,4 +1892,196 @@ export const FIGURES = {
       'The ORBIT loop. An initiative sets its outcomes. Work on an outcome starts with a slice record. The slice record becomes one ticket, and the ticket becomes one pull request. The pull request merges. After a batch of slices, a reconcile checks the evidence. The reconcile updates the progress of each outcome and leads to the next slice record.',
       'At a glance: each slice gets one record, one ticket and one PR. A reconcile then updates the outcomes and starts the next slice.'),
   ],
+};
+
+// #335: "How it works" blocks on the standout skill pages. Each block is one
+// short paragraph and one narrow diagram (public/img/diagrams/how-<name>.svg)
+// that states the method of the skill. Each step in the text and in the
+// diagram must be in the SKILL.md at the pinned tag (SOURCE.tag). The sync
+// puts the block after the intro of the page and before the first section
+// (scripts/human-content.mjs). `sections` is optional site-owned reader text
+// that goes after the Usage section. scripts/check-human-pages.mjs fails when
+// a page in this map has no block.
+const how = (name, height, alt, caption) => ({ src: `img/diagrams/how-${name}.svg`, width: 480, height, alt, caption, placement: 'how' });
+const AGDR_SAMPLE = [
+  '---',
+  'id: AgDR-0004',
+  'timestamp: 2026-11-03T14:20:00Z',
+  'agent: claude',
+  'model: example-model',
+  'trigger: user-prompt',
+  'status: executed',
+  'category: architecture',
+  'projects: [sample-shop]',
+  '---',
+  '',
+  '# Send order emails from a background job',
+  '',
+  '> In the context of the order confirmation email, facing a slow checkout when the mail service is slow, I decided to send the email from a background job to achieve a fast checkout, accepting a short delay before the email arrives.',
+  '',
+  '## Context',
+  '',
+  '- Checkout sends the confirmation email inside the request.',
+  '- A slow mail service makes the checkout slow.',
+  '',
+  '## Options Considered',
+  '',
+  '| Option | Pros | Cons |',
+  '|--------|------|------|',
+  '| Send in the request | No new parts | Checkout waits for the mail service |',
+  '| Background job | Fast checkout, retry on failure | One more worker to run and monitor |',
+  '',
+  '## Decision',
+  '',
+  'Chosen: **Background job**, because the checkout must not wait for the mail service.',
+  '',
+  '## Consequences',
+  '',
+  '- The email can arrive a few seconds after the order.',
+  '- The team monitors the job queue.',
+  '',
+  '## Artifacts',
+  '',
+  '- example-org/sample-shop#41',
+];
+export const HOW_IT_WORKS = {
+  orbit: {
+    text: 'ORBIT plans from evidence. A plan sets the outcomes and the acceptance criteria, and a snapshot records the branch and the commit of the project. A reconcile compares the two and gives each criterion a status, so no criterion becomes achieved without evidence. Each slice then takes one outcome and becomes one ticket and one pull request.',
+    figure: how('orbit', 756,
+      'The /orbit method. A plan sets the outcomes and the acceptance criteria. A snapshot records the branch and the commit. A reconcile gives each criterion a status. A slice takes one outcome. Validate and lint check the records. The handoff files one issue after your yes. After a batch, the cycle goes back to a new snapshot.',
+      'At a glance: plan, snapshot, reconcile, slice, validate and hand off. Then a new snapshot starts the next cycle.'),
+    sections: [
+      '## Operations',
+      '',
+      'Each operation takes `--project <name>`. The records go into the `docs/orbit/` folder of that project.',
+      '',
+      '| Operation | What it does |',
+      '| --- | --- |',
+      '| `/orbit plan` | Checks a plan record and saves it in `docs/orbit/plans/`, with its plan ID and revision. |',
+      '| `/orbit snapshot` | Records the current branch and commit of the project. A snapshot is evidence only. |',
+      '| `/orbit reconcile` | Compares the plan with a snapshot and gives each acceptance criterion a status. It saves a record only when a status changes. |',
+      '| `/orbit slice` | Drafts one slice record for one outcome, with the criteria that the slice advances. Naqid then challenges the draft. |',
+      '| `/orbit validate` | Checks the full record set before the handoff. A failure stops the handoff. |',
+      '| `/orbit lint` | Runs six checks on the changed records before a records PR, and stops at the first fault. |',
+      '| `/orbit status` | Shows the progress of each outcome and the commits since the last reconcile. It writes nothing. |',
+      '| `/orbit handoff` | Files one tracker issue for one merged slice record, after a preview, a leak scrub and your yes. |',
+      '',
+      '## Planning workflow',
+      '',
+      'The full lifecycle runs these stages in order:',
+      '',
+      '1. **Plan.** Give the intent, the outcomes, the acceptance criteria, the constraints and the assumptions. The skill invents no outcome or criterion.',
+      '2. **Snapshot.** Record the current branch and commit. The snapshot is evidence, not a claim of progress.',
+      '3. **Reconcile.** Check each criterion against the evidence. Each criterion gets `not-verified`, `partially-verified`, `achieved` or `contradicted`.',
+      '4. **Slice.** Pick one outcome to advance and give the reason from the evidence. Name what the slice includes and excludes.',
+      '5. **Validate and hand off.** Run `/orbit validate` and `/orbit lint`. Merge the slice record, then run `/orbit handoff` to file its issue.',
+      '',
+      'The issue then goes through the normal ApexYard build, review, QA and deployment gates. One planning cycle ships its records in one records PR. A slice build PR can also carry its own reconcile and propose the next slice.',
+      '',
+      'See [ORBIT planning](/docs/day-to-day/orbit-planning) for a worked example and for the place of ORBIT among the planning skills.',
+    ],
+  },
+  agdr: {
+    text: '`/agdr` answers the question "did we decide this before?" for the whole portfolio. It reads the AgDR files of each registered project, from a local clone first and from the GitHub API when no clone exists. It puts each record into one of six categories from its front matter, and a record with no category goes into `other`. The skill only reads: `/decide` writes the records.',
+    figure: how('agdr', 714,
+      'The /agdr method. The skill reads the registry of managed projects. It collects the AgDR files of each project from a local clone, or from the GitHub API. It reads the category from the front matter. One index holds all records in 6 categories. The skill answers one query: browse, search, show or stats.',
+      'At a glance: one index of all AgDRs in the portfolio, and four queries on it.'),
+    sections: [
+      '## Categories',
+      '',
+      '| Category | What it holds |',
+      '| --- | --- |',
+      '| `architecture` | The shape of systems and services: layers and bounded contexts |',
+      '| `tech-stack` | The choice of language, framework, database and runtime |',
+      '| `security` | Authentication, authorization, secrets and threat model results |',
+      '| `patterns` | Design and code patterns that the codebase uses |',
+      '| `integrations` | Outside APIs, providers and vendors |',
+      '| `other` | All other decisions, and each record with no `category:` field |',
+      '',
+      '`/agdr stats` counts the records in these six categories. The skill reports an unknown category as `other`. A seventh category needs its own AgDR.',
+      '',
+      '## Worked example',
+      '',
+      'This example uses an invented project, `sample-shop`. The team records one decision with `/decide`. The record goes into `docs/agdr/AgDR-0004-send-order-emails-from-a-background-job.md` of that project.',
+      '',
+      'Later, a person asks if the team decided this before. `/agdr search` finds the record:',
+      '',
+      '```text',
+      '/agdr search "background job"',
+      '',
+      'sample-shop/AgDR-0004 — Send order emails from a background job',
+      '  category: architecture',
+      '  …I decided to send the email from a **background job** to achieve a',
+      '  fast checkout…',
+      '',
+      '1 match across 1 project.',
+      '```',
+      '',
+      '`/agdr show sample-shop/AgDR-0004` prints the full record, with its front matter:',
+      '',
+      '```markdown',
+      ...AGDR_SAMPLE,
+      '```',
+    ],
+  },
+  decide: {
+    text: '`/decide` makes a technical choice in a fixed order, and it keeps a record of the choice. It collects only the context that affects the choice, then compares 2 to 4 options in a table with pros and cons. It names the chosen option with a reason and writes an AgDR with a one-line summary at the top. Then it offers an optional `/challenge` of the decision.',
+    figure: how('decide', 645,
+      'The /decide method. The skill collects the context: the problem, the constraints and the current code. It compares 2 to 4 options in a table. It names the chosen option with a reason. It writes an AgDR with a one-line summary at the top. Then it offers an optional, advisory /challenge.',
+      'At a glance: context, options, decision and record. The challenge is optional.'),
+  },
+  debug: {
+    text: '`/debug` replaces the loop of guess, fix and new symptom with evidence. It records the exact symptom and reads every layer that the request touches before it names a cause. Then it ranks 3 to 5 causes in a hypothesis ladder, and each cause has a test that confirms or refutes it. The fix comes only after a test confirms a cause, and the same test then verifies the fix.',
+    figure: how('debug', 802,
+      'The /debug method. Capture the exact symptom. Read every layer that the request touches. Rank 3 to 5 causes in a hypothesis ladder, each with a test that confirms or refutes it. Run the test for the most likely cause first. A refuted cause sends you to the next one. Make the smallest fix for the confirmed cause. Verify it with the same evidence test.',
+      'At a glance: the hypothesis ladder. Each cause has a test, and the fix comes after the evidence.'),
+  },
+  'code-review': {
+    text: '`/code-review` gives each pull request an independent review by Rex, the Code Reviewer agent. Rex starts after CI is green and checks each acceptance criterion and scenario of the linked ticket with evidence. Then Rex runs the checklist and gives each finding one tag: Important, Nit or Pre-existing. Only an Important finding can block the merge, and a person still approves it.',
+    figure: how('code-review', 802,
+      'The /code-review method. Rex starts after CI is green. Rex checks each acceptance criterion and scenario as met, not met or not verifiable. Rex runs the checklist. Each finding gets one tag, and only an Important finding can block. Rex gives a verdict. A person approves the merge.',
+      'At a glance: criteria first, then the checklist, then one tag for each finding.'),
+  },
+  challenge: {
+    text: '`/challenge` asks the Contrarian, Naqid, to test an idea before you build it. Naqid first states the strongest form of the idea. Then Naqid attacks it: hidden assumptions, failure modes, the strongest objections, cheaper alternatives and what would have to be true. The verdict is advice only: it blocks no gate, and the decision stays with you.',
+    figure: how('challenge', 737,
+      'The /challenge method. The target is an idea, a ticket, a document or a plan. Naqid first states the strongest form of it. Then Naqid lists hidden assumptions, failure modes, objections, cheaper alternatives and what would have to be true. The verdict is advisory. You make the decision.',
+      'At a glance: steelman first, then the attack, then an advisory verdict.'),
+  },
+  'threat-model': {
+    text: '`/threat-model` starts from the data flow diagram that `/dfd` writes, and it does not run without one. It asks the six STRIDE questions at each entry point and trust boundary of the diagram. Each threat gets a severity from CRITICAL to LOW and a mitigation. Then the skill checks common OWASP patterns and saves the run, so the next run shows a trend.',
+    figure: how('threat-model', 825,
+      'The /threat-model method. The skill needs the data flow diagram from /dfd. The diagram gives the entry points, data stores and trust boundaries. The skill asks the six STRIDE questions at each entry point. Each threat gets a severity and a mitigation. An OWASP check follows, and the skill saves the run for a trend.',
+      'At a glance: the DFD, six STRIDE questions at each entry point, then a ranked catalogue.'),
+  },
+  handover: {
+    text: '`/handover` turns an inherited repository into a governed project. It clones the repository when you give a URL, reads its structure and detects the tech stack. Then it scores five dimensions with evidence: type safety, module boundaries, framework opinionation, test coverage signal and lint baseline. It writes an assessment with the risks and the next steps, and it adds the project to the registry after you confirm.',
+    figure: how('handover', 848,
+      'The /handover method. The skill clones the repository from its URL. It reads the structure and detects the tech stack. It scores five dimensions with evidence and gives an overall verdict of high, moderate or low. It writes an assessment with risks and next steps, and adds the registry entry after your yes.',
+      'At a glance: read the repository, score five dimensions, then write the assessment.'),
+  },
+  'launch-check': {
+    text: '`/launch-check` gives a one-page go or no-go verdict at a milestone, not on each PR. It checks 10 dimensions, from security to behaviour quality, and gives each one PASS, WARN or FAIL. The rows set the verdict: GO, GO with warnings, CONDITIONAL GO or NO-GO. Each WARN or FAIL row names the full audit that looks deeper.',
+    figure: how('launch-check', 603,
+      'The /launch-check method. The skill checks 10 dimensions, from security to behaviour quality. Each row gets PASS, WARN or FAIL. The rows decide the verdict: GO, GO with warnings, CONDITIONAL GO or NO-GO. Each WARN or FAIL row names a deep-dive audit.',
+      'At a glance: one status for each dimension, one verdict, and a deep dive for each weak row.'),
+  },
+  'codify-rule': {
+    text: '`/codify-rule` turns a review comment that caught a bug Rex missed into a handbook rule. It reads the comment and the code at its file and line, and you pick the handbook bucket. It drafts five sections and shows the full draft, and it writes nothing until you say yes. Then it saves the rule with a source line that names the pull request, and a test case when you give one.',
+    figure: how('codify-rule', 913,
+      'The /codify-rule method. A review comment found a bug that Rex missed. The skill reads the file and line of the comment. You pick a handbook bucket. The skill drafts five sections and shows the full draft. An edit goes back to the draft. After a yes, the skill takes an optional test case and writes the entry with a source line.',
+      'At a glance: one review miss becomes one handbook rule, after your yes.'),
+  },
+  spike: {
+    text: '`/spike` time-boxes one technical question before you commit to a feature. The ticket needs four fields: a hypothesis, a hard budget, kill criteria and a disposition. You choose the disposition, PROMOTE or DISCARD, before the work starts. At the close, PROMOTE files a new feature ticket and DISCARD writes a memo of what the team learned.',
+    figure: how('spike', 867,
+      'The /spike method. The ticket states one hypothesis, a hard budget and kill criteria. The disposition is PROMOTE or DISCARD, and you choose it before the work starts. The work runs on a spike branch. At the close, PROMOTE files a feature ticket and DISCARD writes a memo.',
+      'At a glance: a hypothesis in a time box, with the disposition chosen first.'),
+  },
+  'eval-agents': {
+    text: '`/eval-agents` measures a review agent against a labeled corpus of real, reviewed PRs, not with a prose rubric. Each corpus entry has a frozen set of real defects that a person set once. The skill runs Rex, Hakim or Tariq fresh on a sanitized diff and scores the findings as caught, missed or false alarms against that key. The headline metric is approve-precision: the share of approvals that were justified, and a missed BLOCKING or HIGH defect always forces WARN.',
+    figure: how('eval-agents', 913,
+      'The /eval-agents method. A labeled corpus of real PRs holds a frozen set of real defects. The skill gives a fresh review agent a sanitized diff with no PR number. A contamination check guards each run. The findings score as caught, missed or false alarms against the frozen key. Approve-precision is the headline metric. The verdict is PASS or WARN, and it is advisory.',
+      'At a glance: a frozen answer key, a fresh run on a sanitized diff, and approve-precision as the headline.'),
+  },
 };

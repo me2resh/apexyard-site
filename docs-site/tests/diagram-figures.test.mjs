@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { FIGURES, SOURCE } from '../content-map.mjs';
+import { FIGURES, SOURCE, HOW_IT_WORKS, ORBIT_PLANNING_FIGURE } from '../content-map.mjs';
 import { applyFigure, applyFigures, fencedBlocks, matchBlocks, detailsLine, DETAILS_OPEN } from '../scripts/figures.mjs';
 import { REAL, marker, MODAL_OUT } from '../scripts/diagrams.mjs';
 import { cardBody, cardHtml, PREVIEW_CLASS } from '../scripts/previews.mjs';
@@ -118,7 +118,10 @@ for (const { slug, f } of entries) {
 }
 
 test('each image file is used by a figure', () => {
-  const used = new Set([...entries.map(({ f }) => path.basename(f.src)), ...previews.flatMap(({ f }) => (f.diagrams || []).map((d) => `${d}.svg`))]);
+  // #335: the "How it works" diagrams and the planning map are site figures
+  // outside FIGURES. tests/how-it-works.test.mjs checks them.
+  const site = [...Object.values(HOW_IT_WORKS).map((h) => h.figure.src), ORBIT_PLANNING_FIGURE.src].map((s) => path.basename(s));
+  const used = new Set([...entries.map(({ f }) => path.basename(f.src)), ...previews.flatMap(({ f }) => (f.diagrams || []).map((d) => `${d}.svg`)), ...site]);
   for (const name of fs.readdirSync(file('public/img/diagrams/'))) assert.ok(used.has(name), `public/img/diagrams/${name} is not in FIGURES`);
 });
 
