@@ -7,6 +7,7 @@
 #   - each "publisher" is {"@id": "https://apexscript.com/#organization"};
 #   - a page with a publisher holds the Organization node for that @id, with
 #     the name ApexScript, the legal name ApexScript Ltd and the url https://apexscript.com/;
+#   - the ApexYard SoftwareApplication on the home page names me2resh as the creator (#337);
 #   - no Organization node has a url on apexyard.ai, and none is named ApexYard.
 
 set -uo pipefail
@@ -50,6 +51,10 @@ for page in sorted(root.glob('*.html')) + sorted((root / 'apexdock').rglob('*.ht
     orgs = [n for n in all_nodes if n.get('@type') == 'Organization']
     if publishers and not any(o.get('@id') == ORG_ID and o.get('name') == 'ApexScript' and o.get('legalName') == 'ApexScript Ltd' and o.get('url') == 'https://apexscript.com/' for o in orgs):
         errors.append('%s: no Organization node for %s' % (rel, ORG_ID))
+    if rel == 'index.html':
+        apps = [n for n in all_nodes if n.get('@type') == 'SoftwareApplication' and n.get('name') == 'ApexYard']
+        if [a.get('creator') for a in apps] != [{'@type': 'Person', 'name': 'me2resh', 'url': 'https://me2resh.com'}]:
+            errors.append('%s: the ApexYard node does not name me2resh as the creator' % rel)
     for o in orgs:
         if 'apexyard.ai' in str(o.get('url', '')) or o.get('name') == 'ApexYard':
             errors.append('%s: Organization %s' % (rel, json.dumps(o)))
