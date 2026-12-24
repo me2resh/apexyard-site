@@ -194,6 +194,19 @@ assert "evidence links stay above the row's click area" bash -c "sed -n '/^\.gc-
 # ---- #160: the buyer's question ----
 assert "the MIT line leads the hero" bash -c "sed -n '/<div class=\"hero-crew__copy\">/,/<h1/p' '$home' | grep -Fq 'open-source framework'"
 assert "the merge line stays as it was" grep -Fq 'Each merge needs a passing check and the approval of a person your team names.' "$home"
+# #342: the merge section keeps a heading stop, and takes its name from it.
+assert "the merge line is the h2 of the merge section" grep -Fq '<h2 class="hero-crew__record" id="merge-title"><span class="stn" aria-hidden="true"></span>Each merge needs a passing check and the approval of a person your team names.</h2>' "$home"
+assert "the merge section is named by its heading" grep -Fq 'id="merge" data-side="l" role="region" aria-labelledby="merge-title"' "$home"
+# No heading in <main> is more than one level below the heading before it.
+heading_order() {
+  local level last=0
+  while IFS= read -r level; do
+    [ "$level" -le $((last + 1)) ] || { echo "    h$level after h$last"; return 1; }
+    last=$level
+  done < <(sed -n '/<main/,/<\/main>/p' "$home" | grep -oE '<h[1-6][ >]' | cut -c3)
+  [ "$last" -gt 0 ]
+}
+assert "the headings of the page skip no level" heading_order
 # #342: the approved software factory texts.
 lede='Run your AI coding agents as a software factory: every change follows your process, and a person approves each merge.'
 question='Is ApexYard a software factory?'
