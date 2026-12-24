@@ -119,13 +119,14 @@
       navigator.clipboard.writeText(text).then(done, function () {});
     }
   }
-  // data-copy-status and data-copy-event are optional (#224). The install
-  // card uses the defaults.
+  // data-copy-status and data-copy-event are optional (#224). A button with
+  // no data-copy-event sends no event. Each install button names its own (#341).
   document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var el = document.getElementById(btn.getAttribute('data-copy-target'));
       if (!el) return;
-      track(btn.getAttribute('data-copy-event') || 'quickstart_copy');
+      var event = btn.getAttribute('data-copy-event');
+      if (event) track(event);
       copy(el.textContent || '', btn,
         document.getElementById(btn.getAttribute('data-copy-status') || 'tabs-status'));
     });

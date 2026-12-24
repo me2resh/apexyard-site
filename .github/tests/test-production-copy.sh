@@ -121,7 +121,7 @@ check('privacy.html: Emails to us states what, why, basis, period and rights',
                                      '<dt>How long</dt><dd>12 months after our last contact with you.',
                                      'access, correction or erasure', 'Information Commissioner')))
 check('privacy.html: Emails to us names no link that production lacks', 'Book a call' not in emails_text)
-check('privacy.html: Last updated is 9 December 2026', 'Last updated: 9 December 2026.' in privacy)
+check('privacy.html: Last updated is 24 December 2026', 'Last updated: 24 December 2026.' in privacy)
 check('privacy.html: meta description names no waitlist or brief',
       not re.search(r'<meta[^>]*description[^>]*(?:waitlist|brief)', privacy, re.I))
 check('privacy.html: the Brief request part stays hidden',

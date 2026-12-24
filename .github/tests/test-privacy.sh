@@ -348,8 +348,8 @@ logs_entry_complete() {
   [[ "$e" == *'<h3 id="item-logs">Server logs</h3>'* ]] &&
     [[ "$e" == *'your IP address, the user agent of your browser, the page address with its query string, the referring page and the time'* ]] &&
     [[ "$e" == *'Ireland (eu-west-1)'* ]] &&
-    [[ "$e" == *'<dt>Why</dt><dd>To keep the site secure and working, and to investigate errors or abuse.</dd>'* ]] &&
-    [[ "$e" == *'<dt>Lawful basis</dt><dd>Our legitimate interests'* ]] &&
+    [[ "$e" == *'<dt>Why</dt><dd>To keep the site secure and working, to investigate errors or abuse, and to count visits in totals.</dd>'* ]] &&
+    [[ "$e" == *'<dt>Lawful basis</dt><dd>Our legitimate interests in a secure site that works, and in counting visits in totals.</dd>'* ]] &&
     [[ "$e" == *'<dt>How long</dt><dd>90 days. AWS then deletes each log automatically.</dd>'* ]]
 }
 assert "privacy.html has the server logs entry" logs_entry_complete
