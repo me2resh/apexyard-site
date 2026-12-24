@@ -46,6 +46,17 @@
     if (window.ayAnalyticsLoaded) gtag('consent', 'update', { analytics_storage: 'denied' });
   }
 
+  // Decline removes the Google Analytics cookies. The tag sets them on a
+  // parent domain, so try the host and each parent.
+  function dropCookies() {
+    var parts = location.hostname.split('.');
+    var domains = [''];
+    for (var i = 0; i < parts.length - 1; i++) domains.push('; domain=.' + parts.slice(i).join('.'));
+    ['_ga', '_ga_G3EMR3CB02'].forEach(function (name) {
+      domains.forEach(function (domain) { document.cookie = name + '=; Max-Age=0; path=/' + domain; });
+    });
+  }
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -100,14 +111,19 @@
     var choice = stored();
     if (choice === 'granted') allow();
     else stop();
+    if (choice === 'denied') dropCookies();
     show(choice !== 'granted' && choice !== 'denied');
   }
 
   var opener = null;
   function record(choice) {
     try { localStorage.setItem(KEY, choice); } catch (e) {}
-    if (choice === 'granted') allow();
-    else stop();
+    if (choice === 'granted') {
+      allow();
+    } else {
+      stop();
+      dropCookies();
+    }
     show(false);
     if (opener) opener.focus();
     opener = null;

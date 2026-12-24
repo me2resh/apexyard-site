@@ -51,6 +51,7 @@ function page(choice) {
   const window = { addEventListener(k, f) { win[k] = f; } };
   vm.runInNewContext(code, {
     window,
+    location: { hostname: 'apexyard.ai' },
     localStorage: {
       getItem: (k) => store.get(k) ?? null,
       setItem: (k, v) => store.set(k, v),
@@ -106,6 +107,83 @@ assert.strictEqual(google(p), 0);
 JS
 }
 assert "the docs script keeps the consent contract" behaviour
+
+# A product page that is open in a second tab, or that Back restores, must
+# follow a choice made elsewhere. Runs the consent part of product.js.
+product_follows() {
+  node - "$root/product.js" <<'JS'
+const assert = require('node:assert');
+const vm = require('node:vm');
+const source = require('node:fs').readFileSync(process.argv[2], 'utf8');
+const start = source.indexOf('// Cookie consent (same contract');
+const end = source.indexOf('// Site flag and waitlist');
+const part = source.slice(start, source.lastIndexOf('})();', end));
+assert(start > 0 && end > start, 'the consent part is found');
+
+function page(choice) {
+  const store = new Map(choice ? [['ay-consent', choice]] : []);
+  const win = {};
+  const cookies = [];
+  const banner = { hidden: true, offsetHeight: 0, addEventListener() {} };
+  const window = {
+    addEventListener(k, f) { win[k] = f; },
+    loads: 0,
+    calls: [],
+    gtag(...a) { this.calls.push(a); },
+  };
+  window.ayLoadAnalytics = () => { window.loads++; window.ayAnalyticsLoaded = true; };
+  if (choice === 'granted') window.ayLoadAnalytics();
+  vm.runInNewContext(part, {
+    window,
+    analyticsOn: () => window.ayAnalyticsLoaded === true,
+    location: { hostname: 'apexyard.ai' },
+    localStorage: { getItem: (k) => store.get(k) ?? null },
+    document: {
+      getElementById: () => banner,
+      querySelectorAll: () => [],
+      addEventListener() {},
+      documentElement: { style: {} },
+      body: { style: {} },
+      set cookie(v) { cookies.push(v); },
+    },
+  });
+  const elsewhere = (value) => {
+    if (value) store.set('ay-consent', value); else store.delete('ay-consent');
+  };
+  return {
+    window, banner, cookies, elsewhere,
+    tab: () => win.storage({ key: 'ay-consent' }),
+    back: () => win.pageshow({ persisted: true }),
+  };
+}
+
+for (const event of ['tab', 'back']) {
+  let p = page('granted');
+  p.elsewhere('denied');
+  p[event]();
+  assert.strictEqual(p.window['ga-disable-G-G3EMR3CB02'], true, event + ': a Decline stops the tag');
+  assert.strictEqual(p.window.calls.at(-1)[2].analytics_storage, 'denied');
+  assert(p.cookies.some((c) => c.startsWith('_ga=;') && c.includes('domain=.apexyard.ai')), event + ': cookies go');
+  assert(p.cookies.some((c) => c.startsWith('_ga_G3EMR3CB02=;')));
+  assert.strictEqual(p.banner.hidden, true);
+
+  p = page(null);
+  assert.strictEqual(p.banner.hidden, false);
+  p.elsewhere('denied');
+  p[event]();
+  assert.strictEqual(p.banner.hidden, true, event + ': no second question');
+  assert.strictEqual(p.window.loads, 0);
+
+  p = page(null);
+  p.elsewhere('granted');
+  p[event]();
+  p[event]();
+  assert.strictEqual(p.window.loads, 1, event + ': an Accept elsewhere loads the tag once');
+  assert.strictEqual(p.banner.hidden, true);
+}
+JS
+}
+assert "an open product page follows a choice made elsewhere" product_follows
 
 assert "same property as the site" has docs-consent.js "var ID = 'G-G3EMR3CB02';"
 defaults() { # <file>

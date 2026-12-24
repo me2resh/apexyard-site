@@ -199,8 +199,21 @@
   var GA_OFF = 'ga-disable-G-G3EMR3CB02';
   var banner = document.getElementById('consent');
   if (banner) {
-    var stored = null;
-    try { stored = localStorage.getItem(KEY); } catch (e) {}
+    var read = function () {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    };
+    var stored = read();
+    // Decline removes the Google Analytics cookies (#341). The tag sets them
+    // on a parent domain, so try the host and each parent.
+    var dropCookies = function () {
+      var parts = location.hostname.split('.');
+      var domains = [''];
+      for (var i = 0; i < parts.length - 1; i++) domains.push('; domain=.' + parts.slice(i).join('.'));
+      ['_ga', '_ga_G3EMR3CB02'].forEach(function (name) {
+        domains.forEach(function (domain) { document.cookie = name + '=; Max-Age=0; path=/' + domain; });
+      });
+    };
+    if (stored === 'denied') dropCookies();
     // #236 (WCAG 2.4.11): while the banner shows, the page keeps a focused
     // element above it. Space for the banner plus 16px. The body padding lets
     // the last links at the foot of the page scroll above the banner too.
@@ -212,9 +225,7 @@
     pad();
     window.addEventListener('resize', pad);
     window.addEventListener('load', pad);
-    var record = function (choice) {
-      if (banner.hidden) return;
-      try { localStorage.setItem(KEY, choice); } catch (e) {}
+    var apply = function (choice) {
       // ga-disable stops a loaded tag from sending anything after Decline.
       if (choice === 'granted') {
         window[GA_OFF] = false;
@@ -227,16 +238,49 @@
         // A loaded tag cannot be unloaded. Stop it and turn analytics storage off.
         window[GA_OFF] = true;
         if (analyticsOn()) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+        dropCookies();
       }
+    };
+    var record = function (choice) {
+      if (banner.hidden) return;
+      try { localStorage.setItem(KEY, choice); } catch (e) {}
+      apply(choice);
       banner.hidden = true;
       pad();
     };
+    // Some pages also record the choice in an inline script, which runs first
+    // and hides the banner. Remove the cookies for that path too.
+    var forget = function () { if (read() === 'denied') dropCookies(); };
     banner.addEventListener('click', function (e) {
       var b = e.target.closest('[data-consent]');
-      if (b) record(b.getAttribute('data-consent'));
+      if (!b) return;
+      record(b.getAttribute('data-consent'));
+      forget();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !banner.hidden) record('denied');
+      if (e.key !== 'Escape') return;
+      if (!banner.hidden) record('denied');
+      forget();
+    });
+    // The choice can change in another tab, or on another page before the
+    // reader presses Back (#341). Read it again and apply it.
+    var sync = function () {
+      var choice = read();
+      var chosen = choice === 'granted' || choice === 'denied';
+      if (chosen) {
+        apply(choice);
+      } else {
+        window[GA_OFF] = true;
+        if (analyticsOn()) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      }
+      banner.hidden = chosen;
+      pad();
+    };
+    window.addEventListener('storage', function (e) {
+      if (e.key === KEY || e.key === null) sync();
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) sync();
     });
     // Change your cookie choice (#154): withdrawing is as easy as giving consent.
     // Clear the stored choice, turn analytics storage off if the tag loaded,

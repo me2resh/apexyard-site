@@ -28,6 +28,7 @@ on:
       - "sitemap.xml"
       - "nav-toggle.js"
       - "copy-for-ai.js"
+      - "docs-consent.js"
       - "product.css"
       - "product.js"
       - "claims.js"
