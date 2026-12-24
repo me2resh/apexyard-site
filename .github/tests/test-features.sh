@@ -48,7 +48,7 @@ for page in root.rglob('*.html'):
 index = (root/'index.html').read_text()
 assert 'class="gate-card"' in index, 'hero animation missing'
 assert re.search(r'<section class="gate-card"', index), 'hero animation must carry no feature flag'
-assert 'data-run="clean"' in index and 'data-run="blocked"' in index
+assert 'class="gc-rows"' in index
 # #202: the moving line alternates sides with a matching join in every state,
 # and the first section keeps the side the source page gives it.
 # A page with a straight rail (#302) keeps every section on the left, no join.

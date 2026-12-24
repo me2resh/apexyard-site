@@ -1688,7 +1688,6 @@ main#main.nf { padding: 3rem var(--gutter); }
 .hero-crew__lede { margin-top: 1.125rem; font-size: clamp(1rem, 1.25vw, 1.1875rem); line-height: 1.5; color: var(--ink-2); }
 .hero-crew__record { margin-top: .5rem; font-size: .9375rem; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
 .hero-crew__copy .hero__actions { margin-top: 1rem; }
-.hero-crew__more { margin-top: .75rem; font-size: .9375rem; line-height: 1.5; text-wrap: pretty; }
 .hero-crew__fine { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin-top: 1.25rem; }
 .hero-crew__fine .hero__hint, .hero-crew__fine .hero__works { margin: 0; font-size: .9375rem; color: var(--ink-2); }
 /* #216: the agent-compatibility line is one short sentence. It uses the full width on wide screens. */
@@ -1756,10 +1755,6 @@ html:not(.js) .gh-star__count, .gh-star__count[hidden] { display: none; }
 .gate-card a:hover { text-decoration: underline; }
 .gate-card :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .gate-card code { font-family: var(--mono); font-weight: 500; font-size: .92em; color: inherit; }
-.gc-head { padding: .875rem 1.125rem .75rem; border-bottom: 1px solid var(--gc-line); }
-.gc-pr { margin: 0; font: 600 .9375rem/1.3 var(--text); letter-spacing: 0; color: var(--gc-ink); }
-.gc-pr a { font-family: var(--mono); font-weight: 500; font-size: .9em; }
-.gc-title { margin: .15rem 0 0; font-size: .8125rem; line-height: 1.35; color: var(--gc-ink-2); }
 .gc-rows { list-style: none; margin: 0; padding: .375rem 0; position: relative; }
 .gc-row { position: relative; }
 .gc-row + .gc-row { border-top: 1px solid var(--gc-line); }
@@ -1783,8 +1778,6 @@ html:not(.js) .gh-star__count, .gh-star__count[hidden] { display: none; }
   border-radius: 999px; padding: .25rem .625rem .25rem .4375rem;
 }
 .gc-state svg { width: 15px; height: 15px; flex: none; }
-.gc-state--block { color: var(--block-ink); background: color-mix(in srgb, var(--block) 13%, var(--gc-bg)); }
-.gc-state--na { color: var(--gc-ink-2); background: var(--gc-foot); }
 .gc-foot {
   display: flex; align-items: center; justify-content: space-between; gap: .75rem;
   padding: .75rem 1.125rem .875rem var(--gc-pad); background: var(--gc-foot); border-top: 1px solid var(--gc-line);
@@ -1792,23 +1785,6 @@ html:not(.js) .gh-star__count, .gh-star__count[hidden] { display: none; }
 }
 .gc-merged { display: inline-flex; align-items: center; gap: .5rem; font: 600 .875rem/1.2 var(--text); }
 .gc-merged svg { width: 18px; height: 18px; flex: none; color: var(--brand); }
-
-/* Two examples (#160): a merge that passed and a merge that was blocked. Only the active one shows. */
-.gc-run:not(.is-active) { display: none; }
-html:not(.js) .gc-tabs { display: none; }
-/* Only the active run takes room, so the card ends at the Merged row (#204). */
-html.js .gate-card { display: grid; grid-template-columns: minmax(0, 1fr); }
-html.js .gate-card > .gc-tabs { grid-row: 1; }
-html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
-.gc-tabs { display: flex; gap: .25rem; padding: .375rem; background: var(--gc-foot); border-bottom: 1px solid var(--gc-line); }
-.gc-tab {
-  flex: 1 1 0; min-height: 44px; padding: .5rem .5rem; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  font: 600 .875rem/1.2 var(--text); color: var(--gc-ink); background: none; cursor: pointer;
-  border: 1px solid var(--gc-line); border-radius: 9px;
-}
-.gc-tab:hover { background: var(--gc-bg); }
-.gc-tab[aria-pressed="true"] { color: var(--gc-ink); background: var(--gc-bg); border-color: var(--gc-line); box-shadow: var(--shadow-sm); }
-.gc-tab[aria-pressed="true"]::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--brand); flex: none; }
 
 /* Row evidence (#160): the step name is a button. Its hit area covers the whole row.
    Links in the row stay above it. */
@@ -1828,24 +1804,6 @@ html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
 .gc-ev dt { font: 500 .6875rem/1.7 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--gc-ink-2); }
 .gc-ev dd { margin: 0; min-width: 0; }
 .gate-card .gc-ev a { display: inline; color: var(--gc-link); text-decoration: underline; }
-.gc-fix {
-  max-width: none; display: flex; align-items: baseline; gap: .625rem; margin: 0; padding: .625rem 1.125rem .625rem var(--gc-pad);
-  border-top: 1px solid var(--gc-line); font-size: .8125rem; line-height: 1.4; color: var(--gc-ink);
-}
-.gc-fix__tag {
-  flex: none; padding: .15rem .5rem; border-radius: 999px; font: 600 .75rem/1.3 var(--text);
-  color: var(--gc-pass); background: var(--gc-pass-bg);
-}
-.gate-card .gc-fix a { display: inline; color: var(--gc-link); text-decoration: underline; white-space: nowrap; }
-
-/* Two layers in one cell: the blocked text first, the final text after the fix.
-   The final text is the base state, so reduced motion and a missing script show the whole story at once. */
-.gc-swap { display: grid; align-items: center; position: relative; z-index: 2; }
-.gc-swap > *, .gc-swap .gc-fact, .gc-swap .gc-state, .gc-swap .gc-bad, .gc-swap .gc-ok { grid-area: 1 / 1; }
-.gc-swap .gc-bad { opacity: 0; pointer-events: none; font: 500 .8125rem/1.3 var(--text); color: var(--gc-ink); }
-.gc-swap--state { justify-self: end; }
-.gc-swap--state .gc-bad { font: inherit; }
-
 /* Hadi, the main thread (#157): a small icon in a thin rail on the left of the rows.
    Hadi only moves. Each tick comes from the row's own character. The rail and Hadi are decorative. */
 .gc-rows::before, .gc-foot::before {
@@ -1886,7 +1844,6 @@ html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
 @keyframes gc-floor { 0% { opacity: 0; } 35% { opacity: 1; filter: brightness(1.5); } 100% { opacity: 1; filter: none; } }
 @keyframes gc-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes gc-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes gc-fade-out { from { opacity: 1; } to { opacity: 0; } }
 /* Hadi steps down one row per check. The step length is --gc-step. */
 @keyframes gc-hadi-step {
   0% { opacity: 0; transform: translateY(-12px); } 30% { opacity: 1; transform: none; }
@@ -1917,13 +1874,6 @@ html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
   --gc-r4: calc(var(--gc-t0) + 4 * var(--gc-step));
   --gc-human: calc(var(--gc-r4) + var(--gc-pause));
 }
-/* The blocked run: the checks block, the fix lands, then the checks pass and the person approves. */
-.is-playing[data-run="blocked"] {
-  --gc-block: 1.8s;
-  --gc-fix: calc(var(--gc-r3) + var(--gc-block));
-  --gc-clear: calc(var(--gc-fix) + .8s);
-  --gc-r4: calc(var(--gc-clear) + .75s);
-}
 /* --gc-d is the time a row's own character gives its tick. The human row waits for --gc-pause. */
 .is-playing .gc-row, .is-playing .hero-crew__floor i { --gc-d: calc(var(--gc-t0) + var(--i) * var(--gc-step)); }
 .is-playing .gc-row--approved, .is-playing .hero-crew__floor i:nth-child(5) { --gc-d: var(--gc-human); }
@@ -1939,22 +1889,6 @@ html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
 .is-playing .gc-row--approved .gc-hadi::after { animation: gc-hadi-pulse .7s ease-out 2; animation-delay: calc(var(--gc-r4) + .3s); }
 .is-playing .gc-hadi--end { animation: gc-hadi-end .3s ease-out both; animation-delay: calc(var(--gc-human) + .7s); }
 .is-playing .gc-merged { animation: gc-rise .45s ease-out both; animation-delay: calc(var(--gc-human) + .8s); }
-
-/* Blocked run only. */
-.is-playing .gc-run--blocked .gc-row:nth-child(3) { --gc-sw: var(--gc-clear); }
-.is-playing .gc-run--blocked .gc-row:nth-child(4) { --gc-sw: calc(var(--gc-clear) + .3s); }
-.is-playing .gc-run--blocked .gc-row:nth-child(4) .gc-hadi {
-  animation: gc-hadi-in .25s ease-out both, gc-hadi-out .2s ease-in forwards;
-  animation-delay: calc(var(--gc-r3) - .25s), calc(var(--gc-clear) + .15s);
-}
-.is-playing .gc-bad { animation: gc-fade-in .3s ease-out both, gc-fade-out .25s ease-in forwards; animation-delay: calc(var(--gc-d) + .25s), var(--gc-sw); }
-.is-playing .gc-ok { animation: gc-fade-in .3s ease-out both; animation-delay: var(--gc-sw); }
-.is-playing .gc-ok .gc-state { animation: none; }
-.is-playing .gc-bad .gc-state { animation: none; }
-.is-playing .gc-fix { animation: gc-rise .45s ease-out both; animation-delay: var(--gc-fix); }
-.is-playing[data-run="blocked"] .hero-crew__floor i:nth-child(2) { animation: none; opacity: 0; }
-.is-playing[data-run="blocked"] .hero-crew__floor i:nth-child(3) { --gc-d: var(--gc-clear); }
-.is-playing[data-run="blocked"] .hero-crew__floor i:nth-child(4) { --gc-d: calc(var(--gc-clear) + .3s); }
 
 /* The blue light at Hadi's home place comes on when Hadi is back. */
 .is-playing .hero-crew__floor i.idle { animation: gc-fade-in .4s ease-out both; animation-delay: calc(var(--gc-human) + .9s); }
@@ -1997,9 +1931,6 @@ html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
   .has-finale .hero-crew__hadi, .has-finale .hero-crew__floor i.idle { opacity: 1 !important; transform: none !important; }
   .gc-chev { transition: none; }
 }
-/* In the blocked run, the Design row has no check, so its floor light stays off. */
-#hero[data-run="blocked"] .hero-crew__floor i:nth-child(2) { opacity: 0; }
-
 @media (max-width: 899px) {
   .hero-crew { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "art" "gate"; grid-template-rows: none; }
   .hero.hero--crew h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); max-width: none; }
@@ -2011,7 +1942,6 @@ html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
   .has-finale:not(.is-finale) .hero-crew__hadi { animation: none; opacity: 0; }
 }
 @media (max-width: 719px) {
-  .gc-head { padding: .7rem .85rem .6rem; }
   .gate-card { --gc-pad: 1.625rem; --gc-rx: .875rem; --gc-hadi: 20px; }
   .gc-hadi::after { inset: -3px; }
   .gc-main {
@@ -2025,15 +1955,13 @@ html.js .gate-card > .gc-run { grid-row: 2; grid-column: 1; }
   .gc-step b, .gc-step span { display: inline; }
   .gc-step span::before { content: " \00B7 "; }
   .gc-step .vh::before { content: none; }
-  .gc-fact, .gc-swap--fact { grid-area: fact; }
+  .gc-fact { grid-area: fact; }
   .gc-fact code { margin-inline-start: .3em; }
-  .gc-state, .gc-swap--state { grid-area: state; }
+  .gc-state { grid-area: state; }
   .gc-state { padding-inline-end: .5rem; }
   .gc-foot { padding: .5rem .75rem .5rem var(--gc-pad); }
   .gc-ev { padding-right: .75rem; }
   .gc-ev dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .gc-fix { padding-right: .75rem; }
-  .gc-tab { font-size: .8125rem; }
 }
 
 /* Section intros: one character card opens a section. */
@@ -2543,34 +2471,12 @@ body[data-rail="straight"] .sec[data-side="l"] .stn { left: calc(var(--rail-x) +
 body[data-rail="straight"] .section__title { font-weight: 760; font-size: clamp(2rem, 3.1vw, 2.85rem); line-height: 1.1; letter-spacing: -.028em; }
 body[data-rail="straight"] .section__lede { margin-top: 1.125rem; font-size: 1.09rem; line-height: 1.6; color: var(--ink-2); }
 
-/* The merge section: the rule on the left with the example buttons, the pull request card on the right. */
-.merge { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); grid-template-rows: auto auto 1fr; column-gap: 7%; align-items: start; }
+/* The merge section: the rule on the left, the card of checks on the right. */
+.merge { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); column-gap: 7%; align-items: start; }
 .merge__intro { grid-column: 1; grid-row: 1; min-width: 0; }
 .merge .hero-crew__record { margin: 0; max-width: 20ch; font: 760 clamp(1.75rem, 2.7vw, 2.5rem)/1.12 var(--display); letter-spacing: -.028em; color: var(--ink); text-wrap: balance; }
-.merge .hero-crew__more { margin-top: 1.25rem; max-width: 34rem; font-size: 1.0625rem; line-height: 1.55; }
-.merge .hero-crew__more a { color: var(--brand-ink); font-weight: 620; text-underline-offset: .2em; }
-.merge .hero-crew__more a:hover { color: var(--ink); }
-.merge .gate-card { grid-column: 2; grid-row: 1 / span 3; border-radius: var(--r-card); }
-html.js .merge .gate-card { display: contents; }
-html.js .merge .gate-card > .gc-tabs { grid-column: 1; grid-row: 2; }
-html.js .merge .gate-card > .gc-run { grid-column: 2; grid-row: 1 / span 3; }
-html.js .merge .gc-run {
-  min-width: 0; background: var(--gc-bg); color: var(--gc-ink);
-  border: 1px solid var(--gc-line); border-radius: var(--r-card); box-shadow: var(--shadow); overflow: hidden;
-}
-.merge .gc-tabs {
-  justify-self: start; width: fit-content; max-width: 100%; margin-top: 1.75rem; gap: 4px; padding: 4px;
-  background: var(--page-2); border: 1px solid var(--line); border-radius: 12px;
-}
-.merge .gc-tab { flex: 0 1 auto; min-height: 42px; padding: .5rem 1rem; gap: .55rem; border: 0; border-radius: 8px; font-weight: 620; font-size: .92rem; color: var(--ink-2); }
-.merge .gc-tab::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink-3); flex: none; }
-.merge .gc-tab:hover { background: transparent; text-decoration: underline; }
-.merge .gc-tab[aria-pressed="true"] { color: var(--brand-ink); background: var(--card); border: 0; box-shadow: 0 1px 4px rgba(0, 0, 0, .12), inset 0 0 0 1.5px var(--brand-ink); }
-.merge .gc-tab[aria-pressed="true"]::before { width: 8px; height: 8px; background: var(--brand-ink); border-color: var(--brand-ink); }
-.merge .gc-head { padding: 1.375rem 1.5rem 1.25rem; }
-.merge .gc-pr { font: 620 .935rem/1.3 var(--text); color: var(--ink-2); }
-.merge .gc-pr a { color: var(--brand-ink); font-family: var(--mono); }
-.merge .gc-title { margin-top: .45rem; font: 700 1.125rem/1.35 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.merge__intro .faq__more { margin-top: .75rem; }
+.merge .gate-card { grid-column: 2; grid-row: 1; }
 .merge .gc-main { min-height: 66px; }
 .merge .gc-step b { font-weight: 650; }
 .merge .gc-foot { background: var(--pass-bg); }
@@ -2646,9 +2552,8 @@ body[data-rail="straight"] .brief__card { border-radius: var(--r-card); }
   .works-band .hero-crew__fine .hero__works { flex: 1 1 100%; }
   .works-band .harness { justify-content: center; gap: .875rem 1.75rem; }
   .merge, body[data-rail="straight"] .oss { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-  .merge__intro, html.js .merge .gate-card > .gc-tabs, html.js .merge .gate-card > .gc-run, .merge .gate-card { grid-column: 1; grid-row: auto; }
-  .merge .gc-tabs { margin-block: 1.25rem 1.5rem; }
-  html:not(.js) .merge .gate-card { margin-top: 1.5rem; }
+  .merge__intro, .merge .gate-card { grid-column: 1; grid-row: auto; }
+  .merge .gate-card { margin-top: 1.5rem; }
   body[data-rail="straight"] .oss { row-gap: 2rem; }
 }
 @media (max-width: 899px) {
@@ -2662,14 +2567,9 @@ body[data-rail="straight"] .brief__card { border-radius: var(--r-card); }
   .works-band .harness { font-size: .95rem; gap: .75rem 1.25rem; }
   .works-band .harness__mark { width: 18px; height: 18px; }
   .works-band .harness__logo { width: 34px; height: 34px; margin: -8px; }
-  .merge .gc-tabs { width: 100%; }
-  .merge .gc-tab { flex: 1 1 auto; padding-inline: .5rem; font-size: .86rem; }
-  .merge .gc-head { padding: 1rem; }
-  .merge .gc-title { font-size: 1.02rem; }
   .install__card { padding: 1.125rem; }
 }
 @media (max-width: 369px) {
   .hero-top .hero-crew__ask { font-size: .8rem; }
   body[data-home] .hero__actions .btn { width: 100%; }
-  .merge .gc-tab { font-size: .8rem; }
 }

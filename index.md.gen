@@ -7,7 +7,7 @@
 <!-- feature-off:gate --><!-- feature:build -->## Your team's rules guide every change your agents make<!-- /feature:build -->
 <!-- /feature-off:gate -->
 
-ApexYard gives your agents a team's process, then checks every pull request against it.
+Run your AI coding agents as a software factory: every change follows your process, and a person approves each merge.
 
 ApexYard works with Claude Code, Codex, Cursor, OpenCode, Pi and omp.
 
@@ -112,6 +112,10 @@ A review tool reads a pull request after the code exists. ApexYard starts before
 ### Who maintains ApexYard, ORBIT and AgDR, and do I need ApexYard to use them?
 
 The me2resh account on GitHub maintains ApexYard, with help from its contributors. It also maintains ORBIT and AgDR, the two open standards of the Agent SDLC family. ApexScript Ltd supports this work. You do not need ApexYard to use ORBIT or AgDR. Each standard has its own open specification, and any tool can use it. You can also use one standard without the other.
+
+### Is ApexYard a software factory?
+
+It is the process for one. Agents plan, build, review and test. Your rules check each step, and a person approves each merge. You choose the agents and own the code.
 
 ### What is the Agent SDLC?
 
