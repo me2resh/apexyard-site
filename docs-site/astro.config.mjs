@@ -82,6 +82,8 @@ export default defineConfig({
         MobileMenuFooter: './src/components/MobileMenuFooter.astro',
       },
       head: [
+        // #341: consent and Google Analytics, only after Accept. The file is at the site root.
+        { tag: 'script', attrs: { src: '/docs-consent.js', defer: true } },
         { tag: 'script', attrs: { src: '/copy-for-ai.js', defer: true } },
         // #318: click to zoom for the diagram images. The plain link is the fallback.
         { tag: 'script', attrs: { src: '/docs/diagram-zoom.js', defer: true } },
