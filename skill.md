@@ -88,6 +88,8 @@ diff path, prompt). ApexYard is plain Markdown and shell, and it is open source.
 
 ## Entry points
 
+- **`/onboard`** — the first run on a new install. It runs `/setup`, then helps
+  you with your first project.
 - **`/setup`** — first-run framework bootstrap. It takes three exchanges: you describe your stack, the skill proposes defaults, and you accept or customise them. The skill then configures your install.
 - **`/handover <repo>`** — adopt an external project into the portfolio.
   Generates a handover-assessment, scores harnessability across 5
@@ -107,7 +109,7 @@ diff path, prompt). ApexYard is plain Markdown and shell, and it is open source.
 
 - **Install layout** — `apexyard init` makes a local copy of the framework and one
   private repository for your portfolio. The local copy has no git remote. You
-  upgrade it with `apexyard update`.
+  upgrade it with `apexyard update --latest`.
 - **Claude Code is the canonical hook runtime.** <!-- feature:gate -->Framework adapters extend the
   gate checks to Codex, OpenCode, Pi, omp and Cursor. <!-- /feature:gate -->The rules, templates, and
   roles remain framework-agnostic; harness-specific limitations are documented

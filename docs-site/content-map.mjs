@@ -182,8 +182,8 @@ export const ORBIT_PLANNING_FIGURE = {
   src: 'img/diagrams/orbit-planning-map.svg',
   width: 480,
   height: 1223,
-  alt: 'The planning path. /idea, /validate-idea, /write-spec and /plan-initiative come first. You run /orbit plan after them. /orbit slice cuts one slice. One ticket and one pull request deliver it. /orbit reconcile updates the progress of each outcome and leads to the next slice. /orbit status shows the progress. With ORBIT default planning on, /roadmap shows it too.',
-  caption: 'The planning path from an idea to a reconcile. The dashed arrow is a step that you run yourself.',
+  alt: 'The planning path. /idea, /validate-idea, /write-spec and /plan-initiative come first. You run /orbit plan after them. Then you run /orbit slice, which cuts one slice. One ticket and one pull request deliver it. /orbit reconcile updates the progress of each outcome and leads to the next slice. /orbit status shows the progress. With ORBIT default planning on, /roadmap shows it too.',
+  caption: 'The planning path from an idea to a reconcile. An arrow marked "you run it" leads to a step that you run yourself.',
   placement: 'inline',
 };
 const ORBIT_PLANNING_LEAD = [
@@ -257,10 +257,12 @@ const learn = [
         description: 'Your agents use one set of rules while they work. The gate uses the same rules before a merge.',
         parts: [
           {
-            // README.md at v6.1.0 puts its intro above the first heading, so a section part cannot read it.
+            // README.md at v6.2.0 puts its intro above the first heading, so a section part cannot read it.
             // Keep this text the same as that intro when the pin moves.
             text: [
               'ApexYard gives your agents a team\'s process: tickets, plans, reviews, and your rules. Then it checks every pull request, and merge stays closed until a named person approves the exact commit.',
+              '',
+              'me2resh created ApexYard and maintains it.',
               '',
               '- **Before the code:** a ticket, a plan, and the rules guide the agent.',
               '- **After the code:** an independent review runs, and merge stays closed until a named person approves the exact commit.',
@@ -345,19 +347,19 @@ const learn = [
           text: [
             'ApexYard stores the rules, tools and history for each product you manage. The five layers below show where each part belongs. Start with the [install guide](/docs/quickstart/install) and come back to this page when you need the model.',
             '',
-            '<figure class="shot"><img src="/docs/img/framework-architecture.svg" alt="ApexYard architecture: five layers inside the ops fork. Governance, capability, framework defaults, customisation and per-project data. An optional private sibling repository sits on the right." width="1880" height="925" loading="lazy" decoding="async"><figcaption>The five layers inside one ops fork, and the optional private sibling repository.</figcaption></figure>',
+            '<figure class="shot"><img src="/docs/img/framework-architecture.svg" alt="ApexYard architecture, shown for a fork: five layers inside the ops fork. Governance, capability, framework defaults, customisation and per-project data. An optional private sibling repository sits on the right." width="1880" height="925" loading="lazy" decoding="async"><figcaption>The five layers and the optional private sibling repository, shown for a fork.</figcaption></figure>',
             '',
             '## What ApexYard is',
             '',
-            'ApexYard governs several repositories as one portfolio. One operations fork holds the framework and its registry. An optional private sibling repository stores portfolio names and project records when those details must not be public.',
+            'ApexYard governs several repositories as one portfolio. A new install has two folders. The folder `apexyard` holds the framework. The folder `apexyard-portfolio` is your private repository, with the registry and the project records.',
             '',
             '## What ApexYard does',
             '',
-            'The operations fork holds the registry, hooks, rules, skills, agents, templates and handbooks. Managed projects are cloned into folders that git ignores. Portfolio skills such as `/inbox`, `/status` and `/tasks` read the registry and combine the current project data.',
+            'The `apexyard` folder holds the hooks, rules, skills, agents, templates and handbooks. Your private repository holds the registry and your own skills and handbooks. Managed projects are cloned into folders that git ignores. Portfolio skills such as `/inbox`, `/status` and `/tasks` read the registry and combine the current project data.',
             '',
             '## What you need to start',
             '',
-            'Fork ApexYard once and use that fork as your operations repository. Add one entry to `apexyard.projects.yaml` for each governed project. The skills use the same paths in single-fork mode and in split-portfolio mode.',
+            'Install ApexYard with `apexyard init`. It makes the folder `apexyard` for the framework and the folder `apexyard-portfolio` for your private repository. The framework folder has no git remote. Add one entry to `apexyard.projects.yaml` for each governed project. An older fork install still works.',
             '',
             '## The five-layer model',
             '',
@@ -501,7 +503,7 @@ const learn = [
         description: 'Install the command line tool. Create your private repository. Run /onboard.',
         parts: [{
           text: [
-            'Install the command line tool, then create your private ops repository. The command asks for the name and the account:',
+            'Install the command line tool, then create your private ops repository. The command asks you a few questions, for example the GitHub account and your coding agent:',
             '',
             '```bash',
             'brew install me2resh/tap/apexyard && apexyard init',
@@ -509,7 +511,7 @@ const learn = [
             '',
             'For scripts, use the flag form: see the [command line reference](/docs/reference/cli).',
             '',
-            'Or use npx. It installs the command line tool if it is not there. Then it creates your private ops repository. The command asks for the name and the account:',
+            'Or use npx. It installs the command line tool if it is not there. Then it creates your private ops repository. The command asks you a few questions, for example the GitHub account and your coding agent:',
             '',
             '```bash',
             'npx create-apexyard',
@@ -566,7 +568,7 @@ const learn = [
             '',
             '## 2. Try an edit with no ticket',
             '',
-            'Run the ticket gate by hand. It stops a code edit when no ticket is active.',
+            'Run the ticket gate by hand, inside the `apexyard` folder. The gate stops a code edit when no ticket is active.',
             '',
             '```bash',
             'printf \'%s\' \'{"tool_name":"Write","tool_input":{"file_path":"/path/to/repo/src/app.ts","content":"x"}}\' \\',
@@ -791,7 +793,7 @@ const learn = [
           { source: 'docs/harnesses/README.md' },
         ],
       },
-      { slug: 'roles-and-agents/claude-code', title: 'Claude Code', description: 'Use ApexYard with Claude Code.', parts: [{ source: 'docs/harnesses/claude-code.md' }] },
+      { slug: 'roles-and-agents/claude-code', title: 'Claude Code', description: 'Use ApexYard with Claude Code.', parts: [{ source: 'docs/harnesses/claude-code.md', swap: { 'How to install': 'Install ApexYard with `apexyard init`. See [Install](/docs/quickstart/install). Then open the `apexyard` folder in Claude Code and run `/onboard`. It runs `/setup`. Claude Code reads the `.claude/` folder by itself. An older fork install still works.' } }] },
       {
         slug: 'roles-and-agents/claude-code-hooks',
         title: 'Claude Code hooks: what ApexYard adds',
@@ -995,7 +997,7 @@ const learn = [
         slug: 'portfolio/multi-project',
         title: 'Multi-project setup',
         description: 'Manage every project from one ApexYard folder.',
-        parts: [{ text: '## New installs\n\nA new install uses a local copy of the framework and one private repository. `apexyard init` makes the folders `apexyard` and `apexyard-portfolio`. The sections below also describe the older fork layouts.' }, { source: 'docs/multi-project.md', sections: ['Two setup modes: pick the one that matches your privacy needs', 'TL;DR: single-fork mode (default)', 'Why fork instead of clone?', 'Setup: six steps, about five minutes'] }],
+        parts: [{ text: '## New installs\n\nA new install uses a local copy of the framework and one private repository. `apexyard init` makes the folders `apexyard` and `apexyard-portfolio`. The sections below are only for the older fork layouts. A new install does not need that choice. There, "default" means the default fork layout.' }, { source: 'docs/multi-project.md', sections: ['Two setup modes: pick the one that matches your privacy needs', 'TL;DR: single-fork mode (default)', 'Why fork instead of clone?', 'Setup: six steps, about five minutes'] }],
       },
       {
         slug: 'portfolio/registry',
@@ -1018,13 +1020,13 @@ const learn = [
     id: 'updating',
     title: 'Updating',
     icon: 'cloud-download',
-    summary: 'Bring new framework releases into your fork without losing your changes.',
+    summary: 'Bring new framework releases into your ApexYard folder without losing your changes.',
     pages: [
       {
         slug: 'updating/update',
-        title: 'Update your fork',
-        description: 'Run /update to sync your fork with a new release.',
-        parts: [{ source: 'docs/upgrading.md', sections: ['TL;DR', 'Upgrading to v6.2.0', 'The version anchor', 'Common scenarios', 'When `/update` is not enough: re-forking & keeping your data'] }],
+        title: 'Update ApexYard',
+        description: 'Update a local copy with apexyard update --latest, or a fork with /update.',
+        parts: [{ text: '## Local copy (new installs)\n\nA new install uses a local copy.\n\n1. Upgrade the command line tool first. For Homebrew, run `brew upgrade me2resh/tap/apexyard`. For npx, see [Upgrading to v6.2.0](#upgrading-to-v620).\n2. In the `apexyard` folder, run `apexyard update --latest`. It updates the framework files and writes the version pin in `apexyard-portfolio`.\n3. Review the pin in `apexyard-portfolio`, then commit it.\n\nWhen a teammate already committed a new pin, run `apexyard update`. It follows the pin, so it does not select a newer release by itself.\n\n## Fork installs\n\nThe TL;DR and the sections about forks below are for a fork.' }, { source: 'docs/upgrading.md', sections: ['TL;DR', 'Upgrading to v6.2.0', 'The version anchor', 'Common scenarios', 'When `/update` is not enough: re-forking & keeping your data'] }],
       },
       {
         slug: 'updating/migrations',
@@ -1404,7 +1406,7 @@ export const SKILL_JOBS = [
       ['stakeholder-update', 'A weekly, monthly or launch update.', 'You report progress to stakeholders.'],
       ['handover', 'An assessment of an external repository.', 'You add an existing repository to the portfolio.'],
       ['onboard', 'A guided first run with a first real ticket.', 'You start with a new ApexYard install.'],
-      ['setup', 'A configured fork from three questions.', 'Immediately after you install ApexYard.'],
+      ['setup', 'A configured install from three questions.', 'Immediately after you install ApexYard.'],
       ['preflight', 'A check of your local environment.', 'Before setup, or when hooks fail.'],
       ['tutorial', 'The capability tour and the glossary again.', 'You want to learn the roles, skills and gates again.'],
       ['update', 'Framework updates on a sync branch.', 'A new ApexYard release is available.'],

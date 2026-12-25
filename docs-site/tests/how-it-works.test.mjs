@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { HOW_IT_WORKS, ORBIT_PLANNING_FIGURE, SOURCE } from '../content-map.mjs';
+import { HOW_IT_WORKS, ORBIT_PLANNING_FIGURE, SECTIONS, SOURCE } from '../content-map.mjs';
 import { humanSkill, agentTextProblems, TEXT } from '../scripts/human-content.mjs';
 import { checkPage, howItWorksProblems } from '../scripts/check-human-pages.mjs';
 import { figureHtml } from '../scripts/figures.mjs';
@@ -222,4 +222,45 @@ test('the built pages render each block diagram with alt text', (t) => {
     if (slug !== 'day-to-day/orbit-planning') assert.match(html, /<h2 id="how-it-works">How it works<\/h2>/, `${slug}: no How it works heading`);
   }
   assert.ok(!fs.readFileSync(built('reference/skills/orbit'), 'utf8').includes('no reader guide yet'));
+});
+
+// #346: the install facts of the pinned release, in the source text.
+const pages = SECTIONS.flatMap((s) => s.groups.flatMap((g) => g.pages || []));
+const ownText = (page) => page.parts.map((p) => p.text || '').join('\n');
+const srcPage = (slug, pick = () => true) => pages.find((p) => p.slug === slug && pick(p));
+// The architecture page of a site with no paid area, which production publishes.
+const startSection = () => ownText(srcPage('quickstart/architecture', (p) => p.featureOff)).split('## What you need to start')[1].split('\n## ')[0];
+const rootText = (rel) => fs.readFileSync(file(`../${rel}`), 'utf8').replace(/<\/?[a-z][^<>]*>/g, '').replace(/`/g, '');
+
+test('install: the architecture page names the two folders of a new install', () => {
+  const sec = startSection();
+  assert.match(sec, /apexyard init/);
+  assert.match(sec, /`apexyard`/);
+  assert.match(sec, /`apexyard-portfolio`/);
+  assert.doesNotMatch(sec, /Fork ApexYard once/);
+});
+
+test('install: the architecture page says that the framework folder has no remote', () => {
+  assert.match(startSection(), /framework folder has no git remote/);
+});
+
+test('install: each start instruction names /onboard first', () => {
+  for (const rel of ['index.html', 'index.md.gen', 'llms-full.txt', 'how-it-works.html', 'how-it-works.md.gen', 'skills.html', 'skills.md.gen']) {
+    const text = rootText(rel);
+    assert.match(text, /[Rr]un \/onboard/, `${rel}: no /onboard step`);
+    assert.doesNotMatch(text, /(coding agent and run|[Ii]nstall the CLI[.,] (then )?[Rr]un|To start, run|[Ss]tart with) \/setup/, `${rel}: starts with /setup`);
+  }
+  assert.match(ownText(srcPage('quickstart/install')), /run `\/onboard`/);
+});
+
+test('install: the update page gives a local copy its update command first', () => {
+  const first = srcPage('updating/update').parts[0].text || '';
+  assert.ok(first.startsWith('## Local copy'), 'the local copy is not first');
+  assert.ok(first.includes('`apexyard update --latest`'), 'no update command');
+  assert.ok(fs.readFileSync(file('../skill.md'), 'utf8').includes('`apexyard update --latest`'), 'skill.md: no update command');
+});
+
+test('install: the Claude Code page gives the site text for the install steps', () => {
+  const swap = srcPage('roles-and-agents/claude-code').parts[0].swap || {};
+  assert.match(swap['How to install'] || '', /apexyard init/);
 });

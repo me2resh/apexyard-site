@@ -581,7 +581,7 @@ main {
       </div>
       <h1>Skills</h1>
       <p class="tagline" style="border-left: 3px solid var(--accent); padding-left: 1rem; margin-bottom: 1rem; background: var(--paper-2); padding: 0.75rem 1rem; font-weight: 500;">
-        <strong>Summary:</strong> these are the commands you use inside an ApexYard fork. They are grouped by the outcome you need: check quality, plan and track work, see the portfolio, take over an existing codebase, or run framework operations.
+        <strong>Summary:</strong> these are the commands you use inside your ApexYard folder. They are grouped by the outcome you need: check quality, plan and track work, see the portfolio, take over an existing codebase, or run framework operations.
       </p>
       <p class="tagline" id="ai-lead">
         <strong>What ApexYard is</strong> ApexYard ships 76 slash commands grouped by outcome.
@@ -589,10 +589,10 @@ main {
 <!-- /feature-all:gate -->
 <!-- feature-off:gate -->        <strong>What ApexYard does</strong> Each <code>/&lt;name&gt;</code> is a structured workflow with built-in checks. For example, <code>/approve-merge</code> writes a record that the merge checkpoint verifies before the merge runs.
 <!-- /feature-off:gate -->
-        <strong>What you need to start</strong> Run <code>/setup</code> in your ApexYard folder, then use the command that matches your next task. Every skill is defined in <code>.claude/skills/&lt;name&gt;/SKILL.md</code>.
+        <strong>What you need to start</strong> Run <code>/onboard</code> in your ApexYard folder (it runs <code>/setup</code>), then use the command that matches your next task. Every skill is defined in <code>.claude/skills/&lt;name&gt;/SKILL.md</code>.
       </p>
       <p class="meta">
-        To start, run <a href="#onboard"><code>/setup</code></a> on a new install, then
+        To start, run <a href="#onboard"><code>/onboard</code></a> on a new install (it runs <code>/setup</code>), then
         <a href="#move"><code>/feature</code></a> or <a href="#move"><code>/idea</code></a> to capture work,
         then <a href="#quality"><code>/code-review</code></a> and <a href="#move"><code>/approve-merge</code></a>
         when a PR is ready to ship.
@@ -1102,7 +1102,7 @@ main {
         <code class="skill__name">/update</code>
         <code class="skill__args">[--dry-run] [--rebase]</code>
       </header>
-      <p class="skill__desc">Sync the ApexYard fork with upstream. It previews pending commits, creates a sync branch (direct push to main is blocked), merges or rebases, presents the conflicts one file at a time and leaves the branch ready to push as a PR.</p>
+      <p class="skill__desc">Update the framework files. In a fork, it works on a sync branch that you review as a pull request. In a local copy, it follows the version pin in the portfolio.</p>
     </article>
 
     <article class="skill">
@@ -1164,7 +1164,7 @@ main {
   <section class="cta-close sec t-panel" aria-label="Closing call to action" data-side="r">
 <div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <div class="cta-close__inner">
-      <p class="cta-close__lede"><strong>Try these in your own fork.</strong><br>After the three quickstart steps, every skill above is ready to use in your next Claude Code session.</p>
+      <p class="cta-close__lede"><strong>Try these in your own ApexYard folder.</strong><br>After the three quickstart steps, every skill above is ready to use in your next Claude Code session.</p>
       <div class="cta-close__actions">
         <a class="cta-close__btn cta-close__btn--primary" href="/#quickstart">Quickstart: install and <code>/setup</code> &rarr;</a>
         <a class="cta-close__btn" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">View on GitHub &#8599;</a>
@@ -1184,14 +1184,14 @@ main {
 <!-- /feature-off:gate -->
     <article class="skill"><header class="skill__head"><code class="skill__name">/challenge</code><code class="skill__args">&lt;plan-or-decision&gt;</code></header><p class="skill__desc">Challenge a plan or decision before implementation and record the resulting questions.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/design-review</code><code class="skill__args">&lt;pr-number&gt;</code></header><p class="skill__desc">Review a user-facing design against its brief, acceptance criteria, and available evidence.</p></article>
-    <article class="skill"><header class="skill__head"><code class="skill__name">/design-sync</code><code class="skill__args">&lt;project&gt;</code></header><p class="skill__desc">Align design decisions with the implementation record before work continues.</p></article>
-    <article class="skill"><header class="skill__head"><code class="skill__name">/eval-agents</code><code class="skill__args">[suite]</code></header><p class="skill__desc">Evaluate agent behaviour against a focused fixture set and preserve the evidence.</p></article>
-    <article class="skill"><header class="skill__head"><code class="skill__name">/onboard</code><code class="skill__args">&lt;repo&gt;</code></header><p class="skill__desc">Route legacy onboarding requests to the current setup and handover flows.</p></article>
+    <article class="skill"><header class="skill__head"><code class="skill__name">/design-sync</code><code class="skill__args">[--project &lt;uuid&gt;] [--dir &lt;localDir&gt;] [component-name…]</code></header><p class="skill__desc">Sync a local component library to a claude.ai/design project, one component at a time.</p></article>
+    <article class="skill"><header class="skill__head"><code class="skill__name">/eval-agents</code><code class="skill__args">&lt;rex|hakim|tariq&gt;</code></header><p class="skill__desc">Score a review agent against a set of pull requests with known defects.</p></article>
+    <article class="skill"><header class="skill__head"><code class="skill__name">/onboard</code></header><p class="skill__desc">Guided first run: it runs <code>/setup</code>, then helps you with your first project.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/prototype</code><code class="skill__args">&lt;hypothesis&gt;</code></header><p class="skill__desc">Start a time-boxed prototype with a clear hypothesis and exit condition.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/release-sync</code><code class="skill__args">&lt;version&gt;</code></header><p class="skill__desc">Bring a released <code>main</code> state back into <code>dev</code> with preserved ancestry.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/report-apexyard-bug</code><code class="skill__args">&lt;summary&gt;</code></header><p class="skill__desc">Report a framework bug with a structured evidence record.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/request-apexyard-feature</code><code class="skill__args">&lt;summary&gt;</code></header><p class="skill__desc">Propose a framework feature with acceptance criteria and user impact.</p></article>
-    <article class="skill"><header class="skill__head"><code class="skill__name">/tutorial</code><code class="skill__args">&lt;workflow&gt;</code></header><p class="skill__desc">Create a guided walkthrough for a framework workflow.</p></article>
+    <article class="skill"><header class="skill__head"><code class="skill__name">/tutorial</code></header><p class="skill__desc">Replay the capability tour and the glossary at any time.</p></article>
     <article class="skill"><header class="skill__head"><code class="skill__name">/walking-skeleton</code><code class="skill__args">&lt;feature&gt;</code></header><p class="skill__desc">Define the smallest end-to-end path through a feature.</p></article>
   </section>
 

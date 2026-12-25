@@ -1,0 +1,83 @@
+# The argument hint of each framework skill at the release below (#346).
+# test-skill-manifest.sh checks the argument forms on skills.html and
+# skills.md.gen against these rows. With APEXYARD_REPO set to a framework
+# clone, it also checks each row. A `body` row has no hint: the SKILL.md
+# text documents the flags.
+# Columns: skill<TAB>argument hint<TAB>hint or body
+ref	v6.2.0
+accessibility-audit	[project-path]	hint
+agdr	[browse|search <term>|show <id>|stats] [--project <name>] [--category <cat>] [--no-cache]	hint
+analytics-audit	[project-path]	hint
+approve-architecture	<pr-number>	hint
+approve-design	<pr-number>	hint
+approve-merge	<pr-number> [--no-merge] [--quiz]	hint
+approve-window	<owner/repo>[,<owner/repo>...] | end [<window-id>] | report [<window-id>]	hint
+audit-deps	[project-path] [--ecosystem=npm|python] [--language=js|ts|python] [--runner=npm|pip-audit|osv]	hint
+bug	<short description of the bug>	hint
+bulk-reader	<files or diff artifact> <question>	hint
+c4	[project-name] [--level=1|2|both] [--force] [--dsl] [--html]	hint
+challenge	<idea | #N | path/to/doc | 'the plan'>	hint
+code-review	<pr-number> [repo]	hint
+codify-rule	[--pr <N>] [--blocking] [<github-pr-comment-url>]	hint
+compliance-check	[project-path]	hint
+convoy	<owner/repo> <pr> [pr ...] | --cleanup <owner/repo>	hint
+debug	[symptom summary]	hint
+decide	[--backfill] <decision topic>	hint
+design-review	<pr-number-or-path> [repo]	hint
+design-sync	[--project <uuid>] [--dir <localDir>] [component-name…]	hint
+dfd	[project-name | . | --scope-all] [--format=mermaid|dragon|all] [--html]	hint
+docs-audit	[project-path]	hint
+drive-to-green	<pr-number> [repo] [--dry-run <state-file>]	hint
+eval-agents	<rex|hakim|tariq> [--corpus <path>] [--check-only]	hint
+explain-pr	<pr-number> [--quiz]	hint
+extract-features	[project-name] [--with-mockups]	hint
+fan-out	<task1, task2, ...> | <path/to/tasks.md> | --from-tickets <ref1,ref2,...>	hint
+feature	<short title of the feature>	hint
+feature-diagram	<feature-slug> [project-name] [--force] [--html]	hint
+geo-audit	[project-path]	hint
+handover	<project name> [path or url] [--topology <name>] [--all | --interactive]	hint
+harness-map	scan [--org <org>] | map <project-or-path> | refresh <project-or-path>	hint
+idea	<short title of the idea>	hint
+inbox		hint
+investigation	[short-slug-or-incident-id]	hint
+journey	[<feature-slug>] [--from-prd <path>] [--from-yaml <path>] [--update] [--wireframe]	hint
+launch-check	[project-path] | trend [project-path] | --workflow [project-path]	hint
+migration	[<project>]	hint
+monitoring-audit	[project-path]	hint
+mutation-test	[project-path] [--language=ts|js|python|go|ruby] [--runner=<name>] [--threshold=<N>] [--check-only]	hint
+onboard		hint
+orbit	<plan|snapshot|reconcile|slice|validate|lint|status|handoff> --project <name> [--no-challenge]	hint
+pdf	<input-file> [--no-prompt] [--converter=pandoc|md-to-pdf|wkhtmltopdf] [--destination=workspace|projects|keep|<path>] [--project=<name>]	hint
+performance-audit	[project-path]	hint
+plan-initiative	<slug>	hint
+pr-status	<owner>/<repo>#<N> [--json]	hint
+preflight		hint
+process	<process-slug> [--from-endpoint METHOD /path] [--from-machine ClassName] [--from-job JobName] [--scope dir/] [--project name] [--pools] [--swimlanes] [--skip-lint] [--force]	hint
+projects		hint
+prototype	<short title of the prototype> | --close --promote|--discard [<prototype-ticket-number>]	hint
+release	[--dry-run] [<version, e.g. v1.2.0>]	hint
+release-sync	<version, e.g. v2.0.3>	hint
+report-apexyard-bug	<short description of the framework bug>	hint
+request-apexyard-feature	<short description of the framework feature>	hint
+roadmap	[add|remove|reorder|show] [item]	hint
+scaffold	<name> [PRD path]	hint
+security-review	<pr-number> [repo]	hint
+seo-audit	[project-path]	hint
+setup	[--reset] [--enable-lsp]	hint
+spike	<short title of the spike> | --close --promote|--discard [<spike-ticket-number>]	hint
+split-portfolio	[--verify | --dry-run]	hint
+stakeholder-update	weekly | monthly | launch	hint
+start-ticket	<issue-number> | <owner/repo>#<number>	hint
+status	[--briefing | -b]	body
+task	<short title of the task> | --batch [--project <repo>] [--priority <P>] [--parent <ref>] [--labels <a,b>] [<file-or-description>]	hint
+tasks		hint
+tech-design	<ticket #N | owner/repo#N | PR #N>	hint
+tech-vision	[project-slug | . | --framework]	hint
+threat-model	[project-path] [--format=markdown|dragon|both]	hint
+tutorial		hint
+update	[--to <tag>] [--plan] [--dry-run] [--git-merge] [--from-version <tag>] [--skip-migrations] [--skip-adapter-sync]	hint
+validate-idea	<IDEA-NNN | project-name | free-form description>	hint
+verify		hint
+walking-skeleton	<feature or service the skeleton proves>	hint
+works-check	<pr>	hint
+write-spec	<feature or problem statement>	hint
