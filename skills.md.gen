@@ -94,7 +94,7 @@ Use these skills when you start with a new fork, take over an existing project, 
 - `/setup [--reset]` — First-run framework bootstrap for a new ApexYard fork. It takes three exchanges. The skill then configures the fork.
 - `/handover <name> [path-or-url]` — Onboard an external repo into ApexYard management. Reads the target, synthesises a structured handover assessment, scores harnessability across 5 codebase dimensions.
 - `/scaffold <name> [PRD path]` — Run an owner interview sized to the project's scale, and write a validated scaffold spec. The skill then generates the project scaffold from that spec.
-- `/onboard` — Guided first-run onboarding: a capability tour, a choice between a handover and a new project, and a guided first task that ends with a filed ticket. It is the first step for a new fork.
+- `/onboard` — Guided first-run onboarding: an optional capability tour, a choice between a handover and a new project, and a guided first task that ends with a filed ticket. It is the first step for a new fork.
 - `/tutorial` — Replay the capability tour and full glossary any time — roles, skills, and gates plus every core term, independent of `/setup` or `/handover`.
 - `/c4` — Generate architecture diagrams (Level 1 system context + Level 2 container detail) from a project's codebase.
 - `/dfd` — Extract a data-flow diagram with trust boundaries + data classifications (Mermaid + optional Threat Dragon JSON). Source of truth for `/threat-model`.

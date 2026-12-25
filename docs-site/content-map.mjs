@@ -17,9 +17,9 @@
 export const SOURCE = {
   repo: 'me2resh/apexyard',
   url: 'https://github.com/me2resh/apexyard',
-  tag: 'v6.1.0',
+  tag: 'v6.2.0',
   // The commit the tag points to. The sync step stops when the tag moves.
-  commit: '3fcea212c12cb132778f8602022c815a690919f1',
+  commit: '7150623284bbd46866a35f86b897cdfea48fa7ce',
   // Edit links point at the default development branch.
   editBranch: 'dev',
 };
@@ -176,15 +176,14 @@ const ORBIT_EXAMPLE = [
 
 // #335: the "Planning with ORBIT" section on the ORBIT planning page. It shows
 // where each planning skill fits, from an idea to a reconcile. Each step must
-// be in the skill files at the pinned tag. The planning skills do not offer
-// the ORBIT step at the tag; me2resh/apexyard#2308 asks for that change.
+// be in the skill files at the pinned tag.
 const skillLink = (name, label = `/${name}`) => `[\`${label}\`](/docs/reference/skills/${name})`;
 export const ORBIT_PLANNING_FIGURE = {
   src: 'img/diagrams/orbit-planning-map.svg',
   width: 480,
   height: 1223,
-  alt: 'The planning path. /idea, /validate-idea, /write-spec and /plan-initiative come first. Today you run /orbit plan by hand after them. /orbit slice cuts one slice. One ticket and one pull request deliver it. /orbit reconcile updates the progress of each outcome and leads to the next slice. /orbit status shows the progress. /roadmap does not read it yet.',
-  caption: 'The planning path from an idea to a reconcile. The dashed arrow is a step that you start by hand today.',
+  alt: 'The planning path. /idea, /validate-idea, /write-spec and /plan-initiative come first. You run /orbit plan after them. /orbit slice cuts one slice. One ticket and one pull request deliver it. /orbit reconcile updates the progress of each outcome and leads to the next slice. /orbit status shows the progress. With ORBIT default planning on, /roadmap shows it too.',
+  caption: 'The planning path from an idea to a reconcile. The dashed arrow is a step that you run yourself.',
   placement: 'inline',
 };
 const ORBIT_PLANNING_LEAD = [
@@ -202,9 +201,16 @@ const ORBIT_PLANNING_STEPS = [
   `7. A ticket from ${skillLink('feature')} or ${skillLink('task')} names its slice in an \`ORBIT slice:\` line.`,
   '8. One pull request delivers the ticket, after the review and the approval.',
   `9. ${skillLink('orbit', '/orbit reconcile')} checks the criteria after a batch of slices. It updates the progress of each outcome.`,
-  `10. ${skillLink('orbit', '/orbit status')} shows the progress. ${skillLink('roadmap')} keeps the milestone roadmap, but it does not read the ORBIT progress.`,
+  `10. ${skillLink('orbit', '/orbit status')} shows the progress. With ORBIT default planning on, ${skillLink('roadmap')} shows the progress of each outcome too.`,
   '',
-  'Today the planning skills `/idea`, `/validate-idea`, `/write-spec`, `/plan-initiative` and `/roadmap` do not offer the ORBIT step. You start `/orbit plan` and `/orbit slice` yourself. With ORBIT default planning on, `/start-ticket` warns when a ticket names no slice. The framework request [me2resh/apexyard#2308](https://github.com/me2resh/apexyard/issues/2308) asks each planning skill to offer the next ORBIT step.',
+  'With ORBIT default planning on, the planning skills end with the next ORBIT step:',
+  '',
+  '- `/idea` keeps the idea in the backlog. It names `/orbit plan` for the time when the idea becomes an initiative.',
+  '- `/validate-idea` names `/orbit plan` after a GREEN verdict.',
+  '- `/write-spec` asks you to link the spec to an ORBIT outcome, then to run `/orbit slice`.',
+  '- `/plan-initiative` asks you to record its milestones as ORBIT outcomes with `/orbit plan`.',
+  '',
+  'You run `/orbit plan` and `/orbit slice` yourself. With ORBIT default planning on, `/start-ticket` also warns when a ticket names no slice. With ORBIT default planning off, the planning skills do not add these steps.',
 ].join('\n');
 
 const learn = [
@@ -505,13 +511,15 @@ const learn = [
             'npx create-apexyard',
             '```',
             '',
-            'Do not run `apexyard init` after the npx command. The new folder is not empty.',
+            'Do not run `apexyard init` after the npx command. The npx command already runs it.',
             '',
             'You need git. `apexyard doctor` checks for jq and the GitHub CLI (`gh`). It tells you how to install what is missing.',
             '',
-            'The command makes a new repository from the framework. It adds the framework as the remote `upstream`.',
+            'The command puts a local copy of the framework in the folder `apexyard`. The local copy has no git remote. The command puts your private repository in the folder `apexyard-portfolio`.',
             '',
-            'Then open the new folder in your coding agent and run `/setup`.',
+            'Then open the `apexyard` folder in your coding agent and run `/setup`.',
+            '',
+            'The `apexyard` command runs scripts only from a folder that you trust. `apexyard init` trusts the folder that it creates. For your own clone or fork, run `apexyard use <dir>` one time. In another ApexYard folder, the command asks you. A script cannot answer, so the command stops.',
             '',
             'On Windows, use Git Bash or WSL. The hooks are Bash scripts.',
             '',
@@ -576,6 +584,8 @@ const learn = [
             'Success: the skill writes a marker file, `.git/apexyard-ticket`, in your working tree. Run step 2 again. The exit code is now 0 and nothing prints.',
             '',
             'Block: the issue does not exist, or `gh` cannot read it. The skill stops and writes no marker. The edit stays blocked.',
+            '',
+            'The skill also stops when the issue has the label `request` and does not have the label `ready`.',
             '',
             '## 4. Stage your files',
             '',
@@ -1010,7 +1020,7 @@ const learn = [
         slug: 'updating/update',
         title: 'Update your fork',
         description: 'Run /update to sync your fork with a new release.',
-        parts: [{ source: 'docs/upgrading.md', sections: ['TL;DR', 'The version anchor', 'Common scenarios', 'When `/update` is not enough: re-forking & keeping your data'] }],
+        parts: [{ source: 'docs/upgrading.md', sections: ['TL;DR', 'Upgrading to v6.2.0', 'The version anchor', 'Common scenarios', 'When `/update` is not enough: re-forking & keeping your data'] }],
       },
       {
         slug: 'updating/migrations',
@@ -1598,11 +1608,11 @@ export const FIGURES = {
       'text', { lang: '', contains: 'For <project>:' }),
     block('c4-context', 660, 648,
       'Output of the C4 HTML view for the sample shop. A shopper and a shop admin use the shop system. An identity provider and a payment provider send confirmations to it.',
-      'Output of /c4 at v6.1.0 for the sample shop, from the HTML view of a filled L1 template.',
+      'Output of /c4 at v6.2.0 for the sample shop, from the HTML view of a filled L1 template.',
       'source', { lang: 'mermaid', contains: 'C4Context' }),
     block('c4-container', 1092, 720,
       'Output of the C4 HTML view for the sample shop. Inside the dashed system boundary are the shop app, a database and an object store. A payment provider sits outside.',
-      'Output of /c4 at v6.1.0 for the sample shop, from the HTML view of a filled L2 template.',
+      'Output of /c4 at v6.2.0 for the sample shop, from the HTML view of a filled L2 template.',
       'source', { lang: 'mermaid', contains: 'C4Container' }),
     preview('c4-context.md', 'projects/sample-shop/architecture/context.md',
       'A filled sample of the L1 file that /c4 writes, with the footer below. The diagram is the real output above.',
@@ -1615,7 +1625,7 @@ export const FIGURES = {
       'At a glance: /dfd reads a repository and writes a data flow diagram with trust boundaries and data classes.'),
     block('dfd-billing-api', 1124, 920,
       'Output of the DFD HTML view for the sample billing API. Dashed trust zones hold two actors, the HTTP API, the main database and a payment provider. Dashed arrows cross a zone border.',
-      'Output of /dfd at v6.1.0 for the sample billing API: the diagram that an accepted discovery model gives. Product names are generic labels.',
+      'Output of /dfd at v6.2.0 for the sample billing API: the diagram that an accepted discovery model gives. Product names are generic labels.',
       'text', { lang: '', contains: 'For billing-api:' }),
     block('dfd-drift', 1100, 560,
       'Sample drift summary of the data flow skill. It marks a new data store, a new external service, a new flow and a new data class since the last run.',
@@ -1631,11 +1641,11 @@ export const FIGURES = {
       'At a glance: /feature-diagram turns one inventory row into a flowchart of screens, routes, models and jobs.'),
     block('feature-diagram-checkout', 1524, 192,
       'Output of the feature diagram HTML view for a sample checkout feature. Four dashed layers hold a screen, a route, a job and a model. Labelled arrows connect the layers.',
-      'Output of /feature-diagram at v6.1.0 for the sample checkout. The arrows connect layers, because the skill writes layer-level edges.',
+      'Output of /feature-diagram at v6.2.0 for the sample checkout. The arrows connect layers, because the skill writes layer-level edges.',
       'source', { lang: 'mermaid', contains: 'subgraph Screens' }),
     block('feature-diagram-empty-group', 1524, 192,
       'Output of the feature diagram HTML view for a sample saved addresses feature. The feature has no async jobs, so the Async Jobs layer is an empty dashed box.',
-      'Output of /feature-diagram at v6.1.0 for a sample feature with no jobs. The HTML view shows the empty layer first. The Mermaid source uses one (none) node.',
+      'Output of /feature-diagram at v6.2.0 for a sample feature with no jobs. The HTML view shows the empty layer first. The Mermaid source uses one (none) node.',
       'source', { lang: '', contains: 'Jobs_empty' }),
     preview('feature-checkout.md', 'projects/sample-shop/features/checkout.md',
       'A filled sample of the per-feature file for the sample checkout. The diagram is the real output of the HTML view.',
@@ -1697,10 +1707,10 @@ export const FIGURES = {
       'At a glance: /journey turns pages and transitions into one clickable HTML journey map.'),
     above('journey-checkout', 560, 580,
       'Output of the journey renderer for the sample checkout. Six page boxes go from Cart through Sign in or Delivery to Payment, then to Confirmation or Payment failed.',
-      'Output of the /journey smoke renderer at v6.1.0 for a filled sample of the YAML below. The renderer has light colours only, so the image stays light in dark mode.',
+      'Output of the /journey smoke renderer at v6.2.0 for a filled sample of the YAML below. The renderer has light colours only, so the image stays light in dark mode.',
       { lang: 'yaml', contains: 'generated_by: /journey' }),
     preview('journey-checkout-payment-modal.html', 'projects/sample-shop/journeys/checkout.html',
-      'The real modal of the Payment page, from the /journey smoke renderer at v6.1.0 for the sample checkout.',
+      'The real modal of the Payment page, from the /journey smoke renderer at v6.2.0 for the sample checkout.',
       { lang: 'html', contains: 'id="modal-{id}"' }, { tag: 'Sample modal' }),
   ],
   'reference/skills/tech-vision': [

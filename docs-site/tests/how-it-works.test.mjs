@@ -206,8 +206,8 @@ test('the ORBIT planning page maps planning with ORBIT and links each skill', (t
   assert.ok(sec.includes(`<img src="/docs/${ORBIT_PLANNING_FIGURE.src}" alt="${ORBIT_PLANNING_FIGURE.alt}"`), 'the diagram with its alt text');
   for (const s of PLANNING_SKILLS) assert.ok(sec.includes(`](/docs/reference/skills/${s})`), `no link to /${s}`);
   for (const s of PLANNING_SKILLS) assert.ok(fs.existsSync(synced(`reference/skills/${s}`)), `/${s} has no page`);
-  assert.ok(sec.includes('(https://github.com/me2resh/apexyard/issues/2308)'), 'the framework request link');
-  assert.match(sec, /do not offer the ORBIT step/);
+  assert.match(sec, /With ORBIT default planning on, the planning skills end with the next ORBIT step/);
+  assert.doesNotMatch(sec, /do not offer the ORBIT step|apexyard\/issues\/2308/);
 });
 
 test('the built pages render each block diagram with alt text', (t) => {
