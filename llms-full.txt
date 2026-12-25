@@ -76,7 +76,7 @@ The hooks are Bash scripts. On macOS and Linux, Bash is already installed. On Wi
 
 1. Install the command line tool: `brew install me2resh/tap/apexyard && apexyard init`. The command asks for the name and the account. Or run `npx create-apexyard`, which asks the same questions.
 2. You need git. `apexyard doctor` checks for jq and the GitHub CLI (gh) and tells you how to install what is missing.
-3. Open the new folder in your coding agent and run /setup.
+3. Open the apexyard folder in your coding agent and run /onboard.
 
 The install guide is at https://apexyard.ai/docs.
 
@@ -98,7 +98,7 @@ Claude Code runs the hooks natively. Codex, OpenCode and Pi run the same hooks t
 
 ### How do I start?
 
-Run the install command above. It uses the GitHub CLI (`gh`) to create your private ops repository on GitHub. Then open that repository in your coding agent and run `/setup`. `/setup` asks you to describe your team and your stack. It proposes defaults, such as the review style and the coverage target, and writes your settings only after you accept or change them. The projects you manage can use GitLab merge requests through `glab`, and another ticket tracker through its command line tool.
+Run the install command above. It uses the GitHub CLI (`gh`) to create your private ops repository on GitHub. Then open the `apexyard` folder in your coding agent and run `/setup`. `/setup` asks you to describe your team and your stack. It proposes defaults, such as the review style and the coverage target, and writes your settings only after you accept or change them. The projects you manage can use GitLab merge requests through `glab`, and another ticket tracker through its command line tool.
 
 ### Can I use it with the repositories I already have?
 
@@ -122,7 +122,7 @@ Yes, in the places where your team already keeps its records. Each branch name a
 
 ### Can we change the rules?
 
-Yes. Every role, rule and template is a plain file in your ops repository, so you edit it like any other file. A miss found in review can become a new rule: `/codify-rule` drafts it and saves it only after you approve.
+Yes. Every role, rule and template is a plain file on your machine, so you edit it like any other file. A miss found in review can become a new rule: `/codify-rule` drafts it and saves it only after you approve.
 
 ### What kind of projects does it work on?
 

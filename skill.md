@@ -88,7 +88,7 @@ diff path, prompt). ApexYard is plain Markdown and shell, and it is open source.
 
 ## Entry points
 
-- **`/setup`** — first-run framework bootstrap. It takes three exchanges: you describe your stack, the skill proposes defaults, and you accept or customise them. The skill then configures your fork.
+- **`/setup`** — first-run framework bootstrap. It takes three exchanges: you describe your stack, the skill proposes defaults, and you accept or customise them. The skill then configures your install.
 - **`/handover <repo>`** — adopt an external project into the portfolio.
   Generates a handover-assessment, scores harnessability across 5
   codebase dimensions, optionally clones into `workspace/<name>/`.
@@ -105,20 +105,18 @@ diff path, prompt). ApexYard is plain Markdown and shell, and it is open source.
 
 ## Constraints
 
-- **Forking model** — adopters fork `me2resh/apexyard` on GitHub and
-  treat the fork itself as their private ops repository. There are no `.apexyard/` symlinks
-  and no nested installs. You upgrade with `git fetch upstream` and the
-  `/update` skill.
+- **Install layout** — `apexyard init` makes a local copy of the framework and one
+  private repository for your portfolio. The local copy has no git remote. You
+  upgrade it with `apexyard update`.
 - **Claude Code is the canonical hook runtime.** <!-- feature:gate -->Framework adapters extend the
   gate checks to Codex, OpenCode, Pi, omp and Cursor. <!-- /feature:gate -->The rules, templates, and
   roles remain framework-agnostic; harness-specific limitations are documented
   in the harness guides.
 - **Open source** — plain markdown + shell. It has no SaaS component, no vendor lock-in
   and no metering. You can distribute, fork and modify it freely.
-- **Two setup modes** — single-fork (everything in the fork) or
-  split-portfolio (public fork + private sibling repo). Pick before you
-  fork — GitHub Free disallows changing a fork's visibility after the
-  fork is created, so adopters with private project names need split-portfolio.
+- **Fork layouts** — an older fork still works and upgrades with `/update`. It is
+  single-fork (everything in the fork) or split-portfolio (public fork + private
+  sibling repo). GitHub Free does not let you change the visibility of a fork.
 - **GitHub Issues default** — the framework's default tracker. You can connect Linear /
   Jira / Asana through `.claude/project-config.json →
   tracker.kind`; the hooks dispatch to whichever CLI is configured.

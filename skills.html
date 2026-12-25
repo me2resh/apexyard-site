@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="me2resh">
 <meta name="copyright" content="&copy; 2026 ApexYard &#183; MIT">
-<meta name="description" content="ApexYard ships 76 active slash commands across audits, tickets, architecture, decisions, portfolio, and framework ops. Run them in a Claude Code session inside your fork.">
+<meta name="description" content="ApexYard ships 76 active slash commands across audits, tickets, architecture, decisions, portfolio, and framework ops. Run them in a Claude Code session inside your ApexYard folder.">
 <link rel="canonical" href="https://apexyard.ai/skills">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -23,7 +23,7 @@
 <meta name="llm:doc-length" content="47780 chars">
 
 <meta property="og:title" content="Skills: 76 active slash commands | ApexYard">
-<meta property="og:description" content="76 active slash commands available in any apexyard-managed project. Run any of these in a Claude Code session inside your fork.">
+<meta property="og:description" content="76 active slash commands available in any apexyard-managed project. Run any of these in a Claude Code session inside your ApexYard folder.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://apexyard.ai/skills">
 <meta property="og:site_name" content="ApexYard">
@@ -589,10 +589,10 @@ main {
 <!-- /feature-all:gate -->
 <!-- feature-off:gate -->        <strong>What ApexYard does</strong> Each <code>/&lt;name&gt;</code> is a structured workflow with built-in checks. For example, <code>/approve-merge</code> writes a record that the merge checkpoint verifies before the merge runs.
 <!-- /feature-off:gate -->
-        <strong>What you need to start</strong> Run <code>/setup</code> in a fork, then use the command that matches your next task. Every skill is defined in <code>.claude/skills/&lt;name&gt;/SKILL.md</code>.
+        <strong>What you need to start</strong> Run <code>/setup</code> in your ApexYard folder, then use the command that matches your next task. Every skill is defined in <code>.claude/skills/&lt;name&gt;/SKILL.md</code>.
       </p>
       <p class="meta">
-        To start, run <a href="#onboard"><code>/setup</code></a> on a new fork, then
+        To start, run <a href="#onboard"><code>/setup</code></a> on a new install, then
         <a href="#move"><code>/feature</code></a> or <a href="#move"><code>/idea</code></a> to capture work,
         then <a href="#quality"><code>/code-review</code></a> and <a href="#move"><code>/approve-merge</code></a>
         when a PR is ready to ship.
@@ -985,7 +985,7 @@ main {
   <section class="section skills-sec sec t-deep" id="onboard" data-side="r">
 <div class="join" aria-hidden="true"><i></i><i></i><i></i></div><div class="rail" aria-hidden="true"></div>
     <h2>Onboard new code</h2>
-    <p class="section__intro">Use these skills when you start with a new fork, take over an existing project, or need to understand a codebase. They generate artifacts from the repository rather than from memory.</p>
+    <p class="section__intro">Use these skills when you start with a new install, take over an existing project, or need to understand a codebase. They generate artifacts from the repository rather than from memory.</p>
 
     <article class="skill">
       <header class="skill__head"><code class="skill__name">/preflight</code></header>
@@ -997,7 +997,7 @@ main {
         <code class="skill__name">/setup</code>
         <code class="skill__args">[--reset]</code>
       </header>
-      <p class="skill__desc">First-run framework bootstrap for a new ApexYard fork. It takes three exchanges: you describe your stack, accept the defaults and customise. The skill then configures the fork. Run it again at any time to update.</p>
+      <p class="skill__desc">First-run framework bootstrap for a new ApexYard install. It takes three exchanges: you describe your stack, accept the defaults and customise. The skill then configures the install. Run it again at any time to update.</p>
     </article>
 
     <article class="skill">
