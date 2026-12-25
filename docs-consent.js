@@ -57,6 +57,75 @@
     });
   }
 
+  // Drop each request to Google at the browser functions that the tag sends
+  // with. All other requests pass through unchanged. Firefox does not apply a
+  // policy from a meta tag to a fetch with keepalive, so the policy alone is
+  // not enough.
+  function toGoogle(target) {
+    try {
+      var host = new URL((target && target.url) || target, location.href).hostname;
+      return /(^|\.)(google-analytics\.com|googletagmanager\.com|google\.com|doubleclick\.net)$/.test(host);
+    } catch (e) { return false; }
+  }
+  function blockGoogle() {
+    var fetch = window.fetch;
+    if (fetch) {
+      window.fetch = function (input) {
+        return toGoogle(input) ? Promise.resolve(new Response(null, { status: 204 })) : fetch.apply(window, arguments);
+      };
+    }
+    var nav = window.navigator;
+    var beacon = nav && nav.sendBeacon;
+    if (beacon) {
+      nav.sendBeacon = function (url) { return toGoogle(url) ? true : beacon.apply(nav, arguments); };
+    }
+    var xhr = window.XMLHttpRequest && window.XMLHttpRequest.prototype;
+    if (xhr) {
+      var open = xhr.open;
+      var send = xhr.send;
+      xhr.open = function (method, url) {
+        this.ayBlocked = toGoogle(url);
+        return open.apply(this, arguments);
+      };
+      xhr.send = function () { if (!this.ayBlocked) return send.apply(this, arguments); };
+    }
+    var img = window.HTMLImageElement && window.HTMLImageElement.prototype;
+    var src = img && Object.getOwnPropertyDescriptor(img, 'src');
+    if (src) {
+      Object.defineProperty(img, 'src', {
+        configurable: true,
+        enumerable: true,
+        get: src.get,
+        set: function (url) { if (!toGoogle(url)) src.set.call(this, url); }
+      });
+    }
+  }
+
+  // Decline on a page whose tag started (#341). The tag holds events and sends
+  // them up to five seconds later, also with ga-disable set, and again when
+  // the page closes, so a reload alone is not enough. The page first loses its
+  // way to Google, then a new page replaces it. The new page adds no tag, so
+  // there is no loop.
+  var leaving = false;
+  function leave(saved) {
+    if (leaving || window.ayAnalyticsLoaded !== true) return;
+    leaving = true;
+    blockGoogle();
+    // A second layer, for a way of sending that the functions above do not cover.
+    var policy = document.createElement('meta');
+    policy.httpEquiv = 'Content-Security-Policy';
+    policy.content = "default-src 'none'";
+    document.head.appendChild(policy);
+    window[GA_OFF] = true;
+    // Wait, so that the caller records the choice first.
+    setTimeout(function () {
+      // Storage can refuse the write. Do not keep an Accept for the new page.
+      if (stored() === 'granted') { try { localStorage.removeItem(KEY); } catch (e) {} }
+      if (saved) history.replaceState(Object.assign({}, history.state, { ayConsentSaved: saved }), '');
+      location.reload();
+    }, 0);
+  }
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -109,6 +178,7 @@
   // Read the stored choice and apply it.
   function sync() {
     var choice = stored();
+    if (choice === 'denied') leave();
     if (choice === 'granted') allow();
     else stop();
     if (choice === 'denied') dropCookies();
@@ -121,6 +191,7 @@
     if (choice === 'granted') {
       allow();
     } else {
+      leave(opener ? 'reopen' : 'banner');
       stop();
       dropCookies();
     }
@@ -161,6 +232,29 @@
   });
   window.addEventListener('resize', pad);
   window.addEventListener('load', pad);
+
+  // After that reload: say that the choice is saved. Put the focus back on the
+  // cookie button when the reader used it.
+  var saved = history.state && history.state.ayConsentSaved;
+  if (saved) {
+    var rest = Object.assign({}, history.state);
+    delete rest.ayConsentSaved;
+    history.replaceState(rest, '');
+  }
+  // A person can accept while the reload runs. Then there is no Decline to report.
+  if (saved && stored() === 'denied') {
+    var status = document.createElement('p');
+    status.className = 'sr-only';
+    status.setAttribute('role', 'status');
+    document.body.appendChild(status);
+    // Wait, so that a screen reader reads the text as a change.
+    setTimeout(function () {
+      if (stored() !== 'denied') return;
+      status.textContent = 'Your choice is saved: Decline.';
+      var again = document.querySelector('[data-consent-reopen]');
+      if (saved === 'reopen' && again) again.focus();
+    }, 500);
+  }
 
   sync();
 })();
