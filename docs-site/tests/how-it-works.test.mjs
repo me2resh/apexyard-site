@@ -264,3 +264,15 @@ test('install: the Claude Code page gives the site text for the install steps', 
   const swap = srcPage('roles-and-agents/claude-code').parts[0].swap || {};
   assert.match(swap['How to install'] || '', /apexyard init/);
 });
+
+// Pages from the framework whose file or command steps are for a fork.
+const FORK_STEP_PAGES = [
+  'portfolio/registry', 'portfolio/split-portfolio', 'reference/configuration/project-config',
+  'reference/configuration/onboarding', 'your-rules/handbooks', 'reference/golden-paths/pipelines',
+  'day-to-day/status', 'reference/cli',
+];
+for (const slug of FORK_STEP_PAGES) {
+  test(`install: ${slug} starts with the text for a new install`, () => {
+    assert.match(srcPage(slug).parts[0].text || '', /new install.*`apexyard/);
+  });
+}

@@ -82,16 +82,30 @@ def outside_brackets(text):
             return text.strip()
         text = shorter
 
+def alternatives(text):
+    parts, depth, last = [], 0, 0
+    for i, c in enumerate(text):
+        depth += c in '[<'
+        depth -= c in ']>'
+        if c == '|' and depth == 0:
+            parts.append(text[last:i])
+            last = i + 1
+    return parts + [text[last:]]
+
 flags = lambda text: set(re.findall(r'(?<![\w-])--?[a-z][a-z-]*', text))
 
 forms = []
 page = open(f'{root}/skills.html', encoding='utf-8').read()
-for m in re.finditer(r'class="skill__name">/([a-z0-9-]+)</code>(?:<code class="skill__args">([^<]*)</code>)?', page):
+for m in re.finditer(r'class="skill__name">/([a-z0-9-]+)</code>(?:\s*<code class="skill__args">([^<]*)</code>)?', page):
     forms.append(('skills.html', m[1], html.unescape(m[2] or '')))
 for m in re.finditer(r'`/([a-z0-9-]+)(?: ([^`]*))?`', open(f'{root}/skills.md.gen', encoding='utf-8').read()):
     forms.append(('skills.md.gen', m[1], m[2] or ''))
 if len(forms) < 100:
     errors.append(f'found only {len(forms)} skill forms')
+read = sum(1 for where, _, args in forms if where == 'skills.html' and args)
+shown = page.count('class="skill__args"')
+if read != shown:
+    errors.append(f'skills.html shows {shown} argument forms, the test reads {read}')
 for where, name, args in forms:
     if not args:
         continue
@@ -100,7 +114,7 @@ for where, name, args in forms:
         errors.append(f'{at}: no such skill in the evidence file')
         continue
     hint = hints[name][0]
-    required = bool(outside_brackets(hint))
+    required = all(outside_brackets(part) for part in alternatives(hint))
     if not hint:
         errors.append(f'{at}: the skill takes no argument')
         continue

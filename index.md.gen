@@ -44,7 +44,7 @@ ApexYard is open source under the MIT licence and free to use.
 
 <!-- feature:gate readiness pricing -->The hosted parts are paid. <!-- /feature:gate readiness pricing -->Every rule, hook and review agent is a plain file you can read, change or remove.
 
-Install the command line tool, then create your private ops repository. The command asks you a few questions, for example the GitHub account and your coding agent:
+Install the command line tool, then create your private portfolio repository. The command asks you a few questions, for example the GitHub account and your coding agent:
 
 ```sh
 brew install me2resh/tap/apexyard && apexyard init

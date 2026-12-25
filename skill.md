@@ -12,7 +12,7 @@
 ## Capability
 
 ApexYard lets founders ship AI-built software with the same kind of process that an engineering team uses,
-without adding a full engineering team. One private ops repository governs a portfolio of repos under one
+without adding a full engineering team. One private portfolio repository governs a portfolio of repos under one
 organisation. <!-- feature:readiness -->Three<!-- /feature:readiness --><!-- feature-off:readiness -->Two<!-- /feature-off:readiness --> main outcomes:
 
 - **Automatic code review.** Every change is reviewed by a
@@ -65,7 +65,7 @@ diff path, prompt). ApexYard is plain Markdown and shell, and it is open source.
   the work is sound without reading every commit.
 - **Small teams with no engineering process yet** — review, testing
   and release discipline are included by default.
-- **Multi-project private ops repository for ≥ 2 repos** — with the portfolio model, one shell
+- **Multi-project private portfolio repository for ≥ 2 repos** — with the portfolio model, one shell
   command replaces switching between N tabs.
 - **Already using an AI coding harness and want process around it** — Claude Code
   is the canonical hook runtime, and adapters connect Codex, OpenCode, Pi, omp

@@ -869,7 +869,7 @@ main {
     <article class="skill">
       <header class="skill__head">
         <code class="skill__name">/investigation</code>
-        <code class="skill__args">&lt;short title&gt;</code>
+        <code class="skill__args">[short-slug-or-incident-id]</code>
       </header>
       <p class="skill__desc">Create a structured investigation ticket + live-doc for sustained root-cause work  -  running incident retrospectives, tracing a bug's history, finding the cause of a regression, investigating unexplained performance problems and writing competitive analyses. Distinct from <code>/spike</code> (forward-looking hypothesis with a budget) and <code>/bug</code> (immediate-fix). It stays open until every follow-up action is complete. Merging the pull request does not close it.</p>
     </article>
@@ -878,7 +878,7 @@ main {
     <article class="skill">
       <header class="skill__head">
         <code class="skill__name">/plan-initiative</code>
-        <code class="skill__args">[&lt;initiative-name&gt;]</code>
+        <code class="skill__args">&lt;slug&gt;</code>
       </header>
       <p class="skill__desc">Decompose a quarter-shape initiative into milestones and tasks with dependency-aware sequencing. Asks for the initiative-level goal, runs a Socratic interview for each milestone, computes a topo-sorted recommended sequence, and optionally files each milestone as a feature-shape ticket with its <code>blocks</code> / <code>blocked by</code> cross-references already set.</p>
     </article>
@@ -968,7 +968,7 @@ main {
     <article class="skill">
       <header class="skill__head">
         <code class="skill__name">/agdr</code>
-        <code class="skill__args">browse | search &lt;term&gt; | show &lt;id&gt; | stats</code>
+        <code class="skill__args">[browse | search &lt;term&gt; | show &lt;id&gt; | stats]</code>
       </header>
       <p class="skill__desc">Searchable, categorised library of every technical decision ever recorded across your portfolio. Answers "have we decided this before?" without searching every project.</p>
     </article>
@@ -1059,7 +1059,7 @@ main {
     <article class="skill">
       <header class="skill__head">
         <code class="skill__name">/journey</code>
-        <code class="skill__args">&lt;feature-slug&gt; [--from-prd &lt;path&gt;]</code>
+        <code class="skill__args">[&lt;feature-slug&gt;] [--from-prd &lt;path&gt;]</code>
       </header>
       <p class="skill__desc">Generate a single self-contained HTML user-journey map  -  boxes-and-arrows graph with a clickable modal per page. It comes between PRD and tech-design as a "preview before build" artifact, and it identifies flow-level logic gaps before any implementation begins.</p>
     </article>
@@ -1100,9 +1100,9 @@ main {
     <article class="skill">
       <header class="skill__head">
         <code class="skill__name">/update</code>
-        <code class="skill__args">[--dry-run] [--rebase]</code>
+        <code class="skill__args">[--dry-run] [--git-merge]</code>
       </header>
-      <p class="skill__desc">Update the framework files. In a fork, it works on a sync branch that you review as a pull request. In a local copy, it follows the version pin in the portfolio.</p>
+      <p class="skill__desc">Update the framework files. In a fork, it works on a sync branch that you review as a pull request. In a local copy, it follows the version pin in the portfolio. The options are for a fork.</p>
     </article>
 
     <article class="skill">
@@ -1116,7 +1116,7 @@ main {
     <article class="skill">
       <header class="skill__head">
         <code class="skill__name">/release</code>
-        <code class="skill__args">&lt;optional explicit version, e.g. v1.2.0&gt;</code>
+        <code class="skill__args">[--dry-run] [version]</code>
       </header>
       <p class="skill__desc">Cut a new apexyard release  -  diff dev against main, pick a semver bump, generate a CHANGELOG draft from conventional commits, open the release PR, and (after merge) tag + push. Framework-only.</p>
     </article>
@@ -1166,7 +1166,7 @@ main {
     <div class="cta-close__inner">
       <p class="cta-close__lede"><strong>Try these in your own ApexYard folder.</strong><br>After the three quickstart steps, every skill above is ready to use in your next Claude Code session.</p>
       <div class="cta-close__actions">
-        <a class="cta-close__btn cta-close__btn--primary" href="/#quickstart">Quickstart: install and <code>/setup</code> &rarr;</a>
+        <a class="cta-close__btn cta-close__btn--primary" href="/#quickstart">Quickstart: install and <code>/onboard</code> &rarr;</a>
         <a class="cta-close__btn" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener">View on GitHub &#8599;</a>
       </div>
     </div>

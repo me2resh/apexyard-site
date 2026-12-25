@@ -503,7 +503,7 @@ const learn = [
         description: 'Install the command line tool. Create your private repository. Run /onboard.',
         parts: [{
           text: [
-            'Install the command line tool, then create your private ops repository. The command asks you a few questions, for example the GitHub account and your coding agent:',
+            'Install the command line tool, then create your private portfolio repository. The command asks you a few questions, for example the GitHub account and your coding agent:',
             '',
             '```bash',
             'brew install me2resh/tap/apexyard && apexyard init',
@@ -511,7 +511,7 @@ const learn = [
             '',
             'For scripts, use the flag form: see the [command line reference](/docs/reference/cli).',
             '',
-            'Or use npx. It installs the command line tool if it is not there. Then it creates your private ops repository. The command asks you a few questions, for example the GitHub account and your coding agent:',
+            'Or use npx. It installs the command line tool if it is not there. Then it creates your private portfolio repository. The command asks you a few questions, for example the GitHub account and your coding agent:',
             '',
             '```bash',
             'npx create-apexyard',
@@ -691,7 +691,7 @@ const learn = [
         slug: 'day-to-day/status',
         title: 'Status',
         description: 'See what waits for you and the status of each project.',
-        parts: [{ source: 'docs/multi-project.md', sections: ['Daily workflow'] }],
+        parts: [{ text: 'In a new install, the `apexyard` command is already installed, so do not do the `ln -s` step. Where the text says fork, use your `apexyard` folder.' }, { source: 'docs/multi-project.md', sections: ['Daily workflow'] }],
       },
       {
         slug: 'day-to-day/orbit-planning',
@@ -711,7 +711,7 @@ const learn = [
         slug: 'your-rules/handbooks',
         title: 'Handbooks',
         description: 'Coding standards that Rex reads during each review.',
-        parts: [{ source: 'handbooks/README.md' }],
+        parts: [{ text: 'In a new install, put your own handbooks in `apexyard-portfolio/custom-handbooks/`, with the same folder names. That repository keeps them for your team. The `apexyard` folder has no git remote.' }, { source: 'handbooks/README.md' }],
       },
       {
         slug: 'your-rules/rules',
@@ -991,7 +991,7 @@ const learn = [
     id: 'portfolio',
     title: 'Portfolio',
     icon: 'list-format',
-    summary: 'Run many projects from one private ops repository, in one shared or split layout.',
+    summary: 'Run many projects from one private portfolio repository, in one shared or split layout.',
     pages: [
       {
         slug: 'portfolio/multi-project',
@@ -1003,7 +1003,7 @@ const learn = [
         slug: 'portfolio/registry',
         title: 'The registry',
         description: 'The file that lists each project under management.',
-        parts: [
+        parts: [{ text: 'In a new install, `apexyard init` already made the registry, `apexyard-portfolio/apexyard.projects.yaml`. Run `/handover` to add a project, or edit that file. The copy step below is for a fork.' },
           { source: 'docs/multi-project.md', sections: ['5. Create the registry'] },
           { source: 'apexyard.projects.yaml.example', code: 'yaml', heading: 'Example registry' },
         ],
@@ -1012,7 +1012,7 @@ const learn = [
         slug: 'portfolio/split-portfolio',
         title: 'Split portfolio',
         description: 'Keep the framework public and your portfolio data private.',
-        parts: [{ source: 'docs/multi-project.md', sections: ['Split-portfolio mode: public framework + private portfolio'] }],
+        parts: [{ text: 'A new install already has this layout, in the folders `apexyard` and `apexyard-portfolio`. Do not do the setup or migration steps below. They are for a fork. Put your own skills and handbooks in `apexyard-portfolio`.' }, { source: 'docs/multi-project.md', sections: ['Split-portfolio mode: public framework + private portfolio'] }],
       },
     ],
   },
@@ -1025,8 +1025,8 @@ const learn = [
       {
         slug: 'updating/update',
         title: 'Update ApexYard',
-        description: 'Update a local copy with apexyard update --latest, or a fork with /update.',
-        parts: [{ text: '## Local copy (new installs)\n\nA new install uses a local copy.\n\n1. Upgrade the command line tool first. For Homebrew, run `brew upgrade me2resh/tap/apexyard`. For npx, see [Upgrading to v6.2.0](#upgrading-to-v620).\n2. In the `apexyard` folder, run `apexyard update --latest`. It updates the framework files and writes the version pin in `apexyard-portfolio`.\n3. Review the pin in `apexyard-portfolio`, then commit it.\n\nWhen a teammate already committed a new pin, run `apexyard update`. It follows the pin, so it does not select a newer release by itself.\n\n## Fork installs\n\nThe TL;DR and the sections about forks below are for a fork.' }, { source: 'docs/upgrading.md', sections: ['TL;DR', 'Upgrading to v6.2.0', 'The version anchor', 'Common scenarios', 'When `/update` is not enough: re-forking & keeping your data'] }],
+        description: 'Update a local copy or a fork to a new release.',
+        parts: [{ text: '## Local copy (new installs)\n\nA new install uses a local copy.\n\n1. Upgrade the command line tool first. For Homebrew, run `brew upgrade me2resh/tap/apexyard`. For npx, see [Upgrading to v6.2.0](#upgrading-to-v620).\n2. In the `apexyard` folder, run `apexyard update --latest`. It updates the framework files and writes the version pin in `apexyard-portfolio`.\n3. Review the pin in `apexyard-portfolio`, then commit it.\n\nWhen a teammate already committed a new pin, first pull `apexyard-portfolio`. Then run `apexyard update`. It follows the pin, so it does not select a newer release by itself.\n\n## Fork installs\n\nThe TL;DR and the sections about forks below are for a fork.' }, { source: 'docs/upgrading.md', sections: ['TL;DR', 'Upgrading to v6.2.0', 'The version anchor', 'Common scenarios', 'When `/update` is not enough: re-forking & keeping your data'] }],
       },
       {
         slug: 'updating/migrations',
@@ -1253,7 +1253,7 @@ const learn = [
           {
             text: [
               'Today the audit skills run where your coding agent runs, with your own model access.',
-              'The skill saves each `/launch-check` run in your projects folder. By default that is `projects/<name>/audits/` in your private ops repository.',
+              'The skill saves each `/launch-check` run in your projects folder. By default that is `projects/<name>/audits/` in your private portfolio repository.',
             ].join('\n'),
           },
         ],
@@ -1505,7 +1505,7 @@ const reference = [
         slug: 'reference/cli',
         title: 'The apexyard command',
         description: 'Run environment checks from the terminal. Run a status briefing from the terminal.',
-        parts: [
+        parts: [{ text: 'In a new install, the `apexyard` command is already installed, so do not do the `ln -s` step. Where the text says fork, use your `apexyard` folder.' },
           { source: 'bin/apexyard', heredoc: 'usage', heading: 'Usage' },
           { source: 'docs/multi-project.md', sections: ['`apexyard status`: the CLI briefing'] },
         ],
@@ -1518,8 +1518,8 @@ const reference = [
     icon: 'setting',
     summary: 'Project-config keys and the onboarding file.',
     pages: [
-      { slug: 'reference/configuration/project-config', title: 'Project config', description: 'Every key in .claude/project-config.json.', parts: [{ source: 'docs/project-config.md' }] },
-      { slug: 'reference/configuration/onboarding', title: 'onboarding.yaml', description: 'The company configuration file that /setup writes.', parts: [{ source: 'onboarding.example.yaml', code: 'yaml', heading: 'Example file' }] },
+      { slug: 'reference/configuration/project-config', title: 'Project config', description: 'Every key in .claude/project-config.json.', parts: [{ text: 'In a new install, `apexyard init` already made `.claude/project-config.json` in the `apexyard` folder. Add keys to that file. Do not copy the example file over it, because the copy removes the link to `apexyard-portfolio`.' }, { source: 'docs/project-config.md' }] },
+      { slug: 'reference/configuration/onboarding', title: 'onboarding.yaml', description: 'The company configuration file that /setup writes.', parts: [{ text: 'In a new install, the file is `apexyard-portfolio/onboarding.yaml`. Run `/setup` to fill it, or edit that file. Do not make a second `onboarding.yaml` in the `apexyard` folder.' }, { source: 'onboarding.example.yaml', code: 'yaml', heading: 'Example file' }] },
     ],
   },
   {
@@ -1528,7 +1528,7 @@ const reference = [
     icon: 'add-document',
     summary: 'CI pipelines and topology bundles to copy into a project.',
     pages: [
-      { slug: 'reference/golden-paths/pipelines', title: 'CI pipelines', description: 'Reusable GitHub Actions workflows.', parts: [{ source: 'golden-paths/pipelines/README.md' }] },
+      { slug: 'reference/golden-paths/pipelines', title: 'CI pipelines', description: 'Reusable GitHub Actions workflows.', parts: [{ text: 'In a new install, these files are in your `apexyard` folder. Where a command says `~/apexyard`, use the path of that folder.' }, { source: 'golden-paths/pipelines/README.md' }] },
       { slug: 'reference/golden-paths/topologies', title: 'Topologies', description: 'Handbooks, pipelines and templates for one service shape.', parts: [{ source: 'topologies/README.md' }] },
     ],
   },

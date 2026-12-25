@@ -83,7 +83,7 @@ When you work on more than one product at the same time, the task that takes the
 - `/tasks` — Aggregated, scored, sorted task list across the portfolio with direct URLs.
 - `/roadmap [add | remove | reorder | show] [item]` — Update, create, or reprioritise the product roadmap. Renders a markdown table per milestone.
 - `/stakeholder-update weekly | monthly | launch` — Generate a stakeholder update from project activity (recent PRs, closed issues, decisions, roadmap) instead of from memory.
-- `/agdr browse | search | show | stats` — Searchable library of every technical decision ever recorded across your portfolio. Answers "have we decided this before?".
+- `/agdr [browse | search | show | stats]` — Searchable library of every technical decision ever recorded across your portfolio. Answers "have we decided this before?".
 - `/pr-status <owner>/<repo>#<N>` — show the state of one PR: approval records, CI checks, QA evidence and the next missing action. It only reads.
 
 ## Onboard new code
@@ -127,7 +127,7 @@ These commands are part of the current set of 76 skills:
 
 Use these skills to sync the framework when there is an update, parallelise independent work, cut a release, debug an issue whose cause is not obvious and share a PDF with a non-technical stakeholder.
 
-- `/update [--dry-run] [--git-merge]` — Update the framework files. In a fork, it works on a sync branch that you review as a pull request. In a local copy, it follows the version pin in the portfolio.
+- `/update [--dry-run] [--git-merge]` — Update the framework files. In a fork, it works on a sync branch that you review as a pull request. In a local copy, it follows the version pin in the portfolio. The options are for a fork.
 - `/split-portfolio [--verify | --dry-run]` — Migrate from single-fork to split-portfolio mode (public framework + private portfolio).
 - `/release [version]` — Cut a new apexyard release (framework-only). Diffs dev vs main, picks a semver bump, generates CHANGELOG, opens release PR.
 - `/release-sync <version>` — Sync main back to dev after a squash-merge release, so future release PRs do not accumulate merge conflicts (framework-only).
