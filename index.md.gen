@@ -67,7 +67,7 @@ Nothing. ApexYard is open source under the MIT licence. ApexYard has no user acc
 
 ### What can it see, and what leaves my machine?
 
-It runs inside your coding agent, on your machine, and only in the repositories you add to ApexYard. It connects to GitHub or GitLab with your own login. It sends nothing to ApexYard while it runs. Your agent still communicates with its own model provider, as it does today.
+It runs inside your coding agent, on your machine, and only in the repositories you add to ApexYard. It connects to GitHub or GitLab with your own login. Your code never goes to ApexYard. When you install, the tool sends one anonymous event: a random ID, the version, your operating system, your coding agent and how you installed it. You can turn it off. Your agent still communicates with its own model provider, as it does today.
 
 ### Which coding agents does it work with?
 
