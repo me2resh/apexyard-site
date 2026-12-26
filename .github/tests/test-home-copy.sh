@@ -181,7 +181,7 @@ else
   bad "the footer ApexScript link changed"
 fi
 if has '<a href="/agentic-sdlc">Agent SDLC</a>' && ! has 'Delivery phases</a>' \
-   && has '<a href="/agentic-sdlc">See each phase of the Agent SDLC in ApexYard, and how each phase changes when agents do the work.</a>'; then
+   && has '<a href="/agentic-sdlc">See how agents change each phase<span aria-hidden="true"> &rarr;</span></a>'; then
   ok "links to /agentic-sdlc use the Agent SDLC name"
 else
   bad "a link to /agentic-sdlc lost the Agent SDLC name"

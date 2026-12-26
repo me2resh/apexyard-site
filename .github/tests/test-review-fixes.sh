@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # #216: site fixes from the 2 Dec 2026 review.
-# The hero picture and the card each replay on return to view (#305), the card replays on a tab click, and nothing plays with reduced motion.
+# The hero picture and the card each replay on return to view (#305), and nothing plays with reduced motion.
 # Star on GitHub shows a live count or no count. The top-bar switch and the creator video stay off.
-# The blocked-merge story uses plain words. Text wrapping and the footer legal lines.
+# Text wrapping and the footer legal lines.
 set -uo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 pass=0; fail=0
@@ -45,15 +45,9 @@ function el(attrs) {
   };
 }
 function heroWorld(reduce) {
-  const hero = el({ 'data-run': 'clean' });
+  const hero = el({});
   hero.classList.add('is-playing');
-  // Since #302 the card wrapper has display: contents. It has no box, so it never intersects.
-  // Only its example panels (.gc-run) have a box on screen (#305).
   const card = el({});
-  const runs = [el({ 'data-run': 'clean' }), el({ 'data-run': 'blocked' })];
-  runs[0].classList.add('is-active');
-  const tabs = [el({ 'data-run': 'clean', 'aria-pressed': 'true' }), el({ 'data-run': 'blocked', 'aria-pressed': 'false' })];
-  card.querySelectorAll = s => (s === '.gc-run' ? runs : s === '.gc-tab' ? tabs : []);
   const art = el({});
   const lastLight = el({});
   const otherLight = el({});
@@ -76,16 +70,15 @@ function heroWorld(reduce) {
   const start = observers.find(o => o.opts.rootMargin);
   const leave = observers.find(o => !o.opts.rootMargin);
   const e = (target, on) => ({ target, isIntersecting: on, intersectionRatio: on ? 0.5 : 0 });
-  // The card wrapper never intersects. The active panel intersects when the card is on screen.
   const cardView = on => {
-    leave && leave.cb([e(card, false), e(runs[0], on), e(runs[1], false)]);
-    start && start.cb([e(card, false), e(runs[0], on), e(runs[1], false)]);
+    leave && leave.cb([e(card, on)]);
+    start && start.cb([e(card, on)]);
   };
   const artView = on => {
     leave && leave.cb([e(art, on)]);
     start && start.cb([e(art, on)]);
   };
-  return { hero, tabs, runs, plays, start, leave, cardView, artView, observers, card, art, lastLight, otherLight };
+  return { hero, plays, start, leave, cardView, artView, observers, card, art, lastLight, otherLight };
 }
 
 {
@@ -94,7 +87,7 @@ function heroWorld(reduce) {
   assert(!w.hero.classList.has('is-playing'), 'the scenes carry the play class, not the whole hero');
   assert(w.card.classList.has('gc-hold') && w.art.classList.has('gc-hold'), 'both scenes hold before they are in view');
   assert(w.art.classList.has('has-finale'), 'the picture has the finale');
-  assert(w.start.targets.includes(w.runs[0]), 'the script watches the card panels, which have a box');
+  assert(w.start.targets.includes(w.card), 'the script watches the card');
 
   // The picture is on screen at the top of the page: it plays on its own. The card waits.
   w.artView(true);
@@ -109,13 +102,12 @@ function heroWorld(reduce) {
   assert(w.art.classList.has('is-finale'), 'Hadi joins when the last floor light ends');
   console.log('PASS  The picture plays on its own and Hadi joins late');
 
-  // The card wrapper never intersects (display: contents). Its panel does, so the card plays.
   w.cardView(true);
-  assert.strictEqual(w.plays.card, 1, 'the card plays once its panel is in view');
+  assert.strictEqual(w.plays.card, 1, 'the card plays once it is in view');
   assert(!w.card.classList.has('gc-hold'), 'the card runs once in view');
   // A partial exit (ratio above 0) does not replay.
-  w.leave.cb([{ target: w.runs[0], isIntersecting: true, intersectionRatio: 0.1 }]);
-  w.start.cb([{ target: w.runs[0], isIntersecting: true, intersectionRatio: 0.1 }]);
+  w.leave.cb([{ target: w.card, isIntersecting: true, intersectionRatio: 0.1 }]);
+  w.start.cb([{ target: w.card, isIntersecting: true, intersectionRatio: 0.1 }]);
   assert.strictEqual(w.plays.card, 1, 'no replay while part of the card is on screen');
   // The picture leaves the viewport completely: only the picture rewinds.
   w.artView(false);
@@ -131,26 +123,7 @@ function heroWorld(reduce) {
   assert.strictEqual(w.plays.art, 2, 'the picture replays when it comes back');
   console.log('PASS  Each scene replays on return to view');
 
-  // A tab click plays the card, and the picture too while it is on screen.
-  w.tabs[1].fire('click');
-  assert.strictEqual(w.plays.card, 3, 'tab click plays the card');
-  assert.strictEqual(w.plays.art, 3, 'tab click plays the picture while it is on screen');
-  assert.strictEqual(w.hero.getAttribute('data-run'), 'blocked');
-  assert.strictEqual(w.card.getAttribute('data-run'), 'blocked');
-  assert.strictEqual(w.art.getAttribute('data-run'), 'blocked');
-  assert(w.runs[1].classList.has('is-active') && !w.runs[0].classList.has('is-active'));
-  assert.strictEqual(w.tabs[1].getAttribute('aria-pressed'), 'true');
-  w.tabs[1].fire('click');
-  assert.strictEqual(w.plays.card, 4, 'a click on the selected tab restarts the card');
-  // With the picture off screen, a new example rewinds it, so it plays the new example on return.
-  w.artView(false);
-  w.tabs[0].fire('click');
-  assert.strictEqual(w.plays.card, 5, 'the other tab plays the card');
-  assert(w.art.classList.has('gc-hold'), 'the picture waits off screen with the new example');
-  w.artView(true);
-  assert.strictEqual(w.plays.art, 4, 'the picture plays the new example when it comes back');
   assert.strictEqual(w.plays.hero, 0, 'the whole hero never plays as one story');
-  console.log('PASS  Replay on tab click');
 }
 {
   const w = heroWorld(true);
@@ -158,9 +131,7 @@ function heroWorld(reduce) {
   assert(w.hero.classList.has('is-playing'), 'the hero keeps its finished state');
   assert(!w.card.classList.has('gc-hold') && !w.art.classList.has('gc-hold'), 'no hold with reduced motion');
   assert(!w.art.classList.has('has-finale') && !w.hero.classList.has('has-finale'), 'no finale with reduced motion');
-  w.tabs[1].fire('click');
-  assert.strictEqual(w.plays.card + w.plays.art, 0, 'a tab click switches the example and plays nothing');
-  assert.strictEqual(w.hero.getAttribute('data-run'), 'blocked');
+  assert.strictEqual(w.plays.card + w.plays.art, 0, 'nothing plays with reduced motion');
   console.log('PASS  Reduced motion shows the finished state and plays nothing');
 }
 
@@ -308,21 +279,12 @@ topbar_keeps_toggles_without_demo() {
 assert "no page header has a demo link, and each keeps the menu and theme toggles" topbar_keeps_toggles_without_demo
 assert "product.js loads site-switches.js after the config" grep -Fq "['/site-config.js', '/waitlist.js', '/site-switches.js']" "$root/product.js"
 
-# ---- Blocked-merge story ----
-blocked_text() { sed -n '/class="gc-run gc-run--blocked"/,/<\/section>/p' "$home" | sed -e 's/<[^>]*>/ /g'; }
-fixed_line() { sed -n '/class="gc-fix"/p' "$home" | sed -e 's/<a .*//' -e 's/<[^>]*>//g' | sed -e 's/^ *//'; }
-assert "the Fixed line is the owner's text" test "$(fixed_line)" = 'Fixed. The agent can no longer see the key that gives access to your code. Hakim tests the fix three times before approving it. '
-assert "the Fixed line keeps the See the changes link" bash -c "grep -F 'class=\"gc-fix\"' '$home' | grep -Fq 'compare/c809c6e...22e1b67' && grep -F 'class=\"gc-fix\"' '$home' | grep -Fq 'See the changes'"
-no_jargon() { local t; t=$(blocked_text); ! printf '%s\n' "$t" | grep -Eiq '(token|wrapper|(^|[^a-z])gh([^a-z]|$)|(^|[^a-z])cli([^a-z]|$)|--[a-z])'; }
-assert "the blocked-merge story has no token, wrapper, CLI name or flag" no_jargon
-
 # ---- Text ----
 assert "the creator kit intro uses the owner's text" grep -Fq '<p class="section__lede">Facts, links and files for a video or post about ApexYard. Use any of it.</p>' "$root/creators.html"
 assert "paragraphs use text-wrap: pretty" grep -Eq '^p, li, dd, figcaption, blockquote \{ text-wrap: pretty; \}' "$css"
 assert "headings use text-wrap: balance" bash -c "grep -Fq 'h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }' '$css' && grep -Fq 'h4, h5, h6 { text-wrap: balance; }' '$css'"
 assert "the step detail is set in the body font" bash -c "grep -E '^\\.gc-fact \\{' '$css' | grep -Fq 'var(--text)'"
 assert "the step detail avoids one word alone on its last line" bash -c "grep -E '^\\.gc-fact \\{' '$css' | grep -Eq 'text-wrap: (pretty|balance)'"
-assert "the Fixed pill holds 'Fixed.' so copy and screen readers read the sentence whole" grep -Fq '<span class="gc-fix__tag">Fixed.</span><span> The agent' "$home"
 assert "the video button has a fixed dark background in both themes" bash -c "grep -F '.video-embed__play, .video-embed__frame {' '$root/product.css' | grep -Fq 'background: #0D1B2A'"
 assert "the docs 44 px rule matches the pagination links only, not the legal lines" bash -c "grep -Fq '.ay-footer .pagination-links a { display: inline-flex' '$root/docs-site/src/styles/docs.css' && ! grep -Eq '\\.ay-footer a[ ,{]' '$root/docs-site/src/styles/docs.css'"
 

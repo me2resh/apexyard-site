@@ -183,6 +183,15 @@ function removeSection(lines, name) {
   return [...lines.slice(0, h.line), ...lines.slice(next ? next.line : lines.length)];
 }
 
+// Keep the heading of a section and give it site-owned text.
+function swapSection(lines, name, body, rel) {
+  const hs = headings(lines);
+  const h = hs.find((x) => x.text === name);
+  if (!h) fail(`Heading "${name}" is not in ${rel} at ${SOURCE.tag}. Update content-map.mjs.`);
+  const next = hs.find((x) => x.line > h.line && x.level <= h.level);
+  return [...lines.slice(0, h.line + 1), '', body, '', ...lines.slice(next ? next.line : lines.length)];
+}
+
 // Shift headings so that the top heading of the chunk is an h2.
 function normaliseLevels(lines) {
   const hs = headings(lines);
@@ -352,6 +361,7 @@ function buildPart(part) {
   } else {
     lines = wholeFile(text);
   }
+  for (const [name, body] of Object.entries(part.swap || {})) lines = swapSection(lines, name, body, part.source);
   return { source: part.source, lines };
 }
 

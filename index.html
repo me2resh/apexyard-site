@@ -110,13 +110,13 @@
 
 <main id="main">
 
-  <div class="hero hero--crew is-playing" id="hero" data-run="clean">
+  <div class="hero hero--crew is-playing" id="hero">
   <section class="hero-top" aria-labelledby="hero-title">
     <div class="wrap hero-crew">
       <div class="hero-crew__copy">
         <p class="hero-crew__ask"><svg class="hero-crew__shield" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg>Free, open-source framework · MIT licence</p>
         <h1 id="hero-title"><span class="hero-crew__line"><!-- feature:gate -->The gate decides which changes from your agents are merged<!-- /feature:gate --><!-- feature-off:gate -->Your team's rules guide every change your agents make<!-- /feature-off:gate --></span></h1>
-        <p class="hero__sub hero-crew__lede">Use AI coding agents with a controlled engineering process.</p>
+        <p class="hero__sub hero-crew__lede">Run your AI coding agents as a software factory: every change follows your process, and a person approves each merge.</p>
         <div class="hero__actions">
           <a data-feature="build" class="btn btn--primary" href="#install">Install ApexYard</a>
           <a class="btn btn--quiet gh-star" href="https://github.com/me2resh/apexyard" target="_blank" rel="noopener" data-gh-stars><svg class="gh-star__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.6l1.95 3.95 4.35.63-3.15 3.07.74 4.33L8 11.53l-3.89 2.05.74-4.33L1.7 6.18l4.35-.63z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Star on GitHub</span><span class="gh-star__count is-loading" data-gh-stars-count aria-hidden="true"></span><span class="vh"> (opens in a new tab)</span></a>
@@ -147,23 +147,14 @@
       </ul>
     </div>
   </div>
-  <div class="sec t-panel merge-sec" id="merge" data-side="l">
+  <div class="sec t-panel merge-sec" id="merge" data-side="l" role="region" aria-labelledby="merge-title">
 <div class="rail" aria-hidden="true"></div>
     <div class="wrap merge">
       <div class="merge__intro">
-        <p class="hero-crew__record"><span class="stn" aria-hidden="true"></span>Each merge needs a passing check and the approval of a person your team names.</p>
-        <p class="hero-crew__more"><a href="/agentic-sdlc">See each phase of the Agent SDLC in ApexYard, and how each phase changes when agents do the work.</a></p>
+        <h2 class="hero-crew__record" id="merge-title"><span class="stn" aria-hidden="true"></span>Each merge needs a passing check and the approval of a person your team names.</h2>
+        <p class="faq__more"><a href="/agentic-sdlc">See how agents change each phase<span aria-hidden="true"> &rarr;</span></a></p>
       </div>
-        <section class="gate-card" aria-label="A pull request from the ApexYard repository, shown one check at a time">
-          <div class="gc-tabs" role="group" aria-label="Choose an example" data-tabs>
-            <button class="gc-tab" type="button" data-run="clean" aria-pressed="true">A passing merge</button>
-            <button class="gc-tab" type="button" data-run="blocked" aria-pressed="false">A blocked merge</button>
-          </div>
-          <div class="gc-run gc-run--clean is-active" data-run="clean" role="group" aria-labelledby="gc-title">
-          <div class="gc-head">
-            <h2 class="gc-pr" id="gc-title">Pull request <a href="https://github.com/me2resh/apexyard/pull/2180" target="_blank" rel="noopener">me2resh/apexyard#2180<span class="vh"> (opens in a new tab)</span></a></h2>
-            <p class="gc-title">feat(#2177): Given/When/Then scenarios in tickets, PRs, code review and QA</p>
-          </div>
+        <section class="gate-card" aria-label="A change to the ApexYard repository, shown one check at a time">
           <ol class="gc-rows">
             <li class="gc-row" style="--i:0">
               <div class="gc-main">
@@ -218,81 +209,12 @@
                 <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved</span>
                 <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
-              <div class="gc-ev" id="ev-c-4" hidden><dl><div><dt>Check</dt><dd>A person gives the final approval for the merge. Agents do not give this approval.</dd></div><div><dt>Result</dt><dd>Approved by @me2resh at commit <code>54eadd7</code>.</dd></div><div><dt>By</dt><dd>@me2resh, the person who owns the merge</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6127823817" target="_blank" rel="noopener">The approval on pull request #2180<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
+              <div class="gc-ev" id="ev-c-4" hidden><dl><div><dt>Check</dt><dd>A person gives the final approval for the merge. Agents do not give this approval.</dd></div><div><dt>Result</dt><dd>Approved by @me2resh at commit <code>54eadd7</code>.</dd></div><div><dt>By</dt><dd>@me2resh, the person who owns the merge</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2180#pullrequestreview-6127823817" target="_blank" rel="noopener">The approval on GitHub<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
             </li>
           </ol>
           <div class="gc-foot">
             <span class="gc-hadi gc-hadi--end" aria-hidden="true"></span>
             <a class="gc-merged" href="https://github.com/me2resh/apexyard/commit/c873b9cb9975a2f5aaf33a813dd77307e896e4db" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 5.5v5M4 5.5c0 2.5 2 2.5 6 2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Merged &middot; <code>c873b9c</code></span><span class="vh"> (opens in a new tab)</span></a>
-          </div>
-          </div>
-          <div class="gc-run gc-run--blocked" data-run="blocked" role="group" aria-labelledby="gc-title-b">
-          <div class="gc-head">
-            <h2 class="gc-pr" id="gc-title-b">Pull request <a href="https://github.com/me2resh/apexyard/pull/2010" target="_blank" rel="noopener">me2resh/apexyard#2010<span class="vh"> (opens in a new tab)</span></a></h2>
-            <p class="gc-title">Keep the key that gives access to your code away from the agent</p>
-          </div>
-          <ol class="gc-rows">
-            <li class="gc-row" style="--i:0">
-              <div class="gc-main">
-                <span class="gc-hadi" aria-hidden="true"></span>
-                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-mariam-48.avif 48w, /img/crew/av-mariam-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-mariam-48.webp 48w, /img/crew/av-mariam-96.webp 96w" sizes="44px"><img src="/img/crew/av-mariam-96.png" srcset="/img/crew/av-mariam-48.png 48w, /img/crew/av-mariam-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-0"><b>Plan</b><span>Mariam</span><span class="vh">, evidence</span></button></span>
-                <a class="gc-fact" href="https://github.com/me2resh/apexyard/issues/2006" target="_blank" rel="noopener"><span>Ticket #2006</span><span class="vh"> (opens in a new tab)</span></a>
-                <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span>
-                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="gc-ev" id="ev-b-0" hidden><dl><div><dt>Check</dt><dd>The change starts from a written ticket with its scope and acceptance criteria.</dd></div><div><dt>Result</dt><dd>Passed: ticket #2006.</dd></div><div><dt>By</dt><dd>Mariam, the planning agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/issues/2006" target="_blank" rel="noopener">Ticket #2006 on GitHub<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-            </li>
-            <li class="gc-row gc-row--na" style="--i:1">
-              <div class="gc-main">
-                <span class="gc-hadi" aria-hidden="true"></span>
-                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-tariq-48.avif 48w, /img/crew/av-tariq-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-tariq-48.webp 48w, /img/crew/av-tariq-96.webp 96w" sizes="44px"><img src="/img/crew/av-tariq-96.png" srcset="/img/crew/av-tariq-48.png 48w, /img/crew/av-tariq-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-1"><b>Design</b><span>Tariq</span><span class="vh">, evidence</span></button></span>
-                <a class="gc-fact" href="https://github.com/me2resh/apexyard/pull/2010/files" target="_blank" rel="noopener"><span>No design file in this change</span><span class="vh"> (opens in a new tab)</span></a>
-                <span class="gc-state gc-state--na"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.8 8h6.4" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round"/></svg>Not needed</span>
-                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="gc-ev" id="ev-b-1" hidden><dl><div><dt>Check</dt><dd>Tariq reviews a pull request that adds a design document.</dd></div><div><dt>Result</dt><dd>Not needed: the pull request changes one settings file, two scripts, two tests and one docs page. It adds no design document, so the design review does not apply.</dd></div><div><dt>By</dt><dd>Tariq, the design agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2010/files" target="_blank" rel="noopener">The files in pull request #2010<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-            </li>
-            <li class="gc-row" style="--i:2">
-              <div class="gc-main">
-                <span class="gc-hadi" aria-hidden="true"></span>
-                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-rex-48.avif 48w, /img/crew/av-rex-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-rex-48.webp 48w, /img/crew/av-rex-96.webp 96w" sizes="44px"><img src="/img/crew/av-rex-96.png" srcset="/img/crew/av-rex-48.png 48w, /img/crew/av-rex-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-2"><b>Review</b><span>Rex</span><span class="vh">, evidence</span></button></span>
-                <span class="gc-swap gc-swap--fact"><span class="gc-bad" aria-hidden="true">Changes requested by Rex</span><a class="gc-fact gc-ok" href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819199137" target="_blank" rel="noopener"><span>Commit <code>22e1b67</code>: approved by Rex after 2 rounds of changes</span><span class="vh"> (opens in a new tab)</span></a></span>
-                <span class="gc-swap gc-swap--state"><span class="gc-bad" aria-hidden="true"><span class="gc-state gc-state--block"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round"/></svg>Blocked</span></span><span class="gc-ok"><span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span></span></span>
-                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="gc-ev" id="ev-b-2" hidden><dl><div><dt>Check</dt><dd>Rex reviews each round of the change until no blocking issue is left.</dd></div><div><dt>Result</dt><dd>Round 1, commit <code>c809c6e</code>: blocked, two changes requested. A rule is narrower than the ticket asks for, and a docs line is false. Round 2: one more change requested. Commit <code>22e1b67</code>: approved.</dd></div><div><dt>By</dt><dd>Rex, the review agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5818267630" target="_blank" rel="noopener">First review, <code>c809c6e</code><span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819199137" target="_blank" rel="noopener">Approval, <code>22e1b67</code><span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-            </li>
-            <li class="gc-row" style="--i:3">
-              <div class="gc-main">
-                <span class="gc-hadi" aria-hidden="true"></span>
-                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-hakim-48.avif 48w, /img/crew/av-hakim-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-hakim-48.webp 48w, /img/crew/av-hakim-96.webp 96w" sizes="44px"><img src="/img/crew/av-hakim-96.png" srcset="/img/crew/av-hakim-48.png 48w, /img/crew/av-hakim-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-3"><b>Security</b><span>Hakim</span><span class="vh">, evidence</span></button></span>
-                <span class="gc-swap gc-swap--fact"><span class="gc-bad" aria-hidden="true">Key visible to the agent</span><a class="gc-fact gc-ok" href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819187528" target="_blank" rel="noopener"><span>Commit <code>22e1b67</code>: approved by Hakim after 3 fixes</span><span class="vh"> (opens in a new tab)</span></a></span>
-                <span class="gc-swap gc-swap--state"><span class="gc-bad" aria-hidden="true"><span class="gc-state gc-state--block"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round"/></svg>Blocked</span></span><span class="gc-ok"><span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Passed</span></span></span>
-                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="gc-ev" id="ev-b-3" hidden><dl><div><dt>Check</dt><dd>Hakim checks that the agent cannot see the secret key that gives access to your code.</dd></div><div><dt>Result</dt><dd>Round 1, commit <code>c809c6e</code>: blocked. One command shows the key, so the agent can read it. Rounds 2 and 3: two more ways to show the key, both fixed. Commit <code>22e1b67</code>: approved.</dd></div><div><dt>By</dt><dd>Hakim, the security agent</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5818250332" target="_blank" rel="noopener">The block, <code>c809c6e</code><span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5818501541" target="_blank" rel="noopener">Round 2<span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819058959" target="_blank" rel="noopener">Round 3<span class="vh"> (opens in a new tab)</span></a> &middot; <a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819187528" target="_blank" rel="noopener">Approval, <code>22e1b67</code><span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-            </li>
-            <li class="gc-row gc-row--approved" style="--i:4">
-              <div class="gc-main">
-                <span class="gc-hadi" aria-hidden="true"></span>
-                <span class="gc-av"><picture><source type="image/avif" srcset="/img/crew/av-founder-48.avif 48w, /img/crew/av-founder-96.avif 96w" sizes="44px"><source type="image/webp" srcset="/img/crew/av-founder-48.webp 48w, /img/crew/av-founder-96.webp 96w" sizes="44px"><img src="/img/crew/av-founder-96.png" srcset="/img/crew/av-founder-48.png 48w, /img/crew/av-founder-96.png 96w" sizes="44px" width="44" height="44" alt="" decoding="async"></picture></span>
-                <span class="gc-step"><button class="gc-more" type="button" aria-expanded="false" aria-controls="ev-b-4"><b>Approval</b><span>The Founder</span><span class="vh">, evidence</span></button></span>
-                <a class="gc-fact" href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819171083" target="_blank" rel="noopener"><span>Pull request #2010: approved by @me2resh</span><span class="vh"> (opens in a new tab)</span></a>
-                <span class="gc-state gc-state--pass"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="var(--gc-tick)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Approved</span>
-                <svg class="gc-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="gc-ev" id="ev-b-4" hidden><dl><div><dt>Check</dt><dd>A person gives the final approval for the merge. Agents do not give this approval.</dd></div><div><dt>Result</dt><dd>Approved by @me2resh.</dd></div><div><dt>By</dt><dd>@me2resh, the person who owns the merge</dd></div><div><dt>Evidence</dt><dd><a href="https://github.com/me2resh/apexyard/pull/2010#pullrequestreview-5819171083" target="_blank" rel="noopener">The approval on pull request #2010<span class="vh"> (opens in a new tab)</span></a></dd></div></dl></div>
-            </li>
-          </ol>
-          <p class="gc-fix"><span class="gc-fix__tag">Fixed.</span><span> The agent can no longer see the key that gives access to your code. Hakim tests the fix three times before approving it. <a href="https://github.com/me2resh/apexyard/compare/c809c6e...22e1b67" target="_blank" rel="noopener">See the changes<span class="vh"> (opens in a new tab)</span></a></span></p>
-          <div class="gc-foot">
-            <span class="gc-hadi gc-hadi--end" aria-hidden="true"></span>
-            <a class="gc-merged" href="https://github.com/me2resh/apexyard/commit/8d0df1bf65b648d28e542e9c309bed733342781d" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="4" cy="12.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 5.5v5M4 5.5c0 2.5 2 2.5 6 2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Merged &middot; <code>8d0df1b</code></span><span class="vh"> (opens in a new tab)</span></a>
-          </div>
           </div>
         </section>
     </div>
@@ -404,14 +326,14 @@
         <div class="tabs install__card">
           <div class="install__way">
             <h3 class="install__name">Homebrew</h3>
-            <p>Install the command line tool, then create your private ops repository. The command asks for the name and the account.</p>
-            <div class="cmd"><pre tabindex="0"><code id="cmd-brew">brew install me2resh/tap/apexyard &amp;&amp; apexyard init</code></pre><button type="button" class="tabs__copy" data-copy-target="cmd-brew" aria-label="Copy the Homebrew install and init command">Copy command</button></div>
+            <p>Install the command line tool, then create your private portfolio repository. The command asks you a few questions, for example the GitHub account and your coding agent.</p>
+            <div class="cmd"><pre tabindex="0"><code id="cmd-brew">brew install me2resh/tap/apexyard &amp;&amp; apexyard init</code></pre><button type="button" class="tabs__copy" data-copy-target="cmd-brew" data-copy-event="install_copy_brew" aria-label="Copy the Homebrew install and init command">Copy command</button></div>
             <p class="tabs__note">For scripts, use the flag form in the <a href="/docs">docs</a>.</p>
           </div>
           <div class="install__way">
             <h3 class="install__name">npx</h3>
-            <p>This installs the command line tool if it is not there, then creates your private ops repository. The command asks for the name and the account.</p>
-            <div class="cmd"><pre tabindex="0"><code id="cmd-npx">npx create-apexyard</code></pre><button type="button" class="tabs__copy" data-copy-target="cmd-npx" aria-label="Copy the npx command">Copy command</button></div>
+            <p>This installs the command line tool if it is not there, then creates your private portfolio repository. The command asks you a few questions, for example the GitHub account and your coding agent.</p>
+            <div class="cmd"><pre tabindex="0"><code id="cmd-npx">npx create-apexyard</code></pre><button type="button" class="tabs__copy" data-copy-target="cmd-npx" data-copy-event="install_copy_npx" aria-label="Copy the npx command">Copy command</button></div>
           </div>
           <p class="tabs__status" id="tabs-status" aria-live="polite"></p>
         </div>
@@ -479,12 +401,12 @@
         <article class="faq__card">
           <div class="faq__meta"><span class="faq__who"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-founder-48.avif 48w, /img/crew/av-founder-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-founder-48.webp 48w, /img/crew/av-founder-96.webp 96w" sizes="28px"><img src="/img/crew/av-founder-96.png" srcset="/img/crew/av-founder-48.png 48w, /img/crew/av-founder-96.png 96w" sizes="28px" width="28" height="28" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag">COST</span></span><span class="faq__pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>MIT licence</span></div>
           <h3 class="faq__qtext">What does it cost?</h3>
-          <p class="faq__atext">Nothing. ApexYard is open source under the MIT licence. ApexYard has no user accounts, and you do not need to enter card details or book a call. Every rule, hook and review agent is a plain file in your own repository.</p>
+          <p class="faq__atext">Nothing. ApexYard is open source under the MIT licence. ApexYard has no user accounts, and you do not need to enter card details or book a call. Every rule, hook and review agent is a plain file on your machine.</p>
         </article>
         <article class="faq__card">
           <div class="faq__meta"><span class="faq__who"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hakim-48.avif 48w, /img/crew/av-hakim-96.avif 96w" sizes="28px"><source type="image/webp" srcset="/img/crew/av-hakim-48.webp 48w, /img/crew/av-hakim-96.webp 96w" sizes="28px"><img src="/img/crew/av-hakim-96.png" srcset="/img/crew/av-hakim-48.png 48w, /img/crew/av-hakim-96.png 96w" sizes="28px" width="28" height="28" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag">YOUR CODE</span></span><span class="faq__pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never goes to ApexYard</span></div>
           <h3 class="faq__qtext">What can it see, and what leaves my machine?</h3>
-          <p class="faq__atext">It runs inside your coding agent, on your machine, and only in the repositories you add to ApexYard. It connects to GitHub or GitLab with your own login. It sends nothing to ApexYard while it runs. Your agent still communicates with its own model provider, as it does today.</p>
+          <p class="faq__atext">It runs inside your coding agent, on your machine, and only in the repositories you add to ApexYard. It connects to GitHub or GitLab with your own login. Your code never goes to ApexYard. When you install, the tool sends one anonymous event: a random ID, the version, your operating system, your coding agent and how you installed it. <a href="/privacy#item-install">You can turn it off</a>. Your agent still communicates with its own model provider, as it does today.</p>
           <p class="faq__more"><a href="/docs/quickstart/architecture">See where each part runs<span aria-hidden="true"> &rarr;</span></a></p>
         </article>
       </div>
@@ -499,7 +421,7 @@
         <div class="faq__item">
           <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-2" aria-expanded="true" aria-controls="faq-a-2"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-mariam-48.avif 48w, /img/crew/av-mariam-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-mariam-48.webp 48w, /img/crew/av-mariam-96.webp 96w" sizes="32px"><img src="/img/crew/av-mariam-96.png" srcset="/img/crew/av-mariam-48.png 48w, /img/crew/av-mariam-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">START</span> <span class="faq__qtext">How do I start?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="faq__a" id="faq-a-2">
-            <p class="faq__atext">Run the install command above. It uses the GitHub CLI (<code>gh</code>) to create your private ops repository on GitHub. Then open that repository in your coding agent and run <code>/setup</code>. <code>/setup</code> asks you to describe your team and your stack. It proposes defaults, such as the review style and the coverage target, and writes your settings only after you accept or change them. The projects you manage can use GitLab merge requests through <code>glab</code>, and another ticket tracker through its command line tool.</p>
+            <p class="faq__atext">Run the install command above. It makes two folders. The folder <code>apexyard</code> holds a local copy of the framework. The folder <code>apexyard-portfolio</code> is your private repository, which the command creates on GitHub with the GitHub CLI (<code>gh</code>). Then open the <code>apexyard</code> folder in your coding agent and run <code>/onboard</code>. It runs <code>/setup</code>, which asks you to describe your team and your stack. <code>/setup</code> proposes defaults, such as the review style and the coverage target, and writes your settings only after you accept or change them. The projects you manage can use GitLab merge requests through <code>glab</code>, and another ticket tracker through its command line tool.</p>
           </div>
         </div>
         <div class="faq__item">
@@ -535,7 +457,7 @@
         <div class="faq__item">
           <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-6" aria-expanded="true" aria-controls="faq-a-6"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-rex-48.avif 48w, /img/crew/av-rex-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-rex-48.webp 48w, /img/crew/av-rex-96.webp 96w" sizes="32px"><img src="/img/crew/av-rex-96.png" srcset="/img/crew/av-rex-48.png 48w, /img/crew/av-rex-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">RULES</span> <span class="faq__qtext">Can we change the rules?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="faq__a" id="faq-a-6">
-            <p class="faq__atext">Yes. Every role, rule and template is a plain file in your ops repository, so you edit it like any other file. A miss found in review can become a new rule: <code>/codify-rule</code> drafts it and saves it only after you approve.</p>
+            <p class="faq__atext">Yes. Every role, rule and template is a plain file on your machine, so you edit it like any other file. A miss found in review can become a new rule: <code>/codify-rule</code> drafts it and saves it only after you approve.</p>
           </div>
         </div>
         <div class="faq__item">
@@ -555,6 +477,12 @@
           <div class="faq__a" id="faq-a-standards">
             <p class="faq__atext">The me2resh account on GitHub maintains ApexYard, with help from its contributors. It also maintains ORBIT and AgDR, the two open standards of the Agent SDLC family. ApexScript Ltd supports this work. You do not need ApexYard to use ORBIT or AgDR. Each standard has its own open specification, and any tool can use it. You can also use one standard without the other.</p>
             <p class="faq__more"><a href="https://agentsdlc.ai/" target="_blank" rel="noopener">Read about the Agent SDLC standards at agentsdlc.ai<span class="vh"> (opens in a new tab)</span><span aria-hidden="true"> &rarr;</span></a></p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <h3 class="faq__h"><button type="button" class="faq__q" id="faq-q-factory" aria-expanded="true" aria-controls="faq-a-factory"><span class="faq__av" aria-hidden="true"><picture><source type="image/avif" srcset="/img/crew/av-hadi-48.avif 48w, /img/crew/av-hadi-96.avif 96w" sizes="32px"><source type="image/webp" srcset="/img/crew/av-hadi-48.webp 48w, /img/crew/av-hadi-96.webp 96w" sizes="32px"><img src="/img/crew/av-hadi-96.png" srcset="/img/crew/av-hadi-48.png 48w, /img/crew/av-hadi-96.png 96w" sizes="32px" width="32" height="32" alt="" loading="lazy" decoding="async"></picture></span><span class="faq__tag" aria-hidden="true">FACTORY</span> <span class="faq__qtext">Is ApexYard a software factory?</span><svg class="faq__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="faq__a" id="faq-a-factory">
+            <p class="faq__atext">It is the process for one. Agents plan, build, review and test. Your rules check each step, and a person approves each merge. You choose the agents and own the code.</p>
           </div>
         </div>
         <div class="faq__item">
@@ -588,7 +516,7 @@
       "name": "What does it cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nothing. ApexYard is open source under the MIT licence. ApexYard has no user accounts, and you do not need to enter card details or book a call. Every rule, hook and review agent is a plain file in your own repository."
+        "text": "Nothing. ApexYard is open source under the MIT licence. ApexYard has no user accounts, and you do not need to enter card details or book a call. Every rule, hook and review agent is a plain file on your machine."
       }
     },
     {
@@ -596,7 +524,7 @@
       "name": "What can it see, and what leaves my machine?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It runs inside your coding agent, on your machine, and only in the repositories you add to ApexYard. It connects to GitHub or GitLab with your own login. It sends nothing to ApexYard while it runs. Your agent still communicates with its own model provider, as it does today."
+        "text": "It runs inside your coding agent, on your machine, and only in the repositories you add to ApexYard. It connects to GitHub or GitLab with your own login. Your code never goes to ApexYard. When you install, the tool sends one anonymous event: a random ID, the version, your operating system, your coding agent and how you installed it. You can turn it off. Your agent still communicates with its own model provider, as it does today."
       }
     },
     {
@@ -612,7 +540,7 @@
       "name": "How do I start?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Run the install command above. It uses the GitHub CLI (gh) to create your private ops repository on GitHub. Then open that repository in your coding agent and run /setup. /setup asks you to describe your team and your stack. It proposes defaults, such as the review style and the coverage target, and writes your settings only after you accept or change them. The projects you manage can use GitLab merge requests through glab, and another ticket tracker through its command line tool."
+        "text": "Run the install command above. It makes two folders. The folder apexyard holds a local copy of the framework. The folder apexyard-portfolio is your private repository, which the command creates on GitHub with the GitHub CLI (gh). Then open the apexyard folder in your coding agent and run /onboard. It runs /setup, which asks you to describe your team and your stack. /setup proposes defaults, such as the review style and the coverage target, and writes your settings only after you accept or change them. The projects you manage can use GitLab merge requests through glab, and another ticket tracker through its command line tool."
       }
     },
     {
@@ -660,7 +588,7 @@
       "name": "Can we change the rules?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Every role, rule and template is a plain file in your ops repository, so you edit it like any other file. A miss found in review can become a new rule: /codify-rule drafts it and saves it only after you approve."
+        "text": "Yes. Every role, rule and template is a plain file on your machine, so you edit it like any other file. A miss found in review can become a new rule: /codify-rule drafts it and saves it only after you approve."
       }
     },
     {
@@ -685,6 +613,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The me2resh account on GitHub maintains ApexYard, with help from its contributors. It also maintains ORBIT and AgDR, the two open standards of the Agent SDLC family. ApexScript Ltd supports this work. You do not need ApexYard to use ORBIT or AgDR. Each standard has its own open specification, and any tool can use it. You can also use one standard without the other."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is ApexYard a software factory?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the process for one. Agents plan, build, review and test. Your rules check each step, and a person approves each merge. You choose the agents and own the code."
       }
     },
     {

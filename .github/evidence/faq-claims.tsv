@@ -4,7 +4,7 @@
 # test-faq-claims.sh checks that each claim is in the answer on index.html.
 # With APEXYARD_REPO set to a framework clone, it also checks each source.
 # Columns, separated by one tab: question, claim, source path, source text.
-ref	v6.1.0
+ref	v6.2.0
 How do I stop an AI agent merging code without review?	a hook checks each merge command before it runs.	.claude/hooks/block-unreviewed-merge.sh	PreToolUse hook on `gh pr merge`
 How do I stop an AI agent merging code without review?	It blocks the merge until Rex, the review agent, approves the pull request and a person you name approves the same commit.	.claude/hooks/block-unreviewed-merge.sh	Both markers must exist, and both SHAs must match the live HEAD
 How do I stop an AI agent merging code without review?	A new commit after either approval needs both again.	.claude/hooks/block-unreviewed-merge.sh	commits pushed after approval invalidate both
