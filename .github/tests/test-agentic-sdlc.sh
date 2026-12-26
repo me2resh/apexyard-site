@@ -70,7 +70,7 @@ for f in "$root"/*.html; do
   fi
 done
 
-if grep -Fq 'class="hero-crew__more"><a href="/agentic-sdlc">' "$root/index.html"; then
+if grep -Fq '<p class="faq__more"><a href="/agentic-sdlc">See how agents change each phase<' "$root/index.html"; then
   pass "home page hero links to the page"
 else
   fail_msg "home page hero lacks the link"

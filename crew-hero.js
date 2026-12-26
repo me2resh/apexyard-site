@@ -4,8 +4,7 @@
    Since the home rebuild (#302), the picture and the card are in different sections. Each one is a
    scene that plays its own story: the picture plays when it is on screen, and the card plays when
    it scrolls into view. A scene plays again when it has left the viewport completely and comes
-   back. A tab click plays the card again. The script switches between the two examples and opens
-   a row's evidence. It never loops on its own.
+   back. The script opens a row's evidence. It never loops on its own.
    With reduced motion, the card shows the finished state and no story plays. */
 (function () {
   var hero = document.getElementById('hero');
@@ -13,15 +12,12 @@
   var card = hero.querySelector('.gate-card');
   if (!card) return;
   var art = hero.querySelector('.hero-crew__art');
-  var runs = card.querySelectorAll('.gc-run');
-  var tabs = card.querySelectorAll('.gc-tab');
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var watch = 'IntersectionObserver' in window;
 
   // A scene: the element that carries the play classes (scope), and the elements that have a box on
-  // screen (targets). The card wrapper has display: contents in the new layout, so it has no box.
-  // Its example panels have the box, so the script watches them too.
+  // screen (targets).
   var scenes = [];
   function scene(scope, targets) {
     var s = { scope: scope, targets: targets, seen: [], due: true };
@@ -65,9 +61,7 @@
     // The page HTML puts the play class on the whole hero, so the story plays without the script.
     // With the script, each scene carries its own play class.
     hero.classList.remove('is-playing');
-    var cardTargets = [card];
-    for (var r = 0; r < runs.length; r++) cardTargets.push(runs[r]);
-    cardScene = scene(card, cardTargets);
+    cardScene = scene(card, [card]);
     if (art) {
       artScene = scene(art, [art]);
       // The finale (#190, #204): Hadi enters last, from the right edge only, when the picture's
@@ -80,7 +74,6 @@
       });
     }
     for (var c = 0; c < scenes.length; c++) {
-      scenes[c].scope.setAttribute('data-run', hero.getAttribute('data-run') || 'clean');
       scenes[c].scope.classList.add('gc-hold');
       scenes[c].scope.classList.add('is-playing');
     }
@@ -118,33 +111,6 @@
     closeEvidence();
     btn.focus();
   });
-
-  // The two examples: a merge that passed and a merge that was blocked.
-  // The picture follows the selected example. It plays again now if it is on screen,
-  // else when it comes back into view.
-  function show(name) {
-    closeEvidence();
-    for (var n = 0; n < runs.length; n++) {
-      runs[n].classList.toggle('is-active', runs[n].getAttribute('data-run') === name);
-    }
-    for (var m = 0; m < tabs.length; m++) {
-      tabs[m].setAttribute('aria-pressed', tabs[m].getAttribute('data-run') === name ? 'true' : 'false');
-    }
-    hero.setAttribute('data-run', name);
-    for (var k = 0; k < scenes.length; k++) scenes[k].scope.setAttribute('data-run', name);
-    play(cardScene);
-    if (artScene) {
-      if (onScreen(artScene)) play(artScene);
-      else rewind(artScene);
-    }
-  }
-  for (var t = 0; t < tabs.length; t++) {
-    tabs[t].addEventListener('click', function (e) {
-      var name = e.currentTarget.getAttribute('data-run');
-      if (hero.getAttribute('data-run') !== name) show(name);
-      else play(cardScene);
-    });
-  }
 
   if (reduce) return;
   if (!watch) {

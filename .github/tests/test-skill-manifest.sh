@@ -59,5 +59,89 @@ for flags in build build,buildpage,gate,readiness,pricing,cockpit,upcoming ''; d
   if check "$out/skill.md"; then ok "skill.md is whole with flags '${flags:-none}'"; else bad "skill.md is whole with flags '${flags:-none}'"; fi
 done
 
+# #346: an argument form on the skills pages agrees with the argument hint at
+# the pinned release. A shorter form is allowed. A wrong one is not.
+args_check() {
+  python3 -I - "$root" "${APEXYARD_REPO:-}" <<'PY'
+import html, re, subprocess, sys
+root, repo = sys.argv[1], sys.argv[2]
+hints, ref, errors = {}, None, []
+for line in open(f'{root}/.github/evidence/skill-args.tsv', encoding='utf-8'):
+    cells = line.rstrip('\n').split('\t')
+    if line.startswith('#') or not line.strip():
+        continue
+    if cells[0] == 'ref':
+        ref = cells[1]
+    else:
+        hints[cells[0]] = (cells[1], cells[2])
+
+def outside_brackets(text):
+    while True:
+        shorter = re.sub(r'\[[^\[\]]*\]', ' ', text)
+        if shorter == text:
+            return text.strip()
+        text = shorter
+
+def alternatives(text):
+    parts, depth, last = [], 0, 0
+    for i, c in enumerate(text):
+        depth += c in '[<'
+        depth -= c in ']>'
+        if c == '|' and depth == 0:
+            parts.append(text[last:i])
+            last = i + 1
+    return parts + [text[last:]]
+
+flags = lambda text: set(re.findall(r'(?<![\w-])--?[a-z][a-z-]*', text))
+
+forms = []
+page = open(f'{root}/skills.html', encoding='utf-8').read()
+for m in re.finditer(r'class="skill__name">/([a-z0-9-]+)</code>(?:\s*<code class="skill__args">([^<]*)</code>)?', page):
+    forms.append(('skills.html', m[1], html.unescape(m[2] or '')))
+for m in re.finditer(r'`/([a-z0-9-]+)(?: ([^`]*))?`', open(f'{root}/skills.md.gen', encoding='utf-8').read()):
+    forms.append(('skills.md.gen', m[1], m[2] or ''))
+if len(forms) < 100:
+    errors.append(f'found only {len(forms)} skill forms')
+read = sum(1 for where, _, args in forms if where == 'skills.html' and args)
+shown = page.count('class="skill__args"')
+if read != shown:
+    errors.append(f'skills.html shows {shown} argument forms, the test reads {read}')
+for where, name, args in forms:
+    if not args:
+        continue
+    at = f'{where}: /{name} {args}'
+    if name not in hints:
+        errors.append(f'{at}: no such skill in the evidence file')
+        continue
+    hint = hints[name][0]
+    required = all(outside_brackets(part) for part in alternatives(hint))
+    if not hint:
+        errors.append(f'{at}: the skill takes no argument')
+        continue
+    if flags(args) - flags(hint):
+        errors.append(f'{at}: flag not in the hint {hint}')
+    if '<' in outside_brackets(args) and not required:
+        errors.append(f'{at}: shows a required argument, the hint has none: {hint}')
+    if required and not outside_brackets(args) and re.search(r'\[[^-\]]', args):
+        errors.append(f'{at}: shows as optional what is required: {hint}')
+
+if repo:
+    for name, (hint, source) in hints.items():
+        text = subprocess.run(['git', '-C', repo, 'show', f'{ref}:.claude/skills/{name}/SKILL.md'],
+                              capture_output=True, text=True, check=True).stdout
+        head = text.split('\n---', 1)[0]
+        m = re.search(r'^argument-hint:[ \t]*(.*)$', head, re.M)
+        actual = (m[1].strip() if m else '').strip('"')
+        if source == 'hint' and actual != hint:
+            errors.append(f'{name}: the hint at {ref} is {actual!r}')
+        if source == 'body' and (actual or any(f not in text for f in flags(hint))):
+            errors.append(f'{name}: the body row does not agree with {ref}')
+for e in errors:
+    print('    ' + e)
+sys.exit(1 if errors else 0)
+PY
+}
+if args_check; then ok "skill argument forms agree with the pinned release"; else bad "skill argument forms agree with the pinned release"; fi
+
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

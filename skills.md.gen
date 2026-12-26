@@ -1,10 +1,10 @@
 # ApexYard Skills
 
-> 76 slash commands, grouped by the task you want to do. Run them in a Claude Code session inside your fork.
+> 76 slash commands, grouped by the task you want to do. Run them in a Claude Code session inside your ApexYard folder.
 
 ## Summary
 
-These are the commands you use inside an ApexYard fork. They are grouped by the outcome you need: check quality, plan and track work, see the portfolio, take over an existing codebase, or run framework operations.
+These are the commands you use inside your ApexYard folder. They are grouped by the outcome you need: check quality, plan and track work, see the portfolio, take over an existing codebase, or run framework operations.
 
 ## What ApexYard is
 
@@ -16,7 +16,7 @@ ApexYard ships 76 slash commands grouped under outcome headings — Keep quality
 
 ## What you need to start
 
-Start with `/setup` in a fresh fork. Use `/feature` or `/idea` to capture work. Use `/code-review` and `/approve-merge` when a pull request is ready to ship.
+Run `/onboard` in your ApexYard folder. It runs `/setup`. Use `/feature` or `/idea` to capture work. Use `/code-review` and `/approve-merge` when a pull request is ready to ship.
 
 ---
 
@@ -83,18 +83,18 @@ When you work on more than one product at the same time, the task that takes the
 - `/tasks` — Aggregated, scored, sorted task list across the portfolio with direct URLs.
 - `/roadmap [add | remove | reorder | show] [item]` — Update, create, or reprioritise the product roadmap. Renders a markdown table per milestone.
 - `/stakeholder-update weekly | monthly | launch` — Generate a stakeholder update from project activity (recent PRs, closed issues, decisions, roadmap) instead of from memory.
-- `/agdr browse | search | show | stats` — Searchable library of every technical decision ever recorded across your portfolio. Answers "have we decided this before?".
+- `/agdr [browse | search | show | stats]` — Searchable library of every technical decision ever recorded across your portfolio. Answers "have we decided this before?".
 - `/pr-status <owner>/<repo>#<N>` — show the state of one PR: approval records, CI checks, QA evidence and the next missing action. It only reads.
 
 ## Onboard new code
 
-Use these skills when you start with a new fork, take over an existing project, or need to understand a codebase. They help you understand the code quickly: they generate diagrams, feature inventories and process flows from the code instead of from memory.
+Use these skills when you start with a new install, take over an existing project, or need to understand a codebase. They help you understand the code quickly: they generate diagrams, feature inventories and process flows from the code instead of from memory.
 
 - `/preflight` — Check the local ApexYard environment before setup or when hooks fail. The check is read-only. It lists each FAIL and WARN row with one fix. Outside Claude Code, run `apexyard doctor`.
-- `/setup [--reset]` — First-run framework bootstrap for a new ApexYard fork. It takes three exchanges. The skill then configures the fork.
+- `/setup [--reset]` — First-run framework bootstrap for a new ApexYard install. It takes three exchanges. The skill then configures the install.
 - `/handover <name> [path-or-url]` — Onboard an external repo into ApexYard management. Reads the target, synthesises a structured handover assessment, scores harnessability across 5 codebase dimensions.
 - `/scaffold <name> [PRD path]` — Run an owner interview sized to the project's scale, and write a validated scaffold spec. The skill then generates the project scaffold from that spec.
-- `/onboard` — Guided first-run onboarding: a capability tour, a choice between a handover and a new project, and a guided first task that ends with a filed ticket. It is the first step for a new fork.
+- `/onboard` — Guided first-run onboarding: an optional capability tour, a choice between a handover and a new project, and a guided first task that ends with a filed ticket. It is the first step for a new install.
 - `/tutorial` — Replay the capability tour and full glossary any time — roles, skills, and gates plus every core term, independent of `/setup` or `/handover`.
 - `/c4` — Generate architecture diagrams (Level 1 system context + Level 2 container detail) from a project's codebase.
 - `/dfd` — Extract a data-flow diagram with trust boundaries + data classifications (Mermaid + optional Threat Dragon JSON). Source of truth for `/threat-model`.
@@ -113,22 +113,22 @@ These commands are part of the current set of 76 skills:
 - `/approve-architecture` — record approval for an architecture review.
 - `/challenge` — challenge a plan or decision before implementation.
 - `/design-review` — review a user-facing design against its brief and evidence.
-- `/design-sync` — align design decisions with the implementation record.
-- `/eval-agents` — Evaluate agent behaviour against a focused fixture set.
-- `/onboard` — route legacy onboarding requests to the current setup flows.
+- `/design-sync` — sync a local component library to a claude.ai/design project.
+- `/eval-agents` — score a review agent against pull requests with known defects.
+- `/onboard` — guided first run: it runs `/setup`, then helps you with your first project.
 - `/prototype` — run a time-boxed prototype.
 - `/release-sync` — bring a released `main` state back into `dev`.
 - `/report-apexyard-bug` — report a framework bug with a structured evidence record.
 - `/request-apexyard-feature` — propose a framework feature with acceptance criteria.
-- `/tutorial` — create a guided walkthrough for a workflow.
+- `/tutorial` — replay the capability tour and the glossary.
 - `/walking-skeleton` — define the smallest end-to-end path through a feature.
 
 ## Run framework operations
 
 Use these skills to sync the framework when there is an update, parallelise independent work, cut a release, debug an issue whose cause is not obvious and share a PDF with a non-technical stakeholder.
 
-- `/update [--dry-run] [--rebase]` — Sync the ApexYard fork with upstream. It previews pending commits, creates a sync branch (direct push to main is blocked), merges or rebases, presents the conflicts one file at a time and leaves the branch ready to push as a PR.
-- `/split-portfolio [--verify] [--dry-run]` — Migrate from single-fork to split-portfolio mode (public framework + private portfolio).
+- `/update [--dry-run] [--git-merge]` — Update the framework files. In a fork, it works on a sync branch that you review as a pull request. In a local copy, it follows the version pin in the portfolio. The options are for a fork.
+- `/split-portfolio [--verify | --dry-run]` — Migrate from single-fork to split-portfolio mode (public framework + private portfolio).
 - `/release [version]` — Cut a new apexyard release (framework-only). Diffs dev vs main, picks a semver bump, generates CHANGELOG, opens release PR.
 - `/release-sync <version>` — Sync main back to dev after a squash-merge release, so future release PRs do not accumulate merge conflicts (framework-only).
 - `/design-sync [component]` — Sync a local component library to a claude.ai/design design-system project incrementally, one component at a time. Drives the DesignSync tool.

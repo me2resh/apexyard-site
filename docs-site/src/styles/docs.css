@@ -590,6 +590,33 @@ site-search button[data-open-modal]:hover {
 .ay-footer__legal a:hover { color: var(--ay-text); }
 .ay-nw { white-space: nowrap; }
 
+/* ------------------------------------------------------------ #341 consent */
+
+/* The site banner in the docs colours: a card at the bottom right, a full
+   width bar under 480px. Decline and Accept share one look. */
+.ay-consent {
+  position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 70;
+  box-sizing: border-box; width: min(26.25rem, calc(100vw - 2rem)); margin: 0; padding: 1rem;
+  background: var(--ay-surface); color: var(--ay-text); border: 1px solid var(--ay-rule); border-radius: 10px;
+  font-size: .875rem; line-height: 1.45; box-shadow: var(--ay-shadow);
+}
+.ay-consent[hidden], .ay-consent__reopen[hidden] { display: none; }
+.ay-consent__msg { margin: 0; color: var(--ay-text-muted); }
+.ay-consent__msg a { display: inline-block; padding-block: 13px; margin-block: -13px; color: var(--ay-link); text-decoration: underline; }
+.ay-consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .75rem; }
+.ay-consent__btn, .ay-consent__reopen {
+  min-height: 44px; margin: 0; padding: 0 1rem; cursor: pointer;
+  font: 600 .875rem var(--ay-font-text); color: var(--ay-text);
+  background: var(--ay-surface); border: 1px solid var(--ay-rule-strong); border-radius: 8px;
+}
+.ay-consent__btn:hover, .ay-consent__reopen:hover { background: var(--ay-tint-note); }
+.ay-footer__consent { margin: 1.5rem 0 0; }
+body { padding-bottom: var(--ay-consent-height, 0px); }
+@media (max-width: 479px) {
+  .ay-consent { left: 0; right: 0; bottom: 0; width: auto; border-width: 1px 0 0; border-radius: 0; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+}
+@media print { .ay-consent, .ay-footer__consent { display: none; } }
+
 /* ------------------------------------------------------------ #318 previews */
 
 /* A document preview: a filled sample of a file that a skill writes. The
