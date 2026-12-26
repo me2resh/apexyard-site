@@ -135,6 +135,17 @@
         </dl>
       </article>
 
+      <article class="legal__item" aria-labelledby="item-install">
+        <h3 id="item-install">Install event of the ApexYard tool</h3>
+        <dl class="legal__rows">
+          <div><dt>What</dt><dd>When you run <code>apexyard init</code>, the tool sends one anonymous event to apexyard.ai. The event has five facts: a random install ID, the version of the tool, your operating system, your coding agent, and how you installed the tool. It has no name, no repository, no file path and no code. We store the random ID and daily totals. We do not store your IP address with them. The Server logs part above also applies to this request, so our server log keeps your IP address.</dd></div>
+          <div><dt>Why</dt><dd>To count installs in totals. The random ID stops a second count of the same install.</dd></div>
+          <div><dt>Lawful basis</dt><dd>Our legitimate interests in counting installs in totals.</dd></div>
+          <div><dt>How long</dt><dd>The random ID and the daily totals have no end date. The server log of the request: 90 days.</dd></div>
+          <div><dt>How to turn it off</dt><dd>Set <code>APEXYARD_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> in your terminal before you run <code>apexyard init</code>. The tool then sends no event.</dd></div>
+        </dl>
+      </article>
+
       <!-- #268: the waitlist page is part of the gate feature. Production has no waitlist, so the build drops this item. -->
       <article class="legal__item" aria-labelledby="item-waitlist" data-feature="gate">
         <h3 id="item-waitlist">Waitlist answers</h3>
@@ -227,7 +238,7 @@
       <h2 id="complaints">Complaints</h2>
       <p>Please contact us first. We want to fix the problem. You also have the right to complain to the Information Commissioner&rsquo;s Office (ICO), the UK data protection regulator, at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
 
-      <p class="legal__updated">Last updated: 24 December 2026.</p>
+      <p class="legal__updated">Last updated: 26 December 2026.</p>
     </div>
   </section>
 

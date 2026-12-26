@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 480 1223" width="480" height="1223" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" role="img" aria-label="The planning path. /idea, /validate-idea, /write-spec and /plan-initiative come first. Today you run /orbit plan by hand after them. /orbit slice cuts one slice. One ticket and one pull request deliver it. /orbit reconcile updates the progress of each outcome and leads to the next slice. /orbit status shows the progress. /roadmap does not read it yet.">
-  <title>The planning path. /idea, /validate-idea, /write-spec and /plan-initiative come first. Today you run /orbit plan by hand after them. /orbit slice cuts one slice. One ticket and one pull request deliver it. /orbit reconcile updates the progress of each outcome and leads to the next slice. /orbit status shows the progress. /roadmap does not read it yet.</title>
+<svg viewBox="0 0 480 1223" width="480" height="1223" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" role="img" aria-label="The planning path. /idea, /validate-idea, /write-spec and /plan-initiative come first. You run /orbit plan after them. Then you run /orbit slice, which cuts one slice. One ticket and one pull request deliver it. /orbit reconcile updates the progress of each outcome and leads to the next slice. /orbit status shows the progress. With ORBIT default planning on, /roadmap shows it too.">
+  <title>The planning path. /idea, /validate-idea, /write-spec and /plan-initiative come first. You run /orbit plan after them. Then you run /orbit slice, which cuts one slice. One ticket and one pull request deliver it. /orbit reconcile updates the progress of each outcome and leads to the next slice. /orbit status shows the progress. With ORBIT default planning on, /roadmap shows it too.</title>
   <defs>
     <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#2F6DF6"/>
@@ -94,11 +94,12 @@
   <text x="226" y="468" font-size="20" font-weight="700" fill="#14181F" text-anchor="middle">/plan-initiative</text>
   <text x="226" y="491" font-size="16" fill="#3D4554" text-anchor="middle">milestones in dependency order</text>
   <path d="M 226 510 L 226 546" fill="none" stroke="#5B3E70" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-violet)"/>
-  <text x="238" y="534" font-size="15" font-weight="700" fill="#5B3E70">by hand today</text>
+  <text x="238" y="534" font-size="15" font-weight="700" fill="#5B3E70">you run it</text>
   <rect x="24" y="548" width="404" height="73" rx="6" fill="#E0E8F0" stroke="#2F6DF6" stroke-width="2"/>
   <text x="226" y="579" font-size="20" font-weight="700" fill="#1E3A5F" text-anchor="middle">/orbit plan</text>
   <text x="226" y="602" font-size="16" fill="#3D4554" text-anchor="middle">outcomes and acceptance criteria</text>
-  <path d="M 226 621 L 226 657" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <path d="M 226 621 L 226 657" fill="none" stroke="#5B3E70" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-violet)"/>
+  <text x="238" y="645" font-size="15" font-weight="700" fill="#5B3E70">you run it</text>
   <rect x="24" y="659" width="404" height="73" rx="6" fill="#E0E8F0" stroke="#2F6DF6" stroke-width="2"/>
   <text x="226" y="690" font-size="20" font-weight="700" fill="#1E3A5F" text-anchor="middle">/orbit slice</text>
   <text x="226" y="713" font-size="16" fill="#3D4554" text-anchor="middle">one outcome, then /orbit handoff</text>
@@ -115,15 +116,14 @@
   <text x="226" y="1023" font-size="20" font-weight="700" fill="#1E3A5F" text-anchor="middle">/orbit reconcile</text>
   <text x="226" y="1046" font-size="16" fill="#3D4554" text-anchor="middle">progress for each outcome</text>
   <path d="M 226 1065 L 226 1084 L 121 1084 L 121 1101" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
-  <path d="M 226 1084 L 331 1084 L 331 1101" fill="none" stroke="#2F6DF6" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-accent)"/>
+  <path d="M 226 1084 L 331 1084 L 331 1101" fill="none" stroke="#2F6DF6" stroke-width="2" marker-end="url(#arrow-accent)"/>
   <rect x="24" y="1103" width="194" height="96" rx="6" fill="#DDE9DD" stroke="#2D6A4F" stroke-width="2"/>
   <text x="121" y="1134" font-size="20" font-weight="700" fill="#2D6A4F" text-anchor="middle">/orbit status</text>
   <text x="121" y="1157" font-size="16" fill="#3D4554" text-anchor="middle">shows progress</text>
-  <text x="121" y="1180" font-size="16" fill="#3D4554" text-anchor="middle">today</text>
-  <rect x="234" y="1103" width="194" height="96" rx="6" fill="#E8E0EA" stroke="#5B3E70" stroke-width="2" stroke-dasharray="7 5"/>
-  <text x="331" y="1134" font-size="20" font-weight="700" fill="#5B3E70" text-anchor="middle">/roadmap</text>
-  <text x="331" y="1157" font-size="16" fill="#3D4554" text-anchor="middle">not yet, see</text>
-  <text x="331" y="1180" font-size="16" fill="#3D4554" text-anchor="middle">apexyard#2308</text>
+  <rect x="234" y="1103" width="194" height="96" rx="6" fill="#DDE9DD" stroke="#2D6A4F" stroke-width="2"/>
+  <text x="331" y="1134" font-size="20" font-weight="700" fill="#2D6A4F" text-anchor="middle">/roadmap</text>
+  <text x="331" y="1157" font-size="16" fill="#3D4554" text-anchor="middle">with ORBIT default</text>
+  <text x="331" y="1180" font-size="16" fill="#3D4554" text-anchor="middle">planning on</text>
   <path d="M 428 1028.5 L 450 1028.5 L 450 695.5 L 431 695.5" fill="none" stroke="#5B3E70" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-violet)"/>
   <text x="468" y="862" font-size="15" font-weight="700" fill="#5B3E70" text-anchor="middle" transform="rotate(-90 468 862)">next slice</text>
 </svg>

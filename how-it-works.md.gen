@@ -12,7 +12,7 @@ ApexYard adds review, guardrails and process to each change your agents make.
 
 ## What you need to start
 
-Install the CLI. Run `/setup` in your project. The walkthrough below is a narrative; the install steps are on the [home page](https://apexyard.ai/index.md).
+Install the CLI. Run `/onboard` in the `apexyard` folder. It runs `/setup`. The walkthrough below is a narrative; the install steps are on the [home page](https://apexyard.ai/index.md).
 
 ## One working day with ApexYard
 
@@ -92,7 +92,7 @@ You get a rigorous engineering process without becoming an engineer. Your team, 
 
 ## How to start
 
-Install the CLI, then run `/setup` in your project.
+Install the CLI, then run `/onboard` in the `apexyard` folder. It runs `/setup`.
 
 <!-- feature:gate -->Start free with the open-source framework. Add the Gate when your team needs proof of each approval.<!-- /feature:gate -->
 

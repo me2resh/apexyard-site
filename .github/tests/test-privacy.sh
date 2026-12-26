@@ -279,6 +279,29 @@ if grep -Fq 'api.github.com' "$root/gh-stars.js" 2>/dev/null; then
 fi
 assert "privacy.html lists the ay-gh-stars session key" file_has "$page" '<code>ay-gh-stars</code>'
 
+# --- #346: the install event of the ApexYard tool ---
+install_entry_complete() {
+  local e
+  e=$(awk '/id="item-install"/,/<\/article>/' "$page")
+  [[ "$e" == *'a random install ID, the version of the tool, your operating system, your coding agent, and how you installed the tool'* ]] &&
+    [[ "$e" == *'We do not store your IP address with them.'* ]] &&
+    [[ "$e" == *'so our server log keeps your IP address'* ]] &&
+    [[ "$e" == *'<dt>Lawful basis</dt>'* ]] &&
+    [[ "$e" == *'The random ID and the daily totals have no end date.'* ]] &&
+    [[ "$e" == *'90 days'* ]] &&
+    [[ "$e" == *'<code>APEXYARD_TELEMETRY=0</code>'* ]] &&
+    [[ "$e" == *'<code>DO_NOT_TRACK=1</code>'* ]]
+}
+assert "privacy.html has the install event entry" install_entry_complete
+home_names_install_event() {
+  local f
+  for f in index.html index.md.gen llms-full.txt; do
+    file_has "$root/$f" 'the tool sends one anonymous event' || { echo "    missing in: $f"; return 1; }
+    file_lacks "$root/$f" 'sends nothing to ApexYard' || { echo "    old text in: $f"; return 1; }
+  done
+}
+assert "the home page and its text copies name the install event" home_names_install_event
+
 # --- #221: the brief request entry ---
 brief_entry() { awk '/id="item-brief"/,/<\/article>/' "$page"; }
 brief_entry_complete() {
